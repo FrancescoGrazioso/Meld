@@ -185,7 +185,7 @@ fun StatsScreen() {
     StatisticsScreen(
         onOpenWrapped = { showWrapped = true },
         exportLabel = exportLabel,
-        onExport = { saveImage(it, exportLabel, "metrolist-statistics.png") },
+        onExport = { saveImage(it, exportLabel, "meld-statistics.png") },
         modifier = Modifier.cursorContextMenu(songMenu, openOnSecondaryClick = false),
         artistLookupGeneration = artistLookupGeneration,
         state =

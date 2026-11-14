@@ -57,7 +57,7 @@ import kotlin.system.exitProcess
 
 object DesktopCrashRecovery {
     const val ARGUMENT = "--crash-report"
-    val store get() = FileCrashStore(File(XdgUtils.getXdgDataHome(), "metrolist/crashes"))
+    val store get() = FileCrashStore(File(XdgUtils.getXdgDataHome(), "meld/crashes"))
 
     private val shareScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -213,11 +213,11 @@ object DesktopCrashRecovery {
         if (WaylandScale.isNativeWaylandActive()) {
             // Swing is headless under native Wayland, so save through the file portal.
             shareScope.launch {
-                runCatching { saveDesktopFile(label(Res.string.crash_share_title), "metrolist-crash", "txt")?.writeText(report) }
+                runCatching { saveDesktopFile(label(Res.string.crash_share_title), "meld-crash", "txt")?.writeText(report) }
             }
             return
         }
-        val chooser = JFileChooser().apply { selectedFile = File("metrolist-crash.txt") }
+        val chooser = JFileChooser().apply { selectedFile = File("meld-crash.txt") }
         if (chooser.showSaveDialog(null) == JFileChooser.APPROVE_OPTION) chooser.selectedFile.writeText(report)
     }
 }
