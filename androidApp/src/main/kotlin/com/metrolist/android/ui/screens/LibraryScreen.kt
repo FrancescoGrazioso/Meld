@@ -79,6 +79,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.meld.spotify.library.refreshSpotifyInLibrary
 import com.meld.spotify.ui.spotifyLibraryExtras
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.extensions.isInternetConnected
@@ -485,7 +486,6 @@ fun LibraryScreen(
                 LibraryFilter.LIKED -> LibraryFilterType.LIKED
             }
     }
-    val spotify = spotifyLibraryExtras(selectedFilter, onFilterChange)
 
     val motionScheme = MaterialTheme.motionScheme
     val content: @Composable () -> Unit = {
@@ -845,7 +845,7 @@ fun LibraryScreen(
                 isRefreshing = userRefreshing,
                 onRefresh = {
                     userRefreshing = true
-                    spotify.refresh()
+                    refreshSpotifyInLibrary()
                     if (networkAvailable && !isLoadingNow) viewModel.shared.refresh()
                 },
                 state = refreshState,
