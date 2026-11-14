@@ -147,7 +147,10 @@ private fun refreshActionFor(route: Screen): (() -> Unit)? =
         }
 
         Screen.Library -> {
-            { LibraryContentState.fetchLibraryData(force = true) }
+            {
+                LibraryContentState.fetchLibraryData(force = true)
+                refreshSpotifyInLibrary()
+            }
         }
 
         Screen.History,
