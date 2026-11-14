@@ -56,7 +56,7 @@ internal fun DesktopSpotifyImportFlow(
                         logger = SpotifyLogger { _, message -> logger.fine(message) },
                     ),
                 )
-            }, loadStoredSession = { Settings.shared.spotifySession }, saveStoredSession = { Settings.shared.spotifySession = it })
+            }, loadStoredSession = { Settings.shared.spotifySession }, saveStoredSession = ::saveSpotifyGuestSession)
         }
     val state = rememberDesktopImportFlowState()
     var spotifyPlaylists by remember { mutableStateOf<List<PlaylistMeta>>(emptyList()) }

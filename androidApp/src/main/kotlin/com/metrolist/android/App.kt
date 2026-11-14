@@ -32,6 +32,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.room3.useReaderConnection
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import com.meld.android.meldModule
 import com.metrolist.android.backup.BackupRestoreManager
 import com.metrolist.android.carlights.CarLights
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
