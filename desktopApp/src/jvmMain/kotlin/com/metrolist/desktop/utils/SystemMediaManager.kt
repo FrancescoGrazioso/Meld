@@ -58,7 +58,7 @@ object SystemMediaManager {
                             Executors.newSingleThreadExecutor().asCoroutineDispatcher().use { newThread ->
                                 withContext(newThread) {
                                     MediaControlService.configure(
-                                        dbusName = "org.mpris.MediaPlayer2.metrolist",
+                                        dbusName = "org.mpris.MediaPlayer2.meld",
                                         displayName = getString(Res.string.app_name),
                                     )
                                     MediaControlService.attach { event ->

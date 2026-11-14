@@ -1,6 +1,6 @@
 { lib, stdenv, appimageTools, fetchurl, glib-networking, makeWrapper, release }:
 let
-  pname = "metrolist";
+  pname = "meld";
   version = release.version;
   asset = release.linux.${stdenv.hostPlatform.system};
   src = fetchurl { inherit (asset) url hash; };
@@ -26,7 +26,7 @@ appimageTools.wrapType2 {
   '';
   meta = {
     description = "YouTube Music desktop client";
-    homepage = "https://github.com/MetrolistGroup/Metrolist";
+    homepage = "https://github.com/FrancescoGrazioso/Meld";
     license = lib.licenses.gpl3;
     platforms = [ "x86_64-linux" "aarch64-linux" ];
     mainProgram = pname;
