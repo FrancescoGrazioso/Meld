@@ -347,23 +347,23 @@
     <string name="open_github_profile">Obre el perfil de GitHub</string>
     <string name="sponsor_developer">Patrocina el desenvolupador</string>
     <string name="credits_license_name">Llicència</string>
-    <string name="credits_license_desc">Metrolist està sota la llicència GPL-3.0.</string>
+    <string name="credits_license_desc">Meld està sota la llicència GPL-3.0.</string>
     <string name="credits_collaborators_section">Col·laboradors</string>
     <string name="credits_leads_section">Responsables</string>
     <string name="credits_creator_section">Creador</string>
     <string name="devmode_already_active" translatable="true">El mode de desenvolupament ja està activat</string>
     <!-- Discord Settings -->
-    <string name="discord_listen_to_metrolist">Escolta Metrolist</string>
+    <string name="discord_listen_to_metrolist">Escolta Meld</string>
     <string name="discord_login_description">Connecta el teu compte de Discord</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_state">Estat</string>
     <string name="discord_button1_text_default">Escolta a YouTube Music</string>
-    <string name="discord_button2_text_default">Visita Metrolist</string>
+    <string name="discord_button2_text_default">Visita Meld</string>
     <string name="discord_status_authorizing">Autoritzant…</string>
     <string name="discord_status_not_initialized">No inicialitzat</string>
     <string name="discord_status_authorized">Autoritzat</string>
     <string name="discord_error_denied">Autorització denegada per Discord.</string>
-    <string name="discord_error_connection_failed">No s’ha pogut connectar a Discord. Metrolist ho tornarà a intentar automàticament.</string>
+    <string name="discord_error_connection_failed">No s’ha pogut connectar a Discord. Meld ho tornarà a intentar automàticament.</string>
     <string name="discord_error_no_browser">No hi ha cap aplicació disponible per obrir l’autorització de Discord.</string>
     <string name="discord_error_token_exchange_failed">El canvi de token ha fallat. Torna-ho a intentar.</string>
     <string name="discord_error_token_refresh_failed">No s’ha pogut renovar el testimoni d’accés. Torna a iniciar la sessió.</string>
@@ -402,8 +402,8 @@
     <string name="settings_application_about">Aplicació i informació</string>
     <string name="settings_open_supported_links_title">Obre enllaços compatibles</string>
     <string name="settings_updates_title">Actualitzacions</string>
-    <string name="settings_updates_available_description">Hi ha una nova actualització de Metrolist disponible</string>
-    <string name="settings_about_title">Quant a Metrolist</string>
+    <string name="settings_updates_available_description">Hi ha una nova actualització de Meld disponible</string>
+    <string name="settings_about_title">Quant a Meld</string>
     <string name="devtools_render_backend">Motor de renderització</string>
     <string name="devtools_render_backend_description">Els canvis s’apliquen en reiniciar. Els ajustos de l’API de renderització de l’entorn i de la JVM tenen prioritat. Skiko pot recórrer a una alternativa si el motor seleccionat no es pot inicialitzar.</string>
     <string name="devtools_render_backend_auto">Automàtic</string>
@@ -430,7 +430,7 @@
     <string name="theme_palette_neutral">Neutre</string>
     <string name="app_icon_static">Estàtic</string>
     <string name="app_font_choose">Selecciona el fitxer de font</string>
-    <string name="app_font_picker_desc">Selecciona un fitxer TTF o OTF. Metrolist el copia a l’emmagatzematge privat de l’aplicació.</string>
+    <string name="app_font_picker_desc">Selecciona un fitxer TTF o OTF. Meld el copia a l’emmagatzematge privat de l’aplicació.</string>
     <string name="app_font_system">Valor per defecte del sistema</string>
     <string name="app_font_applied">Fent servir %1$s</string>
     <string name="app_font_invalid">No s’ha pogut fer servir aquesta font. Selecciona un fitxer TTF o OTF vàlid de menys de 20 MB.</string>
@@ -566,7 +566,7 @@
     <string name="backup_restore_title">Còpia de seguretat i importació</string>
     <string name="spotify_sign_in">Inicia la sessió a Spotify</string>
     <string name="spotify_sign_in_again">Torna a iniciar la sessió</string>
-    <string name="spotify_choose_playlists_supporting">Selecciona les llistes de reproducció que vols importar al Metrolist.</string>
+    <string name="spotify_choose_playlists_supporting">Selecciona les llistes de reproducció que vols importar al Meld.</string>
     <plurals name="spotify_selected_playlist_count">
         <item quantity="one">%1$d llista de reproducció seleccionada</item>
         <item quantity="many">%1$d llistes de reproducció seleccionades</item>
@@ -595,7 +595,7 @@
         <item quantity="other">S’han importat %1$d pistes</item>
     </plurals>
     <string name="backup_restore_export_desc">Exporta la configuració, la base de dades de la biblioteca, les llistes de reproducció, els m’agrada i l’historial a un fitxer zip</string>
-    <string name="backup_restore_import_desc">Restaura una còpia de seguretat de Metrolist. L’aplicació es reiniciarà després d’una restauració correcta.</string>
+    <string name="backup_restore_import_desc">Restaura una còpia de seguretat de Meld. L’aplicació es reiniciarà després d’una restauració correcta.</string>
     <string name="backup_restore_busy">Treballant…</string>
     <string name="foreign_import_title">Importa des d’una altra aplicació</string>
     <string name="foreign_import_desc">Importa els m’agrada, les llistes de reproducció i l’historial d’escolta d’una còpia de seguretat d’InnerTune, OuterTune, ViMusic, RiMusic, Kreate, SimpMusic o Prism. Es conserva la teva biblioteca actual.</string>
@@ -604,7 +604,7 @@
     <string name="foreign_import_failed">Ha fallat la importació: %1$s</string>
     <string name="backup_sensitive_title">Còpia de seguretat sensible</string>
     <string name="backup_sensitive_message">Les còpies de seguretat contenen les teves claus d’API, credencials de compte, galetes d’autenticació, testimonis de sessió i altres dades sensibles. Qualsevol persona que tingui aquest fitxer pot accedir als teus comptes. Desa’l en un lloc segur. No el comparteixis mai.</string>
-    <string name="restore_in_progress">S’està restaurant la còpia de seguretat…\nMetrolist es reiniciarà automàticament.</string>
+    <string name="restore_in_progress">S’està restaurant la còpia de seguretat…\nMeld es reiniciarà automàticament.</string>
     <string name="scrobble_tap_to_disconnect">Toca per desconnectar</string>
     <string name="scrobble_enable">Registre de reproduccions (scrobbling)</string>
     <string name="scrobble_now_playing">Actualitzacions de reproducció actual</string>
@@ -626,7 +626,7 @@
     <string name="listenbrainz_connect_title">Connecta ListenBrainz</string>
     <string name="listenbrainz_user_token">Testimoni d’usuari</string>
     <string name="scrobble_create_account">Crea un compte</string>
-    <string name="restore_database_incompatible">Aquesta còpia de seguretat utilitza la versió de la base de dades %1$d, però aquesta aplicació és compatible fins a la versió %2$d. Actualitza Metrolist i torna a intentar-ho.</string>
+    <string name="restore_database_incompatible">Aquesta còpia de seguretat utilitza la versió de la base de dades %1$d, però aquesta aplicació és compatible fins a la versió %2$d. Actualitza Meld i torna a intentar-ho.</string>
     <string name="restore_failed_detail">No s’ha pogut restaurar la còpia de seguretat mentre %1$s.\n\nMotiu: %2$s</string>
     <string name="restore_error_unknown">No hi ha detalls addicionals disponibles.</string>
     <string name="restore_stage_reading_backup">Llegint el fitxer de còpia de seguretat</string>
@@ -726,9 +726,9 @@
     <string name="updates_title">Actualització de l’aplicació</string>
     <string name="updates_check">Comprova actualitzacions</string>
     <string name="updates_checking">Comprovant actualitzacions…</string>
-    <string name="updates_no_updates">Metrolist està actualitzat</string>
+    <string name="updates_no_updates">Meld està actualitzat</string>
     <string name="updates_error">No s’ha pogut comprovar actualitzacions</string>
-    <string name="updates_status_current">Actualitzat a Metrolist %1$s</string>
+    <string name="updates_status_current">Actualitzat a Meld %1$s</string>
     <string name="updates_auto_check">Comprova actualitzacions automàticament</string>
     <string name="updates_notifications">Activa les notificacions d’actualització</string>
     <string name="updates_share_app">Comparteix l’aplicació</string>
@@ -739,28 +739,28 @@
     <string name="updates_pending_title">Actualització pendent</string>
     <string name="updates_installing_title">S’instal·la l’actualització</string>
     <string name="updates_installing_description">Descarregant i instal·lant l’actualització</string>
-    <string name="updates_version">Versió de Metrolist</string>
+    <string name="updates_version">Versió de Meld</string>
     <string name="updates_size">Mida de l’actualització</string>
     <string name="updates_date">Data</string>
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <string name="updates_changelog">Registre de canvis</string>
     <string name="updates_install">Instal·la</string>
     <string name="updates_retry">Torna-ho a intentar</string>
-    <string name="updates_available_title">Metrolist %1$s està disponible</string>
+    <string name="updates_available_title">Meld %1$s està disponible</string>
     <string name="updates_available_message">Prem Actualitza per descarregar l’actualització i continuar amb l’instal·lador d’Android.</string>
     <string name="updates_changelog_preview">Què hi ha de nou</string>
     <string name="updates_pending_parenthetical">(actualització pendent)</string>
     <string name="update_pending">Actualització pendent</string>
     <string name="updates_action">Actualitza</string>
-    <string name="updates_notification_title">Metrolist %1$s està llest</string>
+    <string name="updates_notification_title">Meld %1$s està llest</string>
     <string name="updates_notification_text">Toca per descarregar i instal·lar l’actualització</string>
     <string name="updates_channel_name">Actualitzacions de l’aplicació</string>
-    <string name="updates_channel_description">Notificacions sobre les noves versions de Metrolist</string>
+    <string name="updates_channel_description">Notificacions sobre les noves versions de Meld</string>
     <string name="updates_download_failed">No s’ha pogut descarregar l’actualització.</string>
     <string name="updates_digest_failed">L’actualització descarregada no coincideix amb la suma de verificació de GitHub.</string>
     <string name="updates_installer_failed">L’instal·lador de paquets d’Android no està disponible o la instal·lació d’aplicacions està restringida en aquest dispositiu.</string>
     <string name="updates_release_unavailable">Aquesta versió no inclou un APK compatible.</string>
-    <string name="updates_release_notes_title">Què hi ha de nou a Metrolist %1$s</string>
+    <string name="updates_release_notes_title">Què hi ha de nou a Meld %1$s</string>
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <string name="device_connect_title">Connexió de dispositius</string>
     <string name="device_connect_summary">Associa dispositius de confiança a la teva xarxa local. Les connexions estan xifrades.</string>
@@ -796,7 +796,7 @@
     <string name="device_connect_available">Disponible</string>
     <!-- Crash report -->
     <!-- Side Menu -->
-    <string name="side_menu_welcome">Benvingut a Metrolist</string>
+    <string name="side_menu_welcome">Benvingut a Meld</string>
     <!-- Android UI strings -->
     <string name="action_cannot_be_undone">Aquesta acció no es pot desfer.</string>
     <string name="add">Afegeix</string>
@@ -1353,7 +1353,7 @@
     <string name="play_pause">Reproduir/Pausa</string>
     <string name="next">Següent</string>
     <string name="not_playing">Cap cançó en reproducció</string>
-    <string name="tap_to_play">Toca per obrir Metrolist</string>
+    <string name="tap_to_play">Toca per obrir Meld</string>
     <string name="widget_description">Giny de reproductor de música amb controls de reproducció</string>
     <string name="turntable_widget_description">Giny circular d’imatge de portada amb controls de reproducció</string>
     <string name="widget_music_player">Reproductor de música</string>
@@ -1447,10 +1447,10 @@
     <string name="onboarding_welcome_description">Configura els permisos de privadesa i del sistema abans d’escoltar per primera vegada.</string>
     <string name="onboarding_welcome_privacy_description">Configura les preferències de privadesa abans de començar a escoltar.</string>
     <string name="onboarding_migration_title">La teva biblioteca v13 és aquí</string>
-    <string name="onboarding_migration_description">Hem trobat una base de dades Metrolist independent. Migra les llistes de reproducció, l’historial, els m’agrada i les dades de la biblioteca in situ. L’original es podrà recuperar si la migració falla.</string>
+    <string name="onboarding_migration_description">Hem trobat una base de dades Meld independent. Migra les llistes de reproducció, l’historial, els m’agrada i les dades de la biblioteca in situ. L’original es podrà recuperar si la migració falla.</string>
     <string name="onboarding_migration_complete_title">El teu compte s’ha migrat</string>
-    <string name="onboarding_migration_complete_description">El teu compte, les llistes de reproducció, l’historial, els m’agrada i les dades de la biblioteca estan llestos en aquesta versió de Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Ajuda a millorar Metrolist</string>
+    <string name="onboarding_migration_complete_description">El teu compte, les llistes de reproducció, l’historial, els m’agrada i les dades de la biblioteca estan llestos en aquesta versió de Meld.</string>
+    <string name="onboarding_crash_reports_title">Ajuda a millorar Meld</string>
     <string name="onboarding_crash_reports_description">Comparteix diagnòstics opcionals mitjançant Sentry per ajudar-nos a trobar i solucionar problemes més ràpidament. Pots canviar això en qualsevol moment a Configuració.</string>
     <string name="onboarding_notifications_title">Permet notificacions</string>
     <string name="onboarding_notifications_description">Activa les alertes de reproducció i descàrregues.</string>
@@ -1467,7 +1467,7 @@
     <string name="onboarding_finish_description">La configuració està completada. Comença a escoltar, o importa primer el teu compte i les teves dades.</string>
     <string name="finish">Finalitzar</string>
     <string name="onboarding_restore_backup">Restaura des de còpia de seguretat</string>
-    <string name="onboarding_settings_hint">Consulta la configuració al menú de la cantonada superior dreta per personalitzar Metrolist.</string>
+    <string name="onboarding_settings_hint">Consulta la configuració al menú de la cantonada superior dreta per personalitzar Meld.</string>
     <string name="onboarding_no_saved_accounts">No s’han trobat comptes vinculats.</string>
     <string name="onboarding_account_picture">%1$s imatge de perfil</string>
     <string name="migrated">Migrat</string>
@@ -1618,7 +1618,7 @@
     <string name="menu_keyboard_shortcuts">Dreceres de teclat</string>
     <string name="menu_application_logs">Registres de l’aplicació</string>
     <string name="menu_report_issue">Informa d’un problema…</string>
-    <string name="menu_about_metrolist">Quant a Metrolist</string>
+    <string name="menu_about_metrolist">Quant a Meld</string>
     <string name="menu_song">Cançó</string>
     <string name="menu_stop">Atura</string>
     <string name="menu_go_to_current_song">Ves a la cançó actual</string>
@@ -1684,11 +1684,11 @@
     <string name="create_backup">Crea còpia de seguretat</string>
     <string name="create_backup_desc">Exporta tots els ajustos, comptes, credencials i dades de la biblioteca</string>
     <string name="restore_backup">Restaura còpia de seguretat</string>
-    <string name="restore_backup_desc">Importa una còpia de seguretat de Metrolist d’Android o d’escriptori i reinicia</string>
+    <string name="restore_backup_desc">Importa una còpia de seguretat de Meld d’Android o d’escriptori i reinicia</string>
     <string name="sensitive_backup">Còpia de seguretat sensible</string>
     <string name="restore_backup_confirm">Restaurar la còpia de seguretat?</string>
     <string name="restore">Restaura</string>
-    <string name="restoring_backup">S’està restaurant la còpia de seguretat…\nMetrolist es reiniciarà automàticament.</string>
+    <string name="restoring_backup">S’està restaurant la còpia de seguretat…\nMeld es reiniciarà automàticament.</string>
     <!-- Desktop: history -->
     <!-- Desktop: library -->
     <string name="hidden_items_count">Elements ocults (%1$d)</string>
@@ -1700,7 +1700,7 @@
     <string name="privacy_policy">Llegeix la nostra política de privadesa</string>
     <string name="log_in">Inicia la sessió</string>
     <string name="restore_from_backup">Restaura des de còpia de seguretat</string>
-    <string name="onboarding_backup_picker_title">Restaura la còpia de seguretat de Metrolist</string>
+    <string name="onboarding_backup_picker_title">Restaura la còpia de seguretat de Meld</string>
     <string name="onboarding_backup_picker_error">No s’ha pogut obrir el selector de còpia de seguretat: %1$s</string>
     <string name="onboarding_backup_restore_failed">La restauració ha fallat: %1$s</string>
     <!-- Desktop: misc -->
@@ -1812,12 +1812,12 @@
     </plurals>
     <!-- Desktop: misc additions for i18n -->
     <string name="app_data">Dades de l’aplicació</string>
-    <string name="backup_picker_title">Restaura la còpia de seguretat de Metrolist</string>
-    <string name="create_backup_dialog_title">Crea la còpia de seguretat de Metrolist</string>
+    <string name="backup_picker_title">Restaura la còpia de seguretat de Meld</string>
+    <string name="create_backup_dialog_title">Crea la còpia de seguretat de Meld</string>
     <string name="backup_created">Còpia de seguretat creada</string>
     <string name="backup_failed">Ha fallat la còpia de seguretat: %1$s</string>
     <string name="could_not_open_file_picker">No s’ha pogut obrir el seleccionador de fitxers: %1$s</string>
-    <string name="restore_replaces_data">Això substitueix la configuració actual, les credencials, els comptes i les dades de la biblioteca. Metrolist es reiniciarà automàticament.</string>
+    <string name="restore_replaces_data">Això substitueix la configuració actual, les credencials, els comptes i les dades de la biblioteca. Meld es reiniciarà automàticament.</string>
     <string name="create_backup_countdown">Crea còpia de seguretat (%1$d)</string>
     <!-- Desktop: Listen Together settings -->
     <string name="listen_together_how_it_works">Com funciona</string>
@@ -1900,7 +1900,7 @@
     <string name="desktop_tray_toggle_on_click_desc">En fer clic amb el botó esquerre a la icona de la safata, es mostrarà o s’amagarà la finestra de Metrolist</string>
     <string name="tray_show_miniplayer">Mostra el minireproductor</string>
     <string name="tray_settings">Paràmetres</string>
-    <string name="tray_quit_metrolist">Tanca Metrolist</string>
+    <string name="tray_quit_metrolist">Tanca Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Inicia sessió - Discord</string>
     <string name="discord_continue_in_browser">Continua iniciant la sessió al Discord des del navegador. Torna al Metrolist quan hagis acabat.</string>
@@ -2033,7 +2033,7 @@
     <string name="import_error_no_tracks_to_import">No hi ha pistes per importar</string>
     <string name="import_error_no_library_matches">No s’han pogut associar cap pista a la biblioteca de música</string>
     <string name="import_error_generic">Importació fallida</string>
-    <string name="startup_error_title">Error d’inici de Metrolist</string>
+    <string name="startup_error_title">Error d’inici de Meld</string>
     <!-- Player control button labels -->
     <string name="video_viewer">Visor de vídeo</string>
     <string name="subtitles">Subtítols</string>
@@ -2206,7 +2206,7 @@
     <string name="import_error_playlist_tracks_unavailable">No s’han pogut carregar les cançons de la llista de reproducció de %1$s. Exporteu la llista de reproducció i enganxeu la llista de cançons.</string>
     <string name="import_error_album_tracks_unavailable">No s’han pogut carregar les cançons de l’àlbum de %1$s. Exporteu l’àlbum i enganxeu la llista de cançons.</string>
     <string name="audio_boost">Preamplificació</string>
-    <string name="equalizer_usage_warning">L’equip de Metrolist no es fa responsable de l’ús que facis de MetroEQ.</string>
+    <string name="equalizer_usage_warning">L’equip de Meld no es fa responsable de l’ús que facis de MetroEQ.</string>
     <string name="playlist_cover_updated">S’ha actualitzat la portada de la llista de reproducció</string>
     <string name="playlist_cover_removed">S’ha eliminat la portada personalitzada</string>
     <string name="login">Inicia la sessió</string>

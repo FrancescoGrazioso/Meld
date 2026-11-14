@@ -374,25 +374,25 @@
     <string name="support_prompt_message">Sostieni lo sviluppo di Metrolist supportando gli sviluppatori dietro il progetto. Tocca uno di loro per aprire la loro pagina di supporto.</string>
     <string name="support_prompt_never_show">Non mostrarmelo più</string>
     <string name="credits_license_name">Licenza</string>
-    <string name="credits_license_desc">Metrolist è concesso in licenza sotto GPL-3.0</string>
+    <string name="credits_license_desc">Meld è concesso in licenza sotto GPL-3.0</string>
     <string name="credits_collaborators_section">Collaboratori</string>
     <string name="credits_leads_section">Responsabili</string>
     <string name="credits_creator_section">Creatore</string>
     <string name="devmode_already_active" translatable="true">La modalità sviluppatore è già attiva</string>
     <!-- Discord Settings -->
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
-    <string name="discord_listen_to_metrolist">Ascolta su Metrolist</string>
+    <string name="discord_listen_to_metrolist">Ascolta su Meld</string>
     <string name="discord_login_description">Connetti il tuo account Discord</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_state">Stato</string>
     <string name="discord_button1_text_default">Ascolta su YouTube Music</string>
-    <string name="discord_button2_text_default">Scopri Metrolist</string>
+    <string name="discord_button2_text_default">Scopri Meld</string>
     <string name="discord_status_authorizing">Autorizzazione in corso…</string>
     <string name="discord_status_not_initialized">Non configurato</string>
     <string name="discord_status_authorized">Autorizzato</string>
     <string name="discord_activity_sharing_hint">Se gli altri non possono vedere la tua musica, controlla Privacy attività nelle impostazioni di questo account Discord.</string>
     <string name="discord_error_denied">Autorizzazione negata da Discord.</string>
-    <string name="discord_error_connection_failed">Impossibile connettersi a Discord. Metrolist riproverà automaticamente.</string>
+    <string name="discord_error_connection_failed">Impossibile connettersi a Discord. Meld riproverà automaticamente.</string>
     <string name="discord_error_no_browser">Nessuna app disponibile per aprire l'autorizzazione di Discord.</string>
     <string name="discord_browsing">Navigazione</string>
     <string name="discord_error_token_exchange_failed">Scambio del token non riuscito. Riprova.</string>
@@ -434,8 +434,8 @@
     <string name="settings_application_about">App e informazioni</string>
     <string name="settings_open_supported_links_title">Apri link supportati</string>
     <string name="settings_updates_title">Aggiornamenti</string>
-    <string name="settings_updates_available_description">È disponibile un nuovo aggiornamento di Metrolist</string>
-    <string name="settings_about_title">Info su Metrolist</string>
+    <string name="settings_updates_available_description">È disponibile un nuovo aggiornamento di Meld</string>
+    <string name="settings_about_title">Info su Meld</string>
     <string name="metro_easter_egg_enabled">🚇 Benvenuto nella Metro! Benvenuti nella Metro! Attenzione al vuoto tra il treno e il marciapiede.</string>
     <string name="metro_easter_egg_disabled">Modalità Metro disattivata</string>
     <string name="metro_easter_egg_title">Modalità Metro</string>
@@ -512,7 +512,7 @@
     <string name="app_icon_lavender">Lavanda</string>
     <string name="app_icon_grape">Uva</string>
     <string name="app_font_choose">Scegli file font</string>
-    <string name="app_font_picker_desc">Seleziona un file TTF o OTF. Metrolist lo copierà nella memoria privata dell'app.</string>
+    <string name="app_font_picker_desc">Seleziona un file TTF o OTF. Meld lo copierà nella memoria privata dell'app.</string>
     <string name="app_font_system">Predefinito di sistema</string>
     <string name="app_font_applied">Font in uso: %1$s</string>
     <string name="app_font_invalid">Impossibile utilizzare questo font. Seleziona un file TTF o OTF valido di dimensioni inferiori a 20 MB.</string>
@@ -678,7 +678,7 @@
     <string name="backup_restore_title">Backup e importazione</string>
     <string name="spotify_sign_in">Accedi a Spotify</string>
     <string name="spotify_sign_in_again">Accedi di nuovo</string>
-    <string name="spotify_choose_playlists_supporting">Scegli le playlist che vuoi importare in Metrolist.</string>
+    <string name="spotify_choose_playlists_supporting">Scegli le playlist che vuoi importare in Meld.</string>
     <plurals name="spotify_selected_playlist_count">
         <item quantity="one">%1$d playlist selezionata</item>
         <item quantity="many">%1$d playlist selezionate</item>
@@ -710,7 +710,7 @@
     <string name="backup_restore_export_desc">Esporta impostazioni, database della libreria, playlist, brani che ti piacciono e cronologia in un file ZIP</string>
     <string name="backup_share_title">Condividi backup</string>
     <string name="backup_share_desc">Crea un backup e invialo su un'altra app</string>
-    <string name="backup_restore_import_desc">Ripristina un backup di Metrolist. L'app verrà riavviata al termine del ripristino.</string>
+    <string name="backup_restore_import_desc">Ripristina un backup di Meld. L'app verrà riavviata al termine del ripristino.</string>
     <string name="backup_restore_busy">Operazione in corso…</string>
     <string name="automatic_backup">Backup automatico</string>
     <string name="automatic_backup_description">Salva automaticamente un backup locale e mantieni le 10 copie più recenti.</string>
@@ -734,7 +734,7 @@
     <string name="foreign_import_error_generic">Impossibile importare il backup</string>
     <string name="backup_sensitive_title">Backup con dati sensibili</string>
     <string name="backup_sensitive_message">I backup contengono le tue chiavi API, le credenziali dell'account, i cookie di autenticazione, i token di sessione e altre informazioni sensibili. Chiunque entri in possesso di questo file può accedere ai tuoi account. Conservalo al sicuro e non condividerlo mai.</string>
-    <string name="restore_in_progress">Ripristino del backup in corso…\nMetrolist si riavvierà automaticamente.</string>
+    <string name="restore_in_progress">Ripristino del backup in corso…\nMeld si riavvierà automaticamente.</string>
     <string name="scrobble_tap_to_disconnect">Tocca per disconnetterti</string>
     <string name="scrobble_enable">Scrobbling</string>
     <string name="scrobble_now_playing">Aggiornamenti sullo stato In riproduzione</string>
@@ -791,7 +791,7 @@
     <string name="teal_app_password">Password per le app</string>
     <string name="teal_public_notice">teal.fm salva i tuoi ascolti sul tuo account, dove chiunque può vederli.</string>
     <string name="teal_invalid_credentials">Controlla il tuo handle e la tua password per le app</string>
-    <string name="restore_database_incompatible">Questo backup utilizza la versione %1$d del database, ma l'app supporta fino alla versione %2$d. Aggiorna Metrolist e riprova.</string>
+    <string name="restore_database_incompatible">Questo backup utilizza la versione %1$d del database, ma l'app supporta fino alla versione %2$d. Aggiorna Meld e riprova.</string>
     <string name="restore_failed_detail">Impossibile ripristinare il backup durante %1$s.\n\nMotivo: %2$s</string>
     <string name="restore_error_unknown">Nessun dettaglio aggiuntivo disponibile.</string>
     <string name="restore_stage_reading_backup">Lettura del file di backup</string>
@@ -902,9 +902,9 @@
     <string name="updates_title">Aggiornamento app</string>
     <string name="updates_check">Cerca aggiornamenti</string>
     <string name="updates_checking">Verifica degli aggiornamenti…</string>
-    <string name="updates_no_updates">Metrolist è aggiornato</string>
+    <string name="updates_no_updates">Meld è aggiornato</string>
     <string name="updates_error">Impossibile controllare gli aggiornamenti</string>
-    <string name="updates_status_current">Aggiornato a Metrolist %1$s</string>
+    <string name="updates_status_current">Aggiornato a Meld %1$s</string>
     <string name="updates_auto_check">Controlla automaticamente gli aggiornamenti</string>
     <string name="updates_notifications">Notifiche d'aggiornamento</string>
     <string name="updates_nightly_builds">Versioni nightly</string>
@@ -917,18 +917,18 @@
     <string name="updates_pending_title">Aggiornamento in attesa</string>
     <string name="updates_installing_title">Installazione dell'aggiornamento</string>
     <string name="updates_installing_description">Download e installazione dell'aggiornamento</string>
-    <string name="updates_installing_prompt_description">Conferma il messaggio di aggiornamento di sistema, se visualizzato. Metrolist si chiuderà brevemente mentre Android applica l'aggiornamento.</string>
+    <string name="updates_installing_prompt_description">Conferma il messaggio di aggiornamento di sistema, se visualizzato. Meld si chiuderà brevemente mentre Android applica l'aggiornamento.</string>
     <string name="updates_install_prompt_notification_title">Aggiornamento pronto da installare</string>
     <string name="updates_install_prompt_notification_text">Tocca per confermare la richiesta di aggiornamento Android</string>
     <string name="updates_install_failed_title">Impossibile installare l'aggiornamento</string>
-    <string name="updates_install_failed_notification_title">Aggiornamento di Metrolist non riuscito</string>
+    <string name="updates_install_failed_notification_title">Aggiornamento di Meld non riuscito</string>
     <string name="updates_install_failed_notification_text">Tocca per vedere i dettagli e riprovare</string>
     <string name="updates_install_status_blocked">L'installazione è stata bloccata dal sistema o dalle impostazioni di sicurezza del dispositivo.</string>
     <string name="updates_install_status_conflict">Il pacchetto scaricato è in conflitto con l'app attualmente installata.</string>
     <string name="updates_install_status_incompatible">Questo APK non è compatibile con il tuo dispositivo.</string>
     <string name="updates_install_status_invalid">Il file APK scaricato non è valido o è danneggiato.</string>
     <string name="updates_install_status_storage">Spazio di archiviazione insufficiente per installare l'aggiornamento.</string>
-    <string name="updates_version">Versione Metrolist</string>
+    <string name="updates_version">Versione Meld</string>
     <string name="updates_size">Dimensione aggiornamento</string>
     <string name="updates_date">Data</string>
     <!-- Release date and platform-localized relative age; no translatable text. -->
@@ -936,21 +936,21 @@
     <string name="updates_install">Installa</string>
     <string name="updates_retry">Riprova</string>
     <string name="updates_force_install">Installa comunque</string>
-    <string name="updates_available_title">Metrolist %1$s è disponibile</string>
+    <string name="updates_available_title">Meld %1$s è disponibile</string>
     <string name="updates_available_message">Tocca Aggiorna per scaricare l'aggiornamento e proseguire con l'installazione.</string>
     <string name="updates_changelog_preview">Novità</string>
     <string name="updates_pending_parenthetical">(aggiornamento in attesa)</string>
     <string name="update_pending">Aggiornamento in attesa</string>
     <string name="updates_action">Aggiorna</string>
-    <string name="updates_notification_title">Metrolist %1$s è pronto</string>
+    <string name="updates_notification_title">Meld %1$s è pronto</string>
     <string name="updates_notification_text">Tocca per scaricare e installare l'aggiornamento</string>
     <string name="updates_channel_name">Aggiornamenti app</string>
-    <string name="updates_channel_description">Notifiche sulle nuove versioni di Metrolist</string>
+    <string name="updates_channel_description">Notifiche sulle nuove versioni di Meld</string>
     <string name="updates_download_failed">Impossibile scaricare l'aggiornamento.</string>
     <string name="updates_digest_failed">L'aggiornamento scaricato non corrisponde al checksum di GitHub.</string>
     <string name="updates_installer_failed">Il programma di installazione pacchetti di Android non è disponibile oppure l'installazione delle app è limitata su questo dispositivo.</string>
     <string name="updates_release_unavailable">Questa versione non include un APK compatibile.</string>
-    <string name="updates_release_notes_title">Novità di Metrolist %1$s</string>
+    <string name="updates_release_notes_title">Novità di Meld %1$s</string>
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <string name="device_connect_title">Device Connect</string>
     <string name="device_connect_summary">Associa i dispositivi attendibili nella rete locale. Le connessioni sono crittografate.</string>
@@ -978,7 +978,7 @@
     <string name="device_connect_pair_code_accessibility">Codice di associazione: %1$s</string>
     <string name="device_connect_waiting_peer">In attesa dell'altro dispositivo…</string>
     <string name="device_connect_forget">Dimentica</string>
-    <string name="device_connect_forget_failed">Impossibile salvare l'operazione di rimozione del dispositivo. Riapri Metrolist e verifica che non risulti più associato.</string>
+    <string name="device_connect_forget_failed">Impossibile salvare l'operazione di rimozione del dispositivo. Riapri Meld e verifica che non risulti più associato.</string>
     <string name="device_connect_forget_message">Questo dispositivo deve essere associato di nuovo prima di riconnettersi.</string>
     <string name="device_connect_offline">Offline</string>
     <string name="device_connect_device_type_android_phone">Smartphone Android</string>
@@ -996,7 +996,7 @@
     <string name="device_connect_server_port_auto_active">Automatico (%1$d)</string>
     <!-- Crash report -->
     <!-- Side Menu -->
-    <string name="side_menu_welcome">Benvenuto in Metrolist</string>
+    <string name="side_menu_welcome">Benvenuto in Meld</string>
     <!-- Android UI strings -->
     <string name="action_cannot_be_undone">Questa azione non può essere annullata.</string>
     <string name="add">Aggiungi</string>
@@ -1639,7 +1639,7 @@
     <string name="play_pause">Riproduci/pausa</string>
     <string name="next">Avanti</string>
     <string name="not_playing">Nessun brano in riproduzione</string>
-    <string name="tap_to_play">Tocca per aprire Metrolist</string>
+    <string name="tap_to_play">Tocca per aprire Meld</string>
     <string name="widget_description">Lettore con controlli di riproduzione</string>
     <string name="turntable_widget_description">Cover album circolare con controlli di riproduzione</string>
     <string name="widget_music_player">Lettore musicale</string>
@@ -1749,10 +1749,10 @@
     <string name="onboarding_welcome_description">Configura le autorizzazioni di sistema e della privacy prima del primo ascolto.</string>
     <string name="onboarding_welcome_privacy_description">Imposta le preferenze sulla privacy prima del primo ascolto.</string>
     <string name="onboarding_migration_title">La tua libreria v13 è qui</string>
-    <string name="onboarding_migration_description">Abbiamo trovato un database autonomo di Metrolist. Migra sul posto playlist, cronologia, brani che ti piacciono e dati della libreria. Se la migrazione non riesce, puoi ripristinare il database originale.</string>
+    <string name="onboarding_migration_description">Abbiamo trovato un database autonomo di Meld. Migra sul posto playlist, cronologia, brani che ti piacciono e dati della libreria. Se la migrazione non riesce, puoi ripristinare il database originale.</string>
     <string name="onboarding_migration_complete_title">Il tuo account è stato importato</string>
-    <string name="onboarding_migration_complete_description">Il tuo account, le playlist, la cronologia, i brani che ti piacciono e i dati della libreria sono pronti in questa versione di Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Aiutaci a migliorare Metrolist</string>
+    <string name="onboarding_migration_complete_description">Il tuo account, le playlist, la cronologia, i brani che ti piacciono e i dati della libreria sono pronti in questa versione di Meld.</string>
+    <string name="onboarding_crash_reports_title">Aiutaci a migliorare Meld</string>
     <string name="onboarding_crash_reports_description">Condividi dati di diagnostica facoltativi tramite Sentry per aiutarci a trovare e risolvere i problemi. Puoi cambiare questa opzione quando vuoi nelle Impostazioni.</string>
     <string name="onboarding_notifications_title">Consenti notifiche</string>
     <string name="onboarding_notifications_description">Attiva le notifiche per la riproduzione e i download.</string>
@@ -1769,7 +1769,7 @@
     <string name="onboarding_finish_description">Configurazione completata. Comincia ad ascoltare, oppure trasferisci prima il tuo account e i tuoi dati.</string>
     <string name="finish">Fine</string>
     <string name="onboarding_restore_backup">Ripristina da backup</string>
-    <string name="onboarding_settings_hint">Apri le Impostazioni dal menu in alto a destra per personalizzare Metrolist.</string>
+    <string name="onboarding_settings_hint">Apri le Impostazioni dal menu in alto a destra per personalizzare Meld.</string>
     <string name="onboarding_no_saved_accounts">Nessun account collegato trovato.</string>
     <string name="onboarding_account_picture">Foto profilo di %1$s</string>
     <string name="migrated">Importato</string>
@@ -1933,7 +1933,7 @@
     <string name="menu_keyboard_shortcuts">Scorciatoie da tastiera</string>
     <string name="menu_application_logs">Log dell'applicazione</string>
     <string name="menu_report_issue">Segnala un problema…</string>
-    <string name="menu_about_metrolist">Info su Metrolist</string>
+    <string name="menu_about_metrolist">Info su Meld</string>
     <string name="menu_song">Brano</string>
     <string name="menu_stop">Ferma</string>
     <string name="menu_go_to_current_song">Vai al brano in riproduzione</string>
@@ -2002,11 +2002,11 @@
     <string name="create_backup">Crea backup</string>
     <string name="create_backup_desc">Esporta tutte le impostazioni, account, credenziali e dati della libreria</string>
     <string name="restore_backup">Ripristina backup</string>
-    <string name="restore_backup_desc">Importa un backup di Metrolist da Android o computer e riavvia</string>
+    <string name="restore_backup_desc">Importa un backup di Meld da Android o computer e riavvia</string>
     <string name="sensitive_backup">Backup con dati sensibili</string>
     <string name="restore_backup_confirm">Ripristinare il backup?</string>
     <string name="restore">Ripristina</string>
-    <string name="restoring_backup">Ripristino del backup in corso…\nMetrolist si riavvierà automaticamente.</string>
+    <string name="restoring_backup">Ripristino del backup in corso…\nMeld si riavvierà automaticamente.</string>
     <!-- Desktop: history -->
     <!-- Desktop: library -->
     <string name="hidden_items_count">Elementi nascosti (%1$d)</string>
@@ -2018,7 +2018,7 @@
     <string name="privacy_policy">Leggi l'informativa sulla privacy</string>
     <string name="log_in">Accedi</string>
     <string name="restore_from_backup">Ripristina da backup</string>
-    <string name="onboarding_backup_picker_title">Ripristina backup Metrolist</string>
+    <string name="onboarding_backup_picker_title">Ripristina backup Meld</string>
     <string name="onboarding_backup_picker_error">Impossibile aprire la selezione dei backup: %1$s</string>
     <string name="onboarding_backup_restore_failed">Ripristino non riuscito: %1$s</string>
     <!-- Desktop: misc -->
@@ -2135,8 +2135,8 @@
     </plurals>
     <!-- Desktop: misc additions for i18n -->
     <string name="app_data">Dati app</string>
-    <string name="backup_picker_title">Ripristina backup Metrolist</string>
-    <string name="create_backup_dialog_title">Crea backup Metrolist</string>
+    <string name="backup_picker_title">Ripristina backup Meld</string>
+    <string name="create_backup_dialog_title">Crea backup Meld</string>
     <string name="backup_created">Backup creato</string>
     <string name="backup_failed">Backup non riuscito: %1$s</string>
     <string name="could_not_open_file_picker">Impossibile aprire il selettore di file: %1$s</string>
@@ -2236,7 +2236,7 @@
     <string name="tray_show_miniplayer">Mostra mini lettore</string>
     <string name="tray_hide_miniplayer">Nascondi miniplayer</string>
     <string name="tray_settings">Impostazioni</string>
-    <string name="tray_quit_metrolist">Esci da Metrolist</string>
+    <string name="tray_quit_metrolist">Esci da Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Accedi a Discord</string>
     <string name="discord_continue_in_browser">Continua ad accedere su Discord dal tuo browser. Torna su Metrolist quando hai finito.</string>
@@ -2514,7 +2514,7 @@
     <string name="no_match_found">Nessuna corrispondenza trovata</string>
     <string name="recognition_error">Errore di riconoscimento</string>
     <string name="try_again">Riprova</string>
-    <string name="play_on_app">Riproduci su Metrolist</string>
+    <string name="play_on_app">Riproduci su Meld</string>
     <string name="re_listen">Riascolta</string>
     <!-- About screen -->
     <string name="stands_with_palestine">Questo progetto supporta la Palestina</string>
@@ -2680,7 +2680,7 @@
     <string name="onboarding_continue_without_migration">Continua con una libreria vuota</string>
     <string name="onboarding_migration_recovery_description">Puoi riprovare o continuare con una libreria vuota. Una copia di recupero del database originale rimarrà su questo dispositivo. Potrai ripristinare un backup dopo la configurazione.</string>
     <string name="onboarding_migration_failed">Impossibile preparare la libreria. I tuoi dati originali sono stati conservati.</string>
-    <string name="onboarding_library_migrated_description">Le tue playlist, la cronologia, i brani che ti piacciono e i dati della libreria sono pronti in questa versione di Metrolist.</string>
+    <string name="onboarding_library_migrated_description">Le tue playlist, la cronologia, i brani che ti piacciono e i dati della libreria sono pronti in questa versione di Meld.</string>
     <string name="onboarding_notifications_denied">Le notifiche sono disattivate. Puoi attivarle in seguito nelle impostazioni dell'app di Android oppure scegliere No per continuare.</string>
     <string name="mini_player_video_prerequisite">Attiva prima Riproduci video musicali nelle impostazioni di riproduzione</string>
     <string name="download_folder_access_failed">Impossibile salvare l'accesso a questa cartella. Scegli una cartella con accesso in lettura e scrittura.</string>
@@ -2706,11 +2706,11 @@
     <string name="updates_notification_settings">Impostazioni notifiche di Android</string>
     <string name="widget_recognizer_open_result">Apri il brano riconosciuto</string>
     <string name="statistics_load_failed">Impossibile aggiornare le statistiche. Riprova.</string>
-    <string name="desktop_platform_unsupported">Questo sistema operativo non è supportato da Metrolist. Usa Windows 10 o successivo, macOS o una distribuzione Linux diversa da Omarchy.</string>
-    <string name="desktop_omarchy_unsupported">Metrolist non supporta Omarchy. Usa un'altra distribuzione Linux, Windows 10 o versioni successive, oppure macOS.</string>
+    <string name="desktop_platform_unsupported">Questo sistema operativo non è supportato da Meld. Usa Windows 10 o successivo, macOS o una distribuzione Linux diversa da Omarchy.</string>
+    <string name="desktop_omarchy_unsupported">Meld non supporta Omarchy. Usa un'altra distribuzione Linux, Windows 10 o versioni successive, oppure macOS.</string>
     <string name="learn_more">Scopri di più</string>
     <string name="shortcut_toggle_expanded">Espandi o riduci il lettore</string>
-    <string name="desktop_display_unavailable">Metrolist non è riuscito a connettersi al display X di questa sessione. Avvialo dalla sessione desktop con DISPLAY impostato.</string>
+    <string name="desktop_display_unavailable">Meld non è riuscito a connettersi al display X di questa sessione. Avvialo dalla sessione desktop con DISPLAY impostato.</string>
     <string name="webkit_install_hint">L'accesso integrato richiede WebKitGTK 4.1 (%1$s). Installalo tramite il gestore di pacchetti del sistema.</string>
     <string name="webkit_install_command">Installalo con:\n%1$s</string>
     <string name="webkit_appimage_hint">Anche le versioni AppImage usano le librerie WebKitGTK di sistema per l'accesso.</string>
@@ -2723,7 +2723,7 @@
     <string name="video_stats_latency_value">%1$s ms</string>
     <string name="video_stats_media_stream_value">%1$s / %2$s MB (%3$s%)</string>
     <string name="video_stats_position_volume_value">%1$s | Vol.: %2$s</string>
-    <string name="download_folder_unavailable">Impossibile usare questa cartella. Scegli una cartella scrivibile a cui il sistema o la sandbox consentano l'accesso a Metrolist.</string>
+    <string name="download_folder_unavailable">Impossibile usare questa cartella. Scegli una cartella scrivibile a cui il sistema o la sandbox consentano l'accesso a Meld.</string>
     <string name="window_maximize">Massimizza</string>
     <string name="window_restore">Ripristina finestra</string>
     <string name="equalizer_stream_unavailable">Equalizzatore e preamplificatore non disponibili per questo flusso. Le modifiche verranno applicate alla riproduzione di un brano supportato.</string>
@@ -2740,7 +2740,7 @@
     <string name="youtube_request_failed">Impossibile caricare il contenuto da YouTube Music. Riprova.</string>
     <string name="youtube_request_failed_http">YouTube Music non ha potuto completare la richiesta (HTTP %1$d). Riprova più tardi.</string>
     <string name="search_load_more_failed">Impossibile caricare altri risultati.</string>
-    <string name="discord_error_gateway_configuration">Discord ha rifiutato la configurazione della connessione. Aggiorna Metrolist prima di riprovare.</string>
+    <string name="discord_error_gateway_configuration">Discord ha rifiutato la configurazione della connessione. Aggiorna Meld prima di riprovare.</string>
     <string name="discord_preview_buttons_adjusted">Discord abbrevia le etichette lunghe dei pulsanti e omette i pulsanti con link troppo lunghi. Questa anteprima mostra i pulsanti che verranno inviati.</string>
     <string name="discord_presence_status_warning">Rich Presence invia lo stato Online a Discord. Può sostituire Invisibile o Non disturbare, anche quando la riproduzione si interrompe.</string>
     <string name="discord_refresh_queued">Aggiornamento presenza in coda.</string>
@@ -2775,8 +2775,8 @@
     <string name="theme_color_rose">Rosa</string>
     <string name="theme_color_red">Rosso</string>
     <string name="theme_color_gold">Oro</string>
-    <string name="backup_unsupported_format">Questo formato di backup non è supportato da questa versione di Metrolist.</string>
-    <string name="backup_unsupported_database">La versione del database in questo backup non è supportata da questa versione di Metrolist.</string>
+    <string name="backup_unsupported_format">Questo formato di backup non è supportato da questa versione di Meld.</string>
+    <string name="backup_unsupported_database">La versione del database in questo backup non è supportata da questa versione di Meld.</string>
     <string name="backup_too_large">Il backup supera un limite consentito di dimensione o numero di voci.</string>
     <string name="backup_invalid_data">Impossibile leggere o convalidare il backup. Potrebbe essere danneggiato o contenere dati non supportati.</string>
     <string name="search_history_removal_failed">Impossibile cancellare la cronologia ricerche dell'account. Riprova quando sei connesso.</string>
@@ -2896,7 +2896,7 @@
     <string name="settings_appearance_overview">Tema, font e aspetto del lettore</string>
     <string name="settings_android_auto_overview">Playlist in auto e destinazione per le aggiunte rapide</string>
     <string name="settings_about_overview">Collaboratori, collegamenti della comunità e licenze</string>
-    <string name="settings_supported_links_overview">Scegli quali link di YouTube aprire in Metrolist</string>
+    <string name="settings_supported_links_overview">Scegli quali link di YouTube aprire in Meld</string>
     <string name="settings_equalizer_overview">Preimpostazioni audio, bande di frequenza e profili</string>
     <string name="settings_fonts_overview">Scelta e importazione dei font</string>
     <string name="settings_artwork_overview">Copertine animate, fonti delle immagini e qualità video</string>
@@ -2912,7 +2912,7 @@
     <string name="settings_listen_together_overview">Server, richieste di partecipazione e suggerimenti di brani</string>
     <string name="settings_device_connect_overview">Dispositivi vicini, associazione e riproduzione remota</string>
     <string name="settings_release_overview">Note di versione e opzioni di installazione</string>
-    <string name="settings_notification_access_summary">Scegli quali notifiche Android consente per Metrolist</string>
+    <string name="settings_notification_access_summary">Scegli quali notifiche Android consente per Meld</string>
     <string name="settings_crash_reports_summary">Leggi e condividi i rapporti di arresto anomalo salvati</string>
     <string name="settings_content_language_summary">Lingua utilizzata per la ricerca e i consigli di YouTube Music</string>
     <string name="settings_content_country_summary">Area geografica utilizzata per le classifiche e i consigli di YouTube Music</string>
@@ -2932,7 +2932,7 @@
     <string name="settings_mini_player_progress_summary">Mostra l'avanzamento della riproduzione intorno alla copertina nel mini lettore</string>
     <string name="settings_normalization_summary">Bilancia il volume tra i brani per evitare grandi differenze</string>
     <string name="settings_loudness_target_summary">Imposta l'intensità sonora di riferimento quando la normalizzazione audio è attiva</string>
-    <string name="settings_stop_on_close_summary">Interrompe la riproduzione quando Metrolist viene chiusa dalle app recenti. Su Android TV, la riproduzione viene messa in pausa anche quando esci dall'app.</string>
+    <string name="settings_stop_on_close_summary">Interrompe la riproduzione quando Meld viene chiusa dalle app recenti. Su Android TV, la riproduzione viene messa in pausa anche quando esci dall'app.</string>
     <string name="settings_screen_awake_summary">Scegli se il lettore o i testi mantengono lo schermo attivo</string>
     <string name="settings_translation_mode_summary">Traduci le parole o trascrivi la pronuncia nell'alfabeto di destinazione</string>
     <string name="settings_translation_provider_summary">Scegli il servizio che traduce i testi</string>
@@ -2951,7 +2951,7 @@
     <string name="settings_reset_download_folder_summary">Usa la cartella predefinita per i brani scaricati</string>
     <string name="settings_diagnostic_logs_summary">Leggi e copia il log diagnostico dell'app</string>
     <string name="settings_log_directory_summary">Sfoglia i file di log salvati nel gestore file</string>
-    <string name="settings_check_releases_summary">Cerca su GitHub una versione più recente di Metrolist</string>
+    <string name="settings_check_releases_summary">Cerca su GitHub una versione più recente di Meld</string>
     <string name="settings_share_apk_summary">Condividi il pacchetto dell'app installata come file</string>
     <string name="settings_system_font_summary">Utilizza il carattere predefinito del tuo sistema operativo</string>
     <string name="settings_thumbnail_shape_summary">Scegli la forma delle copertine nel lettore espanso</string>

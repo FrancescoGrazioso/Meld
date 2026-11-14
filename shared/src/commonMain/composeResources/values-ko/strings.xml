@@ -2374,7 +2374,7 @@
     <string name="no_device_connected">연결된 기기 없음</string>
     <string name="no_other_devices_nearby">주변에 다른 기기 없음</string>
     <string name="no_device_found">기기를 찾을 수 없음</string>
-    <string name="no_compatible_devices">Google Cast, FCast, DLNA 또는 Metrolist와 호환되는 기기를 찾을 수 없습니다.</string>
+    <string name="no_compatible_devices">Google Cast, FCast, DLNA 또는 Meld와 호환되는 기기를 찾을 수 없습니다.</string>
     <string name="playlist_order_original">재생목록 순서</string>
     <string name="album_order_original">앨범 순서</string>
     <string name="show_player_collapse_button">플레이어 접기 버튼 표시</string>
@@ -2562,7 +2562,7 @@
     <string name="onboarding_continue_without_migration">빈 보관함으로 계속하기</string>
     <string name="onboarding_migration_recovery_description">다시 시도하거나 빈 보관함으로 계속할 수 있습니다. 원본 데이터베이스의 복구용 사본은 이 기기에 남습니다. 설정을 마친 후 백업을 복원할 수 있습니다.</string>
     <string name="onboarding_migration_failed">보관함을 준비하지 못했습니다. 원본 데이터는 보존되었습니다.</string>
-    <string name="onboarding_library_migrated_description">이 버전의 Metrolist에서 재생목록, 기록, 좋아요 및 보관함 데이터를 사용할 준비가 되었습니다.</string>
+    <string name="onboarding_library_migrated_description">이 버전의 Meld에서 재생목록, 기록, 좋아요 및 보관함 데이터를 사용할 준비가 되었습니다.</string>
     <string name="onboarding_notifications_denied">알림이 꺼져 있습니다. 나중에 Android 앱 설정에서 켜거나 아니요를 선택해 계속할 수 있습니다.</string>
     <string name="mini_player_video_prerequisite">먼저 재생 설정에서 뮤직비디오 재생을 켜세요</string>
     <string name="download_folder_access_failed">이 폴더의 접근 권한을 저장하지 못했습니다. 읽기와 쓰기가 가능한 폴더를 선택하세요.</string>
@@ -2588,11 +2588,11 @@
     <string name="updates_notification_settings">Android 알림 설정</string>
     <string name="widget_recognizer_open_result">인식한 노래 열기</string>
     <string name="statistics_load_failed">통계를 새로고침하지 못했습니다. 다시 시도하세요.</string>
-    <string name="desktop_platform_unsupported">Metrolist에서 지원하지 않는 운영체제입니다. Windows 10 이상, macOS 또는 Omarchy 이외의 Linux 배포판을 사용하세요.</string>
-    <string name="desktop_omarchy_unsupported">Metrolist는 Omarchy에서 실행되지 않습니다. 다른 Linux 배포판, Windows 10 이상 또는 macOS를 사용하세요.</string>
+    <string name="desktop_platform_unsupported">Meld에서 지원하지 않는 운영체제입니다. Windows 10 이상, macOS 또는 Omarchy 이외의 Linux 배포판을 사용하세요.</string>
+    <string name="desktop_omarchy_unsupported">Meld는 Omarchy에서 실행되지 않습니다. 다른 Linux 배포판, Windows 10 이상 또는 macOS를 사용하세요.</string>
     <string name="learn_more">자세히 알아보기</string>
     <string name="shortcut_toggle_expanded">확장된 플레이어 열기/닫기</string>
-    <string name="desktop_display_unavailable">Metrolist가 이 세션의 X 디스플레이에 연결하지 못했습니다. DISPLAY를 설정한 데스크톱 세션에서 실행하세요.</string>
+    <string name="desktop_display_unavailable">Meld가 이 세션의 X 디스플레이에 연결하지 못했습니다. DISPLAY를 설정한 데스크톱 세션에서 실행하세요.</string>
     <string name="webkit_install_hint">앱 내 로그인에는 WebKitGTK 4.1(%1$s)이 필요합니다. 시스템 패키지 관리자로 설치하세요.</string>
     <string name="webkit_install_command">다음 명령으로 설치하세요:\n%1$s</string>
     <string name="webkit_appimage_hint">AppImage 버전도 로그인에 시스템의 WebKitGTK 라이브러리를 사용합니다.</string>
@@ -2605,7 +2605,7 @@
     <string name="video_stats_latency_value">%1$s ms</string>
     <string name="video_stats_media_stream_value">%1$s / %2$s MB (%3$s%)</string>
     <string name="video_stats_position_volume_value">%1$s | 음량: %2$s</string>
-    <string name="download_folder_unavailable">이 폴더를 사용할 수 없습니다. 시스템이나 샌드박스에서 Metrolist의 접근을 허용하는 쓰기 가능한 폴더를 선택하세요.</string>
+    <string name="download_folder_unavailable">이 폴더를 사용할 수 없습니다. 시스템이나 샌드박스에서 Meld의 접근을 허용하는 쓰기 가능한 폴더를 선택하세요.</string>
     <string name="window_maximize">최대화</string>
     <string name="window_restore">창 복원</string>
     <string name="equalizer_stream_unavailable">이 스트림에서는 이퀄라이저와 프리앰프를 사용할 수 없습니다. 지원되는 곡이 재생되면 변경 사항이 적용됩니다.</string>
@@ -2622,7 +2622,7 @@
     <string name="youtube_request_failed_http">YouTube Music이 요청을 처리하지 못했습니다(HTTP %1$d). 나중에 다시 시도하세요.</string>
     <string name="search_load_more_failed">추가 결과를 불러오지 못했습니다.</string>
     <string name="discord_error_activity_rejected">Discord가 이 활동을 읽지 못했습니다. 리치 프레즌스 설정을 변경한 뒤 새로고침하세요.</string>
-    <string name="discord_error_gateway_configuration">Discord가 연결 구성을 거부했습니다. Metrolist를 업데이트한 후 다시 시도하세요.</string>
+    <string name="discord_error_gateway_configuration">Discord가 연결 구성을 거부했습니다. Meld를 업데이트한 후 다시 시도하세요.</string>
     <string name="discord_preview_buttons_adjusted">Discord는 긴 버튼 이름을 줄이고 링크가 너무 긴 버튼은 제외합니다. 이 미리보기에는 전송될 버튼이 표시됩니다.</string>
     <string name="discord_presence_status_warning">리치 프레즌스를 켜면 Discord에 온라인 상태를 전송합니다. 재생이 멈춘 경우에도 오프라인 표시나 방해 금지 상태를 덮어쓸 수 있습니다.</string>
     <string name="discord_refresh_queued">활동 상태 새로고침을 요청했습니다.</string>
@@ -2657,8 +2657,8 @@
     <string name="theme_color_rose">장미색</string>
     <string name="theme_color_red">빨간색</string>
     <string name="theme_color_gold">금색</string>
-    <string name="backup_unsupported_format">이 버전의 Metrolist에서는 이 백업 형식을 지원하지 않습니다.</string>
-    <string name="backup_unsupported_database">이 버전의 Metrolist에서는 이 백업의 데이터베이스 버전을 지원하지 않습니다.</string>
+    <string name="backup_unsupported_format">이 버전의 Meld에서는 이 백업 형식을 지원하지 않습니다.</string>
+    <string name="backup_unsupported_database">이 버전의 Meld에서는 이 백업의 데이터베이스 버전을 지원하지 않습니다.</string>
     <string name="backup_too_large">백업이 지원되는 크기 또는 항목 수 제한을 초과했습니다.</string>
     <string name="backup_invalid_data">백업을 읽거나 검증하지 못했습니다. 손상되었거나 지원하지 않는 데이터가 포함되어 있을 수 있습니다.</string>
     <string name="search_history_removal_failed">계정의 검색 기록을 지우지 못했습니다. 연결된 상태에서 다시 시도하세요.</string>
@@ -2778,7 +2778,7 @@
     <string name="settings_appearance_overview">테마, 글꼴 및 플레이어 모양</string>
     <string name="settings_android_auto_overview">차량용 재생목록과 빠른 추가 대상</string>
     <string name="settings_about_overview">기여자, 커뮤니티 링크 및 라이선스</string>
-    <string name="settings_supported_links_overview">Metrolist에서 열 YouTube 링크 선택</string>
+    <string name="settings_supported_links_overview">Meld에서 열 YouTube 링크 선택</string>
     <string name="settings_equalizer_overview">음향 프리셋, 주파수 대역 및 프로필</string>
     <string name="settings_fonts_overview">글꼴 선택 및 가져오기</string>
     <string name="settings_artwork_overview">움직이는 커버, 아트워크 소스 및 동영상 화질</string>
@@ -2794,7 +2794,7 @@
     <string name="settings_listen_together_overview">서버, 참가 요청 및 노래 제안</string>
     <string name="settings_device_connect_overview">주변 기기, 페어링 및 원격 재생</string>
     <string name="settings_release_overview">변경 내역 및 설치 옵션</string>
-    <string name="settings_notification_access_summary">Android에서 Metrolist에 허용할 알림 선택</string>
+    <string name="settings_notification_access_summary">Android에서 Meld에 허용할 알림 선택</string>
     <string name="settings_crash_reports_summary">저장된 비정상 종료 보고서 읽기 및 공유</string>
     <string name="settings_content_language_summary">YouTube Music 검색과 추천에 사용할 언어</string>
     <string name="settings_content_country_summary">YouTube Music 차트와 추천에 사용할 지역</string>
@@ -2814,7 +2814,7 @@
     <string name="settings_mini_player_progress_summary">미니 플레이어 아트워크 둘레에 재생 진행 상황 표시</string>
     <string name="settings_normalization_summary">곡 사이의 음량을 맞춰 큰 차이 방지</string>
     <string name="settings_loudness_target_summary">오디오 음량 평준화가 켜져 있을 때 목표 음량 설정</string>
-    <string name="settings_stop_on_close_summary">최근 앱 목록에서 Metrolist를 지우면 재생을 중지합니다. Android TV에서는 앱을 나갈 때도 재생이 일시중지됩니다.</string>
+    <string name="settings_stop_on_close_summary">최근 앱 목록에서 Meld를 지우면 재생을 중지합니다. Android TV에서는 앱을 나갈 때도 재생이 일시중지됩니다.</string>
     <string name="settings_screen_awake_summary">플레이어나 가사가 표시되는 동안 화면을 계속 켜 둘지 선택</string>
     <string name="settings_translation_mode_summary">단어를 번역하거나 발음을 대상 문자로 표기</string>
     <string name="settings_translation_provider_summary">가사를 번역할 서비스 선택</string>
@@ -2833,7 +2833,7 @@
     <string name="settings_reset_download_folder_summary">다운로드한 노래에 기본 폴더 사용</string>
     <string name="settings_diagnostic_logs_summary">앱 진단 로그 읽기 및 복사</string>
     <string name="settings_log_directory_summary">파일 관리자에서 저장된 로그 파일 찾아보기</string>
-    <string name="settings_check_releases_summary">GitHub에서 새 Metrolist 버전 확인</string>
+    <string name="settings_check_releases_summary">GitHub에서 새 Meld 버전 확인</string>
     <string name="settings_share_apk_summary">설치된 앱 패키지를 파일로 공유</string>
     <string name="settings_system_font_summary">운영체제에서 제공하는 글꼴 사용</string>
     <string name="settings_thumbnail_shape_summary">확장된 플레이어에서 아트워크 모양 선택</string>

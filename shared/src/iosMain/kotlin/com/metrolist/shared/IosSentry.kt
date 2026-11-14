@@ -6,3 +6,4 @@ import com.metrolist.shared.utils.isCrashReportingAvailable
 fun iosSentryRelease(): String = "com.metrolist.ios@${BuildConfig.APP_VERSION}"
 
 fun iosCrashReportingAvailable(): Boolean = isCrashReportingAvailable()
+fun iosSentryDsn(): String = BuildConfig.SENTRY_DSN

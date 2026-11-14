@@ -268,7 +268,14 @@ composeCompiler {
     includeTraceMarkers.set(false)
 }
 
-val sentryAuthToken = providers.environmentVariable("SENTRY_AUTH_TOKEN").filter(String::isNotBlank)
+val sentryOrg = providers.environmentVariable("SENTRY_ORG").filter(String::isNotBlank)
+val sentryProject = providers.environmentVariable("SENTRY_PROJECT").filter(String::isNotBlank)
+// Uploads need an explicit org and project so a token alone can never publish to another Sentry org.
+val sentryAuthToken =
+    providers
+        .environmentVariable("SENTRY_AUTH_TOKEN")
+        .filter(String::isNotBlank)
+        .zip(sentryOrg.zip(sentryProject) { org, _ -> org }) { token, _ -> token }
 val appVersion = providers.gradleProperty("appVersion").get()
 // Match isCrashReportingAvailable. Nightlies never initialize Sentry.
 val includeCrashReporting = '+' !in appVersion
@@ -342,8 +349,8 @@ sentry {
     ignoredFlavors.set(setOf("foss"))
     if (!includeCrashReporting) ignoredBuildTypes.add("release")
     tracingInstrumentation.enabled.set(false)
-    org.set("metrolistgroup")
-    projectName.set("metrolist-kmp")
+    org.set(sentryOrg)
+    projectName.set(sentryProject)
     authToken.set(sentryAuthToken)
 }
 
@@ -366,7 +373,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "com.meld.app"
         minSdk = 24
         targetSdk = 37
         versionCode = 158

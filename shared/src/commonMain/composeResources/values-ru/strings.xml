@@ -384,25 +384,25 @@
     <string name="support_prompt_message">Помогите развитию Metrolist, поддержав его разработчиков. Нажмите на любого из них, чтобы открыть страницу поддержки.</string>
     <string name="support_prompt_never_show">Больше не показывать</string>
     <string name="credits_license_name">Лицензия</string>
-    <string name="credits_license_desc">Metrolist распространяется под лицензией GPL-3.0</string>
+    <string name="credits_license_desc">Meld распространяется под лицензией GPL-3.0</string>
     <string name="credits_collaborators_section">Соавторы</string>
     <string name="credits_leads_section">Ведущие</string>
     <string name="credits_creator_section">Создатель</string>
     <string name="devmode_already_active" translatable="true">Режим разработчика уже активен</string>
     <!-- Discord Settings -->
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
-    <string name="discord_listen_to_metrolist">Слушает в Metrolist</string>
+    <string name="discord_listen_to_metrolist">Слушает в Meld</string>
     <string name="discord_login_description">Подключите свой аккаунт Discord</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_state">Состояние</string>
     <string name="discord_button1_text_default">Слушать в YouTube Music</string>
-    <string name="discord_button2_text_default">Посетить Metrolist</string>
+    <string name="discord_button2_text_default">Посетить Meld</string>
     <string name="discord_status_authorizing">Авторизация…</string>
     <string name="discord_status_not_initialized">Не инициализировано</string>
     <string name="discord_status_authorized">Авторизован</string>
     <string name="discord_activity_sharing_hint">Если другие не видят вашу музыку, проверьте параметр «Публиковать активность» в настройках этого аккаунта в Discord.</string>
     <string name="discord_error_denied">Discord отклонил авторизацию.</string>
-    <string name="discord_error_connection_failed">Не удалось подключиться к Discord. Metrolist автоматически повторит попытку.</string>
+    <string name="discord_error_connection_failed">Не удалось подключиться к Discord. Meld автоматически повторит попытку.</string>
     <string name="discord_error_no_browser">Нет доступного приложения для запуска авторизации Discord.</string>
     <string name="discord_browsing">Просматривает</string>
     <string name="discord_error_token_exchange_failed">Не удалось обменять токен. Повторите попытку.</string>
@@ -444,8 +444,8 @@
     <string name="settings_application_about">Приложение и информация</string>
     <string name="settings_open_supported_links_title">Открывать поддерживаемые ссылки</string>
     <string name="settings_updates_title">Обновления</string>
-    <string name="settings_updates_available_description">Доступно новое обновление Metrolist</string>
-    <string name="settings_about_title">О Metrolist</string>
+    <string name="settings_updates_available_description">Доступно новое обновление Meld</string>
+    <string name="settings_about_title">О Meld</string>
     <string name="metro_easter_egg_enabled">🚇 Добро пожаловать в метро! Не прислоняться!</string>
     <string name="metro_easter_egg_disabled">Режим «Метро» отключён</string>
     <string name="metro_easter_egg_title">Режим «Метро»</string>
@@ -522,7 +522,7 @@
     <string name="app_icon_lavender">Лаванда</string>
     <string name="app_icon_grape">Виноград</string>
     <string name="app_font_choose">Выбрать файл шрифта</string>
-    <string name="app_font_picker_desc">Выберите TTF или OTF файл. Metrolist копирует его в приватное хранилище приложения.</string>
+    <string name="app_font_picker_desc">Выберите TTF или OTF файл. Meld копирует его в приватное хранилище приложения.</string>
     <string name="app_font_system">По умолчанию системы</string>
     <string name="app_font_applied">Используется %1$s</string>
     <string name="app_font_invalid">Не удалось использовать этот шрифт. Выберите корректный TTF или OTF файл менее 20 МБ.</string>
@@ -689,7 +689,7 @@
     <string name="backup_restore_title">Резервные копии и импорт</string>
     <string name="spotify_sign_in">Войти в Spotify</string>
     <string name="spotify_sign_in_again">Войти снова</string>
-    <string name="spotify_choose_playlists_supporting">Выберите плейлисты, которые вы хотите перенести в Metrolist.</string>
+    <string name="spotify_choose_playlists_supporting">Выберите плейлисты, которые вы хотите перенести в Meld.</string>
     <plurals name="spotify_selected_playlist_count">
         <item quantity="one">%1$d плейлист выбран</item>
         <item quantity="few">%1$d плейлиста выбрано</item>
@@ -725,7 +725,7 @@
     <string name="backup_restore_export_desc">Экспортировать настройки, базу данных библиотеки, плейлисты, понравившиеся и историю в zip-файл</string>
     <string name="backup_share_title">Поделиться резервной копией</string>
     <string name="backup_share_desc">Создать резервную копию и сразу отправить её в другое приложение</string>
-    <string name="backup_restore_import_desc">Восстановить резервную копию Metrolist. Приложение перезапустится после успешного восстановления.</string>
+    <string name="backup_restore_import_desc">Восстановить резервную копию Meld. Приложение перезапустится после успешного восстановления.</string>
     <string name="backup_restore_busy">Выполняется…</string>
     <string name="automatic_backup">Автоматическое резервное копирование</string>
     <string name="automatic_backup_description">Автоматически сохранять локальные резервные копии и хранить 10 последних.</string>
@@ -749,7 +749,7 @@
     <string name="foreign_import_error_generic">Не удалось импортировать резервную копию</string>
     <string name="backup_sensitive_title">Конфиденциальная резервная копия</string>
     <string name="backup_sensitive_message">Резервные копии содержат ваши ключи API, учётные данные аккаунтов, файлы cookie авторизации, токены сессий и другую конфиденциальную информацию. Любой, у кого окажется этот файл, сможет получить доступ к вашим аккаунтам. Храните его в надёжном месте и никому не передавайте.</string>
-    <string name="restore_in_progress">Восстановление резервной копии…\nMetrolist перезапустится автоматически.</string>
+    <string name="restore_in_progress">Восстановление резервной копии…\nMeld перезапустится автоматически.</string>
     <string name="scrobble_tap_to_disconnect">Нажмите, чтобы отключиться</string>
     <string name="scrobble_enable">Скробблинг</string>
     <string name="scrobble_now_playing">Обновления Сейчас Играет</string>
@@ -806,7 +806,7 @@
     <string name="teal_app_password">Пароль приложения</string>
     <string name="teal_public_notice">teal.fm сохраняет прослушивания в вашем аккаунте, где их могут видеть все.</string>
     <string name="teal_invalid_credentials">Проверьте псевдоним и пароль приложения</string>
-    <string name="restore_database_incompatible">В этой резервной копии используется версия базы данных %1$d, но приложение поддерживает версии не выше %2$d. Обновите Metrolist и повторите попытку.</string>
+    <string name="restore_database_incompatible">В этой резервной копии используется версия базы данных %1$d, но приложение поддерживает версии не выше %2$d. Обновите Meld и повторите попытку.</string>
     <string name="restore_failed_detail">Не удалось восстановить резервную копию во время %1$s\n\nПричина: %2$s</string>
     <string name="restore_error_unknown">Подробности недоступны.</string>
     <string name="restore_stage_reading_backup">Чтение файла резервной копии</string>
@@ -918,9 +918,9 @@
     <string name="updates_title">Обновление приложения</string>
     <string name="updates_check">Проверить на наличие обновлений</string>
     <string name="updates_checking">Проверка обновлений…</string>
-    <string name="updates_no_updates">Версия Metrolist — актуальная</string>
+    <string name="updates_no_updates">Версия Meld — актуальная</string>
     <string name="updates_error">Не удалось проверить на наличие обновлений</string>
-    <string name="updates_status_current">Обновлено до Metrolist %1$s</string>
+    <string name="updates_status_current">Обновлено до Meld %1$s</string>
     <string name="updates_auto_check">Автоматически проверять на наличие обновлений</string>
     <string name="updates_notifications">Уведомления об обновлениях</string>
     <string name="updates_nightly_builds">Ночные сборки</string>
@@ -933,18 +933,18 @@
     <string name="updates_pending_title">Ожидающее обновление</string>
     <string name="updates_installing_title">Установка обновления</string>
     <string name="updates_installing_description">Загрузка и установка обновления</string>
-    <string name="updates_installing_prompt_description">При появлении системного запроса подтвердите установку обновления. Metrolist ненадолго закроется, пока Android устанавливает его.</string>
+    <string name="updates_installing_prompt_description">При появлении системного запроса подтвердите установку обновления. Meld ненадолго закроется, пока Android устанавливает его.</string>
     <string name="updates_install_prompt_notification_title">Обновление готово к установке</string>
     <string name="updates_install_prompt_notification_text">Нажмите, чтобы подтвердить установку обновления в Android</string>
     <string name="updates_install_failed_title">Не удалось установить обновление</string>
-    <string name="updates_install_failed_notification_title">Не удалось обновить Metrolist</string>
+    <string name="updates_install_failed_notification_title">Не удалось обновить Meld</string>
     <string name="updates_install_failed_notification_text">Нажмите, чтобы посмотреть подробности обновления и повторить попытку</string>
     <string name="updates_install_status_blocked">Установка заблокирована системой или настройками безопасности устройства.</string>
     <string name="updates_install_status_conflict">Загруженный пакет конфликтует с уже установленным приложением.</string>
     <string name="updates_install_status_incompatible">Этот APK-файл несовместим с вашим устройством.</string>
     <string name="updates_install_status_invalid">Загруженный APK-файл недействителен или повреждён.</string>
     <string name="updates_install_status_storage">Недостаточно свободного места для установки обновления.</string>
-    <string name="updates_version">Версия Metrolist</string>
+    <string name="updates_version">Версия Meld</string>
     <string name="updates_size">Размер обновления</string>
     <string name="updates_date">Дата</string>
     <!-- Release date and platform-localized relative age; no translatable text. -->
@@ -952,21 +952,21 @@
     <string name="updates_install">Установить</string>
     <string name="updates_retry">Попробовать ещё раз</string>
     <string name="updates_force_install">Всё равно установить</string>
-    <string name="updates_available_title">Доступен Metrolist %1$s</string>
+    <string name="updates_available_title">Доступен Meld %1$s</string>
     <string name="updates_available_message">Нажмите «Обновить», чтобы загрузить обновление и перейти к установщику Android.</string>
     <string name="updates_changelog_preview">Что нового</string>
     <string name="updates_pending_parenthetical">(ожидание обновления)</string>
     <string name="update_pending">Ожидание обновления</string>
     <string name="updates_action">Обновить</string>
-    <string name="updates_notification_title">Metrolist %1$s готов</string>
+    <string name="updates_notification_title">Meld %1$s готов</string>
     <string name="updates_notification_text">Нажмите, чтобы загрузить и установить обновление</string>
     <string name="updates_channel_name">Обновления приложения</string>
-    <string name="updates_channel_description">Уведомления о новых версиях Metrolist</string>
+    <string name="updates_channel_description">Уведомления о новых версиях Meld</string>
     <string name="updates_download_failed">Не удалось скачать обновление.</string>
     <string name="updates_digest_failed">Загруженное обновление не совпало с контрольной суммой GitHub.</string>
     <string name="updates_installer_failed">Установщик пакетов Android недоступен или установка приложений ограничена на этом устройстве.</string>
     <string name="updates_release_unavailable">В этом релизе нет совместимого APK.</string>
-    <string name="updates_release_notes_title">Что нового в Metrolist %1$s</string>
+    <string name="updates_release_notes_title">Что нового в Meld %1$s</string>
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <string name="device_connect_title">Device Connect</string>
     <string name="device_connect_summary">Подключите доверенные устройства в локальной сети. Соединения защищены шифрованием.</string>
@@ -994,7 +994,7 @@
     <string name="device_connect_pair_code_accessibility">Код сопряжения: %1$s</string>
     <string name="device_connect_waiting_peer">Ожидание другого устройства…</string>
     <string name="device_connect_forget">Забыть</string>
-    <string name="device_connect_forget_failed">Не удалось сохранить удаление устройства. Перезапустите Metrolist и проверьте, что оно больше не сопряжено.</string>
+    <string name="device_connect_forget_failed">Не удалось сохранить удаление устройства. Перезапустите Meld и проверьте, что оно больше не сопряжено.</string>
     <string name="device_connect_forget_message">Перед повторным подключением это устройство нужно будет снова сопрячь.</string>
     <string name="device_connect_offline">Офлайн</string>
     <string name="device_connect_device_type_android_phone">Android телефон</string>
@@ -1012,7 +1012,7 @@
     <string name="device_connect_server_port_auto_active">Авто (%1$d)</string>
     <!-- Crash report -->
     <!-- Side Menu -->
-    <string name="side_menu_welcome">Добро пожаловать в Metrolist</string>
+    <string name="side_menu_welcome">Добро пожаловать в Meld</string>
     <!-- Android UI strings -->
     <string name="action_cannot_be_undone">Данное действие необратимо.</string>
     <string name="add">Добавить</string>
@@ -1677,7 +1677,7 @@
     <string name="play_pause">Воспроизведение/Пауза</string>
     <string name="next">Следующий</string>
     <string name="not_playing">Ничего не играет</string>
-    <string name="tap_to_play">Нажмите, чтобы открыть Metrolist</string>
+    <string name="tap_to_play">Нажмите, чтобы открыть Meld</string>
     <string name="widget_description">Виджет плеера музыки с управлением воспроизведения</string>
     <string name="turntable_widget_description">Виджет круглой обложки с управлением воспроизведения</string>
     <string name="widget_music_player">Музыкальный плеер</string>
@@ -1788,10 +1788,10 @@
     <string name="onboarding_welcome_description">Настройте приватность и системные разрешения перед вашим первым прослушиванием.</string>
     <string name="onboarding_welcome_privacy_description">Настройте параметры конфиденциальности перед первым прослушиванием.</string>
     <string name="onboarding_migration_title">Ваша библиотека v13 здесь</string>
-    <string name="onboarding_migration_description">Обнаружена отдельная база данных Metrolist. Перенесите плейлисты, историю, понравившиеся и данные библиотеки в эту версию приложения. Если перенос не удастся, исходную базу данных можно будет восстановить.</string>
+    <string name="onboarding_migration_description">Обнаружена отдельная база данных Meld. Перенесите плейлисты, историю, понравившиеся и данные библиотеки в эту версию приложения. Если перенос не удастся, исходную базу данных можно будет восстановить.</string>
     <string name="onboarding_migration_complete_title">Ваш аккаунт был перенесен</string>
-    <string name="onboarding_migration_complete_description">Ваш аккаунт, плейлисты, история, понравившиеся и данные библиотеки теперь доступны в этой версии Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Помогите улучшить Metrolist</string>
+    <string name="onboarding_migration_complete_description">Ваш аккаунт, плейлисты, история, понравившиеся и данные библиотеки теперь доступны в этой версии Meld.</string>
+    <string name="onboarding_crash_reports_title">Помогите улучшить Meld</string>
     <string name="onboarding_crash_reports_description">Поделитесь необязательной диагностикой через Sentry, чтобы помочь нам находить и исправлять проблемы. Вы можете изменить это в любое время в настройках.</string>
     <string name="onboarding_notifications_title">Разрешить уведомления</string>
     <string name="onboarding_notifications_description">Включите уведомления о воспроизведении и скачивании.</string>
@@ -1808,7 +1808,7 @@
     <string name="onboarding_finish_description">Настройка завершена. Начните прослушивание, или сначала перенесите свой аккаунт и его данные.</string>
     <string name="finish">Завершить</string>
     <string name="onboarding_restore_backup">Восстановить из резервной копии</string>
-    <string name="onboarding_settings_hint">Откройте «Настройки» через меню в правом верхнем углу, чтобы персонализировать Metrolist.</string>
+    <string name="onboarding_settings_hint">Откройте «Настройки» через меню в правом верхнем углу, чтобы персонализировать Meld.</string>
     <string name="onboarding_no_saved_accounts">Связанные аккаунты не найдены.</string>
     <string name="onboarding_account_picture">%1$s фото профиля</string>
     <string name="migrated">Перенесено</string>
@@ -1973,7 +1973,7 @@
     <string name="menu_keyboard_shortcuts">Сочетания клавиш</string>
     <string name="menu_application_logs">Логи приложения</string>
     <string name="menu_report_issue">Сообщить о проблеме…</string>
-    <string name="menu_about_metrolist">О Metrolist</string>
+    <string name="menu_about_metrolist">О Meld</string>
     <string name="menu_song">Песня</string>
     <string name="menu_stop">Стоп</string>
     <string name="menu_go_to_current_song">Перейти к текущей песне</string>
@@ -2043,11 +2043,11 @@
     <string name="create_backup">Создать бэкап</string>
     <string name="create_backup_desc">Экспортировать все настройки, аккаунты, учётные данные и данные библиотеки</string>
     <string name="restore_backup">Восстановить резервную копию</string>
-    <string name="restore_backup_desc">Импортировать резервную копию Metrolist с Android или компьютера и перезапустить приложение</string>
+    <string name="restore_backup_desc">Импортировать резервную копию Meld с Android или компьютера и перезапустить приложение</string>
     <string name="sensitive_backup">Конфиденциальная резервная копия</string>
     <string name="restore_backup_confirm">Восстановить резервную копию?</string>
     <string name="restore">Восстановить</string>
-    <string name="restoring_backup">Восстановление резервной копии…\nMetrolist перезапустится автоматически.</string>
+    <string name="restoring_backup">Восстановление резервной копии…\nMeld перезапустится автоматически.</string>
     <!-- Desktop: history -->
     <!-- Desktop: library -->
     <string name="hidden_items_count">Спрятанные элементы (%1$d)</string>
@@ -2059,7 +2059,7 @@
     <string name="privacy_policy">Прочитать нашу политику конфиденциальности</string>
     <string name="log_in">Войти</string>
     <string name="restore_from_backup">Восстановить из резервной копии</string>
-    <string name="onboarding_backup_picker_title">Восстановить резервную копию Metrolist</string>
+    <string name="onboarding_backup_picker_title">Восстановить резервную копию Meld</string>
     <string name="onboarding_backup_picker_error">Не удалось открыть окно выбора резервной копии: %1$s</string>
     <string name="onboarding_backup_restore_failed">Не удалось восстановить бэкап: %1$s</string>
     <!-- Desktop: misc -->
@@ -2179,12 +2179,12 @@
     </plurals>
     <!-- Desktop: misc additions for i18n -->
     <string name="app_data">Данные приложения</string>
-    <string name="backup_picker_title">Восстановить резервную копию Metrolist</string>
-    <string name="create_backup_dialog_title">Создать резервную копию Metrolist</string>
+    <string name="backup_picker_title">Восстановить резервную копию Meld</string>
+    <string name="create_backup_dialog_title">Создать резервную копию Meld</string>
     <string name="backup_created">Резервная копия создана</string>
     <string name="backup_failed">Ошибка резервного копирования: %1$s</string>
     <string name="could_not_open_file_picker">Не удалось открыть выбор файла: %1$s</string>
-    <string name="restore_replaces_data">Это заменяет ваши данные настройки, учетные данные, аккаунты и данные библиотеки. Metrolist перезапустится автоматически.</string>
+    <string name="restore_replaces_data">Это заменяет ваши данные настройки, учетные данные, аккаунты и данные библиотеки. Meld перезапустится автоматически.</string>
     <string name="create_backup_countdown">Создание резервной копии (%1$d)</string>
     <!-- Desktop: Listen Together settings -->
     <string name="listen_together_how_it_works">Как это работает</string>
@@ -2282,7 +2282,7 @@
     <string name="tray_show_miniplayer">Показать мини-плеер</string>
     <string name="tray_hide_miniplayer">Скрыть мини-плеер</string>
     <string name="tray_settings">Настройки</string>
-    <string name="tray_quit_metrolist">Выйти из Metrolist</string>
+    <string name="tray_quit_metrolist">Выйти из Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Войти в Discord</string>
     <string name="discord_continue_in_browser">Продолжите вход в Discord в браузере. По завершении вернитесь в Metrolist.</string>
@@ -2418,7 +2418,7 @@
     <string name="import_error_no_library_matches">Не удалось сопоставить треки с музыкальной библиотекой</string>
     <string name="import_error_generic">Ошибка импорта</string>
     <string name="import_source_youtube_music">YouTube Music</string>
-    <string name="startup_error_title">Ошибка запуска Metrolist</string>
+    <string name="startup_error_title">Ошибка запуска Meld</string>
     <!-- Player control button labels -->
     <string name="video_viewer">Видеоплеер</string>
     <string name="subtitles">Субтитры</string>
@@ -2560,7 +2560,7 @@
     <string name="no_match_found">Совпадений не найдено</string>
     <string name="recognition_error">Ошибка распознавания</string>
     <string name="try_again">Попробовать ещё раз</string>
-    <string name="play_on_app">Воспроизвести в Metrolist</string>
+    <string name="play_on_app">Воспроизвести в Meld</string>
     <string name="re_listen">Прослушать ещё раз</string>
     <!-- About screen -->
     <string name="stands_with_palestine">Этот проект поддерживает Палестину</string>
@@ -2642,7 +2642,7 @@
     <string name="import_error_playlist_tracks_unavailable">Не удалось загрузить треки плейлиста из %1$s. Экспортируйте плейлист и вставьте список треков.</string>
     <string name="import_error_album_tracks_unavailable">Не удалось загрузить треки альбома из %1$s. Экспортируйте альбом и вставьте список треков.</string>
     <string name="audio_boost">Предусилитель</string>
-    <string name="equalizer_usage_warning">Команда Metrolist не несёт ответственности за использование MetroEQ.</string>
+    <string name="equalizer_usage_warning">Команда Meld не несёт ответственности за использование MetroEQ.</string>
     <string name="playlist_cover_updated">Обновлена обложка плейлиста</string>
     <string name="playlist_cover_removed">Удалена обложка плейлиста</string>
     <string name="login">Войти</string>
