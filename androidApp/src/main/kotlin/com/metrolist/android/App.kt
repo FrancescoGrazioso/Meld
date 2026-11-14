@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import com.meld.android.meldModule
 import com.metrolist.android.backup.BackupRestoreManager
 import com.metrolist.android.carlights.CarLights
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
@@ -317,7 +318,7 @@ class App :
         val koinStart = SystemClock.elapsedRealtime()
         startKoin {
             androidContext(this@App)
-            modules(coreModule, sharedModule, appModule)
+            modules(coreModule, sharedModule, appModule, meldModule)
         }
         Timber.tag(TAG).d("Koin init complete elapsed=%dms", SystemClock.elapsedRealtime() - koinStart)
         CarLights.start(
