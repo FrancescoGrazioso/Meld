@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.round
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.shared.constants.AlbumFilter
 import com.meld.spotify.ui.LibraryExtras
+import com.meld.spotify.ui.spotifyLibraryExtras
 import com.metrolist.shared.constants.GridRowSpacing
 import com.metrolist.shared.constants.GridScreenPadding
 import com.metrolist.shared.constants.GridTileSpacing
@@ -236,6 +237,7 @@ internal class LibraryReorderScrollConnection(
 }
 
 @Composable
+@Suppress("NAME_SHADOWING")
 fun LibraryContent(
     text: LibraryContentText,
     items: List<YTItem>,
@@ -275,6 +277,10 @@ fun LibraryContent(
     albumItems: List<AlbumItem>? = null,
     leadingItem: (@Composable () -> Unit)? = null,
 ) {
+    val items = if (extras.spotifyOnly) emptyList() else items
+    val autoPlaylists = if (extras.spotifyOnly) emptyList() else autoPlaylists
+    val isLoading = isLoading && !extras.spotifyOnly
+    val error = error && !extras.spotifyOnly
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val isPlayingState = rememberUpdatedState(isPlaying)
     val rootActive = LocalRootContentActive.current
