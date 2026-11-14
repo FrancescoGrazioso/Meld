@@ -54,7 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.desktop.state.app.AppState
-import com.meld.spotify.ui.spotifyLibraryEntry
+import com.meld.spotify.ui.spotifyLibraryExtras
 import com.metrolist.desktop.state.app.UiState
 import com.metrolist.desktop.state.content.ArtistState
 import com.metrolist.desktop.state.content.HomeState
@@ -203,17 +203,17 @@ fun LibraryScreen(
         Column(Modifier.fillMaxSize()) {
             LibraryContent(
                 presentation = LibraryContentState.presentation,
-                leadingItem = spotifyLibraryEntry(),
+                extras = spotify,
                 text = libraryContentText(),
-                items = items,
+                items = if (spotify.spotifyOnly) emptyList() else items,
                 albumItems = LibraryContentState.libraryAlbums,
                 downloadedItems = LibraryContentState.downloadedSongs,
                 downloadedAlbums = LibraryContentState.downloadedAlbums,
                 downloadedCollectionSongIds = LibraryContentState.downloadedCollectionSongIds,
-                autoPlaylists = autoPlaylists,
+                autoPlaylists = if (spotify.spotifyOnly) emptyList() else autoPlaylists,
                 hiddenItemKeys = hiddenItemKeys,
-                isLoading = LibraryContentState.isLibraryLoading,
-                error = LibraryContentState.libraryError,
+                isLoading = LibraryContentState.isLibraryLoading && !spotify.spotifyOnly,
+                error = LibraryContentState.libraryError && !spotify.spotifyOnly,
                 onRetry = { LibraryContentState.fetchLibraryData(force = true) },
                 isGridView = isGridView,
                 selectedFilter = selectedFilter,
