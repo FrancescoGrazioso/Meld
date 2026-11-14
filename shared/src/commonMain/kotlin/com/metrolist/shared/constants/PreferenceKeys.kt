@@ -273,3 +273,6 @@ val AndroidLastTrackedPlaylistSyncKey = "androidLastTrackedPlaylistSync"
 val PlaybackClientStatsJsonKey = "playbackClientStatsJson"
 val PlaybackClientStatsLaunchesKey = "playbackClientStatsLaunches"
 val ShowTaskbarProgressKey = "showTaskbarProgress"
+
+val MeldSpotifyAccountKey = "meldSpotifyAccount"
+val MeldSpotifyHashesKey = "meldSpotifyHashes"
