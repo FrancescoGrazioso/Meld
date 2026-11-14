@@ -15,8 +15,8 @@ class CollectAndroidApksTest(unittest.TestCase):
                 collect(root, root / "bad", "14.0.0-rc0", "foss")
             (root / "stale.apk").write_bytes(b"stale")
             collect(root, root / "dist", "14.0.0-rc0", "release")
-            self.assertEqual({"Metrolist.apk"}, {path.name for path in (root / "dist").iterdir()})
-            self.assertEqual(b"universal", (root / "dist/Metrolist.apk").read_bytes())
+            self.assertEqual({"Meld.apk"}, {path.name for path in (root / "dist").iterdir()})
+            self.assertEqual(b"universal", (root / "dist/Meld.apk").read_bytes())
             self.metadata(root, "standardRelease", ["universal", "arm64-v8a"])
             with self.assertRaises(ValueError):
                 collect(root, root / "split", "14.0.0-rc0", "release")
@@ -30,7 +30,7 @@ class CollectAndroidApksTest(unittest.TestCase):
             root = Path(directory)
             metadata = self.metadata(root, "standardDebug", ["universal"])
             collect(root, root / "dist", "14.0.0-rc0", "debug")
-            self.assertTrue((root / "dist/metrolist-android-14.0.0-rc0-debug.apk").is_file())
+            self.assertTrue((root / "dist/meld-android-14.0.0-rc0-debug.apk").is_file())
             with self.assertRaises(ValueError):
                 collect(root, root / "bad", "14.0.0-rc0", "release")
             with self.assertRaises(ValueError):

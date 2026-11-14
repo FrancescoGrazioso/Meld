@@ -38,12 +38,12 @@ internal fun registerDesktopDiscordCallback(displayName: String): Boolean =
                 if (!System.getenv("FLATPAK_ID").isNullOrBlank()) return@runCatching true
                 val query = listOf("xdg-mime", "query", "default", DISCORD_MIME_TYPE)
                 // Flatpak cannot restore its host association after another install replaces it.
-                if (runRegistrationCommand(query)?.trim() == "com.metrolist.desktop.desktop") return@runCatching false
+                if (runRegistrationCommand(query)?.trim() == "com.meld.desktop.desktop") return@runCatching false
                 val executable =
                     linuxDiscordLauncher(
                         appImage = System.getenv("APPIMAGE"),
                         launcher = launcher,
-                        packageLauncher = System.getenv("METROLIST_LAUNCHER"),
+                        packageLauncher = System.getenv("MELD_LAUNCHER"),
                     ) ?: return@runCatching false
                 val desktopFile = File(XdgUtils.getSystemXdgDataHome(), "applications/$DISCORD_DESKTOP_FILE")
                 desktopFile.parentFile.mkdirs()
@@ -77,8 +77,8 @@ internal fun linuxDiscordLauncher(
     ) {
         return null
     }
-    val wrapper = File(executable.parentFile, "Metrolist")
-    return if (preferredLauncher == null && executable.name == "Metrolist.bin" && wrapper.canExecute()) wrapper else executable
+    val wrapper = File(executable.parentFile, "Meld")
+    return if (preferredLauncher == null && executable.name == "Meld.bin" && wrapper.canExecute()) wrapper else executable
 }
 
 internal fun linuxDiscordDesktopEntry(
@@ -123,5 +123,5 @@ private fun runRegistrationCommand(command: List<String>): String? {
     return if (process.exitValue() == 0) process.inputStream.bufferedReader().use { it.readText() } else null
 }
 
-private const val DISCORD_DESKTOP_FILE = "com.metrolist.desktop.discord-auth.desktop"
+private const val DISCORD_DESKTOP_FILE = "com.meld.desktop.discord-auth.desktop"
 private const val DISCORD_MIME_TYPE = "x-scheme-handler/metrolist-auth"
