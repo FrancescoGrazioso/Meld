@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.api.ScrobbleApiException
 import com.metrolist.shared.api.ScrobbleFailureDisposition
+import com.meld.spotify.ui.spotifyPage
 import com.metrolist.shared.api.lastfm.LastFM
 import com.metrolist.shared.api.lastfm.LastFmLoginFailure
 import com.metrolist.shared.api.lastfm.lastFmLoginFailure
@@ -115,6 +116,7 @@ data class SharedIntegrationsHost(
     val onShareText: ((String) -> Unit)? = null,
     val onMessage: (String) -> Unit = {},
     val carLightsSettings: List<SettingsGroupRegistration>? = null,
+    val onSpotifySignIn: (() -> Unit)? = null,
 )
 
 data class IntegrationPlaybackState(
@@ -833,6 +835,7 @@ private fun buildIntegrationsRegistry(
     builder.rootGroup(
         stringResource(Res.string.integrations),
         *listOfNotNull(
+            spotifyPage,
             SettingsPageId.DISCORD,
             SettingsPageId.SCROBBLING,
             SettingsPageId.DEVICE_CONNECT.takeIf { host.deviceConnect != null },
