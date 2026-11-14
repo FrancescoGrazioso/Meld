@@ -79,7 +79,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.meld.spotify.ui.spotifyLibraryEntry
+import com.meld.spotify.ui.spotifyLibraryExtras
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.extensions.isInternetConnected
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
@@ -464,6 +464,7 @@ fun LibraryScreen(
                 LibraryFilter.PODCASTS -> LibraryFilterType.PODCASTS
             }
     }
+    val spotify = spotifyLibraryExtras(selectedFilter, onFilterChange)
 
     val content: @Composable () -> Unit = {
         if (selectedFilter == LibraryFilter.PODCASTS && !Settings.shared.hidePodcasts) {
@@ -486,6 +487,7 @@ fun LibraryScreen(
                             onSelected = { selectedPodcastTab = it },
                         )
                     },
+                    leadingContent = spotify.chip,
                 )
                 PodcastLibraryScreen(
                     selectedTab = selectedPodcastTab,
@@ -497,14 +499,14 @@ fun LibraryScreen(
         } else {
             LibraryContent(
                 presentation = viewModel.shared.presentation,
-                leadingItem = spotifyLibraryEntry(),
+                extras = spotify,
                 text = libraryContentText(),
-                items = uiState.items,
+                items = if (spotify.spotifyOnly) emptyList() else uiState.items,
                 albumItems = uiState.albums,
-                autoPlaylists = autoPlaylists,
+                autoPlaylists = if (spotify.spotifyOnly) emptyList() else autoPlaylists,
                 hiddenItemKeys = hiddenItemKeys,
-                isLoading = uiState.isLoading,
-                error = uiState.error,
+                isLoading = uiState.isLoading && !spotify.spotifyOnly,
+                error = uiState.error && !spotify.spotifyOnly,
                 onRetry = { viewModel.shared.refresh() },
                 isGridView = isGridView,
                 selectedFilter = selectedFilter,
@@ -808,6 +810,7 @@ fun LibraryScreen(
                 isRefreshing = userRefreshing,
                 onRefresh = {
                     userRefreshing = true
+                    spotify.refresh()
                     if (networkAvailable && !isLoadingNow) viewModel.shared.refresh()
                 },
                 state = refreshState,
