@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.meld.android.spotify.rememberSpotifySignIn
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.playback.LocalPlayerConnection
@@ -101,6 +102,7 @@ fun IntegrationsScreen(
                 },
                 deviceConnect = rememberDeviceConnectSettingsHost(),
                 onOpenListenTogether = onNavigateToListenTogether,
+                onSpotifySignIn = rememberSpotifySignIn(),
                 onOpenUrl = { url -> val _ = runCatching { context.openDiscordUrl(url) } },
                 onRequestLocalNetworkAccess =
                     localNetworkPermission?.let { permission ->
