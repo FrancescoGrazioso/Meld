@@ -294,8 +294,6 @@
     <string name="theme_palette_rainbow">Pelangi (Rainbow)</string>
     <string name="theme_palette_monochrome">Monokrom</string>
     <string name="theme_palette_neutral">Netral</string>
-    <string name="app_icon_original">Asli</string>
-    <string name="app_icon_static">Statis</string>
     <string name="app_font_choose">Pilih file font</string>
     <string name="app_font_picker_desc">Pilih file TTF atau OTF. Meld akan menyalinnya ke penyimpanan aplikasi pribadi.</string>
     <string name="app_font_system">Bawaan sistem</string>

@@ -87,7 +87,7 @@ private object IosAppIconSelection {
 
     fun sync() {
         val actualName = UIApplication.sharedApplication.alternateIconName
-        IosAppIcon.entries.firstOrNull { it.assetName == actualName }?.let {
+        MeldAppIcon.entries.firstOrNull { it.assetName == actualName }?.let {
             Settings.shared.appIcon = it.name
         }
     }
@@ -96,7 +96,7 @@ private object IosAppIconSelection {
         name: String,
         onError: () -> Unit,
     ) {
-        val icon = IosAppIcon.entries.firstOrNull { it.name == name } ?: return
+        val icon = MeldAppIcon.entries.firstOrNull { it.name == name } ?: return
         val application = UIApplication.sharedApplication
         if (changing || !application.supportsAlternateIcons) return
         if (application.alternateIconName == icon.assetName) {
