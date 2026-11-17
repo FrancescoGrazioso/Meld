@@ -1056,6 +1056,8 @@ object SongLikeState {
         sync: Boolean = true,
     ) {
         if (votes.isEmpty()) return
+        // Meld: the votes the user casts (an import passes sync = false) also go to Spotify.
+        if (sync) LocalVotes.onVotes(votes)
         remoteSyncGate.withLock {
             importVoteChanges?.addAll(votes.keys)
             successfulRefresh = null
