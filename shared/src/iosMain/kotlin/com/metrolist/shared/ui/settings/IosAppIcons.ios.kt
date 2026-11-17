@@ -23,8 +23,6 @@ import com.metrolist.shared.generated.resources.app_icon_train_white
 import com.metrolist.shared.generated.resources.app_icon_zenith_dark
 import com.metrolist.shared.generated.resources.app_icon_zenith_light
 import com.metrolist.shared.settings.Settings
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.UIKit.UIApplication
@@ -63,7 +61,7 @@ private object IosAppIconSelection {
 
     fun sync() {
         val actualName = UIApplication.sharedApplication.alternateIconName
-        IosAppIcon.entries.firstOrNull { it.assetName == actualName }?.let {
+        MeldAppIcon.entries.firstOrNull { it.assetName == actualName }?.let {
             Settings.shared.appIcon = it.name
         }
     }
@@ -72,7 +70,7 @@ private object IosAppIconSelection {
         name: String,
         onError: () -> Unit,
     ) {
-        val icon = IosAppIcon.entries.firstOrNull { it.name == name } ?: return
+        val icon = MeldAppIcon.entries.firstOrNull { it.name == name } ?: return
         val application = UIApplication.sharedApplication
         if (changing || !application.supportsAlternateIcons) return
         if (application.alternateIconName == icon.assetName) {
@@ -105,11 +103,6 @@ actual fun rememberIosAppIconActions(onError: () -> Unit): IosAppIconActions {
             ) { IosAppIconSelection.sync() }
         onDispose { NSNotificationCenter.defaultCenter.removeObserver(observer) }
     }
-    val choices =
-        if (supported) {
-            IosAppIcon.entries.map { SettingsChoice(it.name, stringResource(it.label)) }
-        } else {
-            emptyList()
-        }
+    val choices = if (supported) meldAppIconChoices() else emptyList()
     return IosAppIconActions(choices) { IosAppIconSelection.select(it) { latestError.value() } }
 }

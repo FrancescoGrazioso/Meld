@@ -322,7 +322,6 @@
     <string name="appearance_theme">Тема</string>
     <string name="appearance_style">Стиль</string>
     <string name="appearance_app_icon">Иконка приложения</string>
-    <string name="appearance_app_icon_credit">Альтернативные иконки от Kayé (@thy_k в Discord)</string>
     <string name="material_you" translatable="false">Material You</string>
     <string name="material_you_description">Использовать сгенерированную цветовую схему Material</string>
     <string name="song_artwork_colors">Цвета из обложки песни</string>

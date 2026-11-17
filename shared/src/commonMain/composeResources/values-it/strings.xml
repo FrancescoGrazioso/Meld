@@ -314,7 +314,6 @@
     <string name="appearance_theme">Tema</string>
     <string name="appearance_style">Stile</string>
     <string name="appearance_app_icon">Icona dell'app</string>
-    <string name="appearance_app_icon_credit">Icone alternative realizzate da Kayé (@thy_k su Discord)</string>
     <string name="material_you_description">Usa una combinazione di colori Material generata</string>
     <string name="song_artwork_colors">Colori dalla copertina del brano</string>
     <string name="song_artwork_colors_description">Sostituisci i colori dell'app con quelli della copertina del brano attuale, se disponibile</string>

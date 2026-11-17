@@ -323,7 +323,6 @@
     <string name="appearance_theme">Motiv</string>
     <string name="appearance_style">Styl</string>
     <string name="appearance_app_icon">Ikona aplikace</string>
-    <string name="appearance_app_icon_credit">Alternativní ikony od Kayé (@thy_k na Discordu)</string>
     <string name="material_you" translatable="false">Material You</string>
     <string name="material_you_description">Použít vygenerované Material barevné schéma</string>
     <string name="song_artwork_colors">Barvy z obalu skladby</string>
