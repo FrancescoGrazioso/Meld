@@ -29,7 +29,6 @@ import com.metrolist.shared.generated.resources.app_icon_train_white
 import com.metrolist.shared.generated.resources.app_icon_zenith_dark
 import com.metrolist.shared.generated.resources.app_icon_zenith_light
 import com.metrolist.shared.settings.Settings
-import org.jetbrains.compose.resources.StringResource
 
 private const val MANIFEST_PACKAGE = "com.metrolist.android"
 private val LEGACY_ALIAS_NAMES = listOf("MainActivityDefault", "MainActivityDynamic", "MainActivityDynamicBg")
@@ -142,23 +141,36 @@ enum class AppIcon(
     ),
     ;
 
-    companion object {
-        fun fromPreference(value: String): AppIcon = entries.firstOrNull { it.name == value } ?: ORIGINAL
-    }
-}
+// Default keeps upstream's always-enabled alias, so existing home-screen shortcuts survive.
+internal val MeldAppIcon.aliasName: String
+    get() =
+        when (this) {
+            MeldAppIcon.DEFAULT -> "MainActivityOriginal"
+            MeldAppIcon.AMBER -> "MainActivityAmber"
+            MeldAppIcon.CRIMSON -> "MainActivityCrimson"
+            MeldAppIcon.MONOCHROME -> "MainActivityMonochrome"
+            MeldAppIcon.RAINBOWS -> "MainActivityRainbows"
+            MeldAppIcon.VIOLET -> "MainActivityViolet"
+            MeldAppIcon.LEGACY -> "MainActivityLegacy"
+            MeldAppIcon.EASTER_EGG -> "MainActivityEasterEgg"
+        }
+
+private val MeldAppIcon.enabledByDefault: Boolean
+    get() = this == MeldAppIcon.DEFAULT
 
 object IconUtils {
     @Synchronized
-    fun syncWithPreference(context: Context) = setIcon(context, AppIcon.fromPreference(Settings.shared.appIcon))
+    fun syncWithPreference(context: Context) = setIcon(context, Settings.shared.meldAppIcon)
 
     @Synchronized
     fun setIcon(
         context: Context,
-        icon: AppIcon,
+        icon: MeldAppIcon,
     ) {
         val pm = context.packageManager
         val selectedComponent = icon.componentName(context)
 
+        // Enable before disabling, so the app is never left without a launcher entry.
         if (!pm.isEnabled(selectedComponent, icon.enabledByDefault)) {
             pm.setComponentEnabledSetting(
                 selectedComponent,
@@ -167,7 +179,7 @@ object IconUtils {
             )
         }
 
-        AppIcon.entries.filterNot { it == icon }.forEach { other ->
+        MeldAppIcon.entries.filterNot { it == icon }.forEach { other ->
             val component = other.componentName(context)
             if (pm.isEnabled(component, other.enabledByDefault)) {
                 pm.setComponentEnabledSetting(
@@ -190,7 +202,7 @@ object IconUtils {
         }
     }
 
-    private fun AppIcon.componentName(context: Context) = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
+    private fun MeldAppIcon.componentName(context: Context) = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
 
     private fun PackageManager.isEnabled(
         component: ComponentName,

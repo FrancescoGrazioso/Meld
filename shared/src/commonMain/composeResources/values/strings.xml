@@ -5957,4 +5957,16 @@
     <string name="meld_spotify_likes_not_found">%1$d not found on Spotify</string>
     <string name="meld_spotify_likes_importing">Finding Spotify likes on YouTube: %1$d of %2$d</string>
     <string name="meld_spotify_liked">Liked on Spotify</string>
+    <!-- Meld app icons and the About easter egg -->
+    <string name="meld_app_icon_description">Voted by the Meld community</string>
+    <string name="meld_app_icon_default">Default</string>
+    <string name="meld_app_icon_amber">Amber</string>
+    <string name="meld_app_icon_crimson">Crimson</string>
+    <string name="meld_app_icon_monochrome">Monochrome</string>
+    <string name="meld_app_icon_rainbows">Rainbows</string>
+    <string name="meld_app_icon_violet">Violet</string>
+    <string name="meld_app_icon_legacy">Legacy</string>
+    <string name="meld_app_icon_easter_egg">Easter Egg</string>
+    <string name="meld_easter_egg_title">You found the secret!</string>
+    <string name="meld_easter_egg_message">Congratulations! The Easter Egg icon is now waiting for you in the app icon picker.</string>
 </resources>
