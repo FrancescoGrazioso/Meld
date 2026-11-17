@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+<<<<<<<< HEAD:androidApp/src/main/res/mipmap-anydpi-v26/ic_launcher_aurum_light.xml
+    <background android:drawable="@drawable/app_icon_aurum_light_background" />
+    <foreground android:drawable="@drawable/app_icon_aurum_light_adaptive_foreground" />
+|||||||| parent of 5625d1a09 (feat(branding): replace the icon set and logo with the contest artwork):androidApp/src/main/res/mipmap-anydpi-v26/ic_launcher_metromallow.xml
+    <background android:drawable="@drawable/app_icon_metromallow_background" />
+    <foreground android:drawable="@drawable/app_icon_metromallow_adaptive_foreground" />
+========
+    <background android:drawable="@drawable/app_icon_amber_background" />
+    <foreground android:drawable="@android:color/transparent" />
+>>>>>>>> 5625d1a09 (feat(branding): replace the icon set and logo with the contest artwork):androidApp/src/main/res/mipmap-anydpi-v26/ic_launcher_amber.xml
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

@@ -29,12 +29,12 @@ private val AppIcon.aliasName: String
 
 object IconUtils {
     @Synchronized
-    fun syncWithPreference(context: Context) = setIcon(context, AppIcon.fromPreference(Settings.shared.appIcon))
+    fun syncWithPreference(context: Context) = setIcon(context, Settings.shared.meldAppIcon)
 
     @Synchronized
     fun setIcon(
         context: Context,
-        icon: AppIcon,
+        icon: MeldAppIcon,
     ) {
         val pm = context.packageManager
         val changes =
@@ -71,13 +71,13 @@ object IconUtils {
     @DrawableRes
     fun iconResource(
         context: Context,
-        icon: AppIcon,
+        icon: MeldAppIcon,
     ): Int =
         context.packageManager
             .getActivityInfo(icon.componentName(context), PackageManager.MATCH_DISABLED_COMPONENTS)
             .iconResource
 
-    private fun AppIcon.componentName(context: Context) = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
+    private fun MeldAppIcon.componentName(context: Context) = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
 
     private fun PackageManager.isEnabled(
         component: ComponentName,
