@@ -262,6 +262,7 @@ fun SearchContent(
     onMixClick: (YTItem) -> Unit = {},
     itemContainer: @Composable (YTItem, @Composable () -> Unit) -> Unit = { _, content -> content() },
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
+    extras: SearchExtras = spotifySearchExtras(uiState.query.takeIf { uiState.isQuerySubmitted }.orEmpty()),
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -337,6 +338,7 @@ fun SearchContent(
                             onMixClick = onMixClick,
                             itemContainer = itemContainer,
                             onAlbumPlay = onAlbumPlay,
+                            extras = extras,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
@@ -1023,7 +1025,9 @@ private fun SearchResultsList(
     onMixClick: (YTItem) -> Unit = {},
     itemContainer: @Composable (YTItem, @Composable () -> Unit) -> Unit = { _, content -> content() },
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
+    extras: SearchExtras = SearchExtras.None,
 ) {
+    if (extras.active) return extras.Results(listState, modifier, bottomContentPadding, isWide)
     val selectedFilter = uiState.selectedFilter
     val isSearching = uiState.isSearching
     val isLoadingMore = uiState.isLoadingMore
@@ -1094,6 +1098,7 @@ private fun SearchResultsList(
                             }
                         },
                         allLabel = text.filterAll,
+                        leadingContent = extras.chip,
                     )
                 }
             }
