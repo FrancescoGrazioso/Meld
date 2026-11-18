@@ -460,6 +460,7 @@ private fun DesktopWindowScope.AdaptiveDesktopLayout(
                 )
 
                 AddToPlaylistDialog()
+                SpotifyPlaylistPickerHost()
             }
         }
 
