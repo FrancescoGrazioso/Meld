@@ -13,6 +13,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.api.lyrics.AiProviderPreset
+import com.meld.migration.LEGACY_MELD_SPOTIFY_COOKIE_KEY
+import com.meld.migration.mapLegacyMeldSettings
+import com.meld.migration.migrateLegacyMeldSettings
 import com.metrolist.shared.api.lyrics.AiProviderPresets
 import com.metrolist.shared.auth.hasSupportedYouTubeAuthCookie
 import com.metrolist.shared.backup.AutoBackupFrequency
@@ -399,6 +402,7 @@ class Settings(
     var accountThumbnail by preference("")
     var spotifySession by preference("")
     var meldSpotifyAccount by preference(MeldSpotifyAccountKey, "")
+    var meldLegacySpotifyCookie by preference(LEGACY_MELD_SPOTIFY_COOKIE_KEY, "")
     var meldSpotifyHashes by preference(MeldSpotifyHashesKey, "")
     var meldLibrarySpotifyOnly by preference(false)
     var meldSearchSpotify by preference(false)
@@ -1487,6 +1491,7 @@ class Settings(
                 values
                     .toMutableMap()
                     .also { legacy ->
+                        mapLegacyMeldSettings(legacy)
                         if ("keepScreenOnMode" !in legacy) {
                             legacy.remove("keepScreenOn")?.let(::legacyBoolean)?.let { enabled ->
                                 val mode = if (enabled) KeepScreenOnMode.PLAYER_AND_LYRICS else KeepScreenOnMode.NEVER
@@ -1657,6 +1662,7 @@ class Settings(
                     SendspinCredentialsKey,
                     RemoteApiClientsKey,
                     "spotifySession",
+                    LEGACY_MELD_SPOTIFY_COOKIE_KEY,
                     LyricsOpenRouterOAuthSessionKey,
                     DiscordPendingAuthSessionKey,
                 )
