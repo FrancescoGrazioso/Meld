@@ -185,9 +185,9 @@ object SongLikeState {
             remoteSyncGate.withLock {
                 if (Settings.shared !== settings || currentOrderAccount(settings) != account) return
                 persistenceGate.withLock {
-                    if (settings.recoverDatabaseLikes(songs, likedSongs.value, likedSongRecency.value)) {
+                    if (settings.recoverDatabaseLikes(songs, likedSongs.value, storedLikedSongRecency.value)) {
                         persistenceRevision.incrementAndGet()
-                        _likedSongRecency.value = loadLikedSongRecency()
+                        _storedLikedSongRecency.value = loadLikedSongRecency()
                         updateLikedSongs(loadLikedSongs())
                     }
                 }
@@ -210,7 +210,7 @@ object SongLikeState {
                 customOrdersSettings = null
                 customOrdersCache = null
                 customOrderUpdates = emptyMap()
-                _likedSongRecency.value = loadLikedSongRecency()
+                _storedLikedSongRecency.value = loadLikedSongRecency()
                 updateLikedSongs(loadLikedSongs())
                 updateDislikedSongIds { loadDislikedSongIds() }
             }
@@ -232,7 +232,7 @@ object SongLikeState {
 
     private fun updateLikedSongRecency(songs: List<SongItem>) {
         val ids = songs.mapTo(linkedSetOf(), SongItem::id)
-        _likedSongRecency.update { recency ->
+        _storedLikedSongRecency.update { recency ->
             val retained = recency.filter { it in ids }
             val retainedIds = retained.toHashSet()
             ids.filterNot { it in retainedIds } + retained
@@ -492,7 +492,7 @@ object SongLikeState {
         persistenceGate.withLock {
             persistenceRevision.incrementAndGet()
             settings.likedSongsJson = Json.encodeToString(_likedSongsFlow.value)
-            settings.likedSongsRecencyJson = Json.encodeToString(likedSongRecency.value)
+            settings.likedSongsRecencyJson = Json.encodeToString(storedLikedSongRecency.value)
             settings.likedSongIds = _likedSongsFlow.value.joinToString(",", transform = SongItem::id)
             if (offlineOrder != null) {
                 settings.likedSongsCustomOrdersJson = Json.encodeToString(offlineOrder)
@@ -535,7 +535,7 @@ object SongLikeState {
                     _likedSongsFlow.value,
                     orders,
                     customOrderUpdates,
-                    likedSongRecency.value,
+                    storedLikedSongRecency.value,
                 ),
             )
     }
@@ -622,11 +622,11 @@ object SongLikeState {
         val reconciledRemote = (pendingLikes + songs.filter { pending[it.id] == null }).distinctBy(SongItem::id)
         val snapshotIds = localSnapshot.mapTo(hashSetOf(), SongItem::id)
         val concurrentLikes =
-            likedSongRecency.value
+            storedLikedSongRecency.value
                 .filter { it !in snapshotIds || it in locallyLikedIds }
                 .takeUnless { accountChanged }
                 .orEmpty()
-        _likedSongRecency.value =
+        _storedLikedSongRecency.value =
             if (accountChanged) {
                 reconciledRemote
             } else {
