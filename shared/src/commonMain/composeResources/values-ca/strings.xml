@@ -2482,7 +2482,7 @@
     <string name="settings_appearance_overview">Tema, fonts i aspecte del reproductor</string>
     <string name="settings_android_auto_overview">Llistes al cotxe i destinació per afegir ràpidament</string>
     <string name="settings_about_overview">Col·laboradors, enllaços de la comunitat i llicències</string>
-    <string name="settings_supported_links_overview">Tria quins enllaços de YouTube s’obren amb Metrolist</string>
+    <string name="settings_supported_links_overview">Tria quins enllaços de YouTube s’obren amb Meld</string>
     <string name="settings_equalizer_overview">Predefinicions de so, bandes de freqüència i perfils</string>
     <string name="settings_fonts_overview">Selecció i importació de fonts</string>
     <string name="settings_artwork_overview">Portades animades, fonts d’imatges i qualitat de vídeo</string>
@@ -2498,7 +2498,7 @@
     <string name="settings_listen_together_overview">Servidor, sol·licituds d’accés i suggeriments de cançons</string>
     <string name="settings_device_connect_overview">Dispositius propers, vinculació i reproducció remota</string>
     <string name="settings_release_overview">Notes de versió i opcions d’instal·lació</string>
-    <string name="settings_notification_access_summary">Tria quines notificacions permet Android per a Metrolist</string>
+    <string name="settings_notification_access_summary">Tria quines notificacions permet Android per a Meld</string>
     <string name="settings_crash_reports_summary">Llegeix i comparteix els informes d’error desats</string>
     <string name="settings_content_language_summary">Idioma de les cerques i recomanacions de YouTube Music</string>
     <string name="settings_content_country_summary">Regió de les llistes d’èxits i recomanacions de YouTube Music</string>

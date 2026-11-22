@@ -2726,7 +2726,7 @@
     <string name="settings_appearance_overview">Tema, fuentes y aspecto del reproductor</string>
     <string name="settings_android_auto_overview">Listas para el coche y destino de adición rápida</string>
     <string name="settings_about_overview">Colaboradores, enlaces de la comunidad y licencias</string>
-    <string name="settings_supported_links_overview">Elige qué enlaces de YouTube se abren en Metrolist</string>
+    <string name="settings_supported_links_overview">Elige qué enlaces de YouTube se abren en Meld</string>
     <string name="settings_equalizer_overview">Preajustes de sonido, bandas de frecuencia y perfiles</string>
     <string name="settings_fonts_overview">Selección e importación de fuentes</string>
     <string name="settings_artwork_overview">Portadas animadas, fuentes de imágenes y calidad de vídeo</string>
@@ -2742,7 +2742,7 @@
     <string name="settings_listen_together_overview">Servidor, solicitudes de acceso y sugerencias de canciones</string>
     <string name="settings_device_connect_overview">Dispositivos cercanos, vinculación y reproducción remota</string>
     <string name="settings_release_overview">Notas de versión y opciones de instalación</string>
-    <string name="settings_notification_access_summary">Elige qué notificaciones permite Android para Metrolist</string>
+    <string name="settings_notification_access_summary">Elige qué notificaciones permite Android para Meld</string>
     <string name="settings_crash_reports_summary">Lee y comparte informes de fallos guardados</string>
     <string name="settings_content_language_summary">Idioma de las búsquedas y recomendaciones de YouTube Music</string>
     <string name="settings_content_country_summary">Región de las listas de éxitos y recomendaciones de YouTube Music</string>
