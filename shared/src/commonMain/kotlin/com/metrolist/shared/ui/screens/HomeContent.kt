@@ -243,7 +243,7 @@ fun HomeContent(
         val contentWidth = if (isWide) minOf(maxWidth, ContentMaxWidth) else maxWidth
         val horizontalShelves = prefersHorizontalShelves(maxWidth, maxHeight)
         val effectiveShelves =
-            shelves ?: (shelfCache ?: localShelfCache).build(uiState, text)
+            extras.shelves(shelves ?: (shelfCache ?: localShelfCache).build(uiState, text))
 
         DragScrollableColumn(
             state = listState,
@@ -252,7 +252,7 @@ fun HomeContent(
             contentPadding = contentPadding,
             verticalArrangement = Arrangement.spacedBy(if (isWide) 16.dp else 8.dp),
         ) {
-            header?.invoke(this, horizontalShelves)
+            extras.header(header)?.invoke(this, horizontalShelves)
             extras.items(this, isWide)
 
             renderHomeShelves(
