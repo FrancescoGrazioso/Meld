@@ -66,6 +66,9 @@ object SongLikeState {
     private val _likedSongsFlow = MutableStateFlow(loadLikedSongs())
     private val _likedSongRecency = MutableStateFlow<List<String>>(loadLikedSongRecency())
     val likedSongRecency: StateFlow<List<String>> = _likedSongRecency.asStateFlow()
+
+    // Meld: the list as upstream keeps it, which is what the order above is worked out from.
+    internal val upstreamLikedSongRecency: List<String> get() = storedLikedSongRecency
     private val remoteSyncMutex = Mutex()
 
     private data class RemoteRefresh(
