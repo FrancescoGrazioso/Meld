@@ -102,6 +102,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.sponsorblock_podcasts_description),
                     checked = settings.sponsorBlockEnabled,
                 ) { settings.sponsorBlockEnabled = it }
+                // Meld: the same for songs, plus the parts of a music video that are not music.
+                switch(
+                    id = "meldSponsorBlockMusic",
+                    title = stringResource(Res.string.meld_sponsorblock_music),
+                    description = stringResource(Res.string.meld_sponsorblock_music_description),
+                    checked = settings.sponsorBlockEnabled && settings.meldSponsorBlockMusic,
+                    enabled = settings.sponsorBlockEnabled,
+                ) { settings.meldSponsorBlockMusic = it }
             }
             switch(
                 id = "skipSilence",
