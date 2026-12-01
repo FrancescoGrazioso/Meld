@@ -390,6 +390,12 @@ class Settings(
     var meldSponsorBlockMusic by preference(false)
     var meldSpotifyLikesPush by preference(MeldSpotifyLikesPushKey, true)
     var meldSpotifyLikesPull by preference(MeldSpotifyLikesPullKey, false)
+
+    // Whether a like made in Meld, or brought in from Spotify, is also liked on YouTube Music.
+    var meldLikesToYouTube by preference(true)
+
+    // The likes kept off YouTube Music, song id to the moment of the like, as JSON.
+    var meldHeldLikesJson by preference("{}")
     var meldSpotifyLikesAccount by preference(MeldSpotifyLikesAccountKey, "")
     var meldSpotifyLikesFingerprint by preference(MeldSpotifyLikesFingerprintKey, "")
     var meldSpotifyLikesSyncedAt by preference(MeldSpotifyLikesSyncedAtKey, 0L)
