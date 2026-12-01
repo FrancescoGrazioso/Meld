@@ -27,11 +27,15 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.mp.KoinPlatform
 
-/** One row of cards on the home screen. [title] is null where Spotify names none (its shortcuts) and for [NEW_RELEASES]. */
+/**
+ * One row of cards on the home screen. [title] is null for [NEW_RELEASES] and where neither the section nor the
+ * feed names one. [compact] is Spotify's own first block, the shortcuts it shows as a grid of small tiles.
+ */
 data class SpotifyHomeShelf(
     val key: String,
     val title: String?,
     val entries: List<SpotifyLibraryEntry>,
+    val compact: Boolean = false,
 ) {
     companion object {
         const val NEW_RELEASES = "new-releases"
@@ -137,19 +141,30 @@ class SpotifyInHome(
                 }
             val shelves = home().shelves()
             val albums = releases.await().map(SpotifyAlbum::toEntry).distinctBy { it.key }
-            if (albums.isEmpty()) shelves else shelves + SpotifyHomeShelf(SpotifyHomeShelf.NEW_RELEASES, null, albums)
+            // Right under the first row, where the old app had them: at the end nobody finds them.
+            if (albums.isEmpty()) shelves else shelves.take(1) + SpotifyHomeShelf(SpotifyHomeShelf.NEW_RELEASES, null, albums) + shelves.drop(1)
         }
 }
 
 /**
  * The feed as rows of cards. The parser has already left out what the app has no screen for
  * (episodes, shows, unknown kinds) and the sections that this empties.
+ *
+ * Spotify sends some rows in pieces, one card each under the same title ("More like X" twice): they are
+ * put back together. A row left with a single card is not shown: a whole row for one album is mostly
+ * empty space. The shortcuts stay whatever their number.
  */
-internal fun SpotifyHomeFeed.shelves(): List<SpotifyHomeShelf> =
-    sections.mapIndexed { index, section ->
+internal fun SpotifyHomeFeed.shelves(): List<SpotifyHomeShelf> {
+    val byTitle = LinkedHashMap<String, SpotifyHomeShelf>()
+    sections.forEachIndexed { index, section ->
+        val title = section.title ?: greeting
         // Spotify can repeat an item within a section, and a card is keyed by what it opens.
-        SpotifyHomeShelf("$index:${section.uri}", section.title ?: greeting, section.items.map { it.toEntry() }.distinctBy { it.key })
+        val shelf = SpotifyHomeShelf("$index:${section.uri}", title, section.items.map { it.toEntry() }.distinctBy { it.key }, compact = section.title == null)
+        val slot = title?.trim()?.lowercase()?.takeIf { it.isNotEmpty() && !shelf.compact } ?: shelf.key
+        byTitle[slot] = byTitle[slot]?.let { first -> first.copy(entries = (first.entries + shelf.entries).distinctBy { it.key }) } ?: shelf
     }
+    return byTitle.values.filter { it.compact || it.entries.size > 1 }
+}
 
 private fun SpotifyHomeItem.toEntry(): SpotifyLibraryEntry =
     when (this) {

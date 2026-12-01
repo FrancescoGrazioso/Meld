@@ -80,6 +80,8 @@ data class SpotifyPlaylist(
     /** Whether the signed-in user may add, remove and move entries, or rename it; null where Spotify did not say. */
     val canEditItems: Boolean? = null,
     val canEditDetails: Boolean? = null,
+    /** In the list of playlists a track may be added to: whether this one has it already. Null anywhere else. */
+    val containsItem: Boolean? = null,
 )
 
 data class SpotifyPlaylistPage(
