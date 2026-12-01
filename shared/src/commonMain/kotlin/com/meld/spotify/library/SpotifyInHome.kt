@@ -2,6 +2,7 @@ package com.meld.spotify.library
 
 import androidx.compose.runtime.snapshotFlow
 import com.meld.spotify.SpotifyAlbum
+import com.meld.spotify.SpotifyBrowseCategory
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.SpotifyError
@@ -53,6 +54,10 @@ data class SpotifyInHomeState(
     val error: SpotifyError? = null,
     /** Spotify has answered for this account at least once. */
     val loaded: Boolean = false,
+    /** Spotify's categories, as chips over the rows; empty when they could not be read. */
+    val categories: List<SpotifyBrowseCategory> = emptyList(),
+    /** The category whose page the rows are, null for the home feed. */
+    val selected: SpotifyBrowseCategory? = null,
 ) {
     val expired: Boolean get() = enabled && session is SpotifyConnectionState.Expired
 
@@ -65,6 +70,9 @@ data class SpotifyInHomeState(
     fun replacesHome(wanted: Boolean): Boolean =
         wanted && enabled && session is SpotifyConnectionState.Connected && (shelves.isNotEmpty() || (!loaded && error == null))
 }
+
+/** As many chips as a row is worth scrolling through. */
+private const val MAX_CATEGORIES = 24
 
 private val OWN_HOME_SHELVES = setOf("speed_dial", "keep_listening", "forgotten_favorites")
 
@@ -86,12 +94,18 @@ class SpotifyInHome(
     enabled: Flow<Boolean>,
     private val home: suspend () -> SpotifyHomeFeed,
     private val newReleases: suspend () -> List<SpotifyAlbum>,
+    private val categories: suspend () -> List<SpotifyBrowseCategory> = { emptyList() },
+    private val browse: suspend (uri: String) -> SpotifyHomeFeed = { throw SpotifyError.Changed("No browse pages here") },
 ) {
     private data class Content(
         val shelves: List<SpotifyHomeShelf> = emptyList(),
         val error: SpotifyError? = null,
         val loaded: Boolean = false,
+        val categories: List<SpotifyBrowseCategory> = emptyList(),
+        val selected: SpotifyBrowseCategory? = null,
     )
+
+    private val selection = MutableStateFlow<SpotifyBrowseCategory?>(null)
 
     private val content = MutableStateFlow(Content())
     private val requests = MutableStateFlow(0)
@@ -99,7 +113,15 @@ class SpotifyInHome(
     val state: StateFlow<SpotifyInHomeState> =
         combine(connection.state, enabled, content) { session, isEnabled, loaded ->
             val shown = isEnabled && session is SpotifyConnectionState.Connected
-            SpotifyInHomeState(session, isEnabled, if (shown) loaded.shelves else emptyList(), loaded.error.takeIf { shown }, loaded.loaded)
+            SpotifyInHomeState(
+                session,
+                isEnabled,
+                if (shown) loaded.shelves else emptyList(),
+                loaded.error.takeIf { shown },
+                loaded.loaded,
+                if (shown) loaded.categories else emptyList(),
+                loaded.selected.takeIf { shown },
+            )
         }.stateIn(scope, SharingStarted.Eagerly, SpotifyInHomeState(connection.state.value, enabled = false))
 
     init {
@@ -107,16 +129,26 @@ class SpotifyInHome(
         scope.launch {
             // Only this collector touches them, one value at a time.
             var account = false
-            var loaded: Int? = null
-            combine(connected, enabled.distinctUntilChanged(), requests, ::Triple).collectLatest { (isConnected, isEnabled, request) ->
+            var loaded: Pair<Int, SpotifyBrowseCategory?>? = null
+            combine(connected, enabled.distinctUntilChanged(), requests, selection) { isConnected, isEnabled, request, picked ->
+                Triple(isConnected, isEnabled, request to picked)
+            }.collectLatest { (isConnected, isEnabled, request) ->
                 if (isConnected != account) {
                     account = isConnected
                     loaded = null
                     content.value = Content()
+                    selection.value = null
                 }
                 if (!isConnected || !isEnabled || loaded == request) return@collectLatest
                 try {
-                    content.value = Content(load(), loaded = true)
+                    val picked = request.second
+                    // The rows shown stay up until the new ones are in: an empty moment would bring the usual home back.
+                    val shelves = if (picked == null) load() else browse(picked.uri).shelves()
+                    // Every chip is a category of music: a page with nothing to show is Spotify having changed, and
+                    // is reported as that. Showing an empty page would bring the usual home back.
+                    if (picked != null && shelves.isEmpty()) throw SpotifyError.Changed("Empty page for ${picked.uri}")
+                    val chips = content.value.categories.ifEmpty { readCategories() }
+                    content.value = Content(shelves, loaded = true, categories = chips, selected = picked)
                     loaded = request
                 } catch (cancellation: CancellationException) {
                     throw cancellation
@@ -131,6 +163,19 @@ class SpotifyInHome(
 
     /** Asks Spotify again; also the retry after a failure. */
     fun refresh() = requests.update { it + 1 }
+
+    /** Shows the page of [category] in place of the home feed, or the home feed again for null. */
+    fun select(category: SpotifyBrowseCategory?) {
+        selection.value = category
+    }
+
+    /** The chips are an extra: a home feed without them is still the home feed. */
+    private suspend fun readCategories(): List<SpotifyBrowseCategory> =
+        try {
+            categories().take(MAX_CATEGORIES)
+        } catch (_: SpotifyError) {
+            emptyList()
+        }
 
     private suspend fun load(): List<SpotifyHomeShelf> =
         coroutineScope {

@@ -384,6 +384,47 @@ internal fun parseHome(
     return SpotifyHomeFeed(home.obj("greeting")?.str("transformedLabel"), sections, partialErrors)
 }
 
+/** Spotify's Music hub, the page its "Music" card opens: the same id for every account and country. */
+internal const val MUSIC_HUB = "spotify:page:0JQ5DAqbMKFSi39LMRT0Cy"
+
+/**
+ * The categories a hub page lists: the cards of its grid sections, each leading to a page of its own.
+ * A hub's other sections are rows of playlists and albums, and its last card leads out to every category
+ * of Spotify, music or not: neither is a category of this hub.
+ */
+internal fun parseBrowseCategories(data: JsonObject): List<SpotifyBrowseCategory>? {
+    val sections = data.obj("browse")?.obj("sections")?.objs("items") ?: return null
+    return sections
+        .filter { it.obj("data")?.str("__typename") == "BrowseGridSectionData" }
+        .flatMap { it.obj("sectionItems")?.objs("items").orEmpty() }
+        .mapNotNull { item ->
+            val uri = item.str("uri")?.takeIf { it.startsWith("spotify:page:") } ?: return@mapNotNull null
+            val title =
+                item
+                    .obj("content")
+                    ?.obj("data")
+                    ?.obj("data")
+                    ?.obj("cardRepresentation")
+                    ?.obj("title")
+            (title?.str("transformedLabel") ?: title?.str("translatedBaseText"))?.takeIf { it.isNotBlank() }?.let { SpotifyBrowseCategory(uri, it) }
+        }.distinctBy { it.uri }
+}
+
+/** The page of one category, as rows like those of the home feed. */
+internal fun parseBrowsePage(
+    data: JsonObject,
+    partialErrors: List<String>,
+): SpotifyHomeFeed? {
+    val browse = data.obj("browse") ?: return null
+    val sections =
+        browse
+            .obj("sections")
+            ?.objs("items")
+            .orEmpty()
+            .mapNotNull(::parseHomeSection)
+    return SpotifyHomeFeed(browse.obj("header")?.obj("title")?.str("transformedLabel"), sections, partialErrors)
+}
+
 private fun parseHomeSection(section: JsonObject): SpotifyHomeSection? {
     val typename = section.obj("data")?.str("__typename") ?: return null
     val title = section.obj("data")?.obj("title")

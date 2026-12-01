@@ -182,6 +182,8 @@ internal class SpotifyHashRegistry(
                         "896ebcb47815681340860d121cb5d494e157e2a78d3950385cd54e0393c67148",
                         "1ad0d40b3c09660d818b9e770eb1e84745dfbe941df159a64f8772b6fa2bfc3a",
                     ),
+                // From the site's browse pages, which are loaded apart from the rest.
+                "browsePage" to Entry("f5c4e6d668f5716464a231c1cc8b22c1cbf6ad68b09929fd7de813a30581298b", null),
                 "home" to
                     Entry(
                         "5fb7da7a03ee2776c0670856609cb85a189a3cecc36cc160b91cde79063b9cf1",
