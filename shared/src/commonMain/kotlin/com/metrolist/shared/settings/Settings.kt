@@ -378,6 +378,12 @@ class Settings(
     var meldSpotifyLikesAccount by preference(MeldSpotifyLikesAccountKey, "")
     var meldSpotifyLikesFingerprint by preference(MeldSpotifyLikesFingerprintKey, "")
     var meldSpotifyLikesSyncedAt by preference(MeldSpotifyLikesSyncedAtKey, 0L)
+
+    // When this installation first brought the Spotify likes in, epoch milliseconds; 0 where it was not noted.
+    var meldSpotifyLikesFirstImportAt by preference(0L)
+
+    // The rules the origins of the likes were last told by; an older number has them told again.
+    var meldSpotifyLikeOriginsVersion by preference(0)
     var meldEasterEggUnlocked by preference(MeldEasterEggUnlockedKey, false)
 
     // The user's own choices of a YouTube version, kept here as well so that a backup carries them (meld.db is not in one).

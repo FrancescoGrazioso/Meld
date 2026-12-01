@@ -97,7 +97,7 @@ internal fun orderLikes(
     return if (result == recency) recency else result
 }
 
-/** A liked track whose origin is to be told: its song, Spotify's date, and when Meld first matched the two. */
+/** A liked track as the origins are told from: its song, Spotify's date, and when Meld first matched the two. */
 internal data class UnresolvedLike(
     val youtubeId: String,
     val likedAt: Long,
@@ -105,34 +105,60 @@ internal data class UnresolvedLike(
     val matchedAt: Long?,
 )
 
-/** A like matched this long after it was made was not made here: Meld found it on Spotify and copied it. */
+/** Likes made within this long of each other, or of the day Meld came, count as made at the same time. */
 internal const val ANCHOR_WINDOW_MILLIS = 7L * 24 * 60 * 60 * 1000
 
-/** This many copied likes in a row, with no like of the user's between them, is a library brought in at once. */
+/** This many old likes in a row, with no like of the user's between them, is a library brought in at once. */
 internal const val BULK_RUN = 10
 
+/** A library is brought in within this long: its tracks are all matched in one go. */
+private const val IMPORT_SPAN_MILLIS = 24L * 60 * 60 * 1000
+
 /**
- * Tells the origin of likes written before it was kept, from the two traces that are left: when Meld first
- * matched the track, and where upstream's list has the song.
+ * When this installation first brought a Spotify library in, as far as the matches tell: the first time
+ * [BULK_RUN] or more tracks were matched within a day, each long after it was liked. Null when that never
+ * happened, so no library was copied here. A device that is opened now and then also matches likes late,
+ * a few each time: they come after and are not what is looked for.
+ * It is this device own date: another device of the same account brought the library in on another day.
+ */
+internal fun estimateFirstImport(likes: List<UnresolvedLike>): Long? {
+    val late = likes.mapNotNull { like -> like.matchedAt?.takeIf { it - like.likedAt > ANCHOR_WINDOW_MILLIS } }.sorted()
+    var end = 0
+    for (start in late.indices) {
+        while (end < late.size && late[end] - late[start] <= IMPORT_SPAN_MILLIS) end++
+        if (end - start >= BULK_RUN) return late[start]
+    }
+    return null
+}
+
+/**
+ * Tells the origin of the likes that have none on record, from Spotify's dates and from where upstream's
+ * list has the songs.
  *
- * A like matched within [ANCHOR_WINDOW_MILLIS] of Spotify's date was made about when Meld learned of it:
- * an anchor. One matched long after was copied. Where [BULK_RUN] or more such copies stand in one row of
- * Spotify likes, from the first to the last of them is a library brought in at once, and all of it is
- * copied, whatever an old match carried over from the app before says. And a Spotify like that YouTube lists under the lowest of
- * those rows was liked there before Meld brought anything in: the user's own.
+ * A like made since Meld came ([firstImportAt], less [ANCHOR_WINDOW_MILLIS]) was made here or copied soon
+ * after: the list has it where it belongs, an anchor. An older like was there before. Where [BULK_RUN] or
+ * more of the older ones stand in one row of Spotify likes, from the first to the last of them is a library
+ * brought in at once, by this device or by another of the account, and all of it is copied. An older like
+ * that the list has under the lowest of those rows was liked on YouTube before anything was brought in: the
+ * user's own. Any other older like is a copy made on its own.
  *
- * [dated] are all the songs with a Spotify date, already resolved ones included; a song missing from
- * [recency] is left out of the answer and asked about again later.
+ * Whether a like is older is told by the date alone, never by how late this device matched it: a device
+ * that is opened once a month learns of every like late, and they are no less the user's.
+ *
+ * [dated] are all the songs with a Spotify date and [copied] those already known to be copies, which count
+ * towards the rows; a song missing from [recency] is left out of the answer and asked about again later.
  */
 internal fun resolveLikeOrigins(
     recency: List<String>,
     unresolved: List<UnresolvedLike>,
     dated: Set<String>,
+    copied: Set<String> = emptySet(),
+    firstImportAt: Long? = estimateFirstImport(unresolved),
 ): Map<String, Int> {
     if (unresolved.isEmpty()) return emptyMap()
     val byId = unresolved.associateBy { it.youtubeId }
 
-    fun late(like: UnresolvedLike) = like.matchedAt == null || like.matchedAt - like.likedAt > ANCHOR_WINDOW_MILLIS
+    fun older(like: UnresolvedLike) = firstImportAt != null && like.likedAt < firstImportAt - ANCHOR_WINDOW_MILLIS
 
     // The rows of Spotify likes in upstream's list, as index ranges.
     val bulk = BooleanArray(recency.size)
@@ -145,24 +171,26 @@ internal fun resolveLikeOrigins(
         }
         var end = start
         while (end + 1 < recency.size && recency[end + 1] in dated) end++
-        // The library is what lies between the first and the last like copied late; a like made here just
+        // The library is what lies between the first and the last of the older likes; a like made here just
         // before or after it only happens to touch the row.
-        val lateOnes = (start..end).filter { index -> byId[recency[index]]?.let(::late) == true }
-        if (lateOnes.size >= BULK_RUN) {
-            for (index in lateOnes.first()..lateOnes.last()) bulk[index] = true
-            lowestBulk = lateOnes.last()
+        val olderOnes = (start..end).filter { index -> recency[index] in copied || byId[recency[index]]?.let(::older) == true }
+        if (olderOnes.size >= BULK_RUN) {
+            for (index in olderOnes.first()..olderOnes.last()) bulk[index] = true
+            lowestBulk = olderOnes.last()
         }
         start = end + 1
     }
+    // A small library brought in makes no row long enough: the lowest like this device is known to have copied marks it.
+    if (lowestBulk < 0) lowestBulk = recency.indexOfLast { it in copied }
     val result = HashMap<String, Int>()
     recency.forEachIndexed { index, id ->
         val like = byId[id] ?: return@forEachIndexed
         result[id] =
             when {
                 bulk[index] -> LikeOrigin.COPIED
+                !older(like) -> LikeOrigin.ANCHOR
                 lowestBulk in 0 until index -> LikeOrigin.OWN
-                late(like) -> LikeOrigin.COPIED
-                else -> LikeOrigin.ANCHOR
+                else -> LikeOrigin.COPIED
             }
     }
     return result
