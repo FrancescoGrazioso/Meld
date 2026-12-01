@@ -1,6 +1,7 @@
 package com.meld.spotify.library
 
 import com.meld.spotify.SpotifyAlbum
+import com.meld.spotify.SpotifyBrowseCategory
 import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
@@ -67,6 +68,9 @@ private class Home(
     var failure: Exception? = null
     var releases: () -> List<SpotifyAlbum> = { emptyList() }
     var asked = 0
+    var chips: () -> List<SpotifyBrowseCategory> = { emptyList() }
+    var pages = mapOf<String, SpotifyHomeFeed>()
+    val browsed = mutableListOf<String>()
     val home =
         SpotifyInHome(
             scope = scope,
@@ -78,6 +82,12 @@ private class Home(
                 feed
             },
             newReleases = { releases() },
+            categories = { chips() },
+            browse = { uri ->
+                browsed += uri
+                failure?.let { throw it }
+                pages.getValue(uri)
+            },
         )
     val state get() = home.state.value
     val titles get() = state.shelves.map { it.title }
@@ -249,6 +259,51 @@ class SpotifyInHomeTest {
             feed = feed.copy(sections = feed.sections.dropLast(2))
             home.refresh()
             assertEquals(listOf("Good evening", null, "More like X"), titles)
+        }
+
+    @Test
+    fun aCategoryOfMusicShowsItsPageInPlaceOfTheFeedAndGivesItBack() =
+        test(enabled = false) {
+            val pop = SpotifyBrowseCategory("spotify:page:pop", "Pop")
+            val rock = SpotifyBrowseCategory("spotify:page:rock", "Rock")
+            chips = { listOf(pop, rock) }
+            pages =
+                mapOf(
+                    pop.uri to SpotifyHomeFeed("Pop", listOf(section("Pop hits", playlistItem("h1"), playlistItem("h2")))),
+                    rock.uri to SpotifyHomeFeed("Rock", emptyList()),
+                )
+            enabled.value = true
+            assertEquals(listOf(pop, rock), state.categories)
+            assertNull(state.selected)
+            assertEquals(listOf<String?>("Mixes"), titles)
+
+            home.select(pop)
+            assertEquals(pop, state.selected)
+            assertEquals(listOf<String?>("Pop hits"), titles)
+            assertEquals(listOf(pop.uri), browsed)
+
+            // A page with nothing to show is an error, and the rows stay: every chip is music, none is taken away.
+            home.select(rock)
+            assertIs<SpotifyError.Changed>(state.error)
+            assertEquals(listOf<String?>("Pop hits"), titles)
+            assertEquals(listOf(pop, rock), state.categories)
+            assertTrue(state.replacesHome(wanted = true))
+
+            // Picking nothing is the home feed again, without asking for the chips a second time.
+            home.select(null)
+            assertNull(state.selected)
+            assertNull(state.error)
+            assertEquals(listOf<String?>("Mixes"), titles)
+        }
+
+    @Test
+    fun theFeedIsShownWithoutChipsWhenTheyCannotBeRead() =
+        test(enabled = false) {
+            chips = { throw SpotifyError.Unavailable(503) }
+            enabled.value = true
+            assertEquals(listOf<String?>("Mixes"), titles)
+            assertTrue(state.categories.isEmpty())
+            assertNull(state.error)
         }
 
     @Test

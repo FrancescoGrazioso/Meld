@@ -39,6 +39,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.import_provider_spotify
 import com.metrolist.shared.generated.resources.meld_spotify_more_for_you
 import com.metrolist.shared.generated.resources.new_releases
+import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
 import com.metrolist.shared.ui.components.SectionTitle
 import com.metrolist.shared.ui.components.images.AsyncImage
@@ -59,6 +60,8 @@ class HomeExtras internal constructor(
     private val shelves: List<SpotifyHomeShelf> = emptyList(),
     private val status: (@Composable () -> Unit)? = null,
     private val onOpen: (Screen) -> Unit = {},
+    /** Spotify's categories, where they stand in for the app's own chips: on a Spotify-only home. */
+    private val chips: (@Composable () -> Unit)? = null,
     /** Spotify stands in for the app's own recommendations, see [SpotifyInHomeState.replacesHome]. */
     val spotifyOnly: Boolean = false,
 ) {
@@ -79,6 +82,11 @@ class HomeExtras internal constructor(
         scope: LazyListScope,
         isWide: Boolean,
     ) {
+        // A Spotify-only home has none of the host's rows on top, and the Spotify rows arrive after the app's
+        // own: without something that is first from the start, the list stays on what it showed first (the
+        // Speed dial) and opens scrolled down to it.
+        if (spotifyOnly) scope.item(key = "spotify_home_top", contentType = "spotify_home_top") { Spacer(Modifier.fillMaxWidth().height(1.dp)) }
+        chips?.let { chips -> scope.item(key = "spotify_home_chips", contentType = "spotify_home_chips") { chips() } }
         status?.let { status ->
             scope.item(key = "spotify_home_status", contentType = "spotify_home_status") { HomeFrame(isWide, inset = true) { status() } }
         }
@@ -114,6 +122,19 @@ fun spotifyHomeExtras(onOpen: ((Screen) -> Unit)? = null): HomeExtras {
     return remember(home, state, spotifyOnly) {
         HomeExtras(
             spotifyOnly = spotifyOnly,
+            chips =
+                if (spotifyOnly && state.categories.isNotEmpty()) {
+                    {
+                        ChipShelf(
+                            options = state.categories,
+                            selectedOption = state.selected,
+                            onSelectionChange = home::select,
+                            label = { it.title },
+                        )
+                    }
+                } else {
+                    null
+                },
             shelves = state.shelves,
             status =
                 when {

@@ -237,6 +237,44 @@ class SpotifyApi(
         return parseHome(result.data, result.errors) ?: throw unexpectedShape("home", result)
     }
 
+    /**
+     * The categories of music Spotify lets its users browse by, as its own Music hub lists them under
+     * "Browse all". The hub is the only source: Spotify's wider list also has podcasts, audiobooks and
+     * live events, whose pages hold nothing this app plays.
+     */
+    suspend fun musicCategories(): List<SpotifyBrowseCategory> {
+        val result = gql("browsePage", browsePageVariables(MUSIC_HUB, sectionItemsLimit = 99))
+        val found = parseBrowseCategories(result.data) ?: throw unexpectedShape("browsePage", result)
+        logger("Music hub: ${found.size} categories")
+        return found
+    }
+
+    /** The rows of the page of one category, [uri] being a `spotify:page:` or `spotify:genre:` uri. */
+    suspend fun browsePage(
+        uri: String,
+        sectionItemsLimit: Int = 10,
+    ): SpotifyHomeFeed {
+        val result = gql("browsePage", browsePageVariables(uri, sectionItemsLimit))
+        return parseBrowsePage(result.data, result.errors) ?: throw unexpectedShape("browsePage", result)
+    }
+
+    private fun browsePageVariables(
+        uri: String,
+        sectionItemsLimit: Int,
+    ) = buildJsonObject {
+        putJsonObject("pagePagination") {
+            put("offset", 0)
+            put("limit", 10)
+        }
+        putJsonObject("sectionPagination") {
+            put("offset", 0)
+            put("limit", sectionItemsLimit)
+        }
+        put("uri", uri)
+        put("browseEndUserIntegration", "INTEGRATION_WEB_PLAYER")
+        put("includeEpisodeContentRatingsV2", false)
+    }
+
     /** New albums from followed artists. */
     suspend fun newReleases(
         offset: Int = 0,
