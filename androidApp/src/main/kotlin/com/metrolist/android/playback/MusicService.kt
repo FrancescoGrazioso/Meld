@@ -1590,10 +1590,6 @@ class MusicService :
                 mediaSession?.notifyChildrenChanged(AutomotiveMediaIds.LIKED, count, null)
             }
         }
-        // Meld: a Spotify list opens with the songs already matched, and the car is told as the rest come in.
-        SpotifyInAuto.instance()?.onChanged = { mediaId, count ->
-            serviceScope.launch { mediaSession?.notifyChildrenChanged(mediaId, count, null) }
-        }
         serviceScope.launch {
             (application as App).startup.await()
             val startRadioLabel = getString(SharedRes.string.sharedStartRadio)
@@ -4247,6 +4243,12 @@ class MusicService :
                 playable
             }
 
+        // Meld: a track of a Spotify list is queued through Meld's own playback, which matches it to YouTube.
+        private fun addsSpotifyTrack(item: MediaItem): Boolean {
+            val picked = AutomotiveMediaIds.browseSong(item.mediaId) ?: return false
+            return SpotifyInAuto.instance()?.addToQueue(picked.parentId, picked.songId) == true
+        }
+
         private suspend fun resolveMediaAdditions(mediaItems: List<MediaItem>): List<MediaItem> {
             val resolved =
                 mediaItems.flatMap { item ->
@@ -4259,6 +4261,8 @@ class MusicService :
                                 .songs
                                 .fromPlaylist(queue.songs.firstOrNull()?.queuePlaylistId)
                         } ?: queue.songs
+                    } else if (addsSpotifyTrack(item)) {
+                        emptyList()
                     } else {
                         automotiveLibrary.resolveAddition(item)
                     }
