@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.meld.android.local.localFilesEntries
 import com.meld.spotify.ui.SpotifyScreen
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.ui.navTabMetadata
@@ -42,6 +43,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /** Meld's Spotify routes, added to the app's entry provider. */
 fun EntryProviderScope<NavKey>.spotifyEntries(navigator: Navigator) {
+    localFilesEntries(navigator)
     entry<SpotifyFolderScreen>(metadata = navTabMetadata) { SpotifyScreenHost(it, navigator) }
     entry<SpotifyTracksScreen>(metadata = navTabMetadata) { SpotifyScreenHost(it, navigator) }
     entry<SpotifySettingsScreen>(metadata = navTabMetadata) {
