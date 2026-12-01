@@ -462,6 +462,8 @@ dependencies {
     implementation(libs.shizuku.provider)
     implementation(libs.material3)
     implementation(libs.androidx.navigation3.ui)
+    // Meld: the Spotify sign-in keeps the app's package out of the WebView's X-Requested-With header.
+    implementation(libs.androidx.webkit)
     implementation(libs.androidx.navigation3.runtime)
 
     implementation(libs.koin.android)
