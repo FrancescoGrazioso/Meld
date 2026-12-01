@@ -37,6 +37,7 @@ import com.meld.spotify.library.SpotifyLibraryEntry
 import com.meld.spotify.library.staysOnSpotifyOnlyHome
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.import_provider_spotify
+import com.metrolist.shared.generated.resources.meld_spotify_more_for_you
 import com.metrolist.shared.generated.resources.new_releases
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
 import com.metrolist.shared.ui.components.SectionTitle
@@ -153,7 +154,12 @@ private fun SpotifyShelf(
     onOpen: (Screen) -> Unit,
 ) {
     val margin = if (isWide) 24.dp else 16.dp
-    val fallback = if (shelf.key == SpotifyHomeShelf.NEW_RELEASES) Res.string.new_releases else Res.string.import_provider_spotify
+    val fallback =
+        when (shelf.key) {
+            SpotifyHomeShelf.NEW_RELEASES -> Res.string.new_releases
+            SpotifyHomeShelf.MORE -> Res.string.meld_spotify_more_for_you
+            else -> Res.string.import_provider_spotify
+        }
     Column(Modifier.fillMaxWidth()) {
         SectionTitle(
             title = shelf.title ?: stringResource(fallback),
