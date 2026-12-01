@@ -91,6 +91,20 @@ class SpotifyTrackResolver(
                 }.awaitAll()
         }
 
+    /**
+     * What is on record for [tracks], by Spotify id, without searching YouTube: a track never matched, or
+     * whose record cannot answer any more, is left out. One query and one YouTube request in total.
+     */
+    suspend fun stored(tracks: List<SpotifyTrack>): Map<String, SpotifyResolution> {
+        val rows =
+            dao
+                .getAll(tracks.map { it.id })
+                .filter { it.isManualOverride || it.matcherVersion == TrackMatcher.VERSION }
+                .associateBy { it.spotifyId }
+        val songs = loadSongs(rows.values.mapNotNull { it.youtubeId })
+        return tracks.mapNotNull { track -> rows[track.id]?.let { fromStored(it, songs) }?.let { track.id to it } }.toMap()
+    }
+
     /** Null when the row cannot answer and YouTube has to be searched. */
     private fun fromStored(
         row: SpotifyMatchEntity,

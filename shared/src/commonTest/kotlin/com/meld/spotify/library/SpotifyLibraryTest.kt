@@ -680,12 +680,8 @@ class SpotifyInLibraryTest {
             val library = FakeLibrary().apply { tracks = spotifyTracks(1..3).map(::entry) }
             val fixture = Fixture(this, library)
             val youtube = FakeYouTube().apply { missing += "Song 2" }
-            val auto =
-                SpotifyInAuto(
-                    fixture.store,
-                    SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, fixture.scope, { 0 }),
-                    fixture.connection,
-                )
+            val resolver = SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, fixture.scope, { 0 })
+            val auto = SpotifyInAuto(fixture.store, resolver, fixture.connection, fixture.scope)
             assertTrue(auto.available)
 
             // The playlist inside the folder is one the library also lists: shown once.
@@ -701,9 +697,37 @@ class SpotifyInLibraryTest {
 
             // A library that cannot be read gives no folders, and no account gives no Spotify folder at all.
             library.failAt = 0
-            assertEquals(emptyList(), SpotifyInAuto(Fixture(this, library).store, SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, fixture.scope, { 0 }), fixture.connection).folders("Liked Songs"))
+            assertEquals(emptyList(), SpotifyInAuto(Fixture(this, library).store, resolver, fixture.connection, fixture.scope).folders("Liked Songs"))
             fixture.connection.state.value = Disconnected
             assertEquals(false, auto.available)
+            fixture.scope.cancel()
+        }
+
+    @Test
+    fun aListOpensInTheCarWithoutBeingReadToItsEndOrSearchedSongBySong() =
+        runTest {
+            // 300 tracks in pages of 50: the car shows a hundred, and three pages hold them.
+            val library = FakeLibrary(pageSize = 50).apply { tracks = spotifyTracks(1..300).map(::entry) }
+            val fixture = Fixture(this, library)
+            val youtube = FakeYouTube()
+            val resolver = SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, fixture.scope, { 0 })
+            val auto = SpotifyInAuto(fixture.store, resolver, fixture.connection, fixture.scope)
+            val changes = mutableListOf<Int>()
+            auto.onChanged = { _, count -> changes += count }
+
+            // Nothing is matched yet: the list opens with its first few tracks and the rest follow, the car being told.
+            val opened = auto.songs("auto:spotify:playlist:p1").orEmpty()
+            assertEquals(2, library.calls)
+            assertTrue(opened.size >= SpotifyInAuto.FIRST_LOOKUPS)
+            assertEquals((1..SpotifyInAuto.FIRST_LOOKUPS).map { "yt$it" }, opened.take(SpotifyInAuto.FIRST_LOOKUPS).map { it.id })
+            advanceTimeBy(60_000)
+            assertEquals(SpotifyInAuto.MAX_TRACKS, changes.last())
+
+            // Opened again it is all there, with no page read and no search made.
+            val searches = youtube.calls.size
+            assertEquals((1..100).map { "yt$it" }, auto.songs("auto:spotify:playlist:p1")?.map { it.id })
+            assertEquals(2, library.calls)
+            assertEquals(searches, youtube.calls.size)
             fixture.scope.cancel()
         }
 }
