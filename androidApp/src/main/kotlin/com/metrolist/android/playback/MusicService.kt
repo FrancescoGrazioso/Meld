@@ -61,6 +61,7 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.metrolist.android.App
 import com.metrolist.android.MainActivity
+import com.meld.spotify.library.SpotifyInAuto
 import com.metrolist.android.R
 import com.metrolist.android.cast.AndroidMdnsCastDiscovery
 import com.metrolist.android.constants.MediaSessionConstants
@@ -1588,6 +1589,10 @@ class MusicService :
             automotiveLibrary.observeLikedSongs { count ->
                 mediaSession?.notifyChildrenChanged(AutomotiveMediaIds.LIKED, count, null)
             }
+        }
+        // Meld: a Spotify list opens with the songs already matched, and the car is told as the rest come in.
+        SpotifyInAuto.instance()?.onChanged = { mediaId, count ->
+            serviceScope.launch { mediaSession?.notifyChildrenChanged(mediaId, count, null) }
         }
         serviceScope.launch {
             (application as App).startup.await()
