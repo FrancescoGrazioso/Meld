@@ -23,12 +23,14 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,8 +46,11 @@ import com.metrolist.shared.generated.resources.meld_local_files_empty
 import com.metrolist.shared.generated.resources.meld_local_files_failed
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.retry
+import com.metrolist.shared.generated.resources.search
+import com.metrolist.shared.generated.resources.search_no_results
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.model.matchesSongQuery
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.components.SongListItem
@@ -98,8 +103,11 @@ fun LocalFilesContent(
         }
 
         is LocalFilesState.Loaded -> {
-            val songs = current.songs
-            if (songs.isEmpty()) {
+            val all = current.songs
+            var query by rememberSaveable { mutableStateOf("") }
+            // What is played is what is shown: a search narrows the queue too.
+            val songs = remember(all, query) { query.trim().let { term -> if (term.isEmpty()) all else all.filter { it.matchesSongQuery(term) } } }
+            if (all.isEmpty()) {
                 return LocalFilesMessage(
                     text = stringResource(Res.string.meld_local_files_empty),
                     action = null,
@@ -116,14 +124,27 @@ fun LocalFilesContent(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        OutlinedTextField(
+                            value = query,
+                            onValueChange = { query = it },
+                            placeholder = { Text(stringResource(Res.string.search)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        )
                         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Button(onClick = { onPlay(songs, 0, false) }, modifier = Modifier.weight(1f), shapes = ButtonDefaults.shapes()) {
+                            Button(
+                                onClick = { onPlay(songs, 0, false) },
+                                enabled = songs.isNotEmpty(),
+                                modifier = Modifier.weight(1f),
+                                shapes = ButtonDefaults.shapes(),
+                            ) {
                                 Icon(MetrolistIcons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(stringResource(Res.string.play))
                             }
                             FilledTonalButton(
                                 onClick = { onPlay(songs, 0, true) },
+                                enabled = songs.isNotEmpty(),
                                 modifier = Modifier.weight(1f),
                                 shapes = ButtonDefaults.shapes(),
                             ) {
@@ -132,6 +153,16 @@ fun LocalFilesContent(
                                 Text(stringResource(Res.string.shuffle))
                             }
                         }
+                    }
+                }
+                if (songs.isEmpty()) {
+                    item(key = "no_results", contentType = "status") {
+                        Text(
+                            text = stringResource(Res.string.search_no_results),
+                            style = MaterialTheme.typography.bodyLarge,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(32.dp),
+                        )
                     }
                 }
                 itemsIndexed(songs, key = { _, song -> song.id }, contentType = { _, _ -> "song" }) { index, song ->
