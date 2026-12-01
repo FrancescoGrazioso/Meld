@@ -5902,8 +5902,10 @@
     <string name="meld_spotify_likes">Liked songs</string>
     <string name="meld_spotify_likes_push">Like on Spotify too</string>
     <string name="meld_spotify_likes_push_description">A song you like or un-like in Meld is saved to or removed from your Spotify Liked Songs.</string>
+    <string name="meld_likes_to_youtube">Send likes to YouTube Music</string>
+    <string name="meld_likes_to_youtube_description">When off, a song you like in Meld, or bring in from Spotify, stays in Meld and is not liked on your YouTube Music account. Un-liking a song that YouTube Music has still removes it there. Likes kept in Meld this way are not sent later.</string>
     <string name="meld_spotify_likes_pull">Bring in Spotify likes</string>
-    <string name="meld_spotify_likes_pull_description">Songs in your Spotify Liked Songs are liked in Meld, and on YouTube Music when you are signed in there. A song is un-liked only after you remove it on Spotify.</string>
+    <string name="meld_spotify_likes_pull_description">Songs in your Spotify Liked Songs are liked in Meld, and on YouTube Music when you are signed in there and "Send likes to YouTube Music" is on. A song is un-liked only after you remove it on Spotify.</string>
     <string name="meld_spotify_likes_sync_now">Sync now</string>
     <string name="meld_spotify_likes_never_synced">Not synced yet</string>
     <string name="meld_spotify_likes_last_sync">Last sync %1$s</string>

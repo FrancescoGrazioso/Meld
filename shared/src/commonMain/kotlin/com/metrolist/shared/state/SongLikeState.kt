@@ -527,12 +527,15 @@ object SongLikeState {
         val pending = pendingVotes().toMutableMap()
         val locallyLikedIds = pending.filterValues { it == SongVote.LIKE }.keys + activeRefresh?.likedIds.orEmpty()
         val remoteIds = songs.mapTo(mutableSetOf(), SongItem::id)
+        // Meld: a like held off YouTube that YouTube now lists is YouTube's own from here on.
+        HeldLikes.confirmedByYouTube(remoteIds)
         pending.entries.removeAll { (id, vote) ->
             (vote == SongVote.LIKE && id in remoteIds) || (vote == SongVote.INDIFFERENT && id !in remoteIds)
         }
         savePendingVotes(pending)
         songs.filter { pending[it.id] == null }.forEach { removeDislike(it.id, sync = false) }
-        val pendingLikes = _likedSongsFlow.value.filter { it.isLocal || pending[it.id] == SongVote.LIKE }
+        // Meld: the likes kept off YouTube stay, as those still on their way to it do.
+        val pendingLikes = _likedSongsFlow.value.filter { it.isLocal || pending[it.id] == SongVote.LIKE || HeldLikes.isHeld(it.id) }
         val reconciledRemote = (pendingLikes + songs.filter { pending[it.id] == null }).distinctBy(SongItem::id)
         val snapshotIds = localSnapshot.mapTo(hashSetOf(), SongItem::id)
         val concurrentLikes =
@@ -900,6 +903,8 @@ object SongLikeState {
         val previousDislikedSongIds = dislikedSongIds.value
         val pending = pendingVotes().toMutableMap()
         votes.forEach { (id, vote) ->
+            // Meld: YouTube saying it has no like for a song says nothing of a like kept off it.
+            if (vote == SongVote.INDIFFERENT && HeldLikes.isHeld(id)) return@forEach
             if (pending[id] != null && pending[id] != vote) return@forEach
             if (pending[id] == SongVote.DISLIKE) pending.remove(id)
             when (vote) {
@@ -956,6 +961,8 @@ object SongLikeState {
     ) {
         // Meld: the votes the user casts (an import passes sync = false) also go to Spotify.
         if (sync) LocalVotes.onVotes(votes)
+        // Meld: a like the user keeps off YouTube Music is held, not queued for it.
+        val forYouTube = HeldLikes.forYouTube(votes)
         remoteSyncGate.withLock {
             importVoteChanges?.addAll(votes.keys)
             successfulRefresh = null
@@ -972,9 +979,9 @@ object SongLikeState {
                 }
             }
             mutableRemotePreview.update { preview ->
-                preview?.filterKeys { votes[it].let { vote -> vote == null || vote == SongVote.LIKE } }
+                preview?.filterKeys { forYouTube[it].let { vote -> vote == null || vote == SongVote.LIKE } }
             }
-            savePendingVotes(pendingVotes() + votes)
+            savePendingVotes(pendingVotes() + forYouTube)
         }
         if (sync) scope.launch { syncPendingVotes() }
     }

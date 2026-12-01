@@ -30,7 +30,22 @@ object LikeOrigin {
 data class SpotifyLikeOrderData(
     val dates: Map<String, Long> = emptyMap(),
     val origins: Map<String, Int> = emptyMap(),
-)
+) {
+    /**
+     * With the likes kept off YouTube Music. Upstream's list puts those on top at every read of YouTube,
+     * whenever they were made, so their place in it says nothing: each is placed by its date as a copy is,
+     * Spotify's date where the song is liked there too, else the moment it was liked here.
+     */
+    fun withHeld(held: Map<String, Long>): SpotifyLikeOrderData =
+        if (held.isEmpty()) {
+            this
+        } else {
+            SpotifyLikeOrderData(
+                dates = held + dates,
+                origins = origins + held.keys.associateWith { LikeOrigin.COPIED },
+            )
+        }
+}
 
 /**
  * Puts the liked songs in the order they were liked, wherever upstream sorts its liked songs by date added.
@@ -53,8 +68,8 @@ object SpotifyLikedOrder {
 
     /** [recency] is upstream's list; it is returned as it is while nothing from Spotify is known. */
     fun apply(recency: List<String>): List<String> {
-        val data = data
-        last?.let { (from, with, result) -> if (from === recency && with === data) return result }
+        val data = data.withHeld(HeldLikes.likes)
+        last?.let { (from, with, result) -> if (from === recency && with == data) return result }
         return orderLikes(recency, data).also { last = Triple(recency, data, it) }
     }
 }
