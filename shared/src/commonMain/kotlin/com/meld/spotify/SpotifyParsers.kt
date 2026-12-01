@@ -219,11 +219,11 @@ private fun <T> parseLibrary(
     offset: Int,
     limit: Int,
     list: String = "libraryV3",
-    parse: (typename: String, wrapper: JsonObject, itemData: JsonObject?) -> T?,
+    parse: (typename: String, wrapper: JsonObject, itemData: JsonObject?, entry: JsonObject) -> T?,
 ): SpotifyPage<T>? {
     val library = data.obj("me")?.obj(list) ?: return null
     return library.pageOf(offset, limit) { entry ->
-        entry.obj("item")?.let { parse(it.str("__typename").orEmpty(), it, it.obj("data")) }
+        entry.obj("item")?.let { parse(it.str("__typename").orEmpty(), it, it.obj("data"), entry) }
     }
 }
 
@@ -240,17 +240,20 @@ internal fun parseLibraryNode(
     limit: Int,
     list: String = "libraryV3",
 ): SpotifyPage<SpotifyLibraryItem>? =
-    parseLibrary(data, offset, limit, list) { typename, wrapper, itemData ->
+    parseLibrary(data, offset, limit, list) { typename, wrapper, itemData, entry ->
         when {
             typename.contains("Playlist", ignoreCase = true) -> {
-                parseLibraryPlaylist(wrapper, itemData)?.let(SpotifyLibraryItem::Playlist)
+                // `curates` is only sent with the playlists a given track may be added to: the playlist has that track.
+                parseLibraryPlaylist(wrapper, itemData)?.copy(containsItem = entry.bool("curates"))?.let(SpotifyLibraryItem::Playlist)
             }
 
             typename.contains("Folder", ignoreCase = true) -> {
                 val uri = wrapper.str("_uri") ?: itemData?.str("uri")
                 val name = itemData?.str("name") ?: wrapper.str("name")
                 if (uri == null || name == null) return@parseLibrary null
-                val children = itemData?.int("totalLength") ?: itemData?.int("numberOfItems") ?: wrapper.int("totalLength") ?: 0
+                // The library sends the folders and the playlists inside separately; older answers sent one total.
+                val counted = listOfNotNull(itemData?.int("folderCount"), itemData?.int("playlistCount")).takeIf { it.isNotEmpty() }?.sum()
+                val children = counted ?: itemData?.int("totalLength") ?: itemData?.int("numberOfItems") ?: wrapper.int("totalLength") ?: 0
                 SpotifyLibraryItem.Folder(SpotifyFolder(uri, name, children))
             }
 
@@ -265,7 +268,7 @@ internal fun parseLibraryArtists(
     offset: Int,
     limit: Int,
 ): SpotifyPage<SpotifyArtist>? =
-    parseLibrary(data, offset, limit) { typename, wrapper, itemData ->
+    parseLibrary(data, offset, limit) { typename, wrapper, itemData, _ ->
         itemData?.takeIf { typename.contains("Artist", ignoreCase = true) }?.let { parseArtist(it, wrapper.str("_uri") ?: it.str("uri")) }
     }
 
@@ -274,7 +277,7 @@ internal fun parseLibraryAlbums(
     offset: Int,
     limit: Int,
 ): SpotifyPage<SpotifyAlbum>? =
-    parseLibrary(data, offset, limit) { typename, wrapper, itemData ->
+    parseLibrary(data, offset, limit) { typename, wrapper, itemData, _ ->
         itemData?.takeIf { typename.contains("Album", ignoreCase = true) }?.let { parseAlbum(it, wrapper.str("_uri") ?: it.str("uri")) }
     }
 

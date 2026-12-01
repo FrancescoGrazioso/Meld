@@ -63,7 +63,7 @@ private class Home(
 ) {
     val scope = CoroutineScope(SupervisorJob() + UnconfinedTestDispatcher(test.testScheduler))
     val enabled = MutableStateFlow(switchedOn)
-    var feed = SpotifyHomeFeed("Good afternoon", listOf(section("Mixes", playlistItem("p1"))))
+    var feed = SpotifyHomeFeed("Good afternoon", listOf(section("Mixes", playlistItem("p1"), playlistItem("p0"))))
     var failure: Exception? = null
     var releases: () -> List<SpotifyAlbum> = { emptyList() }
     var asked = 0
@@ -100,7 +100,7 @@ class SpotifyInHomeTest {
         test {
             assertEquals(listOf<String?>("Mixes"), titles)
             assertEquals(
-                listOf("PLAYLIST:p1"),
+                listOf("PLAYLIST:p1", "PLAYLIST:p0"),
                 state.shelves
                     .single()
                     .entries
@@ -143,7 +143,7 @@ class SpotifyInHomeTest {
     @Test
     fun refreshAsksAgainAndAFailureKeepsWhatWasShown() =
         test {
-            feed = SpotifyHomeFeed(null, listOf(section("Fresh", playlistItem("p2"))))
+            feed = SpotifyHomeFeed(null, listOf(section("Fresh", playlistItem("p2"), playlistItem("p3"))))
             home.refresh()
             assertEquals(listOf<String?>("Fresh"), titles)
             assertEquals(2, asked)
@@ -216,6 +216,29 @@ class SpotifyInHomeTest {
             home.refresh()
             assertEquals(listOf<String?>("Mixes"), titles)
             assertNull(state.error)
+        }
+
+    @Test
+    fun rowsSentInPiecesArePutTogetherAndARowOfOneCardIsLeftOut() =
+        test {
+            feed =
+                SpotifyHomeFeed(
+                    "Good evening",
+                    listOf(
+                        // Spotify's shortcuts: no title of their own, shown as a grid whatever their number.
+                        section(null, playlistItem("s1")),
+                        section("More like X", playlistItem("m1")),
+                        section("New release from Y", playlistItem("n1")),
+                        section("More like X", playlistItem("m2"), playlistItem("m1")),
+                    ),
+                )
+            releases = { listOf(album("a1")) }
+            home.refresh()
+            assertEquals(listOf("Good evening", null, "More like X"), titles)
+            assertEquals(listOf(true, false, false), state.shelves.map { it.compact })
+            // The new releases come right under the first row, not at the end.
+            assertEquals(SpotifyHomeShelf.NEW_RELEASES, state.shelves[1].key)
+            assertEquals(listOf("PLAYLIST:m1", "PLAYLIST:m2"), state.shelves[2].entries.map { it.key })
         }
 
     @Test
