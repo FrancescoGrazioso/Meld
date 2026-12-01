@@ -790,4 +790,43 @@ class SpotifyApiTest {
             val secrets = listOf(COOKIE, "access-1", "access-2", "client-1", "client-2")
             for (line in spotify.logs) assertTrue(secrets.none { it in line }, line)
         }
+
+    @Test
+    fun theCategoriesOfMusicAreTheCardsOfTheMusicHubsGrid() =
+        runBlocking<Unit> {
+            val spotify = FakeSpotify().signedIn(accessToken = "access")
+            fun card(
+                id: String,
+                title: String,
+            ) = """{"content":{"__typename":"BrowseSectionContainerWrapper","data":{"__typename":"BrowseSectionContainer","data":""" +
+                """{"cardRepresentation":{"artwork":null,"backgroundColor":{"hex":"#1e3264"},"title":{"transformedLabel":"$title"}}}}},""" +
+                """"uri":"spotify:page:$id"}"""
+            spotify.onQuery = {
+                respond(
+                    """{"data":{"browse":{"__typename":"BrowseSectionContainer","sections":{"items":[""" +
+                        // A row of playlists, the grid of categories, and the card that leads out of the hub.
+                        """{"data":{"__typename":"BrowseGenericSectionData","title":{"transformedLabel":"Discover"}},"sectionItems":{"items":[""" +
+                        """{"content":{"__typename":"PlaylistResponseWrapper","data":{"__typename":"Playlist","uri":"spotify:playlist:p1","name":"Mix"}},"uri":"spotify:playlist:p1"}]}},""" +
+                        """{"data":{"__typename":"BrowseGridSectionData","title":{"transformedLabel":"Browse all"}},"sectionItems":{"items":[""" +
+                        card("made", "Made For You") + "," + card("pop", "Pop") + "," + card("made", "Made For You") + """]}},""" +
+                        """{"data":{"__typename":"BrowseRelatedSectionData","title":null},"sectionItems":{"items":[""" + card("all", "Explore all categories") + """]}}]}}}}""",
+                )
+            }
+            assertEquals(
+                listOf(SpotifyBrowseCategory("spotify:page:made", "Made For You"), SpotifyBrowseCategory("spotify:page:pop", "Pop")),
+                spotify.api().musicCategories(),
+            )
+            val query = spotify.queries.single()
+            assertEquals("browsePage", query.operation)
+            assertEquals("f5c4e6d668f5716464a231c1cc8b22c1cbf6ad68b09929fd7de813a30581298b", query.hash)
+            assertEquals(
+                """{"pagePagination":{"offset":0,"limit":10},"sectionPagination":{"offset":0,"limit":99},"uri":"spotify:page:0JQ5DAqbMKFSi39LMRT0Cy",""" +
+                    """"browseEndUserIntegration":"INTEGRATION_WEB_PLAYER","includeEpisodeContentRatingsV2":false}""",
+                query.variables.toString(),
+            )
+
+            // The page of a category reads as rows, like the home feed.
+            val page = spotify.api().browsePage("spotify:page:pop")
+            assertEquals(listOf("Discover"), page.sections.map { it.title })
+        }
 }
