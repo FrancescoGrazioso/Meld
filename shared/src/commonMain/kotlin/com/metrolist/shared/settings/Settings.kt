@@ -385,6 +385,9 @@ class Settings(
 
     // The home screen shows Spotify in place of YouTube Music's recommendations; the user's own rows stay.
     var meldHomeSpotifyOnly by preference(false)
+
+    // SponsorBlock also on songs, not only on podcast episodes; needs upstream's SponsorBlock switch on.
+    var meldSponsorBlockMusic by preference(false)
     var meldSpotifyLikesPush by preference(MeldSpotifyLikesPushKey, true)
     var meldSpotifyLikesPull by preference(MeldSpotifyLikesPullKey, false)
     var meldSpotifyLikesAccount by preference(MeldSpotifyLikesAccountKey, "")

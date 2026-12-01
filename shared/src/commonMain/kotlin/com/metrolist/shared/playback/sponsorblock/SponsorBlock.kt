@@ -1,5 +1,6 @@
 package com.metrolist.shared.playback.sponsorblock
 
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.deviceconnect.DeviceCrypto
 import com.metrolist.shared.model.MusicVideoType
 import com.metrolist.shared.model.SongItem
@@ -28,12 +29,18 @@ import kotlin.time.TimeSource
 
 internal val sponsorBlockCategories = setOf("sponsor", "selfpromo", "interaction")
 
+// Meld: in a song the same, and the parts of a music video that are not music.
+internal val sponsorBlockMusicCategories = sponsorBlockCategories + "music_offtopic"
+
+internal fun isPodcastEpisode(song: SongItem?): Boolean = parseMusicVideoType(song?.musicVideoType) == MusicVideoType.PODCAST_EPISODE
+
 internal fun canSkipPodcastSegments(
     song: SongItem?,
     enabled: Boolean,
 ): Boolean =
     enabled && song != null && !song.isLocal && !song.isUploaded && !song.id.startsWith("local_") &&
-        parseMusicVideoType(song.musicVideoType) == MusicVideoType.PODCAST_EPISODE
+        // Meld: songs too, where the user asked for it.
+        (isPodcastEpisode(song) || Settings.shared.meldSponsorBlockMusic)
 
 internal data class SponsorBlockSegment(
     val startMs: Long,
@@ -43,6 +50,7 @@ internal data class SponsorBlockSegment(
 internal fun parseSponsorBlockSegments(
     body: String,
     videoId: String,
+    categories: Set<String> = sponsorBlockCategories,
 ): List<SponsorBlockSegment> {
     val videos = Json.parseToJsonElement(body) as? JsonArray ?: return emptyList()
     val video = videos.filterIsInstance<JsonObject>().firstOrNull { (it["videoID"] as? JsonPrimitive)?.contentOrNull == videoId }
@@ -51,7 +59,7 @@ internal fun parseSponsorBlockSegments(
         segments
             .mapNotNull { element ->
                 val segment = element as? JsonObject ?: return@mapNotNull null
-                if ((segment["category"] as? JsonPrimitive)?.contentOrNull !in sponsorBlockCategories ||
+                if ((segment["category"] as? JsonPrimitive)?.contentOrNull !in categories ||
                     (segment["actionType"] as? JsonPrimitive)?.contentOrNull != "skip"
                 ) {
                     return@mapNotNull null
@@ -99,6 +107,7 @@ class SponsorBlockClient internal constructor(
     ): List<SponsorBlockSegment> {
         if (!canSkipPodcastSegments(song, enabled)) return emptyList()
         val videoId = requireNotNull(song).id
+        val categories = if (isPodcastEpisode(song)) sponsorBlockCategories else sponsorBlockMusicCategories
         return mutex.withLock {
             cache[videoId]?.let {
                 val lifetime = if (it.segments.isEmpty()) 5.minutes else 1.hours
@@ -114,11 +123,11 @@ class SponsorBlockClient internal constructor(
                     val response =
                         httpClient.get("https://sponsor.ajay.app/api/skipSegments/$prefix") {
                             attributes.put(ExpectedHttpFailureStatusCodes, setOf(HttpStatusCode.NotFound.value))
-                            sponsorBlockCategories.forEach { parameter("category", it) }
+                            categories.forEach { parameter("category", it) }
                             parameter("actionType", "skip")
                             timeout { requestTimeoutMillis = 5_000 }
                         }
-                    if (response.status == HttpStatusCode.OK) parseSponsorBlockSegments(response.bodyAsText(), videoId) else emptyList()
+                    if (response.status == HttpStatusCode.OK) parseSponsorBlockSegments(response.bodyAsText(), videoId, categories) else emptyList()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
