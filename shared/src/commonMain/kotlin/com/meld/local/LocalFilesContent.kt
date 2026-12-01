@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_to_queue
+import com.metrolist.shared.generated.resources.artist
 import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.meld_local_files_access
 import com.metrolist.shared.generated.resources.meld_local_files_allow
@@ -49,9 +50,12 @@ import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.search_no_results
 import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.generated.resources.sort_by_create_date
+import com.metrolist.shared.generated.resources.title
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.matchesSongQuery
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
+import com.metrolist.shared.ui.components.ExpressiveFilterChip
 import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.components.SongListItem
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -105,8 +109,13 @@ fun LocalFilesContent(
         is LocalFilesState.Loaded -> {
             val all = current.songs
             var query by rememberSaveable { mutableStateOf("") }
-            // What is played is what is shown: a search narrows the queue too.
-            val songs = remember(all, query) { query.trim().let { term -> if (term.isEmpty()) all else all.filter { it.matchesSongQuery(term) } } }
+            var sort by rememberSaveable { mutableStateOf(LocalFilesSort.ADDED) }
+            // What is played is what is shown: a search narrows the queue too, and the order is the queue's.
+            val songs =
+                remember(all, query, sort) {
+                    val term = query.trim()
+                    (if (term.isEmpty()) all else all.filter { it.matchesSongQuery(term) }).sortedForLocalFiles(sort)
+                }
             if (all.isEmpty()) {
                 return LocalFilesMessage(
                     text = stringResource(Res.string.meld_local_files_empty),
@@ -131,6 +140,15 @@ fun LocalFilesContent(
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         )
+                        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(
+                                LocalFilesSort.ADDED to Res.string.sort_by_create_date,
+                                LocalFilesSort.TITLE to Res.string.title,
+                                LocalFilesSort.ARTIST to Res.string.artist,
+                            ).forEach { (option, label) ->
+                                ExpressiveFilterChip(selected = sort == option, onClick = { sort = option }, label = { Text(stringResource(label)) })
+                            }
+                        }
                         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Button(
                                 onClick = { onPlay(songs, 0, false) },
