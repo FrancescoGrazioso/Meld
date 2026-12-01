@@ -73,6 +73,9 @@ interface SpotifyLikeDao {
         origin: Int,
     )
 
+    @Query("UPDATE spotify_liked_track SET origin = 0")
+    suspend fun forgetLikedTrackOrigins()
+
     @Query("UPDATE spotify_liked_track SET pending = 1 WHERE youtubeId IS NULL")
     suspend fun retryUnmatchedLikedTracks()
 

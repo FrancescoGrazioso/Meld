@@ -490,7 +490,10 @@ class SpotifyLikeSync(
         tracks: Map<String, SpotifyTrack?>,
         dates: Map<String, Long>,
     ): Boolean {
-        val pending = dao.likedTracks().filter { it.pending }.mapTo(hashSetOf()) { it.spotifyId }
+        val known = dao.likedTracks()
+        // The first library brought in: its day is what tells the older likes from those made since.
+        if (known.none { !it.pending } && settings().meldSpotifyLikesFirstImportAt == 0L) settings().meldSpotifyLikesFirstImportAt = now()
+        val pending = known.filter { it.pending }.mapTo(hashSetOf()) { it.spotifyId }
         // Spotify lists the newest first.
         val todo = tracks.entries.filter { it.key in pending }.asReversed()
         if (todo.isEmpty()) return true
@@ -517,10 +520,11 @@ class SpotifyLikeSync(
                 val origin =
                     when {
                         song == null -> LikeOrigin.UNKNOWN
-                        // Liked here before Meld got to it: the user's own like, with a place of its own in the list.
-                        local.song(song.id) != null -> LikeOrigin.OWN
-                        // Liked on Spotify just now, so the place it gets in the list is the right one.
+                        // Liked on Spotify just now: wherever the list has the song, that is about the right place.
                         likedAt != null && now() - likedAt <= ANCHOR_WINDOW_MILLIS -> LikeOrigin.ANCHOR
+                        // An old like of a song already liked here: the user's own like, or one another device of
+                        // the account copied over. Only the shape of the whole list tells, once it is all in.
+                        local.song(song.id) != null -> LikeOrigin.UNKNOWN
                         else -> LikeOrigin.COPIED
                     }
                 rows += SpotifyLikedTrackEntity(id, song?.id, pending = false, addedAt = likedAt, origin = origin)
@@ -540,6 +544,12 @@ class SpotifyLikeSync(
     private suspend fun publishLiked() {
         var liked = dao.likedTracks()
         mutableLikedIds.value = liked.mapTo(hashSetOf()) { it.spotifyId }
+        if (settings().meldSpotifyLikeOriginsVersion < ORIGINS_VERSION && liked.none { it.pending }) {
+            // Told by older rules, which took a device that learns of likes late for one that copied them.
+            dao.forgetLikedTrackOrigins()
+            settings().meldSpotifyLikeOriginsVersion = ORIGINS_VERSION
+            liked = dao.likedTracks()
+        }
         if (resolveOrigins(liked)) liked = dao.likedTracks()
         val dates = HashMap<String, Long>()
         val origins = HashMap<String, Int>()
@@ -560,12 +570,18 @@ class SpotifyLikeSync(
     private suspend fun resolveOrigins(liked: List<SpotifyLikedTrackEntity>): Boolean {
         val unknown = liked.filter { it.origin == LikeOrigin.UNKNOWN && it.youtubeId != null && it.addedAt != null }
         if (unknown.isEmpty() || liked.any { it.pending }) return false
-        val matchedAt = matches.getAll(unknown.map { it.spotifyId }).associate { it.spotifyId to it.createdAt }
+        val dated = liked.filter { it.youtubeId != null && it.addedAt != null }
+        val matchedAt = matches.getAll(dated.map { it.spotifyId }).associate { it.spotifyId to it.createdAt }
+
+        fun SpotifyLikedTrackEntity.asLike() = UnresolvedLike(youtubeId!!, addedAt!!, matchedAt[spotifyId])
         val resolved =
             resolveLikeOrigins(
                 recency = local.order(),
-                unresolved = unknown.map { UnresolvedLike(it.youtubeId!!, it.addedAt!!, matchedAt[it.spotifyId]) },
-                dated = liked.filter { it.addedAt != null }.mapNotNullTo(hashSetOf()) { it.youtubeId },
+                unresolved = unknown.map { it.asLike() },
+                dated = dated.mapTo(hashSetOf()) { it.youtubeId!! },
+                copied = dated.filter { it.origin == LikeOrigin.COPIED }.mapTo(hashSetOf()) { it.youtubeId!! },
+                // Noted when this installation brought its first library in; before that was kept, worked out.
+                firstImportAt = settings().meldSpotifyLikesFirstImportAt.takeIf { it > 0 } ?: estimateFirstImport(dated.map { it.asLike() }),
             )
         resolved.forEach { (youtubeId, origin) -> dao.setLikedTrackOrigin(youtubeId, origin) }
         if (resolved.isNotEmpty()) logger("Told the origin of ${resolved.size} likes: ${resolved.values.groupingBy { it }.eachCount()}")
@@ -662,6 +678,7 @@ class SpotifyLikeSync(
         // Part of the remembered fingerprint: raising it makes every install read the whole list once more.
         // 2: the like dates are kept.
         const val FINGERPRINT_VERSION = 2
+        const val ORIGINS_VERSION = 2
         const val IMPORT_BATCH = 10
         val PULL_INTERVAL = 1.hours
         val PROFILE_RETRY = 5.minutes

@@ -270,7 +270,18 @@ class SpotifyApi(
                 if (folderUri != null) put("folderUri", folderUri)
                 putJsonArray("uris") { add(itemUri) }
             }
-        return query("editablePlaylists", variables) { parseLibraryNode(it, offset, limit, "editablePlaylists") }
+        return query("editablePlaylists", variables) { data ->
+            parseLibraryNode(data, offset, limit, "editablePlaylists")?.also {
+                val raw =
+                    data
+                        .obj("me")
+                        ?.obj("editablePlaylists")
+                        ?.objs("items")
+                        .orEmpty()
+                // Which of them Spotify says have the track already: the dialog marks those.
+                logger("editablePlaylists: ${raw.size} items, curates=${raw.groupingBy { it["curates"].toString() }.eachCount()}")
+            }
+        }
     }
 
     suspend fun addToPlaylist(
