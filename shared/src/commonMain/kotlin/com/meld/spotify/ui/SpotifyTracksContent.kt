@@ -89,9 +89,11 @@ import com.metrolist.shared.generated.resources.meld_spotify_related_artists
 import com.metrolist.shared.generated.resources.meld_spotify_sort
 import com.metrolist.shared.generated.resources.menu_copy_link
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.generated.resources.pin_to_speed_dial
 import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.playlist_order_original
 import com.metrolist.shared.generated.resources.search
+import com.metrolist.shared.generated.resources.unpin_from_speed_dial
 import com.metrolist.shared.generated.resources.sort_by_create_date
 import com.metrolist.shared.generated.resources.title
 import com.metrolist.shared.generated.resources.add_to_library
@@ -173,6 +175,7 @@ internal fun SpotifyTracksContent(
         val picker = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyPlaylistPicker>() }
         val versions = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyVersionPicker>() }
         val resolver = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyTrackResolver>() }
+        val speedDial = rememberSpotifySpeedDialToggle(type, id, state.info?.title ?: title.orEmpty(), state.info?.imageUrl)
         val keptDownloads = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyKeptDownloads>() }
         val keptKeys = keptDownloads?.keys?.collectAsState()
         val kept = keptKey(type, id) in keptKeys?.value.orEmpty()
@@ -480,6 +483,21 @@ internal fun SpotifyTracksContent(
                                                     onClick = {
                                                         overflow = false
                                                         keptDownloads.set(type, id, !kept)
+                                                    },
+                                                )
+                                            }
+                                            if (speedDial != null && state.info != null) {
+                                                DropdownMenuItem(
+                                                    text = {
+                                                        Text(
+                                                            stringResource(
+                                                                if (speedDial.isPinned) Res.string.unpin_from_speed_dial else Res.string.pin_to_speed_dial,
+                                                            ),
+                                                        )
+                                                    },
+                                                    onClick = {
+                                                        overflow = false
+                                                        speedDial.toggle()
                                                     },
                                                 )
                                             }
