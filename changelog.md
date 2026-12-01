@@ -1,3 +1,10 @@
+---v0.9.2.1
+# What's new in Meld 0.9.2.1
+
+A hotfix for the Spotify login.
+
+- **Spotify login works again** — since mid-November Spotify rejected the sign-in right after the email step with "Something went wrong", whatever the login method. Spotify's pages now get the WebView's own user agent, while Facebook, Google and Apple keep the desktop one they need.
+
 ---v0.9.2
 # What's new in Meld 0.9.2
 
