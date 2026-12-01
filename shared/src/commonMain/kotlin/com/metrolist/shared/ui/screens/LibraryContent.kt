@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.shared.constants.AlbumFilter
+import com.meld.local.localFilesLibraryRow
 import com.meld.spotify.ui.LibraryExtras
 import com.meld.spotify.ui.spotifyLibraryExtras
 import com.metrolist.shared.constants.GridRowSpacing
@@ -499,6 +500,7 @@ fun LibraryContent(
             }
 
         val cells = extras.cells(searchedItems, effectiveSortType, sortDirection, searchQuery)
+        val localFilesRow = localFilesLibraryRow(selectedFilter, searchQuery, hidden = extras.spotifyOnly)
         val haptics = rememberMetrolistHaptics()
 
         fun moveItem(
