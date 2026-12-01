@@ -1355,10 +1355,6 @@ class MusicService :
                 mediaSession?.notifyChildrenChanged(AutomotiveMediaIds.LIKED, count, null)
             }
         }
-        // Meld: a Spotify list opens with the songs already matched, and the car is told as the rest come in.
-        SpotifyInAuto.instance()?.onChanged = { mediaId, count ->
-            serviceScope.launch { mediaSession?.notifyChildrenChanged(mediaId, count, null) }
-        }
         serviceScope.launch {
             (application as App).startup.await()
             val startRadioLabel = getString(SharedRes.string.sharedStartRadio)
@@ -3949,6 +3945,12 @@ class MusicService :
                 playable
             }
 
+        // Meld: a track of a Spotify list is queued through Meld's own playback, which matches it to YouTube.
+        private fun addsSpotifyTrack(item: MediaItem): Boolean {
+            val picked = AutomotiveMediaIds.browseSong(item.mediaId) ?: return false
+            return SpotifyInAuto.instance()?.addToQueue(picked.parentId, picked.songId) == true
+        }
+
         private suspend fun resolveMediaAdditions(mediaItems: List<MediaItem>): List<MediaItem> {
             val resolved =
                 mediaItems.flatMap { item ->
@@ -3958,6 +3960,8 @@ class MusicService :
                         queue.playlistPage?.let { page ->
                             GlobalYouTubeRepository.instance.completePlaylistPage(page, applyContentFilters = false).songs
                         } ?: queue.songs
+                    } else if (addsSpotifyTrack(item)) {
+                        emptyList()
                     } else {
                         automotiveLibrary.resolveAddition(item)
                     }
@@ -4009,6 +4013,14 @@ class MusicService :
                     )
                 ) {
                     throw CancellationException()
+                }
+                // Meld: a track of a Spotify list is played as the app's own list plays it, by Meld's playback: the
+                // queue starts with it and is matched to YouTube as it is fed. Nothing is handed to the session.
+                if (!AndroidListenTogetherManager.isGuestPlaybackLocked) {
+                    val picked = mediaItems.singleOrNull()?.mediaId?.let(AutomotiveMediaIds::browseSong)
+                    if (picked != null && SpotifyInAuto.instance()?.play(picked.parentId, picked.songId) == true) {
+                        throw CancellationException()
+                    }
                 }
                 val requestGeneration =
                     automotivePlaybackRequestGate.start(AndroidListenTogetherManager.isGuestPlaybackLocked)

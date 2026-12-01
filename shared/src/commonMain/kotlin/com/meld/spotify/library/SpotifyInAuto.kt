@@ -6,15 +6,10 @@ import com.meld.spotify.SpotifyError
 import com.meld.spotify.SpotifyLibraryItem
 import com.meld.spotify.SpotifyPlaylist
 import com.meld.spotify.SpotifyTrack
-import com.meld.spotify.playback.SpotifyResolution
-import com.meld.spotify.playback.SpotifyTrackResolver
+import com.meld.spotify.playback.SpotifyPlayback
+import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import org.koin.mp.KoinPlatform
-import kotlin.concurrent.Volatile
 
 /** A Spotify list as the car shows it: a folder to open. */
 data class SpotifyAutoFolder(
@@ -25,33 +20,25 @@ data class SpotifyAutoFolder(
 
 /**
  * The Spotify library for the car's media browser, where everything is a tree of folders and playable
- * songs: one "Spotify" folder with the Liked Songs and every playlist of the library, and under each of
- * them its tracks as the YouTube songs that play for them. The songs are plain songs of the app from
- * there on, so the car plays, queues and skips them like any other.
+ * items: one "Spotify" folder with the Liked Songs and every playlist of the library, and under each of
+ * them its tracks.
  *
- * A list shows its first [MAX_TRACKS] tracks, and opens with those already matched to YouTube: that costs
- * no search. The tracks never matched are looked up while the list is on screen, a few at a time, and the
- * car is told through [onChanged] to read the list again. Only a list with nothing matched yet waits, for
- * its first few tracks, so that it does not open empty.
+ * It works as the Spotify screens of the app do. A list shows its tracks as Spotify has them, name,
+ * artists and cover, without asking YouTube anything, so it opens as fast as Spotify answers. Only a
+ * track that is played is matched to a YouTube song, by the same [SpotifyPlayback] the screens use: the
+ * queue starts with the track chosen and is fed with the ones after it as it plays.
+ *
+ * The car lists what the app's own lists hold, songs: a track is handed over as a song whose id says it is
+ * Spotify's ([TRACK]), and [play] and [addToQueue] take it back before the app would treat it as a
+ * YouTube song.
  */
 class SpotifyInAuto(
     private val store: SpotifyLibraryStore,
-    private val resolver: SpotifyTrackResolver,
+    private val playback: SpotifyPlayback?,
     private val connection: SpotifyConnection,
-    private val scope: CoroutineScope,
 ) {
-    // Spotify track id to the song that plays for it, null where YouTube has none. Kept for the session, so
-    // a list opened again costs nothing; a lookup that failed is not kept and is tried again.
-    private val known = HashMap<String, SongItem?>()
-    private val lock = Mutex()
-    private val completing = HashSet<String>()
-
-    /** Called with the id of a list whose songs have grown; the service passes it on to the car. */
-    @Volatile
-    var onChanged: (mediaId: String, count: Int) -> Unit = { _, _ -> }
-
     /** Whether there is a Spotify folder to show at all. */
-    val available: Boolean get() = connection.state.value is SpotifyConnectionState.Connected
+    val available: Boolean get() = playback != null && connection.state.value is SpotifyConnectionState.Connected
 
     /** The Liked Songs, then the playlists in the library's order, those inside folders included. Empty when they cannot be read. */
     suspend fun folders(likedSongsTitle: String): List<SpotifyAutoFolder> =
@@ -63,33 +50,58 @@ class SpotifyInAuto(
         }
 
     /**
-     * The songs of the list [mediaId] as far as they are known, or null when it is not one of Spotify's.
-     * Tracks without a YouTube song are left out; a list that cannot be read is empty.
+     * The first [MAX_TRACKS] tracks of the list [mediaId] as the car lists them, or null when it is not one
+     * of Spotify's. A list that cannot be read is empty.
      */
-    suspend fun songs(mediaId: String): List<SongItem>? {
-        val collection =
-            when {
-                mediaId == LIKED -> store.collection(SpotifyCollectionType.LIKED, "")
-                mediaId.startsWith(PLAYLIST) -> store.collection(SpotifyCollectionType.PLAYLIST, mediaId.removePrefix(PLAYLIST))
-                else -> return null
-            }
-        val tracks =
-            try {
-                firstTracks(collection)
-            } catch (error: SpotifyError) {
-                return emptyList()
-            }
-        val unknown = lock.withLock { tracks.filter { it.id !in known } }
-        if (unknown.isNotEmpty()) {
-            remember(resolver.stored(unknown))
-            val missing = lock.withLock { unknown.filter { it.id !in known } }
-            // Nothing to show yet: the first few are worth waiting for.
-            val first = if (songsOf(tracks).isEmpty()) missing.take(FIRST_LOOKUPS) else emptyList()
-            if (first.isNotEmpty()) remember(first.map { it.id }.zip(resolver.resolveAll(first)).toMap())
-            complete(mediaId, tracks, missing.drop(first.size))
+    suspend fun tracks(mediaId: String): List<SongItem>? {
+        val collection = collection(mediaId) ?: return null
+        return try {
+            firstTracks(collection).map { it.asListed() }
+        } catch (error: SpotifyError) {
+            emptyList()
         }
-        return songsOf(tracks)
     }
+
+    /**
+     * Plays the list [listId] from the track the car knows as [songId], as tapping it in the app's own list
+     * does. False when the two are not a Spotify list and one of its tracks, and the app is to go on.
+     */
+    fun play(
+        listId: String,
+        songId: String,
+    ): Boolean {
+        val collection = collection(listId) ?: return false
+        val playback = playback ?: return false
+        if (!songId.startsWith(TRACK)) return false
+        val pager = collection.tracks
+        val items = pager.state.value.items
+        val tracks = items.mapNotNull { it.playableTrack }
+        val start = tracks.indexOfFirst { it.id == songId.removePrefix(TRACK) }
+        // Not among the tracks any more: the list changed under the car. Taken, so the app does not play the stand-in.
+        if (start >= 0) playback.play(tracks, start, collection.info.value?.title, more = moreOf(pager, items))
+        return true
+    }
+
+    /** Adds one track of a Spotify list to the queue; false as for [play]. */
+    fun addToQueue(
+        listId: String,
+        songId: String,
+    ): Boolean {
+        val collection = collection(listId) ?: return false
+        val playback = playback ?: return false
+        if (!songId.startsWith(TRACK)) return false
+        collection.tracks.state.value.items
+            .firstNotNullOfOrNull { item -> item.playableTrack?.takeIf { it.id == songId.removePrefix(TRACK) } }
+            ?.let { playback.addToQueue(listOf(it)) }
+        return true
+    }
+
+    private fun collection(mediaId: String): SpotifyCollection? =
+        when {
+            mediaId == LIKED -> store.collection(SpotifyCollectionType.LIKED, "")
+            mediaId.startsWith(PLAYLIST) -> store.collection(SpotifyCollectionType.PLAYLIST, mediaId.removePrefix(PLAYLIST))
+            else -> null
+        }
 
     /** As many pages as it takes for [MAX_TRACKS] playable tracks, not the whole list. */
     private suspend fun firstTracks(collection: SpotifyCollection): List<SpotifyTrack> {
@@ -101,37 +113,16 @@ class SpotifyInAuto(
         }
     }
 
-    /** Looks the rest up while the list is on screen; one such run per list. */
-    private suspend fun complete(
-        mediaId: String,
-        tracks: List<SpotifyTrack>,
-        missing: List<SpotifyTrack>,
-    ) {
-        if (missing.isEmpty() || !lock.withLock { completing.add(mediaId) }) return
-        scope.launch {
-            try {
-                for (batch in missing.chunked(LOOKUP_BATCH)) {
-                    remember(batch.map { it.id }.zip(resolver.resolveAll(batch)).toMap())
-                    onChanged(mediaId, songsOf(tracks).size)
-                }
-            } finally {
-                lock.withLock { completing.remove(mediaId) }
-            }
-        }
-    }
-
-    private suspend fun remember(resolved: Map<String, SpotifyResolution>) =
-        lock.withLock {
-            resolved.forEach { (id, resolution) ->
-                when (resolution) {
-                    is SpotifyResolution.Matched -> known[id] = resolution.song
-                    SpotifyResolution.NoMatch -> known[id] = null
-                    is SpotifyResolution.Failed -> Unit
-                }
-            }
-        }
-
-    private suspend fun songsOf(tracks: List<SpotifyTrack>): List<SongItem> = lock.withLock { tracks.mapNotNull { known[it.id] }.distinctBy { it.id } }
+    private fun SpotifyTrack.asListed() =
+        SongItem(
+            id = TRACK + id,
+            title = name,
+            thumbnail = album?.images?.url(IMAGE_SIZE),
+            artists = artists.map { ArtistTiny(null, it.name) },
+            album = null,
+            duration = durationMs / 1000,
+            isExplicit = explicit,
+        )
 
     private suspend fun playlists(folderUri: String?): List<SpotifyPlaylist> =
         store.playlists(folderUri).loadAll().flatMap {
@@ -146,9 +137,10 @@ class SpotifyInAuto(
         const val ROOT = "auto:spotify"
         private const val LIKED = "auto:spotify:liked"
         private const val PLAYLIST = "auto:spotify:playlist:"
+
+        /** What the id of a listed track starts with: it is not a YouTube video. */
+        const val TRACK = "meld-spotify-track:"
         const val MAX_TRACKS = 100
-        internal const val FIRST_LOOKUPS = 8
-        private const val LOOKUP_BATCH = 8
         private const val IMAGE_SIZE = 300
 
         /** Whether [mediaId] is a folder under [ROOT]. */
