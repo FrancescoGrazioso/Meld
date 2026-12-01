@@ -18,9 +18,11 @@ on:
 permissions:
   contents: read
 
+# One group per commit: a later push, which starts this workflow only to skip every job, must not
+# cancel the packages of an earlier one that are still being built.
 concurrency:
-  group: tester-build-${{ github.ref }}
-  cancel-in-progress: true
+  group: tester-build-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   android:
