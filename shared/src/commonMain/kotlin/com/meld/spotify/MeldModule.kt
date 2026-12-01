@@ -11,6 +11,7 @@ import com.meld.spotify.download.SpotifyDownloads
 import com.meld.spotify.download.SpotifyKeptDownloads
 import com.meld.spotify.library.SessionSpotifyLibrary
 import com.meld.spotify.library.SpotifyCollectionActions
+import com.meld.spotify.library.SpotifyInAuto
 import com.meld.spotify.library.SessionSpotifyPlaylists
 import com.meld.spotify.library.SpotifyInHome
 import com.meld.spotify.library.SpotifyInLibrary
@@ -110,6 +111,7 @@ fun meldModule(
         }
         single<SpotifyLibrary> { SessionSpotifyLibrary(get()) }
         single { SpotifyLibraryStore(get(), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+        single { SpotifyInAuto(get(), get(), get<SpotifySessionOwner>()) }
         single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get()) }
         single {
             val owner = get<SpotifySessionOwner>()

@@ -8,6 +8,7 @@ import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaConstants
+import com.meld.spotify.library.SpotifyInAuto
 import com.metrolist.android.R
 import com.metrolist.android.constants.MediaSessionConstants
 import com.metrolist.android.viewmodels.loadOrderedCachedSongs
@@ -518,7 +519,14 @@ internal class AutomotiveMediaLibrary(
             } else {
                 pins.map(::pinnedPlaylist)
             }
-        return pinnedItems +
+        // Meld: the Spotify library comes first, when an account is connected.
+        val spotify =
+            listOfNotNull(
+                SpotifyInAuto.instance()?.takeIf { it.available }?.let {
+                    folder(SpotifyInAuto.ROOT, "Spotify", MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS)
+                },
+            )
+        return pinnedItems + spotify +
             listOf(
                 folder(AutomotiveMediaIds.HOME, context.getString(R.string.home)),
                 folder(AutomotiveMediaIds.HISTORY, context.getString(R.string.history)),
@@ -669,12 +677,27 @@ internal class AutomotiveMediaLibrary(
                     Settings.shared.getAutomotivePinnedPlaylists().map(::pinnedPlaylist)
                 }
 
+                // Meld: the Liked Songs and the playlists of the Spotify library, as folders.
+                SpotifyInAuto.ROOT -> {
+                    SpotifyInAuto
+                        .instance()
+                        ?.folders(context.getString(R.string.liked_songs))
+                        .orEmpty()
+                        .map { folder(it.mediaId, it.title, MediaMetadata.MEDIA_TYPE_PLAYLIST, artwork = it.imageUrl) }
+                }
+
                 else -> {
-                    collectionChildren(
-                        parentId,
-                        requiredCount = ((page.toLong() + 1L) * pageSize).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
-                        refresh = page == 0,
-                    )
+                    // Meld: a Spotify list is the YouTube songs that play for its tracks.
+                    SpotifyInAuto
+                        .instance()
+                        ?.songs(parentId)
+                        ?.let(::filterSongs)
+                        ?.map(::song)
+                        ?: collectionChildren(
+                            parentId,
+                            requiredCount = ((page.toLong() + 1L) * pageSize).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
+                            refresh = page == 0,
+                        )
                 }
             }
         val contextualItems = cacheSongQueue(items, parentId, liked = parentId == AutomotiveMediaIds.LIKED)
@@ -771,6 +794,11 @@ internal class AutomotiveMediaLibrary(
 
                 AutomotiveMediaIds.youtubePlaylistId(mediaId) != null -> {
                     listOf(AutomotiveMediaIds.PLAYLISTS, AutomotiveMediaIds.YOUTUBE_PLAYLISTS)
+                }
+
+                // Meld
+                SpotifyInAuto.isList(mediaId) -> {
+                    listOf(SpotifyInAuto.ROOT)
                 }
 
                 else -> {
