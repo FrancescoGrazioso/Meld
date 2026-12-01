@@ -682,15 +682,16 @@ class SpotifyApiTest {
                         """{"item":{"__typename":"PlaylistResponseWrapper","data":{"__typename":"Playlist","uri":"spotify:playlist:p3",""" +
                         """"name":"Theirs","images":{"items":[]}}},"pinned":false,"curates":true},""" +
                         """{"item":{"__typename":"LibraryFolderResponseWrapper","data":{"__typename":"Folder",""" +
-                        """"uri":"spotify:user:u1:folder:f1","name":"Folder"}},"pinned":false},""" +
+                        """"uri":"spotify:user:u1:folder:f1","name":"Folder","folderCount":1,"playlistCount":2}},"pinned":false},""" +
                         """{"item":{"__typename":"UnknownType"}}]}}}}""",
                 )
             }
             val page = spotify.api().editablePlaylists("spotify:track:t1", folderUri = "spotify:user:u1:folder:f0")
             assertEquals(
                 listOf(
-                    SpotifyLibraryItem.Playlist(SpotifyPlaylist("p3", "spotify:playlist:p3", "Theirs")),
-                    SpotifyLibraryItem.Folder(SpotifyFolder("spotify:user:u1:folder:f1", "Folder", 0)),
+                    // `curates`: the playlist already has the track that was asked about.
+                    SpotifyLibraryItem.Playlist(SpotifyPlaylist("p3", "spotify:playlist:p3", "Theirs", containsItem = true)),
+                    SpotifyLibraryItem.Folder(SpotifyFolder("spotify:user:u1:folder:f1", "Folder", 3)),
                 ),
                 page.items,
             )

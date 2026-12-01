@@ -56,6 +56,15 @@ internal object SupportPromptSchedule {
         dueThisLaunch = false
     }
 
+    /**
+     * Meld: the prompt was closed, either way. The answer above is kept for as long as the process lives, which
+     * on a phone is days: without this the prompt came back every time its screen was composed again, also
+     * after "Never show this again".
+     */
+    fun closed() {
+        dueThisLaunch = false
+    }
+
     internal fun isDue(
         settings: Settings,
         random: Random = Random.Default,

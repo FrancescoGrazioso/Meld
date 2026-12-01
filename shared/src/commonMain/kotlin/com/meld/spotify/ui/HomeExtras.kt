@@ -1,18 +1,26 @@
 package com.meld.spotify.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
@@ -21,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.meld.spotify.library.SpotifyHomeShelf
 import com.meld.spotify.library.SpotifyInHome
@@ -31,6 +40,7 @@ import com.metrolist.shared.generated.resources.import_provider_spotify
 import com.metrolist.shared.generated.resources.new_releases
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
 import com.metrolist.shared.ui.components.SectionTitle
+import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.settings.Settings
@@ -72,7 +82,7 @@ class HomeExtras internal constructor(
             scope.item(key = "spotify_home_status", contentType = "spotify_home_status") { HomeFrame(isWide, inset = true) { status() } }
         }
         scope.items(shelves, key = { "spotify_home_${it.key}" }, contentType = { "spotify_home_shelf" }) { shelf ->
-            HomeFrame(isWide, inset = false) { SpotifyShelf(shelf, isWide, onOpen) }
+            HomeFrame(isWide, inset = false) { if (shelf.compact) SpotifyShortcuts(shelf, isWide, onOpen) else SpotifyShelf(shelf, isWide, onOpen) }
         }
     }
 
@@ -158,6 +168,61 @@ private fun SpotifyShelf(
                     Box(Modifier.width(if (isWide) 180.dp else 160.dp)) {
                         SpotifyLibraryCell(entry, isGridView = true) { onOpen(entry.screen()) }
                     }
+                }
+            }
+        }
+    }
+}
+
+/** How many rows of shortcuts are shown: Spotify's own home shows as many. */
+private const val SHORTCUT_ROWS = 4
+
+/** Spotify's first block as it shows it: a grid of small tiles, picture and name, instead of a row of large cards. */
+@Composable
+private fun SpotifyShortcuts(
+    shelf: SpotifyHomeShelf,
+    isWide: Boolean,
+    onOpen: (Screen) -> Unit,
+) {
+    val margin = if (isWide) 24.dp else 16.dp
+    val columns = if (isWide) 4 else 2
+    Column(Modifier.fillMaxWidth()) {
+        SectionTitle(
+            title = shelf.title ?: stringResource(Res.string.import_provider_spotify),
+            modifier = Modifier.padding(horizontal = margin),
+            isWide = isWide,
+        )
+        Spacer(Modifier.height(10.dp))
+        Column(Modifier.fillMaxWidth().padding(horizontal = margin), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            shelf.entries.take(columns * SHORTCUT_ROWS).chunked(columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { entry ->
+                        Surface(
+                            onClick = { onOpen(entry.screen()) },
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            modifier = Modifier.weight(1f).height(56.dp),
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                                    if (entry.imageUrl != null) {
+                                        AsyncImage(url = entry.imageUrl, modifier = Modifier.size(56.dp))
+                                    } else {
+                                        Icon(entry.kind.icon, contentDescription = null)
+                                    }
+                                }
+                                Text(
+                                    text = entry.name,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 10.dp),
+                                )
+                            }
+                        }
+                    }
+                    // A last row that is not full keeps the width of its tiles.
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
