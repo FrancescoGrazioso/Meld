@@ -47,6 +47,8 @@ import com.metrolist.shared.generated.resources.meld_spotify_likes_last_sync
 import com.metrolist.shared.generated.resources.meld_spotify_likes_never_synced
 import com.metrolist.shared.generated.resources.meld_spotify_likes_not_found
 import com.metrolist.shared.generated.resources.meld_spotify_likes_pending
+import com.metrolist.shared.generated.resources.meld_likes_to_youtube
+import com.metrolist.shared.generated.resources.meld_likes_to_youtube_description
 import com.metrolist.shared.generated.resources.meld_spotify_likes_pull
 import com.metrolist.shared.generated.resources.meld_spotify_likes_pull_description
 import com.metrolist.shared.generated.resources.meld_spotify_likes_push
@@ -192,6 +194,12 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(onSignIn: (() -> Unit)?): Set
                     settings.meldSpotifyLikesPull = it
                     if (it) likeSync.syncNow()
                 }
+                switch(
+                    id = "meldLikesToYouTube",
+                    title = stringResource(Res.string.meld_likes_to_youtube),
+                    description = stringResource(Res.string.meld_likes_to_youtube_description),
+                    checked = settings.meldLikesToYouTube,
+                ) { settings.meldLikesToYouTube = it }
                 action(
                     id = "spotifyLikesSyncNow",
                     title = stringResource(Res.string.meld_spotify_likes_sync_now),
