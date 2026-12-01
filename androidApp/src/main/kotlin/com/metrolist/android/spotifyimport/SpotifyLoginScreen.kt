@@ -3,12 +3,15 @@
 package com.metrolist.android.spotifyimport
 
 import android.annotation.SuppressLint
+import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.view.ViewGroup
 import android.webkit.CookieManager
+import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -144,6 +147,9 @@ fun SpotifyLoginScreen(
                                     ) {
                                         isPageLoading = true
                                         pageError = null
+                                        if (view.context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
+                                            view.evaluateJavascript(REFUSALS_TO_CONSOLE, null)
+                                        }
                                         url?.toUri()?.let { Timber.tag(TAG).d("Spotify WebView loading host=%s path=%s", it.host, it.path) }
                                     }
 
@@ -171,6 +177,23 @@ fun SpotifyLoginScreen(
                                         scope.launch { pageError = getString(Res.string.spotify_login_page_failed, error.description) }
                                     }
 
+                                    // What Spotify answers when a step of the sign-in is refused: the page only says
+                                    // "Something went wrong". Host, path and status, never the query or the body.
+                                    override fun onReceivedHttpError(
+                                        view: WebView,
+                                        request: WebResourceRequest,
+                                        errorResponse: WebResourceResponse,
+                                    ) {
+                                        Timber.tag(TAG).w(
+                                            "Spotify WebView http %d %s host=%s path=%s mainFrame=%b",
+                                            errorResponse.statusCode,
+                                            request.method,
+                                            request.url.host,
+                                            request.url.path,
+                                            request.isForMainFrame,
+                                        )
+                                    }
+
                                     override fun shouldOverrideUrlLoading(
                                         view: WebView,
                                         request: WebResourceRequest,
@@ -193,7 +216,21 @@ fun SpotifyLoginScreen(
                                 cacheMode = WebSettings.LOAD_DEFAULT
                                 userAgentString = WebSettings.getDefaultUserAgent(webViewContext)
                             }
-                            webChromeClient = WebChromeClient()
+                            webChromeClient =
+                                object : WebChromeClient() {
+                                    override fun onConsoleMessage(message: ConsoleMessage): Boolean {
+                                        if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR ||
+                                            message.messageLevel() == ConsoleMessage.MessageLevel.WARNING
+                                        ) {
+                                            Timber.tag(TAG).w(
+                                                "Spotify WebView console %s: %s",
+                                                message.messageLevel(),
+                                                message.message().take(300),
+                                            )
+                                        }
+                                        return true
+                                    }
+                                }
                             loadUrl(SPOTIFY_LOGIN_URL)
                         }
                     },
@@ -267,6 +304,33 @@ private fun clearSpotifySessionCookie() {
 }
 
 private const val TAG = "SpotifyImport"
+
+/**
+ * Debug builds only: what Spotify answers when it refuses a step of the sign-in, written to the page's
+ * console, which goes to the log. Only answers of 400 and over, and of those the path and the start of
+ * the body, which names the reason; never what the page sent.
+ */
+private const val REFUSALS_TO_CONSOLE =
+    """
+    (function () {
+      if (window.__meldRefusals) return;
+      window.__meldRefusals = true;
+      var original = window.fetch;
+      if (!original) return;
+      window.fetch = function () {
+        return original.apply(this, arguments).then(function (response) {
+          if (response.status >= 400) {
+            var path = '';
+            try { path = new URL(response.url).pathname; } catch (e) {}
+            response.clone().text().then(function (body) {
+              console.warn('refused ' + response.status + ' ' + path + ' ' + body.slice(0, 200));
+            }).catch(function () {});
+          }
+          return response;
+        });
+      };
+    })();
+    """
 private const val SPOTIFY_OPEN_URL = "https://open.spotify.com/"
 private const val SPOTIFY_LOGIN_URL =
     "https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F"
