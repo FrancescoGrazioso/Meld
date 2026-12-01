@@ -1,0 +1,71 @@
+name: Spotify GQL hash check
+
+# Reads the persisted-query hashes of the Spotify web player once a day and publishes them where the
+# app looks for them (GitHub Pages) when Spotify refuses a hash it was built with.
+# A schedule only runs on the default branch.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spotify-hash-check
+  cancel-in-progress: false
+
+jobs:
+  check-hashes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Exit code 2 means "hashes updated", which is not a failure.
+      - name: Run hash checker
+        run: |
+          set +e
+          python .github/scripts/check_spotify_hashes.py
+          code=$?
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet docs/spotify-gql-hashes.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated hashes
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/spotify-gql-hashes.json
+          git commit -m "chore(spotify): update GQL hashes [automated]"
+          git push
+
+      # Only the registry goes to Pages: docs/ also holds the project's own documentation.
+      - name: Prepare the published file
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp docs/spotify-gql-hashes.json "$RUNNER_TEMP/pages/"
+
+      - name: Deploy to GitHub Pages
+        if: steps.diff.outputs.changed == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ runner.temp }}/pages
+          keep_files: true
