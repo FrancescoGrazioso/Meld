@@ -1,5 +1,6 @@
 package com.meld.android
 
+import com.meld.android.local.AndroidLocalFiles
 import com.meld.spotify.download.SongDownloads
 import com.meld.spotify.meldModule
 import com.meld.spotify.playback.PlayerQueueTarget
@@ -8,6 +9,7 @@ import com.metrolist.shared.db.MusicDatabase
 import kotlinx.coroutines.flow.map
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.spotifyimport.androidSpotifyImportManager
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 
 /** What only Android can supply to Meld: its player's queue functions, its downloads and its logout hook. */
@@ -34,4 +36,5 @@ val meldModule: Module =
             SongDownloads { songs -> manager.downloadAll(songs) }
         },
         downloadedSongIds = { get<MusicDatabase>().dao().cachedAudioIdsByKind("DOWNLOAD").map { it.toSet() } },
+        localFiles = { AndroidLocalFiles(androidContext()) },
     )
