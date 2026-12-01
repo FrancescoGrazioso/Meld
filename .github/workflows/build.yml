@@ -1,0 +1,85 @@
+name: Tester build
+
+# The packages handed to testers, as workflow artifacts: the signed release APK and the Windows ZIP.
+# Run it by hand, or put [build] in the message of a commit pushed to the working branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      desktop-all:
+        description: Also build the Linux AppImages and the macOS DMGs
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [feat/kmp-migration]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tester-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+    uses: ./.github/workflows/reusable-android-build.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      variant: release
+      upload-artifact: true
+      artifact-name: meld-android
+      require-signing: true
+    secrets:
+      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+
+  windows:
+    name: Windows
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+    uses: ./.github/workflows/reusable-desktop-windows.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      upload-artifact: true
+      artifact-prefix: meld-
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+
+  linux:
+    name: Linux
+    if: github.event_name == 'workflow_dispatch' && inputs.desktop-all
+    uses: ./.github/workflows/reusable-desktop-linux.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      upload-artifact: true
+      artifact-prefix: meld-
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+
+  macos:
+    name: macOS
+    if: github.event_name == 'workflow_dispatch' && inputs.desktop-all
+    uses: ./.github/workflows/reusable-desktop-macos.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      upload-artifact: true
+      artifact-prefix: meld-
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
