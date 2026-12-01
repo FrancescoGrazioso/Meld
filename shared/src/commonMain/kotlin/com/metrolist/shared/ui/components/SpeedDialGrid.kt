@@ -117,6 +117,8 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.meld.spotify.ui.isSpotifySpeedDial
+import com.meld.spotify.ui.rememberSpotifySpeedDialTile
 import com.metrolist.shared.ui.menu.onSecondaryClick
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -231,7 +233,8 @@ fun SpeedDialGrid(
                 motion = motion,
                 onRoll = {
                     if (currentRootActive && pendingRoll == null) {
-                        enabledItems.randomOrNull()?.let { item ->
+                        // Meld: a pinned Spotify list has no YouTube playlist to draw a song from.
+                        enabledItems.filterNot(::isSpotifySpeedDial).randomOrNull()?.let { item ->
                             haptics.perform(HapticEvent.DICE_ROLL)
                             pendingRoll = SpeedDialRollSelection(item)
                         }
@@ -243,17 +246,19 @@ fun SpeedDialGrid(
             val item = items[itemIndex]
             val enabled = isItemEnabled(item)
             val playback by rememberItemPlayback(item.id, currentSongId, isPlaying)
+            // Meld: a Spotify list pinned here opens its own screen, and its menu is to unpin it.
+            val spotify = rememberSpotifySpeedDialTile(item)
             SpeedDialGridItem(
                 item = item,
                 isPinned = item.id in pinnedIds,
                 modifier = itemModifier,
                 onClick = {
                     pendingRoll = null
-                    onItemClick(item)
+                    spotify?.open?.invoke() ?: onItemClick(item)
                 },
-                onShowMenu = onShowSpeedDialMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
+                onShowMenu = spotify?.unpin ?: onShowSpeedDialMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
                 onShowSecondaryMenu =
-                    onShowSpeedDialSecondaryMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
+                    spotify?.unpin ?: onShowSpeedDialSecondaryMenu?.takeIf { enabled }?.let { menu -> { menu(item) } },
                 isCurrent = playback.isCurrent,
                 isPlaying = playback.isPlaying,
                 enabled = enabled,
