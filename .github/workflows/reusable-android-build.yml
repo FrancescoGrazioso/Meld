@@ -75,22 +75,22 @@ on:
         required: false
       LASTFM_SECRET:
         required: false
-      LYPRIO_BASE_URL:
-        required: false
-      LYPRIO_HMAC_KEY:
-        required: false
 
 jobs:
   build:
     name: APK
-    runs-on: ${{ inputs.flex-scheduling && 'blacksmith-8vcpu-ubuntu-2604;scheduling=flex' || 'blacksmith-8vcpu-ubuntu-2604' }}
+    runs-on: ${{ inputs.flex-scheduling && 'ubuntu-24.04;scheduling=flex' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          submodules: recursive
           persist-credentials: false
+
+      # Not every submodule: notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        shell: bash
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
 
       - name: Validate Compose resources and APK collection
         if: inputs.run-verification
@@ -108,8 +108,6 @@ jobs:
           UPLOAD_SENTRY: ${{ inputs.upload-sentry }}
           LASTFM_API_KEY: ${{ inputs.variant != 'foss' && secrets.LASTFM_API_KEY || '' }}
           LASTFM_SECRET: ${{ inputs.variant != 'foss' && secrets.LASTFM_SECRET || '' }}
-          LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-          LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
         run: |
           set -euo pipefail
           if [[ "$BUILD_VARIANT" != "debug" && "$BUILD_VARIANT" != "release" && "$BUILD_VARIANT" != "foss" ]]; then
@@ -203,8 +201,6 @@ jobs:
           # FOSS compiles committed Last.fm constants and must not see CI overrides.
           LASTFM_API_KEY: ${{ inputs.variant != 'foss' && secrets.LASTFM_API_KEY || '' }}
           LASTFM_SECRET: ${{ inputs.variant != 'foss' && secrets.LASTFM_SECRET || '' }}
-          LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-          LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
         run: |
           set -euo pipefail
           # Each distribution variant is one Gradle variant of the store flavor and its build type.

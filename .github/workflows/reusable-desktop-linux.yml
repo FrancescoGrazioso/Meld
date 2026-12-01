@@ -47,10 +47,6 @@ on:
         required: true
       LASTFM_SECRET:
         required: true
-      LYPRIO_BASE_URL:
-        required: true
-      LYPRIO_HMAC_KEY:
-        required: true
 
 jobs:
   package:
@@ -66,13 +62,16 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          submodules: recursive
           persist-credentials: false
 
       - name: Prepare desktop FFmpeg
         uses: ./.github/actions/desktop-ffmpeg
         with:
           platform: linux-${{ matrix.arch == 'arm64' && 'arm64' || 'x86_64' }}
+      # Not every submodule: notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        shell: bash
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
 
       - name: Prepare CI Gradle
         uses: ./.github/actions/prepare-ci-gradle
@@ -105,8 +104,6 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-          LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-          LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
         run: ./scripts/build_appimage.sh -Pmetrolist.verifyPackaging=${{ inputs.run-verification }}
 
       - name: Upload desktop Sentry source context
@@ -125,7 +122,7 @@ jobs:
           while IFS='=' read -r key value; do
             if [[ "$key" == "appVersion" ]]; then version="$value"; break; fi
           done < gradle.properties
-          source="dist/Metrolist.AppImage"
+          source="dist/Meld.AppImage"
           test -x "$source" || { echo "Linux AppImage was not produced or is not executable" >&2; exit 1; }
           description="$(file -b "$source")"
           case "${{ matrix.arch }}" in
@@ -133,7 +130,7 @@ jobs:
             arm64) grep -Eiq 'aarch64|ARM64' <<< "$description" || { echo "Expected aarch64 AppImage, got: $description" >&2; exit 1; } ;;
             *) echo "Unsupported Linux artifact architecture: ${{ matrix.arch }}" >&2; exit 1 ;;
           esac
-          output="dist/metrolist-desktop-linux-${{ matrix.arch }}-${version}.AppImage"
+          output="dist/meld-desktop-linux-${{ matrix.arch }}-${version}.AppImage"
           mv "$source" "$output"
           echo "path=$output" >> "$GITHUB_OUTPUT"
 

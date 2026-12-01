@@ -62,10 +62,6 @@ on:
         required: true
       LASTFM_SECRET:
         required: true
-      LYPRIO_BASE_URL:
-        required: true
-      LYPRIO_HMAC_KEY:
-        required: true
 
 jobs:
   package:
@@ -80,7 +76,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          submodules: recursive
           persist-credentials: false
 
       - name: Set nightly app version
@@ -89,6 +84,10 @@ jobs:
         env:
           APP_VERSION_OVERRIDE: ${{ inputs.app-version }}
         run: echo "ORG_GRADLE_PROJECT_appVersion=$APP_VERSION_OVERRIDE" >> "$GITHUB_ENV"
+      # Not every submodule: notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        shell: bash
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
 
       - name: Install Rosetta for x64 packaging
         if: matrix.arch == 'x64' && runner.arch == 'ARM64'
@@ -142,8 +141,6 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-          LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-          LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
         run: |
           set -euo pipefail
           args=(
@@ -170,10 +167,10 @@ jobs:
           NATIVE_ARCH: ${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}
         run: |
           set -euo pipefail
-          app="desktopApp/build/compose/binaries/main-release/app/Metrolist.app"
+          app="desktopApp/build/compose/binaries/main-release/app/Meld.app"
           test -d "$app"
-          test -x "$app/Contents/MacOS/Metrolist"
-          lipo "$app/Contents/MacOS/Metrolist" -verify_arch "$NATIVE_ARCH"
+          test -x "$app/Contents/MacOS/Meld"
+          lipo "$app/Contents/MacOS/Meld" -verify_arch "$NATIVE_ARCH"
 
       - name: Verify x64 DMG native architectures
         if: matrix.arch == 'x64'
@@ -186,7 +183,7 @@ jobs:
           mount_dir="$(mktemp -d "$RUNNER_TEMP/metrolist-x64.XXXXXX")"
           trap 'status=$?; hdiutil detach "$mount_dir" -force || status=1; exit "$status"' EXIT
           hdiutil attach "${files[0]}" -mountpoint "$mount_dir" -readonly -nobrowse
-          python3 .github/scripts/verify_macos_arch.py "$mount_dir/Metrolist.app" x86_64
+          python3 .github/scripts/verify_macos_arch.py "$mount_dir/Meld.app" x86_64
 
       - name: Upload desktop Sentry source context
         if: inputs.upload-sentry
@@ -212,7 +209,7 @@ jobs:
           test -f "${files[0]}" || { echo "macOS DMG was not produced" >&2; exit 1; }
           test "${#files[@]}" -eq 1 || { echo "Expected one macOS DMG, found ${#files[@]}" >&2; exit 1; }
           mkdir -p dist
-          output="dist/metrolist-desktop-macos-${ARCH}-${version}.dmg"
+          output="dist/meld-desktop-macos-${ARCH}-${version}.dmg"
           cp "${files[0]}" "$output"
           echo "path=$output" >> "$GITHUB_OUTPUT"
 
