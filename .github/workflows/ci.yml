@@ -1,5 +1,8 @@
 name: CI
 
+# Meld's own tests and a debug build of the Android app. Upstream's lint, ktlint and full test
+# suites are not gated here: Meld is rebuilt on top of them and only answers for its own code.
+
 on:
   # Main is verified once a day, which also refreshes the Gradle caches PRs read. Releases dispatch CI on main.
   schedule:
@@ -13,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -29,15 +32,24 @@ jobs:
       ios-specific: ${{ steps.paths.outputs.ios-specific }}
       shared-only: ${{ steps.paths.outputs.shared-only }}
     steps:
-      - name: Check out repository history
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Select platform checks
-        id: paths
-        uses: ./.github/actions/ci-changes
-      - name: Check scripts and hooks
+
+      # Not every submodule: notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        shell: bash
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
+
+      - name: Prepare CI Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: ci-tests
+          persist-configuration-cache: 'false'
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+
+      - name: Install desktop runtime libraries
         run: |
           node --test .github/scripts/*.test.cjs
           python3 scripts/ffmpeg/build.py check

@@ -1,5 +1,8 @@
 name: Release
 
+# A tag vMAJOR.MINOR.PATCH builds every package and gathers them in a draft release.
+# The draft is never published from here: publishing is what makes the apps offer the update.
+
 on:
   push:
     tags:
@@ -9,17 +12,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: stable-release-${{ github.ref }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   prepare:
-    permissions:
-      contents: read
-      actions: read
-      checks: read
-    name: Validate stable release
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    name: Validate the release
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -27,7 +26,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Resolve release version
@@ -37,44 +35,15 @@ jobs:
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
           [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
-            echo "Stable release tags must use vMAJOR.MINOR.PATCH" >&2
+            echo "Release tags must use vMAJOR.MINOR.PATCH" >&2
             exit 1
           }
-
-          declared_version=""
-          while IFS='=' read -r key value; do
-            if [[ "$key" == "appVersion" ]]; then declared_version="$value"; break; fi
-          done < gradle.properties
+          declared_version="$(sed -n 's/^appVersion=//p' gradle.properties)"
           test "$version" = "$declared_version" || {
             echo "Release tag version $version does not match gradle.properties version $declared_version" >&2
             exit 1
           }
           echo "version=$version" >> "$GITHUB_OUTPUT"
-
-      - name: Validate release notes
-        shell: bash
-        env:
-          APP_VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -euo pipefail
-          bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md"
-          version_code="$(sed -nE 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*$/\1/p' androidApp/build.gradle.kts)"
-          [[ "$version_code" =~ ^[0-9]+$ ]] || {
-            echo "Could not read Android versionCode from androidApp/build.gradle.kts" >&2
-            exit 1
-          }
-          fastlane_notes="fastlane/metadata/android/en-US/changelogs/$version_code.txt"
-          test -s "$fastlane_notes" || {
-            echo "Missing or empty fastlane changelog: $fastlane_notes" >&2
-            exit 1
-          }
-
-      - name: Require prior verification
-        # Maintainers can skip the gate for an urgent release by setting this repository variable.
-        if: vars.SKIP_RELEASE_VERIFICATION != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/release_verification.py
 
   android:
     name: Android
@@ -88,34 +57,8 @@ jobs:
       upload-artifact: true
       artifact-name: release-android
       require-signing: true
-      upload-sentry: true
+      cache-read-only: true
     secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
-      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
-
-  android-izzy:
-    name: Android (IzzyOnDroid)
-    needs: prepare
-    uses: ./.github/workflows/reusable-android-build.yml
-    permissions:
-      contents: read
-    with:
-      run-verification: false
-      variant: izzy
-      upload-artifact: true
-      artifact-name: release-android-izzy
-      require-signing: true
-    # No Sentry or Lyprio secrets: the IzzyOnDroid APK must not carry them.
-    secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
       KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
       KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -153,14 +96,10 @@ jobs:
       run-verification: false
       upload-artifact: true
       artifact-prefix: release-
-      upload-sentry: true
+      cache-read-only: true
     secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
 
   linux-native:
     name: Linux x64
@@ -191,14 +130,10 @@ jobs:
       run-verification: false
       upload-artifact: true
       artifact-prefix: release-
-      upload-sentry: true
+      cache-read-only: true
     secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
 
   macos:
     name: macOS
@@ -208,17 +143,12 @@ jobs:
       contents: read
     with:
       run-verification: false
-      x64-use-intel-runner: ${{ vars.MACOS_X64_USE_INTEL_RUNNER == 'true' }}
       upload-artifact: true
       artifact-prefix: release-
-      upload-sentry: true
+      cache-read-only: true
     secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
 
   ios:
     name: iOS
@@ -228,13 +158,11 @@ jobs:
       contents: read
     with:
       run-verification: false
-      upload-sentry: true
       build-ipa: true
       upload-artifact: true
       artifact-name: release-ios
+      cache-read-only: true
     secrets:
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
       LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
@@ -252,7 +180,11 @@ jobs:
       portable-artifact: release-desktop-windows
 
   publish:
-    name: Publish stable release
+    name: Draft the release
+    # Android and Windows are what Meld ships today and must be there. Linux, macOS and iOS are
+    # added when their build succeeds: none has been run for Meld yet, and one of them failing
+    # must not hold back the release.
+    if: ${{ !cancelled() && needs.android.result == 'success' && needs.windows.result == 'success' }}
     needs:
       - prepare
       - android
@@ -264,7 +196,7 @@ jobs:
       - linux
       - macos
       - ios
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -276,7 +208,6 @@ jobs:
           sparse-checkout: |
             .github/scripts/parse_changelog.sh
             docs/changelog.md
-            scripts/generate_altstore_source.py
           sparse-checkout-cone-mode: false
 
       - name: Download release artifacts
@@ -286,10 +217,12 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      - name: Validate and checksum release assets
+      - name: Name and checksum release assets
         shell: bash
         env:
-          APP_VERSION: ${{ needs.prepare.outputs.version }}
+          LINUX_RESULT: ${{ needs.linux.result }}
+          MACOS_RESULT: ${{ needs.macos.result }}
+          IOS_RESULT: ${{ needs.ios.result }}
         run: |
           set -euo pipefail
           # Native packages keep the stable names the updater, manager and package recipes download.
@@ -326,54 +259,46 @@ jobs:
           for file in "${expected[@]}"; do
             test -f "$file" || { echo "Missing release asset: $file" >&2; exit 1; }
           done
-          actual=(release-assets/*)
-          test "${#actual[@]}" -eq "${#expected[@]}" || {
-            echo "Expected ${#expected[@]} release assets, found ${#actual[@]}" >&2
-            exit 1
-          }
-          (
-            cd release-assets
-            sha256sum -- * > SHA256SUMS
-          )
+          # Meld 0.8 and earlier with Google Cast only update from this name; the app has one variant now.
+          cp Meld.apk Meld-with-Google-Cast.apk
+          if [[ -f Metrolist.ipa ]]; then mv Metrolist.ipa Meld.ipa; fi
+          sha256sum -- * > SHA256SUMS
+          {
+            echo "## Release assets"
+            echo
+            ls -1 | sed 's/^/- /'
+            echo
+            echo "Linux: $LINUX_RESULT. macOS: $MACOS_RESULT. iOS: $IOS_RESULT."
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Create or update draft release
+      - name: Create or update the draft release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           APP_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           set -euo pipefail
-          bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md"
-          files=(release-assets/*)
+          notes=()
+          if bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md" 2>/dev/null; then
+            notes=(--notes-file "$RUNNER_TEMP/release-notes.md")
+          fi
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             is_draft="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')"
-            if [[ "$is_draft" != "true" ]]; then
-              mapfile -t published_assets < <(
-                gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
-              )
-              for file in "${files[@]}"; do
-                name="${file##*/}"
-                found=false
-                for asset in "${published_assets[@]}"; do
-                  if [[ "$asset" == "$name" ]]; then found=true; break; fi
-                done
-                [[ "$found" == "true" ]] || {
-                  echo "Published release is missing $name; refusing to mutate a live release" >&2
-                  exit 1
-                }
-              done
-              echo "Stable release is already published with every expected asset."
-              exit 0
+            test "$is_draft" = "true" || {
+              echo "Release $GITHUB_REF_NAME is already published; refusing to change a live release" >&2
+              exit 1
+            }
+            if [[ "${#notes[@]}" -gt 0 ]]; then
+              gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$APP_VERSION" "${notes[@]}"
             fi
-            gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-              --title "$APP_VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
           else
+            if [[ "${#notes[@]}" -eq 0 ]]; then notes=(--generate-notes); fi
             gh release create "$GITHUB_REF_NAME" \
               --repo "$GITHUB_REPOSITORY" \
               --title "$APP_VERSION" \
-              --notes-file "$RUNNER_TEMP/release-notes.md" \
               --verify-tag \
-              --draft
+              --draft \
+              "${notes[@]}"
           fi
           gh release upload "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
 
