@@ -71,24 +71,33 @@ class SpotifyLikedOrderTest {
         assertEquals(listOf("y1", "u3", "u1", "u2"), orderLikes(recency, data("u1" to 5L, "u2" to 5L, "u3" to 7L)))
     }
 
+    /** [matchedAfter] is how long after the like this device matched the track, null when it has no match on record. */
     private fun like(
         id: String,
         likedAt: Long,
         matchedAfter: Long?,
     ) = UnresolvedLike(id, likedAt, matchedAfter?.let { likedAt + it })
 
+    private fun origins(
+        recency: List<String>,
+        likes: List<UnresolvedLike>,
+        copied: Set<String> = emptySet(),
+    ) = resolveLikeOrigins(recency, likes, likes.mapTo(hashSetOf()) { it.youtubeId } + copied, copied, estimateFirstImport(likes))
+
     @Test
-    fun theOriginOfOldLikesIsToldFromTheMatchAndTheShapeOfTheList() {
-        // Newest first: two likes made in Meld, a YouTube-only like, a library of twelve brought in at once in a
+    fun theOriginOfOldLikesIsToldFromTheDayMeldCameAndTheShapeOfTheList() {
+        // Newest first: two likes made in Meld, a YouTube-only like, a library of twelve brought in on day 900 in a
         // scrambled order, then what YouTube had before: its own likes, one of them also liked on Spotify once.
         val pushed = listOf(like("p2", 1_000 * DAY, 0), like("p1", 990 * DAY, -3 * DAY))
-        val bulk = (1..12).map { like("b$it", it * DAY, 900 * DAY) }.shuffled(kotlin.random.Random(7))
-        val before = like("d1", 50 * DAY, 900 * DAY)
+        val bulk = (1..12).map { like("b$it", it * DAY, (900 - it) * DAY) }.shuffled(kotlin.random.Random(7))
+        val before = like("d1", 50 * DAY, 850 * DAY)
         val recency = listOf("p2", "y9", "p1") + bulk.map { it.youtubeId } + listOf("y2", "d1", "y1")
 
-        val origins = resolveLikeOrigins(recency, pushed + bulk + before, (pushed + bulk + before).mapTo(hashSetOf()) { it.youtubeId })
+        assertEquals(900 * DAY, estimateFirstImport(pushed + bulk + before))
+        val origins = origins(recency, pushed + bulk + before)
 
         assertEquals(LikeOrigin.ANCHOR, origins["p2"])
+        // Right above the library with nothing between: still a like of its own, not part of it.
         assertEquals(LikeOrigin.ANCHOR, origins["p1"])
         assertEquals(List(12) { LikeOrigin.COPIED }, (1..12).map { origins["b$it"] })
         assertEquals(LikeOrigin.OWN, origins["d1"])
@@ -99,17 +108,48 @@ class SpotifyLikedOrderTest {
     }
 
     @Test
-    fun anOldMatchCarriedOverDoesNotMakeAnAnchorInsideALibraryBroughtInAtOnce() {
-        val bulk = (1..12).map { like("b$it", it * DAY, if (it == 4) 0 else 900 * DAY) }
-        val origins = resolveLikeOrigins(bulk.map { it.youtubeId }, bulk, bulk.mapTo(hashSetOf()) { it.youtubeId })
-        assertEquals(setOf(LikeOrigin.COPIED), origins.values.toSet())
+    fun aDeviceThatLearnsOfLikesLateDoesNotTakeThemForCopies() {
+        // The same account on a computer opened once a month: the library was matched there on day 905, and the
+        // likes made on the phone since were each matched weeks after they were made. The list is YouTube's, the same.
+        val sincePhone = (1..12).map { like("p$it", (940 + it) * DAY, 30 * DAY) }.reversed()
+        val bulk = (1..12).map { like("b$it", it * DAY, (905 - it) * DAY) }.reversed()
+        val recency = sincePhone.take(6).map { it.youtubeId } + "y9" + sincePhone.drop(6).map { it.youtubeId } + bulk.map { it.youtubeId } + "y1"
+
+        val origins = origins(recency, sincePhone + bulk)
+
+        assertEquals(setOf(LikeOrigin.ANCHOR), sincePhone.map { origins[it.youtubeId] }.toSet())
+        assertEquals(setOf(LikeOrigin.COPIED), bulk.map { origins[it.youtubeId] }.toSet())
+        val data = SpotifyLikeOrderData((sincePhone + bulk).associate { it.youtubeId to it.likedAt }, origins)
+        // Nothing moves above the likes made since; the like YouTube had before the library stays above it.
+        assertEquals(recency.filterNot { it.startsWith("b") } + bulk.map { it.youtubeId }, orderLikes(recency, data))
     }
 
     @Test
-    fun aFewLikesAreEachToldByTheirMatchAndWhatIsNotInTheListWaits() {
-        // No library brought in at once: a like made here, one copied long after, one never matched, one not listed.
-        val likes = listOf(like("n1", 500 * DAY, DAY), like("l1", 10 * DAY, 400 * DAY), like("m1", 20 * DAY, null), like("gone", 1, 0))
-        val origins = resolveLikeOrigins(listOf("n1", "y1", "l1", "m1"), likes, likes.mapTo(hashSetOf()) { it.youtubeId })
-        assertEquals(mapOf("n1" to LikeOrigin.ANCHOR, "l1" to LikeOrigin.COPIED, "m1" to LikeOrigin.COPIED), origins)
+    fun aLibraryAnotherDeviceCopiedIsToldByItsRowAndItsDates() {
+        // A fresh installation: every song is liked on YouTube already, the library copied by the phone among them.
+        // This device noted the day it first read Spotify; nothing is known to be a copy of its own.
+        val bulk = (1..12).map { like("b$it", it * DAY, null) }.reversed()
+        val since = listOf(like("p2", 999 * DAY, null), like("p1", 998 * DAY, null))
+        val recency = listOf("p2", "y9", "p1") + bulk.map { it.youtubeId } + listOf("y1")
+        val origins = resolveLikeOrigins(recency, since + bulk, (since + bulk).mapTo(hashSetOf()) { it.youtubeId }, emptySet(), 1_000 * DAY)
+        assertEquals(setOf(LikeOrigin.ANCHOR), since.map { origins[it.youtubeId] }.toSet())
+        assertEquals(setOf(LikeOrigin.COPIED), bulk.map { origins[it.youtubeId] }.toSet())
+    }
+
+    @Test
+    fun withoutALibraryBroughtInEveryLikeIsAnAnchorAndWhatIsNotInTheListWaits() {
+        // Nothing was ever matched long after it was liked: nothing was copied.
+        val likes = listOf(like("n2", 500 * DAY, DAY), like("n1", 400 * DAY, 0), like("m1", 20 * DAY, null), like("gone", 1, 0))
+        assertEquals(null, estimateFirstImport(likes))
+        val origins = origins(listOf("n2", "y1", "n1", "m1"), likes)
+        assertEquals(mapOf("n2" to LikeOrigin.ANCHOR, "n1" to LikeOrigin.ANCHOR, "m1" to LikeOrigin.ANCHOR), origins)
+    }
+
+    @Test
+    fun aSmallLibraryIsMarkedByTheCopiesThisDeviceMade() {
+        // Three old likes copied by this device, known as such; an older like of a song YouTube had under them.
+        val unknown = listOf(like("d1", 5 * DAY, 900 * DAY))
+        val origins = resolveLikeOrigins(listOf("c3", "c2", "c1", "y1", "d1"), unknown, setOf("c1", "c2", "c3", "d1"), setOf("c1", "c2", "c3"), 905 * DAY)
+        assertEquals(mapOf("d1" to LikeOrigin.OWN), origins)
     }
 }
