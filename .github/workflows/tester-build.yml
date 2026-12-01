@@ -1,13 +1,14 @@
 name: Tester build
 
 # The packages handed to testers, as workflow artifacts: the signed release APK and the Windows ZIP.
-# Run it by hand, or put [build] in the message of a commit pushed to the working branch.
+# Run it by hand, or put [build] in the message of a commit pushed to the working branch;
+# [build-all] adds the Linux AppImages, the macOS DMGs and the iOS IPA.
 
 on:
   workflow_dispatch:
     inputs:
-      desktop-all:
-        description: Also build the Linux AppImages and the macOS DMGs
+      all-platforms:
+        description: Also build the Linux AppImages, the macOS DMGs and the iOS IPA
         required: false
         default: false
         type: boolean
@@ -24,7 +25,9 @@ concurrency:
 jobs:
   android:
     name: Android
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+    if: >-
+      github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+      || contains(github.event.head_commit.message, '[build-all]')
     uses: ./.github/workflows/reusable-android-build.yml
     permissions:
       contents: read
@@ -44,7 +47,9 @@ jobs:
 
   windows:
     name: Windows
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+    if: >-
+      github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+      || contains(github.event.head_commit.message, '[build-all]')
     uses: ./.github/workflows/reusable-desktop-windows.yml
     permissions:
       contents: read
@@ -58,7 +63,9 @@ jobs:
 
   linux:
     name: Linux
-    if: github.event_name == 'workflow_dispatch' && inputs.desktop-all
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      || contains(github.event.head_commit.message, '[build-all]')
     uses: ./.github/workflows/reusable-desktop-linux.yml
     permissions:
       contents: read
@@ -72,7 +79,9 @@ jobs:
 
   macos:
     name: macOS
-    if: github.event_name == 'workflow_dispatch' && inputs.desktop-all
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      || contains(github.event.head_commit.message, '[build-all]')
     uses: ./.github/workflows/reusable-desktop-macos.yml
     permissions:
       contents: read
@@ -80,6 +89,23 @@ jobs:
       run-verification: false
       upload-artifact: true
       artifact-prefix: meld-
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+
+  ios:
+    name: iOS
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      || contains(github.event.head_commit.message, '[build-all]')
+    uses: ./.github/workflows/reusable-ios-build.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      build-ipa: true
+      upload-artifact: true
+      artifact-name: meld-ios
     secrets:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
