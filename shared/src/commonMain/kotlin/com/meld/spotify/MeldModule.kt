@@ -111,7 +111,7 @@ fun meldModule(
         }
         single<SpotifyLibrary> { SessionSpotifyLibrary(get()) }
         single { SpotifyLibraryStore(get(), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
-        single { SpotifyInAuto(get(), get(), get<SpotifySessionOwner>(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+        single { SpotifyInAuto(get(), getOrNull(), get<SpotifySessionOwner>()) }
         single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get()) }
         single {
             val owner = get<SpotifySessionOwner>()
