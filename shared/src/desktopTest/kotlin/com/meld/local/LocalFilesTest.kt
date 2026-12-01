@@ -45,6 +45,23 @@ class LocalFilesTest {
         // An id of another making that starts the same way is not a file of the collection.
         assertNull(localTrackId("local_abc"))
         assertNull(localTrackId("local_"))
+        // The songs the old Meld kept came over under its own name for the same file.
+        assertEquals(42L, localTrackId("local:42"))
+        assertNull(localTrackId("local:abc"))
+    }
+
+    @Test
+    fun theListIsOrderedByWhatTheUserChose() {
+        val songs =
+            listOf(
+                track(3, artist = "beta", album = "B").copy(title = "zeta"),
+                track(2, artist = null).copy(title = "Alpha"),
+                track(1, artist = "Alpha", album = "A").copy(title = "mid"),
+            ).map(LocalTrack::toSong)
+        assertEquals(listOf("local_3", "local_2", "local_1"), songs.sortedForLocalFiles(LocalFilesSort.ADDED).map { it.id })
+        assertEquals(listOf("local_2", "local_1", "local_3"), songs.sortedForLocalFiles(LocalFilesSort.TITLE).map { it.id })
+        // By artist whatever the case, and the songs without one after all the others.
+        assertEquals(listOf("local_1", "local_3", "local_2"), songs.sortedForLocalFiles(LocalFilesSort.ARTIST).map { it.id })
     }
 
     @Test
