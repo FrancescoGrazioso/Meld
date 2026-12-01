@@ -54,6 +54,7 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.metrolist.android.App
 import com.metrolist.android.MainActivity
+import com.meld.android.local.localFileResource
 import com.meld.spotify.library.SpotifyInAuto
 import com.metrolist.android.R
 import com.metrolist.android.cast.AndroidMdnsCastDiscovery

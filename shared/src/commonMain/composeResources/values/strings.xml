@@ -5977,4 +5977,22 @@
     <string name="meld_spotify_likes_syncing">Syncing…</string>
     <string name="meld_spotify_likes_up_to_date">Up to date</string>
     <string name="meld_spotify_likes_sent">%1$d sent to Spotify</string>
+    <!-- Meld: local files -->
+    <!-- Translators: Title of the library entry and screen that lists the song files stored on the device. -->
+    <string name="meld_local_files">Local files</string>
+    <!-- Translators: Subtitle of the library entry that opens the song files stored on the device. -->
+    <string name="meld_local_files_description">Songs stored on this device</string>
+    <!-- Translators: Explains why the app asks for access to the audio files on the device. -->
+    <string name="meld_local_files_access">Meld needs access to the music on this device to list and play your song files.</string>
+    <!-- Translators: Button that asks the system for access to the audio files on the device. -->
+    <string name="meld_local_files_allow">Allow access</string>
+    <!-- Translators: Shown when no song file was found on the device. -->
+    <string name="meld_local_files_empty">No song files found on this device</string>
+    <!-- Translators: Shown when the song files on the device could not be read. -->
+    <string name="meld_local_files_failed">Couldn\u0027t read the songs on this device</string>
+    <!-- Translators: Number of song files found on the device. %1$d is the count. -->
+    <plurals name="meld_local_files_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
 </resources>
