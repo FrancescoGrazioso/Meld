@@ -219,7 +219,7 @@ class SpotifyInHomeTest {
         }
 
     @Test
-    fun rowsSentInPiecesArePutTogetherAndARowOfOneCardIsLeftOut() =
+    fun rowsSentInPiecesArePutTogetherAndTheCardsLeftAloneMakeOneRow() =
         test {
             feed =
                 SpotifyHomeFeed(
@@ -230,15 +230,25 @@ class SpotifyInHomeTest {
                         section("More like X", playlistItem("m1")),
                         section("New release from Y", playlistItem("n1")),
                         section("More like X", playlistItem("m2"), playlistItem("m1")),
+                        section("For fans of Z", playlistItem("f1")),
+                        // Alone, and already a card of a row above: not shown twice.
+                        section("Again", playlistItem("m2")),
                     ),
                 )
             releases = { listOf(album("a1")) }
             home.refresh()
-            assertEquals(listOf("Good evening", null, "More like X"), titles)
-            assertEquals(listOf(true, false, false), state.shelves.map { it.compact })
+            assertEquals(listOf("Good evening", null, "More like X", null), titles)
+            assertEquals(listOf(true, false, false, false), state.shelves.map { it.compact })
             // The new releases come right under the first row, not at the end.
             assertEquals(SpotifyHomeShelf.NEW_RELEASES, state.shelves[1].key)
             assertEquals(listOf("PLAYLIST:m1", "PLAYLIST:m2"), state.shelves[2].entries.map { it.key })
+            // The rows that had one card each end as one row; a lone such card would have none.
+            assertEquals(SpotifyHomeShelf.MORE, state.shelves[3].key)
+            assertEquals(listOf("PLAYLIST:n1", "PLAYLIST:f1"), state.shelves[3].entries.map { it.key })
+
+            feed = feed.copy(sections = feed.sections.dropLast(2))
+            home.refresh()
+            assertEquals(listOf("Good evening", null, "More like X"), titles)
         }
 
     @Test

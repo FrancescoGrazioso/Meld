@@ -39,6 +39,9 @@ data class SpotifyHomeShelf(
 ) {
     companion object {
         const val NEW_RELEASES = "new-releases"
+
+        /** The cards of the rows that had only one, gathered. */
+        const val MORE = "more"
     }
 }
 
@@ -151,8 +154,9 @@ class SpotifyInHome(
  * (episodes, shows, unknown kinds) and the sections that this empties.
  *
  * Spotify sends some rows in pieces, one card each under the same title ("More like X" twice): they are
- * put back together. A row left with a single card is not shown: a whole row for one album is mostly
- * empty space. The shortcuts stay whatever their number.
+ * put back together. A row left with a single card is not shown on its own, a whole row for one album
+ * being mostly empty space: those cards make one last row together, [SpotifyHomeShelf.MORE]. A single
+ * such card has no row to go to and is left out. The first row stays whatever its number.
  */
 internal fun SpotifyHomeFeed.shelves(): List<SpotifyHomeShelf> {
     val byTitle = LinkedHashMap<String, SpotifyHomeShelf>()
@@ -163,7 +167,10 @@ internal fun SpotifyHomeFeed.shelves(): List<SpotifyHomeShelf> {
         val slot = title?.trim()?.lowercase()?.takeIf { it.isNotEmpty() && !shelf.compact } ?: shelf.key
         byTitle[slot] = byTitle[slot]?.let { first -> first.copy(entries = (first.entries + shelf.entries).distinctBy { it.key }) } ?: shelf
     }
-    return byTitle.values.filter { it.compact || it.entries.size > 1 }
+    val (rows, alone) = byTitle.values.partition { it.compact || it.entries.size > 1 }
+    val shown = rows.flatMapTo(hashSetOf()) { row -> row.entries.map { it.key } }
+    val gathered = alone.flatMap { it.entries }.distinctBy { it.key }.filterNot { it.key in shown }
+    return if (gathered.size > 1) rows + SpotifyHomeShelf(SpotifyHomeShelf.MORE, null, gathered) else rows
 }
 
 private fun SpotifyHomeItem.toEntry(): SpotifyLibraryEntry =
