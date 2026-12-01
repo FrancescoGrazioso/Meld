@@ -121,6 +121,8 @@ fun meldModule(
                 enabled = snapshotFlow { Settings.shared.meldSpotifyOnHome },
                 home = { owner.call { home() } },
                 newReleases = { owner.call { newReleases().items } },
+                categories = { owner.call { musicCategories() } },
+                browse = { uri -> owner.call { browsePage(uri) } },
             )
         }
         single {

@@ -120,6 +120,12 @@ data class SpotifySearchResult(
 )
 
 /** [partialErrors] lists GraphQL errors Spotify returned alongside the sections that did load. */
+/** One of the categories Spotify lets its users browse by ("Pop", "Workout"): a page of rows of its own. */
+data class SpotifyBrowseCategory(
+    val uri: String,
+    val title: String,
+)
+
 data class SpotifyHomeFeed(
     val greeting: String?,
     val sections: List<SpotifyHomeSection>,
