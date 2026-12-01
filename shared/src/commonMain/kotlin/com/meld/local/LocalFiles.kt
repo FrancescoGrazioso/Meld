@@ -15,6 +15,12 @@ import kotlinx.coroutines.launch
 const val LOCAL_SONG_PREFIX = "local_"
 
 /**
+ * How Meld before the KMP rewrite named the same songs, with the same number after it. The songs it kept
+ * in the library, in the likes and in playlists came over with these ids, and still point at their files.
+ */
+private const val LEGACY_LOCAL_SONG_PREFIX = "local:"
+
+/**
  * A song file of the device's music collection. [id] is the collection's own number for it, which is all the
  * player needs to open the file; [artwork] is an address the image loader of the platform can read.
  */
@@ -42,7 +48,32 @@ fun LocalTrack.toSong(): SongItem =
     )
 
 /** The collection's number of the file behind [songId], or null when the song is not a file Meld listed. */
-fun localTrackId(songId: String): Long? = songId.removePrefix(LOCAL_SONG_PREFIX).takeIf { it.length < songId.length }?.toLongOrNull()
+fun localTrackId(songId: String): Long? =
+    listOf(LOCAL_SONG_PREFIX, LEGACY_LOCAL_SONG_PREFIX)
+        .firstOrNull(songId::startsWith)
+        ?.let { songId.substring(it.length).toLongOrNull() }
+
+/** How the list of files is ordered. */
+enum class LocalFilesSort {
+    /** As the collection gives them: the newest file first. */
+    ADDED,
+    TITLE,
+    ARTIST,
+}
+
+/** [songs], which come newest first, in [sort]'s order. Songs without an artist go last, in their own order. */
+fun List<SongItem>.sortedForLocalFiles(sort: LocalFilesSort): List<SongItem> =
+    when (sort) {
+        LocalFilesSort.ADDED -> this
+        LocalFilesSort.TITLE -> sortedBy { it.title.lowercase() }
+        LocalFilesSort.ARTIST ->
+            sortedWith(
+                compareBy<SongItem> { it.artists.isEmpty() }
+                    .thenBy { it.artists.firstOrNull()?.name?.lowercase().orEmpty() }
+                    .thenBy { it.album?.name?.lowercase().orEmpty() }
+                    .thenBy { it.title.lowercase() },
+            )
+    }
 
 /** The device's music collection, where a platform has one Meld can read. */
 fun interface LocalFiles {
