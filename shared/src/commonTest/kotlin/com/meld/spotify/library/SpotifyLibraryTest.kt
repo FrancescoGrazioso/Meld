@@ -673,4 +673,37 @@ class SpotifyInLibraryTest {
             assertEquals(emptySet(), kept.keys.value)
             assertEquals(4, queued.size)
         }
+
+    @Test
+    fun theCarGetsTheLikedSongsAndThePlaylistsAsFoldersOfSongs() =
+        runTest {
+            val library = FakeLibrary().apply { tracks = spotifyTracks(1..3).map(::entry) }
+            val fixture = Fixture(this, library)
+            val youtube = FakeYouTube().apply { missing += "Song 2" }
+            val auto =
+                SpotifyInAuto(
+                    fixture.store,
+                    SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, fixture.scope, { 0 }),
+                    fixture.connection,
+                )
+            assertTrue(auto.available)
+
+            // The playlist inside the folder is one the library also lists: shown once.
+            val folders = auto.folders("Liked Songs")
+            assertEquals(listOf("Liked Songs", "Delta", "alpha", "Charlie", "bravo", "Echo"), folders.map { it.title })
+            assertTrue(folders.all { SpotifyInAuto.isList(it.mediaId) })
+
+            // A track without a YouTube song is left out.
+            assertEquals(listOf("yt1", "yt3"), auto.songs(folders[1].mediaId)?.map { it.id })
+            assertEquals(listOf("yt1", "yt3"), auto.songs(folders[0].mediaId)?.map { it.id })
+            // Anything else in the car's tree is not Spotify's to answer for.
+            assertNull(auto.songs("auto:liked"))
+
+            // A library that cannot be read gives no folders, and no account gives no Spotify folder at all.
+            library.failAt = 0
+            assertEquals(emptyList(), SpotifyInAuto(Fixture(this, library).store, SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, fixture.scope, { 0 }), fixture.connection).folders("Liked Songs"))
+            fixture.connection.state.value = Disconnected
+            assertEquals(false, auto.available)
+            fixture.scope.cancel()
+        }
 }
