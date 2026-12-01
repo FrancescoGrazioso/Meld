@@ -687,11 +687,10 @@ internal class AutomotiveMediaLibrary(
                 }
 
                 else -> {
-                    // Meld: a Spotify list is the YouTube songs that play for its tracks.
+                    // Meld: a Spotify list shows its tracks as Spotify has them; the service plays them through Meld.
                     SpotifyInAuto
                         .instance()
-                        ?.songs(parentId)
-                        ?.let(::filterSongs)
+                        ?.tracks(parentId)
                         ?.map(::song)
                         ?: collectionChildren(
                             parentId,

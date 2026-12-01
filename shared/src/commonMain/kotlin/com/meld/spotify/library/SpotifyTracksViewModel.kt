@@ -309,7 +309,7 @@ class SpotifyTracksViewModel(
         val tracks = items.mapNotNull { it.playableTrack }
         if (tracks.isEmpty()) return
         val start = items.take(itemIndex ?: 0).count { it.playableTrack != null }
-        playback?.play(tracks, start, title, more = more(pager, items))
+        playback?.play(tracks, start, title, more = moreOf(pager, items))
     }
 
     /**
@@ -366,33 +366,34 @@ class SpotifyTracksViewModel(
         playback?.addToQueue(listOf(track))
     }
 
-    /**
-     * The batches after the [handedOver] entries, null after the last. A page that fails
-     * throws its [SpotifyError]; it is asked for again on the next call.
-     */
-    private fun more(
-        pager: SpotifyPager<SpotifyTrackItem>,
-        handedOver: List<SpotifyTrackItem>,
-    ): suspend () -> List<SpotifyTrack>? {
-        var taken = handedOver.size
-        var last = handedOver.lastOrNull()
+}
 
-        suspend fun batch(): List<SpotifyTrack>? {
-            while (true) {
-                val items = pager.state.value.items
-                // Continues after the last entry handed over, wherever an edit of the playlist has left it.
-                val from = items.indexOfFirst { it === last }.takeIf { it >= 0 }?.plus(1) ?: taken.coerceAtMost(items.size)
-                if (from < items.size) {
-                    val tracks = items.drop(from).mapNotNull { it.playableTrack }
-                    taken = items.size
-                    last = items.last()
-                    // A page of episodes or removed tracks is not the end of the list.
-                    if (tracks.isNotEmpty()) return tracks
-                } else {
-                    if (!pager.next()) return null
-                }
+/**
+ * The batches of [pager] after the [handedOver] entries, null after the last: what a queue started from a
+ * list is fed with. A page that fails throws its [SpotifyError]; it is asked for again on the next call.
+ */
+internal fun moreOf(
+    pager: SpotifyPager<SpotifyTrackItem>,
+    handedOver: List<SpotifyTrackItem>,
+): suspend () -> List<SpotifyTrack>? {
+    var taken = handedOver.size
+    var last = handedOver.lastOrNull()
+
+    suspend fun batch(): List<SpotifyTrack>? {
+        while (true) {
+            val items = pager.state.value.items
+            // Continues after the last entry handed over, wherever an edit of the playlist has left it.
+            val from = items.indexOfFirst { it === last }.takeIf { it >= 0 }?.plus(1) ?: taken.coerceAtMost(items.size)
+            if (from < items.size) {
+                val tracks = items.drop(from).mapNotNull { it.playableTrack }
+                taken = items.size
+                last = items.last()
+                // A page of episodes or removed tracks is not the end of the list.
+                if (tracks.isNotEmpty()) return tracks
+            } else {
+                if (!pager.next()) return null
             }
         }
-        return { batch() }
     }
+    return { batch() }
 }
