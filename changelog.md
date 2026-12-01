@@ -1,3 +1,10 @@
+---v0.9.2.2
+# What's new in Meld 0.9.2.2
+
+A second hotfix for the Spotify login.
+
+- **Spotify login works again** — since 1 December Spotify answers "Something went wrong" right after the email step when the request comes from Meld's app. The login page no longer tells Spotify which app it runs in, so Spotify shows its usual "I'm not a robot" check instead and the sign-in completes.
+
 ---v0.9.2.1
 # What's new in Meld 0.9.2.1
 

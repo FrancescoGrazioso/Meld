@@ -64,8 +64,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.net.toUri
 import androidx.datastore.preferences.core.edit
 import androidx.navigation.NavController
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import com.metrolist.music.R
 import com.metrolist.music.constants.SpotifyAccessTokenKey
 import com.metrolist.music.constants.SpotifySpDcKey
@@ -139,6 +143,8 @@ fun SpotifyLoginScreen(navController: NavController) {
                         settings.setSupportMultipleWindows(false)
                         val spotifyUserAgent = WebSettings.getDefaultUserAgent(ctx)
                         settings.userAgentString = spotifyUserAgent
+                        val requestedWithMode = installRequestedWithOverride(this)
+                        BrokenLogin.i(bl, "requestedWith", BrokenLogin.kv("mode" to requestedWithMode))
 
 
                         /*
@@ -222,6 +228,9 @@ fun SpotifyLoginScreen(navController: NavController) {
 
                         webViewClient = object : WebViewClient() {
                             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                                if (requestedWithMode == REQUESTED_WITH_ON_PAGE_STARTED && isSpotifyHost(url?.toUri()?.host)) {
+                                    view?.evaluateJavascript(REQUESTED_WITH_OVERRIDE_JS, null)
+                                }
                                 isLoading = true
                                 Timber.d("SpotifyLogin: page started: $url")
                                 BrokenLogin.i(bl, "page.started", BrokenLogin.kv("url" to BrokenLogin.shortUrl(url)))
@@ -867,7 +876,67 @@ private fun classifyLoginError(context: Context, e: Exception): String {
  * [USER_AGENT_DESKTOP], which they accept.
  */
 private fun userAgentFor(host: String?, spotifyUserAgent: String): String =
-    if (host == "spotify.com" || host?.endsWith(".spotify.com") == true) spotifyUserAgent else USER_AGENT_DESKTOP
+    if (isSpotifyHost(host)) spotifyUserAgent else USER_AGENT_DESKTOP
+
+private fun isSpotifyHost(host: String?): Boolean = host == "spotify.com" || host?.endsWith(".spotify.com") == true
+
+/**
+ * Android WebView sends the app's package name in `X-Requested-With` on every request. Since
+ * 2026-12-01 Spotify's `/login/code/send` answers HTTP 400 `internal_error` ("Something went wrong"
+ * right after the email step) when that header says `com.meld.app`, while the same build under
+ * another package gets Spotify's captcha and signs in. So the header must not carry the package:
+ * - where the WebView supports it, the header is not sent at all;
+ * - otherwise Spotify's pages set it themselves to the browser value `XMLHttpRequest` on their own
+ *   requests ([REQUESTED_WITH_OVERRIDE_JS]); WebView only adds the package when it is missing.
+ *
+ * Returns how the header is handled, for the login log.
+ */
+private fun installRequestedWithOverride(webView: WebView): String =
+    when {
+        WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST) -> {
+            WebSettingsCompat.setRequestedWithHeaderOriginAllowList(webView.settings, emptySet())
+            "removed"
+        }
+        WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) -> {
+            WebViewCompat.addDocumentStartJavaScript(webView, REQUESTED_WITH_OVERRIDE_JS, setOf("https://*.spotify.com"))
+            "documentStart"
+        }
+        else -> REQUESTED_WITH_ON_PAGE_STARTED
+    }
+
+private const val REQUESTED_WITH_ON_PAGE_STARTED = "pageStarted"
+
+/** Sets `X-Requested-With: XMLHttpRequest` on the page's same-origin fetch and XHR requests. */
+private const val REQUESTED_WITH_OVERRIDE_JS = """
+(() => {
+  if (window.__meldRequestedWith) return;
+  window.__meldRequestedWith = true;
+  const value = 'XMLHttpRequest';
+  const sameOrigin = (url) => {
+    try { return new URL(url, location.href).origin === location.origin; } catch (e) { return false; }
+  };
+  const originalFetch = window.fetch;
+  window.fetch = function (input, init) {
+    const request = new Request(input, init);
+    if (!sameOrigin(request.url) || request.headers.has('X-Requested-With')) return originalFetch.call(this, request);
+    const headers = new Headers(request.headers);
+    headers.set('X-Requested-With', value);
+    return originalFetch.call(this, new Request(request, { headers }));
+  };
+  const open = XMLHttpRequest.prototype.open;
+  const send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__meldSameOrigin = sameOrigin(url);
+    return open.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function () {
+    if (this.__meldSameOrigin) {
+      try { this.setRequestHeader('X-Requested-With', value); } catch (e) {}
+    }
+    return send.apply(this, arguments);
+  };
+})();
+"""
 
 /**
  * Desktop Chrome User-Agent for the social login providers (not for Spotify's pages, see
