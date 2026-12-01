@@ -114,7 +114,7 @@ internal class SpotifyHashRegistry(
         private val lenientJson = Json { ignoreUnknownKeys = true }
 
         // Copied from docs/spotify-gql-hashes.json; regenerate both values together at every release.
-        private val BUNDLED_UPDATED = Instant.parse("2026-11-13T13:47:58Z")
+        private val BUNDLED_UPDATED = Instant.parse("2026-12-01T14:00:00Z")
         private val BUNDLED =
             mapOf(
                 "profileAttributes" to
@@ -137,8 +137,8 @@ internal class SpotifyHashRegistry(
                 // The first is the web player's current search; the second its older one, kept for as long as Spotify answers it.
                 "searchDesktop" to
                     Entry(
+                        "dd4baf2c2759133c5422531bda654eadd8363589991778e0496abb8b9d9a40bc",
                         "eef7cc54888d91bdd6802623477873caa3948ae173a0c34fd86827b267e94c03",
-                        "db61238974d27839a136c9dc02bfdbe3fab7635f21cf85976ebff9a1ee281345",
                     ),
                 "queryArtistOverview" to
                     Entry(
@@ -186,8 +186,8 @@ internal class SpotifyHashRegistry(
                 "browsePage" to Entry("f5c4e6d668f5716464a231c1cc8b22c1cbf6ad68b09929fd7de813a30581298b", null),
                 "home" to
                     Entry(
+                        "e8cedfc1aa7cc8bad7a83a3f39456164fbca7eb92dd626640a5910991ec898c0",
                         "5fb7da7a03ee2776c0670856609cb85a189a3cecc36cc160b91cde79063b9cf1",
-                        "76243c78b0e20ecdbe41b794dec8cbe73f75e585b0a7201b8d2e84578412847a",
                     ),
             )
     }
