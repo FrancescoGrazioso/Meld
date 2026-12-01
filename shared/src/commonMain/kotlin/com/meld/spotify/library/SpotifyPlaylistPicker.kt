@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 /**
  * "Add to Spotify playlist" for one song. [track] is null while the song is looked up on Spotify and when
  * it is [notFound] there. [playlists] are the ones the user may edit; [containing] those known to have
- * the track already, which is only known of playlists opened in this session.
+ * the track already, as Spotify says with that list and as the playlists opened in this session show.
  */
 data class SpotifyPickerState(
     val title: String,
@@ -147,11 +147,12 @@ class SpotifyPlaylistPicker(
                     mutableState.update { it?.copy(loading = false, notFound = true) }
                 } else {
                     mutableState.update { it?.copy(track = track, tracks = found) }
-                    val shared = editableIds(track.uri, null)
+                    val has = hashSetOf<String>()
+                    val shared = editableIds(track.uri, null, has)
                     val session = connection.state.value
                     val playlists = playlists(null).distinctBy { it.id }.filter { canEditPlaylist(it.ownerId, session) || it.id in shared }
                     // Of a whole list it is not said which playlists have it already.
-                    val containing = playlists.filter { found.size == 1 && contains(it.id, track) }.mapTo(hashSetOf()) { it.id }
+                    val containing = playlists.filter { found.size == 1 && (it.id in has || contains(it.id, track)) }.mapTo(hashSetOf()) { it.id }
                     mutableState.update { it?.copy(loading = false, playlists = playlists, containing = containing) }
                 }
             } catch (error: SpotifyError) {
@@ -178,6 +179,7 @@ class SpotifyPlaylistPicker(
     private suspend fun editableIds(
         itemUri: String,
         folderUri: String?,
+        containing: MutableSet<String>,
     ): Set<String> {
         val ids = hashSetOf<String>()
         try {
@@ -186,8 +188,12 @@ class SpotifyPlaylistPicker(
                 val page = remote.editable(itemUri, folderUri, offset)
                 page.items.forEach {
                     when (it) {
-                        is SpotifyLibraryItem.Playlist -> ids += it.playlist.id
-                        is SpotifyLibraryItem.Folder -> ids += editableIds(itemUri, it.folder.uri)
+                        is SpotifyLibraryItem.Playlist -> {
+                            ids += it.playlist.id
+                            if (it.playlist.containsItem == true) containing += it.playlist.id
+                        }
+
+                        is SpotifyLibraryItem.Folder -> ids += editableIds(itemUri, it.folder.uri, containing)
                     }
                 }
                 offset = page.nextOffset
