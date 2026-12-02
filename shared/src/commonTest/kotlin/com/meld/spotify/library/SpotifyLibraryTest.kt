@@ -196,6 +196,33 @@ class SpotifyLibraryTest {
         }
 
     @Test
+    fun aMixMadeByMeldIsATrackListLikeAnyOther() =
+        runTest(UnconfinedTestDispatcher()) {
+            val scope = CoroutineScope(coroutineContext + SupervisorJob())
+            val connection = FakeConnection()
+            val asked = mutableListOf<String>()
+            val store =
+                SpotifyLibraryStore(FakeLibrary(), connection, scope, mixes = { id ->
+                    asked += id
+                    SpotifyMix("Muse mix", "image://muse", listOf(track(1), track(2))).takeIf { id == "artist-muse" }
+                })
+            val playback = FakePlayback()
+            val screen = SpotifyTracksViewModel(scope, store, connection, playback, SpotifyCollectionType.MIX, "artist-muse")
+            assertEquals(listOf("t1", "t2"), screen.state.value.tracks.items.mapNotNull { it.track?.id })
+            assertEquals("Muse mix", screen.state.value.info?.title)
+            screen.play(1)
+            assertEquals(listOf("t1", "t2"), playback.tracks.map { it.id })
+            assertEquals(1, playback.startIndex)
+            // Made once and kept for the session; a mix there is nothing to make of is an empty list, not an error.
+            SpotifyTracksViewModel(scope, store, connection, playback, SpotifyCollectionType.MIX, "artist-muse")
+            assertEquals(listOf("artist-muse"), asked)
+            val none = SpotifyTracksViewModel(scope, store, connection, playback, SpotifyCollectionType.MIX, "likes")
+            assertTrue(none.state.value.tracks.items.isEmpty())
+            assertNull(none.state.value.tracks.error)
+            scope.cancel()
+        }
+
+    @Test
     fun folderIsReadToTheLastPage() =
         test {
             val state = folderScreen().state.value

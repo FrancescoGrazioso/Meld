@@ -1,5 +1,6 @@
 package com.meld.spotify.ui
 
+import com.metrolist.shared.generated.resources.mix
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -168,6 +169,7 @@ internal val SpotifyLibraryEntryKind.icon
             SpotifyLibraryEntryKind.PLAYLIST -> MetrolistIcons.AutoMirrored.Outlined.QueueMusic
             SpotifyLibraryEntryKind.ALBUM -> MetrolistIcons.Outlined.Album
             SpotifyLibraryEntryKind.ARTIST -> MetrolistIcons.Outlined.Person
+            SpotifyLibraryEntryKind.MIX -> MetrolistIcons.AutoMirrored.Outlined.QueueMusic
         }
 
 @Composable
@@ -180,6 +182,7 @@ internal fun SpotifyLibraryEntry.subtitle(): String {
                 SpotifyLibraryEntryKind.LIKED, SpotifyLibraryEntryKind.PLAYLIST -> Res.string.playlist
                 SpotifyLibraryEntryKind.ALBUM -> Res.string.album
                 SpotifyLibraryEntryKind.ARTIST -> Res.string.artist
+                SpotifyLibraryEntryKind.MIX -> Res.string.mix
             },
         )
     val amount =
@@ -200,4 +203,5 @@ internal fun SpotifyLibraryEntry.screen(): Screen =
         SpotifyLibraryEntryKind.PLAYLIST -> SpotifyTracksScreen(SpotifyCollectionType.PLAYLIST, id, name)
         SpotifyLibraryEntryKind.ALBUM -> SpotifyTracksScreen(SpotifyCollectionType.ALBUM, id, name)
         SpotifyLibraryEntryKind.ARTIST -> SpotifyTracksScreen(SpotifyCollectionType.ARTIST, id, name)
+        SpotifyLibraryEntryKind.MIX -> SpotifyTracksScreen(SpotifyCollectionType.MIX, id, name)
     }

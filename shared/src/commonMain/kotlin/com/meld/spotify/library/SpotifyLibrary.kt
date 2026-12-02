@@ -47,4 +47,7 @@ enum class SpotifyCollectionType {
     PLAYLIST,
     ALBUM,
     ARTIST,
+
+    /** A list of tracks Meld made from the user's listening, see [SpotifyFromListening]; its id names the mix. */
+    MIX,
 }
