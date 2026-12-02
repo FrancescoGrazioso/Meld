@@ -58,7 +58,7 @@ on:
 jobs:
   package:
     name: ${{ matrix.arch }} ZIP
-    runs-on: ${{ matrix.arch == 'arm64' && (inputs.test-signing-version && 'windows-11-arm' || vars.WINDOWS_ARM64_RUNNER || 'windows-11-arm') || (inputs.test-signing-version && 'windows-2025' || 'windows-2025') }}
+    runs-on: ${{ matrix.arch == 'arm64' && (inputs.test-signing-version && 'windows-11-arm' || vars.WINDOWS_ARM64_RUNNER || 'windows-11-arm') || (inputs.test-signing-version && 'windows-2022' || 'windows-2022') }}
     timeout-minutes: ${{ matrix.arch == 'arm64' && 60 || 30 }}
     strategy:
       fail-fast: false

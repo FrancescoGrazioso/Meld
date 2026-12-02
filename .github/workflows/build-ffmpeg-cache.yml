@@ -33,7 +33,7 @@ jobs:
           - platform: linux-arm64
             runner: ubuntu-24.04-arm
           - platform: windows-x86_64
-            runner: windows-2025
+            runner: windows-2022
           - platform: windows-arm64
             runner: windows-11-arm
           - platform: macosx-arm64
