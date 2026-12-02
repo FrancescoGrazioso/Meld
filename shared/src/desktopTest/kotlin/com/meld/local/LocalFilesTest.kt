@@ -72,6 +72,7 @@ class LocalFilesTest {
             val store =
                 LocalFilesStore(
                     files = { if (fail) throw SecurityException("no access") else files },
+                    covers = null,
                     scope = backgroundScope,
                 )
             assertTrue(store.available)
@@ -95,7 +96,7 @@ class LocalFilesTest {
     @Test
     fun aPlatformWithoutACollectionShowsNothing() =
         runTest(UnconfinedTestDispatcher()) {
-            val store = LocalFilesStore(files = null, scope = backgroundScope)
+            val store = LocalFilesStore(files = null, covers = null, scope = backgroundScope)
             assertFalse(store.available)
             store.refresh()
             assertEquals(LocalFilesState.Idle, store.state.value)

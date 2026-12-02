@@ -18,8 +18,15 @@ const val MELD_DATABASE_NAME = "meld.db"
  * unknown tables, and every upstream schema bump would collide with ours.
  */
 @Database(
-    entities = [SpotifyMatchEntity::class, SpotifyLikeOutboxEntity::class, SpotifyLikedTrackEntity::class, QobuzMatchEntity::class],
-    version = 5,
+    entities = [
+        SpotifyMatchEntity::class,
+        SpotifyLikeOutboxEntity::class,
+        SpotifyLikedTrackEntity::class,
+        QobuzMatchEntity::class,
+        SpotifyPlaylistLocalSongEntity::class,
+        LocalSongCoverEntity::class,
+    ],
+    version = 6,
     exportSchema = true,
 )
 @ColumnTypeConverters(MeldConverters::class)
@@ -30,6 +37,8 @@ abstract class MeldDatabase : RoomDatabase() {
     abstract fun spotifyLikeDao(): SpotifyLikeDao
 
     abstract fun qobuzMatchDao(): QobuzMatchDao
+
+    abstract fun localSongDao(): LocalSongDao
 }
 
 @Suppress("KotlinNoActualForExpect")
@@ -83,6 +92,19 @@ val MELD_MIGRATION_4_5 =
         }
     }
 
+val MELD_MIGRATION_5_6 =
+    object : Migration(5, 6) {
+        override suspend fun migrate(connection: SQLiteConnection) {
+            listOf(
+                "CREATE TABLE IF NOT EXISTS `spotify_playlist_local_song` (`playlistId` TEXT NOT NULL, `songId` TEXT NOT NULL, " +
+                    "`title` TEXT NOT NULL, `artist` TEXT, `album` TEXT, `durationSeconds` INTEGER, `artwork` TEXT, " +
+                    "`addedAt` INTEGER NOT NULL, PRIMARY KEY(`playlistId`, `songId`))",
+                "CREATE TABLE IF NOT EXISTS `local_song_cover` (`songId` TEXT NOT NULL, `artwork` TEXT NOT NULL, " +
+                    "`changedAt` INTEGER NOT NULL, PRIMARY KEY(`songId`))",
+            ).forEach { connection.execSQL(it) }
+        }
+    }
+
 /** The database every platform opens: the platform's builder plus Meld's migrations. */
 fun buildMeldDatabase(context: Any? = null): MeldDatabase =
-    getMeldDatabaseBuilder(context).addMigrations(MELD_MIGRATION_1_2, MELD_MIGRATION_2_3, MELD_MIGRATION_3_4, MELD_MIGRATION_4_5).build()
+    getMeldDatabaseBuilder(context).addMigrations(MELD_MIGRATION_1_2, MELD_MIGRATION_2_3, MELD_MIGRATION_3_4, MELD_MIGRATION_4_5, MELD_MIGRATION_5_6).build()
