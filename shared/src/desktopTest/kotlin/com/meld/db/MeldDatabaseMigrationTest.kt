@@ -2,6 +2,7 @@ package com.meld.db
 
 import com.meld.spotify.match.MatchConfidence
 import com.metrolist.shared.db.JdbcSQLiteDriver
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
 import kotlin.test.Test
@@ -52,6 +53,19 @@ class MeldDatabaseMigrationTest {
                     val qobuz = QobuzMatchEntity("yt1", "q1", hires = true, bitDepth = 24, samplingRateKhz = 96.0, matchedAt = 1)
                     database.qobuzMatchDao().insertIfAbsent(listOf(qobuz, qobuz.copy(qobuzTrackId = "q2")))
                     assertEquals(listOf(qobuz), database.qobuzMatchDao().all())
+
+                    val local = database.localSongDao()
+                    val song = SpotifyPlaylistLocalSongEntity("pl1", "local_7", "Title", "Artist", null, 185, null, addedAt = 1)
+                    local.add(song)
+                    local.add(song.copy(playlistId = "pl2", addedAt = 2))
+                    assertEquals(listOf(song), local.songsOf("pl1").first())
+                    assertEquals(listOf("pl1", "pl2"), local.playlistsWith("local_7").sorted())
+                    local.remove("pl1", "local_7")
+                    assertEquals(emptyList(), local.songsOf("pl1").first())
+                    local.setCover(LocalSongCoverEntity("local_7", "file:///cover", changedAt = 3))
+                    assertEquals("file:///cover", local.cover("local_7")?.artwork)
+                    local.clearCover("local_7")
+                    assertEquals(null, local.cover("local_7"))
                 } finally {
                     database.close()
                 }

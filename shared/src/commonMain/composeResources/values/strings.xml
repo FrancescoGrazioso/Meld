@@ -5995,4 +5995,16 @@
         <item quantity="one">%1$d song</item>
         <item quantity="other">%1$d songs</item>
     </plurals>
+    <!-- Translators: Shown in the Add to Spotify playlist dialog when the song is a file stored on the device. -->
+    <string name="meld_local_playlist_note">This song is a file on this device. Meld keeps it in the playlist here; nothing is sent to Spotify.</string>
+    <!-- Translators: Heading above the song files of the device that the user added to a Spotify playlist. -->
+    <string name="meld_local_in_playlist">On this device</string>
+    <!-- Translators: Explains the songs listed under the On this device heading of a Spotify playlist. -->
+    <string name="meld_local_in_playlist_description">Files you added in Meld. They are not on Spotify.</string>
+    <!-- Translators: Menu action that lets the user pick a picture as the cover of a song file. -->
+    <string name="meld_local_cover_change">Change cover</string>
+    <!-- Translators: Description of the menu action that lets the user pick a picture as the cover of a song file. -->
+    <string name="meld_local_cover_change_description">Pick a picture for this song</string>
+    <!-- Translators: Menu action that removes the picture the user picked as the cover of a song file. -->
+    <string name="meld_local_cover_remove">Remove custom cover</string>
 </resources>
