@@ -1,5 +1,8 @@
 package com.meld.android
 
+import com.meld.android.spotify.forgetSpotifyWebSession
+import android.os.Looper
+import android.os.Handler
 import com.meld.android.local.AndroidLocalCoverFiles
 import com.meld.android.local.AndroidLocalFiles
 import com.meld.spotify.download.SongDownloads
@@ -31,7 +34,11 @@ val meldModule: Module =
             )
         },
         // The import manager is a process-wide singleton that keeps its own signed-in client.
-        onLogout = { androidSpotifyImportManager.logout() },
+        onLogout = {
+            androidSpotifyImportManager.logout()
+            // The cookie store belongs to the main thread's WebView; a disconnect can come from any.
+            Handler(Looper.getMainLooper()).post(::forgetSpotifyWebSession)
+        },
         songDownloads = {
             val manager = get<SongDownloadManager>()
             SongDownloads { songs -> manager.downloadAll(songs) }
