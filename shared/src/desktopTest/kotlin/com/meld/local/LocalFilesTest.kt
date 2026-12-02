@@ -101,4 +101,41 @@ class LocalFilesTest {
             store.refresh()
             assertEquals(LocalFilesState.Idle, store.state.value)
         }
+
+    @Test
+    fun theFilesAreGatheredByAlbumAndByArtistAsTheirTagsNameThem() {
+        fun file(
+            id: Long,
+            artist: String?,
+            album: String?,
+            cover: String? = null,
+        ) = LocalTrack(id, "Song $id", artist, album, 60_000, cover, id).toSong()
+        val songs =
+            listOf(
+                file(1, "Muse", "Absolution"),
+                file(2, "muse", "absolution ", cover = "cover://2"),
+                file(3, "Blur", "Absolution"),
+                file(4, "Blur", null),
+                file(5, null, "Loose Ends"),
+                file(6, null, null),
+            )
+
+        val albums = songs.groupedForLocalFiles(LocalFilesView.ALBUMS)
+        // The same name by another artist is another album; the capitals and a space at the end are not.
+        assertEquals(listOf("Absolution" to "Muse", "Absolution" to "Blur", "Loose Ends" to null).sortedBy { it.first.lowercase() }.map { it.first }, albums.map { it.name })
+        assertEquals(setOf("Muse", "Blur", null), albums.map { it.detail }.toSet())
+        val absolution = albums.single { it.detail == "Muse" }
+        assertEquals(listOf("local_1", "local_2"), absolution.songs.map { it.id })
+        // The cover of the first file that has one.
+        assertEquals("cover://2", absolution.thumbnail)
+        assertEquals(albums.size, albums.map { it.key }.toSet().size)
+
+        val artists = songs.groupedForLocalFiles(LocalFilesView.ARTISTS)
+        assertEquals(listOf("Blur", "Muse"), artists.map { it.name })
+        assertEquals(listOf("local_3", "local_4"), artists.first().songs.map { it.id })
+        // A file with no album, or no artist, is in no group, and the songs are not gathered at all.
+        assertEquals(4, albums.sumOf { it.songs.size })
+        assertEquals(4, artists.sumOf { it.songs.size })
+        assertEquals(emptyList(), songs.groupedForLocalFiles(LocalFilesView.SONGS))
+    }
 }
