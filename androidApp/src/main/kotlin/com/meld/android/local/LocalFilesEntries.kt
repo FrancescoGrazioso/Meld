@@ -41,10 +41,14 @@ import com.meld.local.LocalFilesStore
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.playback.LocalPlayerConnection
+import com.metrolist.android.ui.menu.SongMenu
 import com.metrolist.android.ui.navTabMetadata
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.meld_local_files
+import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.LocalFilesScreen
 import com.metrolist.shared.ui.navigation.Navigator
@@ -72,6 +76,7 @@ private fun LocalFilesHost(navigator: Navigator) {
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
     var granted by remember { mutableStateOf(context.canReadLocalFiles()) }
     var refused by remember { mutableStateOf(false) }
+    var menuSong by remember { mutableStateOf<SongItem?>(null) }
     val title = stringResource(Res.string.meld_local_files)
     val request =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
@@ -121,11 +126,21 @@ private fun LocalFilesHost(navigator: Navigator) {
             onPlay = { songs, index, shuffle ->
                 connection.playQueue(songs, startIndex = index, queueTitle = title, finite = true, shuffleModeEnabled = shuffle)
             },
-            onPlayNext = { connection.addToQueue(listOf(it), playNext = true) },
-            onAddToQueue = { connection.addToQueue(listOf(it)) },
+            onShowMenu = { menuSong = it },
             currentSongId = currentSong?.id,
             isPlaying = isPlaying,
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = miniPlayerInset),
+        )
+    }
+    // The app's own song menu: queue, like, playlists, details. A file has no radio, no download and no link to share.
+    menuSong?.let { song ->
+        SongMenu(
+            song = song,
+            isLiked = SongLikeState.isLikedAsState(song.id),
+            onDismiss = { menuSong = null },
+            onPlayNext = { connection.addToQueue(listOf(song), playNext = true) },
+            onAddToQueue = { connection.addToQueue(listOf(song)) },
+            onLike = { SongLikeState.toggleLike(song) },
         )
     }
 }
