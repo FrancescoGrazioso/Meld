@@ -755,6 +755,13 @@ class SpotifyApi(
                 Tokens(access, client)
             } catch (error: SpotifySessionExpiredException) {
                 throw authFailed(SpotifyError.SessionExpired(error), AUTH_FAILURE_TTL_MS)
+            } catch (error: SpotifyTokenStatusException) {
+                // Too many requests and a failing server pass by themselves: they are not Spotify having changed.
+                throw when {
+                    error.status == 429 -> authFailed(SpotifyError.RateLimited(AUTH_FAILURE_TTL_MS / 1000), AUTH_FAILURE_TTL_MS)
+                    error.status >= 500 -> authFailed(SpotifyError.Unavailable(error.status), OFFLINE_TTL_MS)
+                    else -> authFailed(SpotifyError.Changed("Spotify token exchange failed", error), AUTH_FAILURE_TTL_MS)
+                }
             } catch (error: SpotifyException) {
                 throw authFailed(SpotifyError.Changed("Spotify token exchange failed", error), AUTH_FAILURE_TTL_MS)
             } catch (error: IOException) {
