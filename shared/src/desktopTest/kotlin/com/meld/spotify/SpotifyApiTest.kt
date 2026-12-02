@@ -273,6 +273,27 @@ class SpotifyApiTest {
         }
 
     @Test
+    fun aBusyOrFailingTokenServerIsNotSpotifyHavingChanged() =
+        runTest {
+            val busy = FakeSpotify { currentTime }.signedIn()
+            busy.onToken = { respond("", HttpStatusCode.TooManyRequests) }
+            assertEquals(30, assertFailsWith<SpotifyError.RateLimited> { busy.api().profile() }.retryAfterSeconds)
+
+            val failing = FakeSpotify { currentTime }.signedIn()
+            failing.onToken = { respond("", HttpStatusCode.BadGateway) }
+            val api = failing.api()
+            assertEquals(502, assertFailsWith<SpotifyError.Unavailable> { api.profile() }.status)
+            // Asked again soon, unlike a refusal: a server that failed once is usually back.
+            delay(5_001)
+            failing.onToken = { respond("""{"accessToken":"access-ok","accessTokenExpirationTimestampMs":$FAR_FUTURE,"isAnonymous":false}""") }
+            api.profile()
+
+            val client = FakeSpotify { currentTime }.signedIn()
+            client.onClientToken = { respond("", HttpStatusCode.ServiceUnavailable) }
+            assertEquals(503, assertFailsWith<SpotifyError.Unavailable> { client.api().profile() }.status)
+        }
+
+    @Test
     fun failedTokenExchangeIsNotRepeatedByEveryQueuedCaller() =
         runTest {
             val spotify = FakeSpotify { currentTime }.signedIn()
@@ -296,7 +317,7 @@ class SpotifyApiTest {
             spotify.session = Json.encodeToString(SpotifySession.serializer(), SpotifySession(mapOf("sp_dc" to COOKIE), "old", 0))
             spotify.onClientToken = { respond("", HttpStatusCode.InternalServerError) }
             val api = spotify.api()
-            assertFailsWith<SpotifyError.Changed> { api.profile() }
+            assertFailsWith<SpotifyError.Unavailable> { api.profile() }
 
             delay(30_001)
             spotify.onClientToken = { count -> respond("""{"granted_token":{"token":"client-$count"}}""") }

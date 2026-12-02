@@ -116,7 +116,7 @@ internal class SpotifyWebClient(
         if (status >= 400) {
             val message = "/api/token failed: HTTP $status"
             if (status == 401 || status == 403) throw SpotifySessionExpiredException(message, httpFailureLogged = true)
-            throw SpotifyAuthException(message, httpFailureLogged = true)
+            throw SpotifyTokenStatusException(status, message)
         }
         val body = response.body ?: throw SpotifyAuthException("token response too large")
         val token = json.decodeFromString(SpotifyAccessToken.serializer(), body)
@@ -155,7 +155,7 @@ internal class SpotifyWebClient(
                 setBody(payload.toString())
             }
         if (response.status.value >= 400) {
-            throw SpotifyAuthException("clienttoken failed: HTTP ${response.status.value}", httpFailureLogged = true)
+            throw SpotifyTokenStatusException(response.status.value, "clienttoken failed: HTTP ${response.status.value}")
         }
         val body = response.body ?: throw SpotifyAuthException("token response too large")
         val token =
@@ -221,3 +221,12 @@ internal fun redactedPath(path: String): String {
             if (segments.getOrNull(index - 1) == "user" || SPOTIFY_ID.matches(segment)) "…" else segment
         }.joinToString("/")
 }
+
+/**
+ * A token request that Spotify answered with an error status. [status] tells a server that is busy or failing,
+ * which passes, from a request Spotify no longer accepts, which Meld has to follow.
+ */
+class SpotifyTokenStatusException(
+    val status: Int,
+    message: String,
+) : SpotifyAuthException(message, httpFailureLogged = true)
