@@ -558,7 +558,9 @@ fun LibraryContent(
                             item(key = "library_extras", contentType = "status", span = { GridItemSpan(maxLineSpan) }) { status() }
                         }
                         localFilesRow?.let { row ->
-                            item(key = "meld_local_files", contentType = "local_files", span = { GridItemSpan(maxLineSpan) }) { row() }
+                            item(key = "meld_local_files", contentType = "local_files", span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) }) {
+                                row(isGridView)
+                            }
                         }
                         items(
                             count = searchedAutoPlaylists.size,
