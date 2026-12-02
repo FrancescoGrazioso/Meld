@@ -23,6 +23,9 @@ enum class SpotifyLibraryEntryKind {
     PLAYLIST,
     ALBUM,
     ARTIST,
+
+    /** A list of tracks Meld made, see [SpotifyCollectionType.MIX]. */
+    MIX,
 }
 
 /** A row of the Spotify library. [id] is the folder URI for a folder and empty for the liked songs, else the Spotify id. */

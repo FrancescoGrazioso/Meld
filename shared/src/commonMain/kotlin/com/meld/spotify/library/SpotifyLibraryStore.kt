@@ -56,6 +56,8 @@ class SpotifyLibraryStore(
     private val library: SpotifyLibrary,
     connection: SpotifyConnection,
     private val scope: CoroutineScope,
+    /** The mix of that id, or null when there is none to make just now. */
+    private val mixes: suspend (id: String) -> SpotifyMix? = { null },
 ) {
     private val cache = MutableStateFlow(emptyMap<String, Any>())
     private val mutableGeneration = MutableStateFlow(0)
@@ -162,6 +164,12 @@ class SpotifyLibraryStore(
                         trackCount = album.tracks.size,
                     )
                 album.tracks.asPage()
+            }
+
+            SpotifyCollectionType.MIX -> {
+                val mix = mixes(id)
+                info.value = mix?.let { SpotifyCollectionInfo(title = it.title, imageUrl = it.imageUrl, trackCount = it.tracks.size) }
+                mix?.tracks.orEmpty().asPage()
             }
 
             SpotifyCollectionType.ARTIST -> {

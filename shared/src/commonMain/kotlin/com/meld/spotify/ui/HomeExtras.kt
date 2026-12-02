@@ -1,5 +1,7 @@
 package com.meld.spotify.ui
 
+import com.metrolist.shared.generated.resources.meld_home_finish_albums
+import com.metrolist.shared.generated.resources.meld_home_mixes
 import com.metrolist.shared.generated.resources.meld_home_new_from_listened
 import com.metrolist.shared.generated.resources.meld_home_more_like
 import androidx.compose.foundation.layout.Arrangement
@@ -185,6 +187,8 @@ private fun SpotifyShelf(
                 SpotifyHomeShelf.MORE -> stringResource(Res.string.meld_spotify_more_for_you)
                 SpotifyHomeShelf.LIKE_LISTENED -> stringResource(Res.string.meld_home_more_like, shelf.subject.orEmpty())
                 SpotifyHomeShelf.NEW_FROM_LISTENED -> stringResource(Res.string.meld_home_new_from_listened)
+                SpotifyHomeShelf.MIXES -> stringResource(Res.string.meld_home_mixes)
+                SpotifyHomeShelf.FINISH_ALBUMS -> stringResource(Res.string.meld_home_finish_albums)
                 else -> stringResource(Res.string.import_provider_spotify)
             }
         SectionTitle(

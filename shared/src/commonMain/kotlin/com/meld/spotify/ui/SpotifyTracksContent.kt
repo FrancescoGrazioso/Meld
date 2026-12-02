@@ -874,4 +874,5 @@ private val SpotifyCollectionType.icon
             SpotifyCollectionType.PLAYLIST -> MetrolistIcons.AutoMirrored.Outlined.QueueMusic
             SpotifyCollectionType.ALBUM -> MetrolistIcons.Outlined.Album
             SpotifyCollectionType.ARTIST -> MetrolistIcons.Outlined.Person
+            SpotifyCollectionType.MIX -> MetrolistIcons.AutoMirrored.Outlined.QueueMusic
         }

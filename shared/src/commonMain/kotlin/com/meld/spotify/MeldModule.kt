@@ -1,5 +1,15 @@
 package com.meld.spotify
 
+import org.jetbrains.compose.resources.getString
+import kotlinx.serialization.json.Json
+import com.metrolist.shared.generated.resources.meld_mix_unplayed_likes
+import com.metrolist.shared.generated.resources.meld_mix_of_artist
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.db.historySongStatistics
+import com.meld.spotify.library.playableTrack
+import com.meld.spotify.library.SpotifyCollectionType
+import com.meld.spotify.library.SpotifyMixTitles
+import com.meld.spotify.library.PlayedSong
 import com.metrolist.shared.db.historyArtistStatistics
 import com.metrolist.shared.db.MusicDatabase
 import com.meld.spotify.library.rankListenedArtists
@@ -129,7 +139,9 @@ fun meldModule(
             )
         }
         single<SpotifyLibrary> { SessionSpotifyLibrary(get()) }
-        single { SpotifyLibraryStore(get(), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+        single {
+            SpotifyLibraryStore(get(), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default), mixes = { id -> get<SpotifyFromListening>().mix(id) })
+        }
         single { SpotifyInAuto(get(), getOrNull(), get<SpotifySessionOwner>()) }
         single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get()) }
         single {
@@ -152,6 +164,29 @@ fun meldModule(
                 artist = { id -> owner.call { artist(id) } },
                 now = { Clock.System.now().toEpochMilliseconds() },
                 logger = { YtLogger.d("MeldSpotify", it) },
+                played = {
+                    val now = Clock.System.now().toEpochMilliseconds()
+                    database?.historySongStatistics(now - LISTENING_DAYS * DAY_MILLIS, now).orEmpty().map { song ->
+                        // The names as they were when the song was played, else as the library has them, in one text.
+                        val artists = song.artistNamesJson?.let { runCatching { Json.decodeFromString<List<String>>(it) }.getOrNull() } ?: song.artists.split(",")
+                        PlayedSong(song.title, artists.map(String::trim).filter(String::isNotBlank), song.album, song.playCount)
+                    }
+                },
+                likedTracks = { atMost ->
+                    val liked = get<SpotifyLibraryStore>().collection(SpotifyCollectionType.LIKED, "").tracks
+                    while (liked.state.value.items.size < atMost && !liked.state.value.complete && liked.next()) Unit
+                    liked.state.value.items.mapNotNull { it.playableTrack }.take(atMost)
+                },
+                // Played here: the track was matched to a song, and that song is in the listening history.
+                playedHere = { tracks ->
+                    val heard = database?.historySongStatistics(0, Clock.System.now().toEpochMilliseconds()).orEmpty().mapTo(hashSetOf()) { it.songId }
+                    get<SpotifyMatchDao>().getAll(tracks.map { it.id }).filter { it.youtubeId in heard }.mapTo(hashSetOf()) { it.spotifyId }
+                },
+                titles =
+                    SpotifyMixTitles(
+                        unplayedLikes = { getString(Res.string.meld_mix_unplayed_likes) },
+                        ofArtist = { artist -> getString(Res.string.meld_mix_of_artist, artist) },
+                    ),
             )
         }
         single {

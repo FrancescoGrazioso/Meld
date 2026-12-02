@@ -58,6 +58,12 @@ data class SpotifyHomeShelf(
 
         /** What the artists the user plays released lately, see [SpotifyFromListening]. */
         const val NEW_FROM_LISTENED = "new-from-listened"
+
+        /** The mixes Meld makes, see [SpotifyFromListening]. */
+        const val MIXES = "mixes-listened"
+
+        /** Albums the user plays a few songs of, see [SpotifyFromListening]. */
+        const val FINISH_ALBUMS = "finish-albums"
     }
 }
 

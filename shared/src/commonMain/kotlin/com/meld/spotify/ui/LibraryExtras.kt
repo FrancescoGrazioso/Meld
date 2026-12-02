@@ -262,6 +262,7 @@ private fun SpotifyLibraryEntry.collectionType(): SpotifyCollectionType? =
         SpotifyLibraryEntryKind.PLAYLIST -> SpotifyCollectionType.PLAYLIST
         SpotifyLibraryEntryKind.ALBUM -> SpotifyCollectionType.ALBUM
         SpotifyLibraryEntryKind.ARTIST -> SpotifyCollectionType.ARTIST
+        SpotifyLibraryEntryKind.MIX -> SpotifyCollectionType.MIX
         SpotifyLibraryEntryKind.FOLDER -> null
     }
 

@@ -1,5 +1,6 @@
 package com.meld.spotify.library
 
+import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.SpotifyAlbum
 import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyArtistOverview
@@ -23,8 +24,17 @@ private fun album(
     released: String?,
 ) = SpotifyAlbum(id, "spotify:album:$id", "Album $id", releaseDate = released)
 
+private fun track(
+    id: String,
+    playable: Boolean? = null,
+) = SpotifyTrack(id, "spotify:track:$id", "Track $id", emptyList(), null, 180_000, false, playable = playable)
+
 private class Spotify {
     val pages = HashMap<String, SpotifyArtistOverview>()
+    var songs = listOf<PlayedSong>()
+    var likes = listOf<SpotifyTrack>()
+    var heardHere = setOf<String>()
+    val likesAsked = mutableListOf<Int>()
     val searched = mutableListOf<String>()
     val opened = mutableListOf<String>()
     var failing = emptySet<String>()
@@ -35,8 +45,10 @@ private class Spotify {
         name: String,
         related: List<String> = emptyList(),
         albums: List<SpotifyAlbum> = emptyList(),
+        top: Int = 0,
     ) {
-        pages[artist(name).id] = SpotifyArtistOverview(artist(name), emptyList(), related.map(::artist), albums)
+        val id = artist(name).id
+        pages[id] = SpotifyArtistOverview(artist(name), List(top) { track("$id$it") }, related.map(::artist), albums)
     }
 
     val rows =
@@ -52,6 +64,12 @@ private class Spotify {
                 pages.getValue(id)
             },
             now = { day * DAY + 12 * 60 * MINUTE },
+            played = { songs },
+            likedTracks = { atMost ->
+                likesAsked += atMost
+                likes.take(atMost)
+            },
+            playedHere = { tracks -> tracks.map { it.id }.filterTo(hashSetOf()) { it in heardHere } },
         )
 }
 
@@ -110,8 +128,7 @@ class SpotifyFromListeningTest {
             )
             spotify.has("Gorillaz", albums = listOf(album("g1", "2026-11-05T00:00:00Z"), album("m1", "2026-10-20T00:00:00Z"), album("limit", "2026-08-01")))
 
-            val row = spotify.rows.shelves().single()
-            assertEquals(SpotifyHomeShelf.NEW_FROM_LISTENED, row.key)
+            val row = spotify.rows.shelves().single { it.key == SpotifyHomeShelf.NEW_FROM_LISTENED }
             // Within 120 days, a release known only by its year left out, an album of both artists once.
             assertEquals(listOf("m2", "g1", "m1"), row.entries.map { it.id })
             // The artist's name where Spotify's list of releases does not carry one.
@@ -119,7 +136,7 @@ class SpotifyFromListeningTest {
 
             // A hundred days on only one of them is still new, and fewer than three are not a row.
             spotify.day = TODAY + 100
-            assertTrue(spotify.rows.shelves().isEmpty())
+            assertTrue(spotify.rows.shelves().none { it.key == SpotifyHomeShelf.NEW_FROM_LISTENED })
         }
 
     @Test
@@ -131,7 +148,7 @@ class SpotifyFromListeningTest {
             spotify.has("Down", related = listOf("D", "E", "F"))
             spotify.failing = setOf("Down")
 
-            assertEquals(listOf("Muse"), spotify.rows.shelves().map { it.subject })
+            assertEquals(listOf("Muse"), spotify.rows.shelves().mapNotNull { it.subject })
             assertEquals(setOf("Local Band", "Down", "Muse"), spotify.searched.toSet())
 
             // Asked again only for the one that failed; the name Spotify does not know is remembered as that.
@@ -156,6 +173,95 @@ class SpotifyFromListeningTest {
             spotify.rows.shelves()
             assertEquals((1..6).map { "Artist $it" }.toSet(), spotify.searched.toSet())
             assertEquals(6, spotify.searched.size)
+        }
+
+    @Test
+    fun theSpotifyLikesNeverPlayedHereAreAMixFromTheFirstDay() =
+        runTest {
+            val spotify = Spotify()
+            // Nothing was listened to yet; too few likes are not a mix.
+            spotify.likes = List(19) { track("l$it") }
+            assertTrue(spotify.rows.shelves().isEmpty())
+
+            spotify.likes = List(120) { track("l$it", playable = if (it == 3) false else null) }.filter { it.playable != false }
+            spotify.heardHere = (0 until 120 step 2).mapTo(hashSetOf()) { "l$it" }
+            val card = spotify.rows.shelves().single().also { assertEquals(SpotifyHomeShelf.MIXES, it.key) }.entries.single()
+            assertEquals(SpotifyLibraryEntryKind.MIX, card.kind)
+            // The row asks for no more of the likes than tells whether there is a mix to make.
+            assertEquals(listOf(20), spotify.likesAsked.distinct())
+
+            val mix = spotify.rows.mix(card.id)!!
+            assertEquals(card.name, mix.title)
+            assertEquals(50, mix.tracks.size)
+            assertTrue(mix.tracks.none { it.id in spotify.heardHere })
+            assertEquals(mix.tracks.size, mix.tracks.distinctBy { it.id }.size)
+            // The same within the day, drawn anew the next.
+            assertEquals(mix.tracks, spotify.rows.mix(card.id)!!.tracks)
+            spotify.day = TODAY + 1
+            assertTrue(mix.tracks != spotify.rows.mix(card.id)!!.tracks)
+            assertNull(spotify.rows.mix("artist-nobody"))
+        }
+
+    @Test
+    fun artistsThatBelongTogetherMakeOneMixWithSongsOfArtistsLikeThem() =
+        runTest {
+            val spotify = Spotify()
+            spotify.played = listOf("Muse", "Gorillaz", "Radiohead", "Blur").mapIndexed { index, name -> ListenedArtist(name, 100.0 - index) }
+            // Muse and Radiohead name each other; Gorillaz and Blur share two related artists; the pairs share nobody.
+            spotify.has("Muse", related = listOf("Radiohead", "Placebo", "Keane"), top = 10)
+            spotify.has("Radiohead", related = listOf("Muse", "Placebo", "Portishead"), top = 10)
+            spotify.has("Gorillaz", related = listOf("Beck", "Air", "Moby"), top = 10)
+            spotify.has("Blur", related = listOf("Beck", "Air", "Pulp"), top = 10)
+            listOf("Placebo", "Keane", "Portishead", "Beck", "Air", "Moby", "Pulp").forEach { spotify.has(it, top = 10) }
+
+            val cards = spotify.rows.shelves().single { it.key == SpotifyHomeShelf.MIXES }.entries
+            // Led by the one played most, the other named under it.
+            assertEquals(listOf("Muse mix" to "Radiohead", "Gorillaz mix" to "Blur"), cards.map { it.name to it.detail })
+
+            val mix = spotify.rows.mix(cards.first().id)!!
+            val byArtist = mix.tracks.groupingBy { it.id.dropLast(1) }.eachCount()
+            // Five songs of each artist played; three of each artist like them, who is related to both first.
+            assertEquals(mapOf("muse" to 5, "radiohead" to 5, "placebo" to 3, "keane" to 3, "portishead" to 3), byArtist)
+            assertEquals("Muse mix", mix.title)
+        }
+
+    @Test
+    fun anAlbumOfWhichAFewSongsArePlayedOverAndOverIsOfferedWhole() =
+        runTest {
+            val spotify = Spotify()
+            spotify.played = listOf(ListenedArtist("Muse", 9.0), ListenedArtist("Gorillaz", 5.0))
+            spotify.has(
+                "Muse",
+                albums =
+                    listOf(
+                        album("abs", "2003-09-15").copy(name = "Absolution", type = "album"),
+                        album("single", "2003-08-01").copy(name = "Time Is Running Out", type = "single"),
+                        album("oos", "2001-06-18").copy(name = "Origin of Symmetry", type = "album"),
+                    ),
+            )
+            spotify.has("Gorillaz", albums = listOf(album("dd", "2005-05-11").copy(name = "Demon Days", type = "album")))
+            spotify.songs =
+                listOf(
+                    PlayedSong("Hysteria", listOf("Muse"), "Absolution", 6),
+                    PlayedSong("Time Is Running Out", listOf("Muse"), "ABSOLUTION", 2),
+                    // A single is nothing to hear the rest of.
+                    PlayedSong("Time Is Running Out", listOf("Muse"), "Time Is Running Out", 9),
+                    // Heard through: four of its songs.
+                    PlayedSong("New Born", listOf("Muse"), "Origin of Symmetry", 3),
+                    PlayedSong("Bliss", listOf("Muse"), "Origin of Symmetry", 3),
+                    PlayedSong("Plug In Baby", listOf("Muse"), "Origin of Symmetry", 3),
+                    PlayedSong("Citizen Erased", listOf("Muse"), "Origin of Symmetry", 3),
+                    PlayedSong("Feel Good Inc.", listOf("Gorillaz", "De La Soul"), "Demon Days", 4),
+                    // Played once: not yet a taste for the album.
+                    PlayedSong("Kemet", listOf("Arsenik"), "Kemet", 1),
+                )
+            val row = spotify.rows.shelves().single { it.key == SpotifyHomeShelf.FINISH_ALBUMS }
+            // The most played first.
+            assertEquals(listOf("abs" to "Muse", "dd" to "Gorillaz"), row.entries.map { it.id to it.detail })
+
+            // One album alone is not a row.
+            spotify.songs = spotify.songs.filterNot { it.album == "Demon Days" }
+            assertTrue(spotify.rows.shelves().none { it.key == SpotifyHomeShelf.FINISH_ALBUMS })
         }
 
     @Test
