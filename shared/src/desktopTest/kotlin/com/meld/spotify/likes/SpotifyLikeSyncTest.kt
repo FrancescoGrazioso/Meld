@@ -2,6 +2,7 @@ package com.meld.spotify.likes
 
 import com.meld.db.MeldDatabase
 import com.meld.db.SpotifyMatchDao
+import com.meld.db.SpotifyMatchEntity
 import com.meld.db.buildMeldDatabase
 import com.meld.spotify.SpotifyAlbum
 import com.meld.spotify.SpotifyArtist
@@ -861,6 +862,39 @@ class SpotifyLikeSyncTest {
             awaitUntil { sync.likedIds.value == setOf("sp5") }
             assertEquals(listOf(uri(5)), spotify.added)
             assertTrue(songs.isEmpty())
+        }
+
+    @Test
+    fun aSongLikedHereWhoseMatchIsNotSureIsStillPlacedBySpotifysDate() =
+        withApp { sync ->
+            val local = local as FakeLocal
+            // An older version liked yt7 for the track sp7. Today that match is not sure enough to like a song for,
+            // so the liked track is kept without one; the song is among the likes all the same.
+            local.like(7)
+            spotify.like(1, 2, 7)
+            assertTrue(sync.pull(force = true))
+            val row = likes.likedTrack("sp7")!!
+            likes.putLikedTracks(listOf(row.copy(youtubeId = null, origin = LikeOrigin.UNKNOWN)))
+            matches.delete("sp7")
+            matches.insertIfAbsent(
+                SpotifyMatchEntity("sp7", "yt7", 0.7, MatchConfidence.LOW, false, 1, 0, 0, "Song 7", listOf("Artist"), null, null, null, null),
+            )
+
+            // Spotify's list as it was is not read again: a new like there has it read.
+            spotify.like(3)
+            assertTrue(sync.pull())
+            // Dated, and placed as a copy; the liked track itself still has no song.
+            assertEquals(row.addedAt, likeOrder.dates["yt7"])
+            assertEquals(LikeOrigin.COPIED, likeOrder.origins["yt7"])
+            assertNull(likes.likedTrack("sp7")?.youtubeId)
+            // Liked on Spotify after sp1 and sp2 and before sp3: between them, wherever upstream has it.
+            assertEquals(listOf("yt3", "yt7", "yt2", "yt1"), orderLikes(local.order(), likeOrder))
+
+            // Not a like Meld made: taking the track off Spotify leaves the song liked here.
+            spotify.unlike(7)
+            assertTrue(sync.pull(force = true))
+            assertTrue("yt7" in songs)
+            assertNull(likeOrder.dates["yt7"])
         }
 
     @Test
