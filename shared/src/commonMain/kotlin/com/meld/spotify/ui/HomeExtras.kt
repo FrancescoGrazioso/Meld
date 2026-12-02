@@ -45,6 +45,7 @@ import com.metrolist.shared.ui.components.SectionTitle
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.Screen
+import com.metrolist.shared.ui.navigation.SpotifyFolderScreen
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.navigation.SpotifySettingsScreen
 import com.metrolist.shared.ui.screens.HomeShelf
@@ -182,9 +183,17 @@ private fun SpotifyShelf(
             else -> Res.string.import_provider_spotify
         }
     Column(Modifier.fillMaxWidth()) {
+        val title = shelf.title ?: stringResource(fallback)
         SectionTitle(
-            title = shelf.title ?: stringResource(fallback),
+            title = title,
             modifier = Modifier.padding(horizontal = margin),
+            // The row has the first new releases only; the others are a list of their own.
+            onClick =
+                if (shelf.key == SpotifyHomeShelf.NEW_RELEASES) {
+                    { onOpen(SpotifyFolderScreen(SpotifyHomeShelf.NEW_RELEASES_LIST, title)) }
+                } else {
+                    null
+                },
             isWide = isWide,
         )
         Spacer(Modifier.height(10.dp))

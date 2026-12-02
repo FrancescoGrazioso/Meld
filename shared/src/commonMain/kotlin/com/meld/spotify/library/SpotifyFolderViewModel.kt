@@ -50,7 +50,8 @@ data class SpotifyFolderUiState(
 )
 
 /**
- * One playlist folder of the Spotify library. It lives as long as [scope], which is the screen's;
+ * One playlist folder of the Spotify library, or every new release for [SpotifyHomeShelf.NEW_RELEASES_LIST]:
+ * a list of the same kind, searched and sorted the same way. It lives as long as [scope], which is the screen's;
  * [sort] (by name, descending) and [search] are what the screen kept from the last time it was shown.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -65,17 +66,23 @@ class SpotifyFolderViewModel(
     private val query = MutableStateFlow(search)
     private val order = MutableStateFlow(sort)
     private val connected = connection.state.map { it is SpotifyConnectionState.Connected }.distinctUntilChanged()
-    private val pager get() = store.playlists(folderUri)
+    private val source: Source<*> get() =
+        if (folderUri == SpotifyHomeShelf.NEW_RELEASES_LIST) {
+            Source(store.newReleases(), SpotifyAlbum::toEntry)
+        } else {
+            Source(store.playlists(folderUri), SpotifyLibraryItem::toEntry)
+        }
+    private val pager get() = source.pager
 
     // Re-read with the store's generation so a new sign-in swaps in the new account's list.
-    private val list = store.generation.flatMapLatest { pager.state.map { it.entries(SpotifyLibraryItem::toEntry) } }
+    private val list = store.generation.flatMapLatest { source.entries() }
 
     val state: StateFlow<SpotifyFolderUiState> =
         combine(connection.state, order, query, list, ::uiState).stateIn(
             scope,
             SharingStarted.Eagerly,
             // What the store already holds: a screen that comes back draws its list, and so keeps its scroll, in the first frame.
-            uiState(connection.state.value, sort, search, pager.state.value.entries(SpotifyLibraryItem::toEntry)),
+            uiState(connection.state.value, sort, search, source.current()),
         )
 
     init {
@@ -107,6 +114,16 @@ class SpotifyFolderViewModel(
     fun retry() = pager.loadAllInBackground()
 
     fun refresh() = pager.refresh(all = true)
+}
+
+/** A list of the store and how its items become rows. */
+private class Source<T>(
+    val pager: SpotifyPager<T>,
+    private val toEntry: (T) -> SpotifyLibraryEntry,
+) {
+    fun current() = pager.state.value.entries(toEntry)
+
+    fun entries() = pager.state.map { it.entries(toEntry) }
 }
 
 // Spotify can repeat an item across pages when the library changes while it is being read.
