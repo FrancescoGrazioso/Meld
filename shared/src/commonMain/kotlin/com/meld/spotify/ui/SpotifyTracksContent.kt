@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
+import com.meld.local.SpotifyPlaylistLocalSongs
 import com.meld.spotify.SpotifyError
 import com.meld.spotify.SpotifyNotice
 import com.meld.spotify.SpotifyNotices
@@ -82,6 +83,8 @@ import com.metrolist.shared.generated.resources.add_to_queue
 import com.metrolist.shared.generated.resources.album
 import com.metrolist.shared.generated.resources.artist
 import com.metrolist.shared.generated.resources.duration
+import com.metrolist.shared.generated.resources.meld_local_in_playlist
+import com.metrolist.shared.generated.resources.meld_local_in_playlist_description
 import com.metrolist.shared.generated.resources.meld_spotify_arrange_loading
 import com.metrolist.shared.generated.resources.meld_spotify_add_to_playlist
 import com.metrolist.shared.generated.resources.meld_spotify_keep_downloaded
@@ -117,9 +120,12 @@ import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.playlist_name
 import com.metrolist.shared.generated.resources.playlist_reorder
 import com.metrolist.shared.generated.resources.remove_from_library
+import com.metrolist.shared.generated.resources.remove_from_playlist
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.save
 import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.ui.components.SongListItem
+import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.Artwork
 import com.metrolist.shared.ui.components.CollectionHeader
@@ -136,6 +142,7 @@ import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.SpotifySettingsScreen
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.artistArtworkShape
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
@@ -205,6 +212,11 @@ internal fun SpotifyTracksContent(
         var overflow by remember { mutableStateOf(false) }
         val clipboard = LocalClipboard.current
         val uiScope = rememberCoroutineScope()
+        // Meld: the song files the user put in this playlist. They are kept here and Spotify knows nothing of them.
+        val localSongs = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyPlaylistLocalSongs>() }
+        val localInPlaylist by remember(type, id) {
+            localSongs?.takeIf { type == SpotifyCollectionType.PLAYLIST }?.songs(id) ?: flowOf(emptyList())
+        }.collectAsState(emptyList())
         val copyLink = { link: String ->
             uiScope.launch {
                 clipboard.setText(link)
@@ -620,6 +632,50 @@ internal fun SpotifyTracksContent(
                             onRetry = viewModel::loadMore,
                             modifier = itemModifier,
                         )
+                    }
+                    if (localInPlaylist.isNotEmpty()) {
+                        item(key = "local_songs") {
+                            Column(itemModifier) {
+                                SectionTitle(stringResource(Res.string.meld_local_in_playlist), Modifier)
+                                Text(
+                                    text = stringResource(Res.string.meld_local_in_playlist_description),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = CollectionHeaderHorizontalPadding).padding(bottom = 8.dp),
+                                )
+                            }
+                        }
+                        itemsIndexed(localInPlaylist, key = { _, song -> "local:${song.id}" }, contentType = { _, _ -> "local" }) { index, song ->
+                            var menuOpen by remember(song.id) { mutableStateOf(false) }
+                            GroupedListItem(
+                                index = index,
+                                count = localInPlaylist.size,
+                                modifier = itemModifier.padding(horizontal = CollectionHeaderHorizontalPadding),
+                                isCurrent = song.id == nowPlaying.currentSongId,
+                            ) {
+                                Box {
+                                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(Res.string.remove_from_playlist)) },
+                                            onClick = {
+                                                menuOpen = false
+                                                uiScope.launch { localSongs?.remove(id, song.id) }
+                                            },
+                                        )
+                                    }
+                                }
+                                SongListItem(
+                                    song = song,
+                                    onClick = { player.playQueue(localInPlaylist, index, title) },
+                                    onShowMenu = { menuOpen = true },
+                                    onLongClick = { menuOpen = true },
+                                    isCurrent = song.id == nowPlaying.currentSongId,
+                                    clickableMetadata = false,
+                                    showThumbnail = true,
+                                    showAlbum = true,
+                                )
+                            }
+                        }
                     }
                     val albums = info?.albums.orEmpty()
                     if (albums.isNotEmpty()) {
