@@ -97,6 +97,8 @@ private class FakeLibrary(
 
     override suspend fun artists(offset: Int) = page(listOf(SpotifyArtist("a1", "spotify:artist:a1", "Artist")), offset)
 
+    override suspend fun newReleases(offset: Int) = page(List(5) { SpotifyAlbum("new$it", "spotify:album:new$it", "Release $it") }, offset)
+
     override suspend fun likedSongs(offset: Int) = page(tracks, offset)
 
     override suspend fun playlist(
@@ -177,6 +179,17 @@ class SpotifyLibraryTest {
         }
 
     private val List<SpotifyTrack>.ids get() = map { it.id }
+
+    @Test
+    fun everyNewReleaseIsListedLikeAFolder() =
+        test {
+            val screen = folderScreen(SpotifyHomeShelf.NEW_RELEASES_LIST)
+            val entries = screen.state.value.entries
+            assertEquals(List(5) { "Release $it" }, entries.map { it.name })
+            assertEquals(setOf(SpotifyLibraryEntryKind.ALBUM), entries.map { it.kind }.toSet())
+            screen.setQuery("release 3")
+            assertEquals(listOf("new3"), screen.state.value.entries.map { it.id })
+        }
 
     @Test
     fun folderIsReadToTheLastPage() =

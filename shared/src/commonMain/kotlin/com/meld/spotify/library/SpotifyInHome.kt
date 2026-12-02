@@ -41,6 +41,12 @@ data class SpotifyHomeShelf(
     companion object {
         const val NEW_RELEASES = "new-releases"
 
+        /**
+         * What a [com.metrolist.shared.ui.navigation.SpotifyFolderScreen] is opened with to list every new
+         * release, the row showing only the first of them. Not an address of Spotify's: no folder has it.
+         */
+        const val NEW_RELEASES_LIST = "meld:new-releases"
+
         /** The cards of the rows that had only one, gathered. */
         const val MORE = "more"
     }
