@@ -2,6 +2,9 @@
 
 package com.meld.spotify.ui
 
+import com.metrolist.shared.generated.resources.meld_home_from_listening_description
+import com.metrolist.shared.generated.resources.meld_home_from_listening
+import com.meld.spotify.library.refreshSpotifyInHome
 import com.meld.spotify.SpotifyNotice
 import com.meld.spotify.SpotifyNotices
 import com.meld.spotify.likes.likedOrderReport
@@ -176,6 +179,16 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(onSignIn: (() -> Unit)?): Set
                     description = stringResource(Res.string.meld_spotify_on_home_description),
                     checked = settings.meldSpotifyOnHome,
                 ) { settings.meldSpotifyOnHome = it }
+                switch(
+                    id = "meldHomeFromListening",
+                    title = stringResource(Res.string.meld_home_from_listening),
+                    description = stringResource(Res.string.meld_home_from_listening_description),
+                    checked = settings.meldSpotifyOnHome && settings.meldHomeFromListening,
+                    enabled = settings.meldSpotifyOnHome,
+                ) {
+                    settings.meldHomeFromListening = it
+                    refreshSpotifyInHome()
+                }
                 switch(
                     id = "spotifyHomeOnly",
                     title = stringResource(Res.string.meld_spotify_home_only),

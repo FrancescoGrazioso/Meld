@@ -5993,6 +5993,10 @@
     <string name="meld_sponsorblock_music">SponsorBlock on songs too</string>
     <string name="meld_sponsorblock_music_description">Also skip sponsors, self-promotion and the non-music parts of music videos in songs. Needs SponsorBlock (podcasts) switched on.</string>
     <string name="meld_spotify_more_for_you">More for you</string>
+    <string name="meld_home_more_like">More like %1$s</string>
+    <string name="meld_home_new_from_listened">New from artists you play</string>
+    <string name="meld_home_from_listening">Rows from what you play</string>
+    <string name="meld_home_from_listening_description">Home also shows artists like the ones you play most in Meld, and what those artists released lately. Your listening history stays on this device: Spotify is only asked about the artists.</string>
     <string name="meld_spotify_home_only">Only Spotify on Home</string>
     <string name="meld_spotify_home_only_description">Home shows your Spotify feed in place of the YouTube Music recommendations and chips. Speed dial and your recent listening stay. If Spotify cannot be reached, the usual Home is shown.</string>
     <string name="meld_spotify_on_home_description">Your Spotify home feed is shown above the other sections of the Home screen.</string>

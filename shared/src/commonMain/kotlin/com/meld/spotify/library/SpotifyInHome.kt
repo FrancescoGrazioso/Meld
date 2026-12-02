@@ -1,5 +1,6 @@
 package com.meld.spotify.library
 
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.snapshotFlow
 import com.meld.spotify.SpotifyAlbum
 import com.meld.spotify.SpotifyBrowseCategory
@@ -37,6 +38,8 @@ data class SpotifyHomeShelf(
     val title: String?,
     val entries: List<SpotifyLibraryEntry>,
     val compact: Boolean = false,
+    /** Whom a row made by Meld is about, for its title: the artist of [LIKE_LISTENED]. */
+    val subject: String? = null,
 ) {
     companion object {
         const val NEW_RELEASES = "new-releases"
@@ -49,6 +52,12 @@ data class SpotifyHomeShelf(
 
         /** The cards of the rows that had only one, gathered. */
         const val MORE = "more"
+
+        /** Artists like one the user plays a lot, see [SpotifyFromListening]. */
+        const val LIKE_LISTENED = "like-listened"
+
+        /** What the artists the user plays released lately, see [SpotifyFromListening]. */
+        const val NEW_FROM_LISTENED = "new-from-listened"
     }
 }
 
@@ -77,6 +86,9 @@ data class SpotifyInHomeState(
         wanted && enabled && session is SpotifyConnectionState.Connected && (shelves.isNotEmpty() || (!loaded && error == null))
 }
 
+/** How long the home screen waits for the rows made from the user's listening before it goes on without them. */
+private const val FROM_LISTENING_WAIT_MILLIS = 8_000L
+
 /** As many chips as a row is worth scrolling through. */
 private const val MAX_CATEGORIES = 24
 
@@ -102,6 +114,8 @@ class SpotifyInHome(
     private val newReleases: suspend () -> List<SpotifyAlbum>,
     private val categories: suspend () -> List<SpotifyBrowseCategory> = { emptyList() },
     private val browse: suspend (uri: String) -> SpotifyHomeFeed = { throw SpotifyError.Changed("No browse pages here") },
+    /** Rows made from what the user plays here; they are extras, and a feed without them is still the feed. */
+    private val fromListening: suspend () -> List<SpotifyHomeShelf> = { emptyList() },
 ) {
     private data class Content(
         val shelves: List<SpotifyHomeShelf> = emptyList(),
@@ -193,10 +207,19 @@ class SpotifyInHome(
                         emptyList()
                     }
                 }
+            // Asked for alongside the feed and waited for only so long: the home screen is not held up by them.
+            val listening = async { withTimeoutOrNull(FROM_LISTENING_WAIT_MILLIS) { fromListening() }.orEmpty() }
             val shelves = home().shelves()
             val albums = releases.await().map(SpotifyAlbum::toEntry).distinctBy { it.key }
-            // Right under the first row, where the old app had them: at the end nobody finds them.
-            if (albums.isEmpty()) shelves else shelves.take(1) + SpotifyHomeShelf(SpotifyHomeShelf.NEW_RELEASES, null, albums) + shelves.drop(1)
+            val released = albums.mapTo(hashSetOf()) { it.key }
+            // An album of the followed artists' row is not shown again in the row of the artists played.
+            val own =
+                listening.await().mapNotNull { shelf ->
+                    if (shelf.key != SpotifyHomeShelf.NEW_FROM_LISTENED) return@mapNotNull shelf
+                    shelf.copy(entries = shelf.entries.filterNot { it.key in released }).takeIf { it.entries.size > 1 }
+                }
+            // Right under the first row, where the old app had the new releases: at the end nobody finds them.
+            shelves.take(1) + listOfNotNull(SpotifyHomeShelf(SpotifyHomeShelf.NEW_RELEASES, null, albums).takeIf { albums.isNotEmpty() }) + own + shelves.drop(1)
         }
 }
 
