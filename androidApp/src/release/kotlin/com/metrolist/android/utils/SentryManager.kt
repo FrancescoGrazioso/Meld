@@ -19,7 +19,7 @@ import io.sentry.Sentry
 import io.sentry.SentryOptions
 import io.sentry.android.core.SentryAndroid
 
-internal fun androidSentryRelease(version: String): String = "com.metrolist.music.kmp@$version"
+internal fun androidSentryRelease(version: String): String = "com.meld.app@$version"
 
 object SentryManager {
     private lateinit var application: Application
@@ -69,6 +69,7 @@ object SentryManager {
                 SentryOptions.Logs.BeforeSendLogCallback { log ->
                     log.takeIf { it.body == PLAYBACK_CLIENT_STATS_MESSAGE || it.body.startsWith(PLAYBACK_FAILURE_LOG_PREFIX) }
                 }
+            options.addInAppInclude("com.meld")
             options.beforeBreadcrumb =
                 SentryOptions.BeforeBreadcrumbCallback { breadcrumb, _ ->
                     sanitizeBreadcrumb(breadcrumb)
