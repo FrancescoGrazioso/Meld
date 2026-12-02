@@ -1,4 +1,6 @@
 -keep,includedescriptorclasses class com.metrolist.** { *; }
+# Meld: its own code is reached by name too (Room builds MeldDatabase_Impl by reflection).
+-keep,includedescriptorclasses class com.meld.** { *; }
 -keep,includedescriptorclasses class dev.nyx.** { *; }
 -keep,includedescriptorclasses class meow.nyx.** { *; }
 
