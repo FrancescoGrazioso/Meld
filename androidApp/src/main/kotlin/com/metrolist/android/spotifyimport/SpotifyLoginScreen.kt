@@ -2,6 +2,7 @@
 
 package com.metrolist.android.spotifyimport
 
+import com.meld.android.spotify.isGoogleSignInStep
 import android.annotation.SuppressLint
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
@@ -207,10 +208,14 @@ fun SpotifyLoginScreen(
                                         request: WebResourceRequest,
                                     ): Boolean {
                                         if (!request.isForMainFrame ||
-                                            isTrustedLoginUrl(request.url.toString(), "https://accounts.spotify.com")
+                                            isTrustedLoginUrl(request.url.toString(), "https://accounts.spotify.com") ||
+                                            // Meld: "Continue with Google" passes through more of Google's hosts than the one upstream knows.
+                                            isGoogleSignInStep(request.url.toString())
                                         ) {
                                             return false
                                         }
+                                        // Meld: where the sign-in leaves the app for the browser, which a sign-in rarely survives.
+                                        Timber.tag(TAG).w("Spotify WebView leaves for host=%s path=%s", request.url.host, request.url.path)
                                         openExternalLoginUrl(view.context, request.url.toString())
                                         return true
                                     }
