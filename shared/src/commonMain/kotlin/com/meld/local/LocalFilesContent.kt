@@ -17,8 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -37,9 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.add_to_queue
 import com.metrolist.shared.generated.resources.artist
-import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.meld_local_files_access
 import com.metrolist.shared.generated.resources.meld_local_files_allow
 import com.metrolist.shared.generated.resources.meld_local_files_count
@@ -65,8 +61,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The device's song files as one list. [granted] says whether the platform lets Meld read them; while it
  * does not, the screen explains why access is asked and [onRequestAccess] asks for it. [onPlay] takes the
- * whole list, the row to start from and whether to shuffle. The menu of a row holds what makes sense for a
- * file: the queue. Liking, playlists and downloads belong to songs the library keeps, which these are not.
+ * whole list, the row to start from and whether to shuffle. [onShowMenu] opens the platform's own menu for a
+ * song, the same every other list of the app opens: a file is queued, liked and put in playlists like any song.
  */
 @Composable
 fun LocalFilesContent(
@@ -74,8 +70,7 @@ fun LocalFilesContent(
     granted: Boolean,
     onRequestAccess: () -> Unit,
     onPlay: (songs: List<SongItem>, index: Int, shuffle: Boolean) -> Unit,
-    onPlayNext: (SongItem) -> Unit,
-    onAddToQueue: (SongItem) -> Unit,
+    onShowMenu: (SongItem) -> Unit,
     currentSongId: String?,
     isPlaying: Boolean,
     contentPadding: PaddingValues,
@@ -190,25 +185,11 @@ fun LocalFilesContent(
                         modifier = Modifier.padding(horizontal = 16.dp),
                         isCurrent = song.id == currentSongId,
                     ) {
-                        var menuOpen by remember(song.id) { mutableStateOf(false) }
-                        Box {
-                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                                listOf(Res.string.play_next to onPlayNext, Res.string.add_to_queue to onAddToQueue).forEach { (label, action) ->
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(label)) },
-                                        onClick = {
-                                            menuOpen = false
-                                            action(song)
-                                        },
-                                    )
-                                }
-                            }
-                        }
                         SongListItem(
                             song = song,
                             onClick = { onPlay(songs, index, false) },
-                            onShowMenu = { menuOpen = true },
-                            onLongClick = { menuOpen = true },
+                            onShowMenu = { onShowMenu(song) },
+                            onLongClick = { onShowMenu(song) },
                             isCurrent = song.id == currentSongId,
                             isPlaying = isPlaying && song.id == currentSongId,
                             clickableMetadata = false,
