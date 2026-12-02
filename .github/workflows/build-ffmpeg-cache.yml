@@ -44,6 +44,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      # Meld: GitHub's Windows image leaves Chocolatey's NASM off the PATH of the job that installs it.
+      - name: Put NASM on the PATH
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nasm -y --no-progress
+          Add-Content $env:GITHUB_PATH 'C:\Program Files\NASM'
+
       - uses: ./.github/actions/desktop-ffmpeg
         with:
           platform: ${{ matrix.platform }}
