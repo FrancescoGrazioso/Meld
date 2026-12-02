@@ -1,5 +1,6 @@
 package com.meld.spotify.library
 
+import com.metrolist.shared.model.SongItem
 import com.meld.spotify.SpotifyAlbum
 import com.meld.spotify.SpotifyBrowseCategory
 import com.meld.spotify.SpotifyArtist
@@ -406,6 +407,7 @@ private class Player : SpotifyPlayback {
         startIndex: Int,
         title: String?,
         shuffle: Boolean,
+        then: List<SongItem>,
         more: (suspend () -> List<SpotifyTrack>?)?,
     ) {
         calls += "play:${tracks.joinToString(",") { it.id }}@$startIndex:$title"
