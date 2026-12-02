@@ -3,6 +3,7 @@ package com.meld.spotify.likes
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 private const val DAY = 24L * 60 * 60 * 1000
 
@@ -165,6 +166,93 @@ class SpotifyLikedOrderTest {
         assertEquals(null, estimateFirstImport(likes))
         val origins = origins(listOf("n2", "y1", "n1", "m1"), likes)
         assertEquals(mapOf("n2" to LikeOrigin.ANCHOR, "n1" to LikeOrigin.ANCHOR, "m1" to LikeOrigin.ANCHOR), origins)
+    }
+
+    /**
+     * The report of 0.9.6: a new installation on an account whose YouTube Music likes hold a Spotify library
+     * that an old version brought in, in the order it was sent. Every [strayEvery]th of its songs has no date
+     * here, the old version having matched the track to another video than is matched today.
+     */
+    private fun libraryBroughtInByAnOldVersion(
+        size: Int,
+        strayEvery: Int,
+    ): Triple<List<String>, List<UnresolvedLike>, List<String>> {
+        val sent = (1..size).shuffled(kotlin.random.Random(11))
+        val likes = sent.filter { it % strayEvery != 0 }.map { like("b$it", it * DAY, null) }
+        val strays = sent.filter { it % strayEvery == 0 }.map { "s$it" }
+        return Triple(sent.map { if (it % strayEvery == 0) "s$it" else "b$it" }, likes, strays)
+    }
+
+    @Test
+    fun aLibraryAnOldVersionBroughtInIsOneLibraryThoughSongsWithoutADateCutItUp() {
+        val (block, old, strays) = libraryBroughtInByAnOldVersion(size = 240, strayEvery = 7)
+        // Liked in Meld this week, then the library, then what YouTube Music had before it.
+        val recent = (1..5).map { like("p$it", (2_000 - it) * DAY, null) }
+        val before = listOf("y3", "y2", "y1")
+        val recency = recent.map { it.youtubeId } + block + before
+        val likes = recent + old
+        val origins = resolveLikeOrigins(recency, likes, likes.mapTo(hashSetOf()) { it.youtubeId }, emptySet(), 2_000 * DAY)
+
+        assertEquals(setOf(LikeOrigin.ANCHOR), recent.map { origins[it.youtubeId] }.toSet())
+        // Not one of them taken for a like the user made on YouTube Music, though no row of them is long.
+        assertEquals(setOf(LikeOrigin.COPIED), old.map { origins[it.youtubeId] }.toSet())
+
+        val shown = orderLikes(recency, SpotifyLikeOrderData(likes.associate { it.youtubeId to it.likedAt }, origins))
+        val byDate = old.sortedByDescending { it.likedAt }.map { it.youtubeId }
+        // The likes of this week, the library in Spotify's order, and under it what came with it and has no date.
+        assertEquals(recent.map { it.youtubeId }, shown.take(5))
+        assertEquals(byDate, shown.filter { it.startsWith("b") })
+        assertEquals(strays.size, shown.count { it.startsWith("s") })
+        // What YouTube Music had before stays where upstream's rule puts it: above the library, as before.
+        assertEquals(before, shown.filter { it.startsWith("y") })
+        assertTrue(shown.indexOf("y1") < shown.indexOf(byDate.first()))
+        // The few at the library's edges cannot be told from a like made beside it and stay where they are.
+        val left = strays.filter { shown.indexOf(it) < shown.indexOf(byDate.last()) }
+        assertTrue(left.size <= 2, "left above: $left")
+        assertEquals(strays - left.toSet(), shown.takeLast(strays.size - left.size).sortedBy { strays.indexOf(it) })
+    }
+
+    @Test
+    fun theLikesOfAUserOfYouTubeMusicUnderALibraryStayTheirOwn() {
+        // Years of likes on YouTube Music, one in four also liked on Spotify at some time: never most of them.
+        val (block, old, _) = libraryBroughtInByAnOldVersion(size = 60, strayEvery = 9)
+        val tail = (1..80).map { if (it % 4 == 0) "d$it" else "y$it" }
+        val own = tail.filter { it.startsWith("d") }.map { like(it, 10 * DAY, null) }
+        val recency = block + tail
+        val likes = old + own
+        val origins = resolveLikeOrigins(recency, likes, likes.mapTo(hashSetOf()) { it.youtubeId }, emptySet(), 2_000 * DAY)
+        assertEquals(setOf(LikeOrigin.COPIED), old.map { origins[it.youtubeId] }.toSet())
+        assertEquals(setOf(LikeOrigin.OWN), own.map { origins[it.youtubeId] }.toSet())
+        // And the order of everything the user liked there is the list's.
+        val shown = orderLikes(recency, SpotifyLikeOrderData(likes.associate { it.youtubeId to it.likedAt }, origins))
+        assertEquals(tail, shown.filter { it.startsWith("y") || it.startsWith("d") })
+    }
+
+    @Test
+    fun aLikeMadeBetweenTwoRunsOfCopiesIsNotAStray() {
+        // A device opened now and then: twelve likes made on Spotify copied in one go, a like made on YouTube Music
+        // alone, and a month later twelve more. Every copy above that like is newer than every copy below it.
+        val earlier = (1..12).map { "c$it" }
+        val later = (13..24).map { "c$it" }
+        val dates = (earlier + later).associateWith { it.drop(1).toLong() * DAY }
+        val recency = later.shuffled(kotlin.random.Random(3)) + "y1" + earlier.shuffled(kotlin.random.Random(4))
+        assertEquals(emptySet(), straysAmongCopies(recency, dates) { it in dates })
+        val shown = orderLikes(recency, SpotifyLikeOrderData(dates, dates.keys.associateWith { LikeOrigin.COPIED }))
+        // The like stays above everything that was copied before it; nothing is put under the copies.
+        assertEquals("c1", shown.last())
+        assertTrue(shown.indexOf("y1") < shown.indexOf("c12"))
+
+        // Within one run the dates above and below are mixed: that one is a stray.
+        val oneRun = (earlier + later).shuffled(kotlin.random.Random(5))
+        val withStray = oneRun.take(12) + "s1" + oneRun.drop(12)
+        assertEquals(setOf(12), straysAmongCopies(withStray, dates) { it in dates })
+        assertEquals("s1", orderLikes(withStray, SpotifyLikeOrderData(dates, dates.keys.associateWith { LikeOrigin.COPIED })).last())
+
+        // A long stretch without a date is not what a library leaves behind, and neither is one beside a like of the user's.
+        val manyUndated = oneRun.take(12) + listOf("y1", "y2", "y3", "y4") + oneRun.drop(12)
+        assertEquals(emptySet(), straysAmongCopies(manyUndated, dates) { it in dates })
+        val besideAnAnchor = oneRun.take(12) + listOf("y1", "a1") + oneRun.drop(12)
+        assertEquals(emptySet(), straysAmongCopies(besideAnAnchor, dates + ("a1" to 30 * DAY)) { it in dates })
     }
 
     @Test
