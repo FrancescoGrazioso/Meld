@@ -2503,7 +2503,7 @@
     <string name="settings_appearance_overview">Tema, yazı tipleri ve müzik çaların görünümü</string>
     <string name="settings_android_auto_overview">Araç çalma listeleri ve hızlı ekleme hedefi</string>
     <string name="settings_about_overview">Katkıda bulunanlar, topluluk bağlantıları ve lisanslar</string>
-    <string name="settings_supported_links_overview">Hangi YouTube bağlantılarının Metrolist'te açılacağını seçin</string>
+    <string name="settings_supported_links_overview">Hangi YouTube bağlantılarının Meld'te açılacağını seçin</string>
     <string name="settings_equalizer_overview">Ses ön ayarları, frekans bantları ve profiller</string>
     <string name="settings_fonts_overview">Yazı tipi seçimi ve içe aktarma</string>
     <string name="settings_artwork_overview">Animasyonlu kapaklar, görsel kaynakları ve video kalitesi</string>
@@ -2519,7 +2519,7 @@
     <string name="settings_listen_together_overview">Sunucu, katılma istekleri ve şarkı önerileri</string>
     <string name="settings_device_connect_overview">Yakındaki cihazlar, eşleştirme ve uzaktan oynatma</string>
     <string name="settings_release_overview">Sürüm notları ve kurulum seçenekleri</string>
-    <string name="settings_notification_access_summary">Android'in Metrolist için hangi bildirimlere izin vereceğini seçin</string>
+    <string name="settings_notification_access_summary">Android'in Meld için hangi bildirimlere izin vereceğini seçin</string>
     <string name="settings_crash_reports_summary">Kaydedilmiş çökme raporlarını okuyun ve paylaşın</string>
     <string name="settings_content_language_summary">YouTube Music arama ve önerilerinin dili</string>
     <string name="settings_content_country_summary">YouTube Music listeleri ve önerileri için bölge</string>

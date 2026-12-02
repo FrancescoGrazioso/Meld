@@ -65,7 +65,7 @@ class DesktopAnimatedArtworkCache internal constructor(
                 val directory =
                     when {
                         PortableMode.directory != null -> {
-                            File(XdgUtils.getXdgDataHome(), "metrolist")
+                            File(XdgUtils.getXdgDataHome(), "meld")
                         }
 
                         System.getProperty("os.name").startsWith("Windows", ignoreCase = true) -> {

@@ -30,7 +30,7 @@ private var activeAutomaticBackup: Job? = null
 private fun automaticBackupDirectory(): String? =
     (NSFileManager.defaultManager.URLsForDirectory(NSDocumentDirectory, NSUserDomainMask).firstOrNull() as? NSURL)
         ?.path
-        ?.plus("/Metrolist/Automatic Backups")
+        ?.plus("/Meld/Automatic Backups")
 
 fun iosAutomaticBackupNeedsCleanup(): Boolean {
     val directory = automaticBackupDirectory() ?: return false

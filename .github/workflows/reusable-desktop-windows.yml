@@ -40,7 +40,8 @@ on:
       architectures:
         description: JSON list of architectures to package, from x64 and arm64
         required: false
-        default: '["x64", "arm64"]'
+        # Meld: x64 only until the ARM64 package, which builds the WebView from source, has been tried.
+        default: '["x64"]'
         type: string
     secrets:
       GRADLE_ENCRYPTION_KEY:
@@ -57,8 +58,7 @@ on:
 jobs:
   package:
     name: ${{ matrix.arch }} ZIP
-    # Blacksmith has no Windows ARM64 runners; GitHub's native one avoids cross-building the runtime and launcher.
-    runs-on: ${{ matrix.arch == 'arm64' && (inputs.test-signing-version && 'windows-11-arm' || vars.WINDOWS_ARM64_RUNNER || 'windows-11-arm') || (inputs.test-signing-version && 'windows-2025' || 'blacksmith-4vcpu-windows-2025') }}
+    runs-on: ${{ matrix.arch == 'arm64' && (inputs.test-signing-version && 'windows-11-arm' || vars.WINDOWS_ARM64_RUNNER || 'windows-11-arm') || (inputs.test-signing-version && 'windows-2025' || 'windows-2025') }}
     timeout-minutes: ${{ matrix.arch == 'arm64' && 60 || 30 }}
     strategy:
       fail-fast: false
@@ -67,7 +67,7 @@ jobs:
         arch: ${{ fromJSON(inputs.architectures) }}
     env:
       SIGNING_VERSION: ${{ inputs.test-signing-version }}
-      PACKAGE_ZIP: dist/${{ matrix.arch == 'arm64' && 'Metrolist-Desktop-Windows-arm64.zip' || 'Metrolist-Desktop-Windows.zip' }}
+      PACKAGE_ZIP: dist/${{ matrix.arch == 'arm64' && 'Meld-Desktop-Windows-arm64.zip' || 'Meld-Desktop-Windows.zip' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -178,7 +178,7 @@ jobs:
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
         run: |
           set -euo pipefail
-          rm -f "$PACKAGE_ZIP" dist/Metrolist-Desktop-Windows.zip
+          rm -f "$PACKAGE_ZIP" dist/Meld-Desktop-Windows.zip
           verification=()
           if [[ '${{ inputs.run-verification }}' == 'true' ]]; then
             verification+=(:desktopApp:jvmTest)

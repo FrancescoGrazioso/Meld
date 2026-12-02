@@ -48,7 +48,7 @@ class HeldLikesTest {
 
             // YouTube answers with what it has: yt1 and a like made elsewhere. The held ones are still liked.
             SongLikeState.replaceLikesFromRemote(listOf(song(9), song(1)))
-            assertEquals(setOf("yt1", "yt2", "yt3", "yt9"), SongLikeState.likedSongIds)
+            assertEquals(setOf("yt1", "yt2", "yt3", "yt9"), SongLikeState.likedSongIds.value)
 
             // Playing a held song, YouTube reports no like for it: that is not an un-like.
             SongLikeState.reconcileRemoteVotes(mapOf("yt2" to SongVote.INDIFFERENT), SongLikeState.voteObservationRevision())
@@ -75,7 +75,7 @@ class HeldLikesTest {
             // The user liked yt1 on YouTube Music itself in the meantime.
             SongLikeState.replaceLikesFromRemote(listOf(song(1)))
             assertEquals(setOf("yt2"), HeldLikes.likes.keys)
-            assertEquals(setOf("yt1", "yt2"), SongLikeState.likedSongIds)
+            assertEquals(setOf("yt1", "yt2"), SongLikeState.likedSongIds.value)
 
             // Sending likes again concerns the likes made from now on.
             settings.meldLikesToYouTube = true

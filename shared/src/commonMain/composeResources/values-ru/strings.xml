@@ -3066,7 +3066,7 @@
     <string name="discord_time_left">Осталось %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Meld Wrapped</string>
     <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Всё началось с музыки.</string>
     <string name="wrapped_time_heading">Время прошло не зря</string>
@@ -3105,8 +3105,8 @@
     <string name="car_lights_enable">Включить подсветку автомобиля</string>
     <string name="car_lights_enable_description">Передавать цвета темы на подсветку автомобиля по Bluetooth</string>
     <string name="car_lights_auto_connect">Автоподключение</string>
-    <string name="car_lights_auto_connect_description">Подключаться к сохранённой подсветке в зоне действия, пока запущен Metrolist</string>
-    <string name="car_lights_auto_connect_description_legacy">Подключаться, пока Metrolist открыт или воспроизводит музыку. Android 10 и 11 ограничивают фоновое сканирование.</string>
+    <string name="car_lights_auto_connect_description">Подключаться к сохранённой подсветке в зоне действия, пока запущен Meld</string>
+    <string name="car_lights_auto_connect_description_legacy">Подключаться, пока Meld открыт или воспроизводит музыку. Android 10 и 11 ограничивают фоновое сканирование.</string>
     <string name="car_lights_zone_all">Цвет подсветки</string>
     <string name="car_lights_status">Состояние</string>
     <string name="car_lights_status_off">Не подключено</string>

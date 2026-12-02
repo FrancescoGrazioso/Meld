@@ -87,6 +87,8 @@ import coil3.compose.setSingletonImageLoaderFactory
 import com.materialkolor.ktx.isLight
 import com.materialkolor.utils.ColorUtils
 import com.metrolist.desktop.backup.DesktopAutomaticBackupScheduler
+import com.meld.branding.MeldWindowIcon
+import com.meld.branding.meldWindowIconPainter
 import com.meld.desktop.meldModule
 import com.metrolist.desktop.backup.DesktopBackupRestoreManager
 import com.metrolist.desktop.crash.DesktopCrashRecovery

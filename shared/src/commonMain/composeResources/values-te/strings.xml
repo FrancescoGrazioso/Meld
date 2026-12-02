@@ -1404,5 +1404,5 @@
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
-    <string name="remote_api_local_network_denied">స్థానిక నెట్‌వర్క్ అనుమతి లేకుండా ఇతర పరికరాలు Metrolist‌ను చేరుకోలేవు. దీన్ని ఉపయోగించడానికి సిస్టమ్ సెట్టింగ్‌లలో అనుమతించండి.</string>
+    <string name="remote_api_local_network_denied">స్థానిక నెట్‌వర్క్ అనుమతి లేకుండా ఇతర పరికరాలు Meld‌ను చేరుకోలేవు. దీన్ని ఉపయోగించడానికి సిస్టమ్ సెట్టింగ్‌లలో అనుమతించండి.</string>
 </resources>
