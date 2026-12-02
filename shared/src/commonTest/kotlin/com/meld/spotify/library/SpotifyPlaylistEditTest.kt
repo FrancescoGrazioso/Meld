@@ -218,6 +218,7 @@ private class Feed : SpotifyPlayback {
         startIndex: Int,
         title: String?,
         shuffle: Boolean,
+        then: List<SongItem>,
         more: (suspend () -> List<SpotifyTrack>?)?,
     ) {
         this.more = more

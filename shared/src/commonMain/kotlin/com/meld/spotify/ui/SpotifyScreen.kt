@@ -1,5 +1,7 @@
 package com.meld.spotify.ui
 
+import kotlinx.coroutines.flow.first
+import com.meld.local.SpotifyPlaylistLocalSongs
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -84,6 +86,9 @@ fun SpotifyScreen(
                             koin.getOrNull<SpotifyPlaylistEditor>(),
                             koin.getOrNull<SpotifyDownloads>(),
                             koin.getOrNull<SpotifyTrackResolver>(),
+                            koin.getOrNull<SpotifyPlaylistLocalSongs>()?.takeIf { screen.type == SpotifyCollectionType.PLAYLIST }?.let { kept ->
+                                { kept.songs(screen.id).first() }
+                            },
                         )
                     }
                 val liked = screen.type == SpotifyCollectionType.LIKED
