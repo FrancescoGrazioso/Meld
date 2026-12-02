@@ -53,7 +53,7 @@ on:
 jobs:
   package:
     name: ${{ matrix.arch }} AppImage
-    runs-on: ${{ matrix.arch == 'arm64' && 'blacksmith-8vcpu-ubuntu-2404-arm' || 'blacksmith-4vcpu-ubuntu-2404' }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -66,14 +66,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Prepare desktop FFmpeg
-        uses: ./.github/actions/desktop-ffmpeg
-        with:
-          platform: linux-${{ matrix.arch == 'arm64' && 'arm64' || 'x86_64' }}
       # Not every submodule: notes is private and nothing in the build reads it.
       - name: Check out the public submodules
         shell: bash
         run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
+
+      - name: Prepare desktop FFmpeg
+        uses: ./.github/actions/desktop-ffmpeg
+        with:
+          platform: linux-${{ matrix.arch == 'arm64' && 'arm64' || 'x86_64' }}
 
       - name: Prepare CI Gradle
         uses: ./.github/actions/prepare-ci-gradle

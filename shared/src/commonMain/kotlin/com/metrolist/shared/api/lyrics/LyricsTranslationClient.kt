@@ -148,7 +148,7 @@ class LyricsTranslationClient(
     ) {
         if (!isOpenCodeGoRequest(provider, url)) return
         header("x-opencode-session", openCodeSessionId)
-        header("User-Agent", "Metrolist")
+        header("User-Agent", "Meld")
     }
 
     suspend fun translateLyricsLines(

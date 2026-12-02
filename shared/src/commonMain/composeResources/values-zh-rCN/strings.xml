@@ -898,7 +898,7 @@
     <string name="spotify_track_limit_warning">Spotify 导入仅限于每个播放列表中的前 5000 首曲目。</string>
     <string name="queue_current_paused">当前曲目、已暂停</string>
     <string name="menu_add_to_queue">添加到队列</string>
-    <string name="spotify_choose_playlists_supporting">选择要导入到 Metrolist 中的播放列表。</string>
+    <string name="spotify_choose_playlists_supporting">选择要导入到 Meld 中的播放列表。</string>
     <string name="restore_stage_converting_database">正在转换旧数据库</string>
     <string name="hide_video_songs_desc">在搜索和播放列表中隐藏歌曲的视频版本</string>
     <string name="discord_integration_description">在 Discord 个人资料中显示您播放的音乐</string>
@@ -915,7 +915,7 @@
     <string name="automatic_backup_daily">每日</string>
     <string name="automatic_backup_weekly">每周</string>
     <string name="automatic_backup_monthly">每月</string>
-    <string name="automatic_backup_location">备份保留在此设备上。移动操作系统可能会推迟备份。桌面备份会在 Metrolist 打开时运行。</string>
+    <string name="automatic_backup_location">备份保留在此设备上。移动操作系统可能会推迟备份。桌面备份会在 Meld 打开时运行。</string>
     <string name="automatic_backup_restore">恢复自动备份</string>
     <string name="automatic_backup_restore_empty">没有可用的自动备份。</string>
     <string name="automatic_backup_restore_desc">选择一个已保存的自动备份进行恢复。</string>
@@ -936,12 +936,12 @@
     <string name="updates_auto_check">自动检查更新</string>
     <string name="updates_share_apk_error">无法准备用于分享的应用 APK。</string>
     <string name="updates_share_app">分享应用</string>
-    <string name="updates_no_updates">Metrolist 已是最新版本</string>
+    <string name="updates_no_updates">Meld 已是最新版本</string>
     <string name="updates_title">应用更新</string>
     <string name="updates_nightly_builds_desc">每次更改后都会获取新版本。Nightly 构建可能不稳定。</string>
     <string name="updates_error">无法检查更新</string>
     <string name="updates_share_apk">分享应用 APK</string>
-    <string name="updates_status_current">已更新到 Metrolist %1$s</string>
+    <string name="updates_status_current">已更新到 Meld %1$s</string>
     <string name="updates_nightly_builds">Nightly 构建</string>
     <string name="search_online_short">在线</string>
     <string name="languages">语言</string>
@@ -952,7 +952,7 @@
     <string name="library_favorite_songs">收藏歌曲</string>
     <string name="album_no_songs">此专辑中没有歌曲</string>
     <string name="updates_installing_description">下载并安装更新</string>
-    <string name="updates_channel_description">关于 Metrolist 新版本的通知</string>
+    <string name="updates_channel_description">关于 Meld 新版本的通知</string>
     <string name="delete_playlist">删除播放列表</string>
     <string name="language_ukrainian">乌克兰语</string>
     <string name="more_actions">更多操作</string>
@@ -988,7 +988,7 @@
     <string name="export_album">导出专辑</string>
     <string name="export_as_format">导出为“%1$s”</string>
     <string name="updates_date">日期</string>
-    <string name="updates_version">Metrolist 版本</string>
+    <string name="updates_version">Meld 版本</string>
     <string name="device_connect_no_devices">网络中尚未找到任何设备。</string>
     <string name="device_connect_forget">忘记</string>
     <string name="client">客户端</string>
@@ -1035,7 +1035,7 @@
     <string name="updates_changelog">更新日志</string>
     <string name="collapse">收起</string>
     <string name="browse">浏览</string>
-    <string name="updates_available_title">Metrolist %1$s 可用</string>
+    <string name="updates_available_title">Meld %1$s 可用</string>
     <string name="album">专辑</string>
     <string name="deepl_api_key">DeepL API 密钥</string>
     <string name="local">本地</string>
@@ -1047,7 +1047,7 @@
     <string name="hidden_item_type_other">其他</string>
     <string name="less_than_one_minute">不到一分钟</string>
     <string name="device_connect_name_label">设备名称</string>
-    <string name="updates_notification_title">Metrolist %1$s 已准备就绪</string>
+    <string name="updates_notification_title">Meld %1$s 已准备就绪</string>
     <string name="more">更多</string>
     <string name="updates_installer_failed">Android 的软件包安装程序不可用或此设备上的应用安装受到限制。</string>
     <string name="history_sort_listening_time">收听时间</string>
@@ -1094,12 +1094,12 @@
     <string name="album_link">专辑链接</string>
     <string name="added_song">已添加 %1$s</string>
     <string name="loading">正在加载…</string>
-    <string name="updates_release_notes_title">Metrolist %1$s 的新功能</string>
+    <string name="updates_release_notes_title">Meld %1$s 的新功能</string>
     <string name="could_not_finish_removing_songs">无法完成移除歌曲：%1$s</string>
     <string name="updates_size">更新大小</string>
     <string name="language_thai">泰语</string>
     <string name="language_korean">韩语</string>
-    <string name="side_menu_welcome">欢迎使用 Metrolist</string>
+    <string name="side_menu_welcome">欢迎使用 Meld</string>
     <string name="enter_pip" tools:ignore="MissingTranslation">进入画中画模式</string>
     <string name="device_connect_pair_title">与 %1$s 配对吗？</string>
     <string name="language_macedonian">马其顿语</string>

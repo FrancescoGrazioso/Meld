@@ -2635,7 +2635,7 @@
     <string name="no_new_playlist_suggestions">Nicio sugestie de playlisturi noi</string>
     <string name="cast_volume_step">Treapta de volum în timpul difuzării</string>
     <string name="cast_volume_step_description">Controlează cât de mult modifică volumul difuzorului sau al televizorului butoanele de volum ale telefonului în timpul difuzării</string>
-    <string name="wrapped_merge_note">Include istoricul salvat din Metrolist și YouTube, plus cel din Last.fm atunci când serviciul este conectat și încărcat. Perechile unice de artiști și titluri sunt stabilite pe baza celui mai mare număr zilnic de redări. Melodiile de pe Last.fm care nu au o potrivire sunt numărate ca redări; potrivirile ambigue sunt excluse. Acest lucru poate duce la o subestimare a numărului de redări individuale. Timpul de ascultare include doar duratele înregistrate.</string>
+    <string name="wrapped_merge_note">Include istoricul salvat din Meld și YouTube, plus cel din Last.fm atunci când serviciul este conectat și încărcat. Perechile unice de artiști și titluri sunt stabilite pe baza celui mai mare număr zilnic de redări. Melodiile de pe Last.fm care nu au o potrivire sunt numărate ca redări; potrivirile ambigue sunt excluse. Acest lucru poate duce la o subestimare a numărului de redări individuale. Timpul de ascultare include doar duratele înregistrate.</string>
     <string name="matugen_colors_description">Folosește paleta de culori de fundal pe care Matugen o scrie în ~/.config/metrolist/matugen.properties</string>
     <string name="matugen_colors">Culori Matugen</string>
     <string name="search_online_short">Online</string>
@@ -2657,7 +2657,7 @@
     <string name="automatic_backup_daily">Zilnic</string>
     <string name="automatic_backup_weekly">Săptămânal</string>
     <string name="automatic_backup_monthly">Lunar</string>
-    <string name="automatic_backup_location">Copiile de rezervă rămân pe acest dispozitiv. Sistemele de operare mobile le pot amâna. Copiile de rezervă pentru desktop rulează cât timp Metrolist este deschis.</string>
+    <string name="automatic_backup_location">Copiile de rezervă rămân pe acest dispozitiv. Sistemele de operare mobile le pot amâna. Copiile de rezervă pentru desktop rulează cât timp Meld este deschis.</string>
     <string name="automatic_backup_restore">Restaurează o copie de rezervă automată</string>
     <string name="automatic_backup_restore_empty">Nu sunt disponibile copii de rezervă automate.</string>
     <string name="automatic_backup_restore_desc">Alegeți o copie de rezervă automată salvată pentru restaurare.</string>
@@ -2714,7 +2714,7 @@
     <string name="car_lights_enable_description">Trimite culorile temei aplicației către luminile mașinii prin Bluetooth</string>
     <string name="car_lights_auto_connect">Conectare automată</string>
     <string name="car_lights_auto_connect_description">Conectează-te la luminile salvate automat atunci când sunt în apropiere</string>
-    <string name="car_lights_auto_connect_description_legacy">Conectează-te la luminile salvate atunci când aplicația Metrolist redă sau este deschisă. Android 10 și 11 blochează scanarea în fundal fără accesul la locație suplimentar</string>
+    <string name="car_lights_auto_connect_description_legacy">Conectează-te la luminile salvate atunci când aplicația Meld redă sau este deschisă. Android 10 și 11 blochează scanarea în fundal fără accesul la locație suplimentar</string>
     <string name="car_lights_zone_all">Culoare lumină</string>
     <string name="car_lights_status">Stare</string>
     <string name="car_lights_status_off">Neconectate</string>
@@ -2764,7 +2764,7 @@
     <string name="dislikes">Aprecieri negative (estimate de Return YouTube Dislike)</string>
     <string name="resume_on_bluetooth_connect">Reia la conectarea Bluetooth</string>
     <string name="resume_on_bluetooth_connect_desc">Reia redarea întreruptă când se conectează un dispozitiv audio Bluetooth în timp ce serviciul de redare rulează.</string>
-    <string name="webview_runtime_unavailable">Browserul integrat nu a putut porni. Instalează sau repară Microsoft Edge WebView2 Runtime, apoi repornește Metrolist.</string>
+    <string name="webview_runtime_unavailable">Browserul integrat nu a putut porni. Instalează sau repară Microsoft Edge WebView2 Runtime, apoi repornește Meld.</string>
     <string name="lyrics_active_line_above_artwork">Versuri deasupra copertei</string>
     <string name="lyrics_active_line_above_artwork_desc">Afișează rândul versului activ deasupra copertei albumului, în loc de sub ea</string>
     <string name="android_auto_song_playback_mode">Redarea melodiilor din căutări</string>
@@ -2773,7 +2773,7 @@
     <string name="android_auto_play_single_song">Doar melodiile selectate</string>
     <string name="android_auto_play_radio">Mix radio cu melodiile selectate</string>
     <string name="switch_to_video">Schimbă la video</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Atunci când vei face clic-dreapta pe pictograma din bară, fereastra aplicației Metrolist va fi deschisă sau închisă</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Atunci când vei face clic-dreapta pe pictograma din bară, fereastra aplicației Meld va fi deschisă sau închisă</string>
     <string name="window_title_now_playing">%1$s • %2$s</string>
     <string name="lastfm_session_expired_title">Autentificarea la Last.fm a expirat</string>
     <string name="lastfm_session_expired">Autentifică-te la Last.fm din nou</string>

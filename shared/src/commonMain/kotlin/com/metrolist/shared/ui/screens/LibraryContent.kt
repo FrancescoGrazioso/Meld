@@ -81,10 +81,10 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.metrolist.shared.constants.AlbumFilter
 import com.meld.local.localFilesLibraryRow
 import com.meld.spotify.ui.LibraryExtras
 import com.meld.spotify.ui.spotifyLibraryExtras
+import com.metrolist.shared.constants.AlbumFilter
 import com.metrolist.shared.constants.GridRowSpacing
 import com.metrolist.shared.constants.GridScreenPadding
 import com.metrolist.shared.constants.GridTileSpacing
@@ -274,7 +274,7 @@ fun LibraryContent(
     onPlayAlbum: ((AlbumItem) -> Unit)? = null,
     presentation: LibraryPresentation = remember { LibraryPresentation() },
     albumItems: List<AlbumItem>? = null,
-    leadingItem: (@Composable () -> Unit)? = null,
+    extras: LibraryExtras = spotifyLibraryExtras(selectedFilter, onFilterChange),
 ) {
     val items = if (extras.spotifyOnly) emptyList() else items
     val autoPlaylists = if (extras.spotifyOnly) emptyList() else autoPlaylists
@@ -527,6 +527,7 @@ fun LibraryContent(
                                 onSearchToggle = toggleSearch,
                                 onFilterChange = onFilterChange,
                                 onGridViewChange = onGridViewChange,
+                                leadingChip = extras.chip,
                             )
                         }
                         if (onSearchQueryChange != null) {
@@ -553,6 +554,12 @@ fun LibraryContent(
                                 }
                             }
                         }
+                        extras.status?.let { status ->
+                            item(key = "library_extras", contentType = "status", span = { GridItemSpan(maxLineSpan) }) { status() }
+                        }
+                        localFilesRow?.let { row ->
+                            item(key = "meld_local_files", contentType = "local_files", span = { GridItemSpan(maxLineSpan) }) { row() }
+                        }
                         items(
                             count = searchedAutoPlaylists.size,
                             key = { "auto_${searchedAutoPlaylists[it].type}" },
@@ -576,7 +583,7 @@ fun LibraryContent(
                                 }
                             }
                         }
-                        if (searchedItems.isEmpty() && searchedAutoPlaylists.isEmpty() && !error) {
+                        if (cells.isEmpty && searchedAutoPlaylists.isEmpty() && !error) {
                             item(key = "library_empty", contentType = "status", span = { GridItemSpan(maxLineSpan) }) {
                                 Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
                                     if (isLoading) {
@@ -610,11 +617,13 @@ fun LibraryContent(
                             }
                         } else {
                             items(
-                                count = searchedItems.size,
-                                key = { index -> searchedItems[index].libraryReorderKey },
-                                contentType = { index -> searchedItems[index]::class },
+                                count = cells.size,
+                                key = { cell -> cells.key(cell) ?: searchedItems[cells.index(cell)].libraryReorderKey },
+                                contentType = { cell -> if (cells.index(cell) < 0) "extra" else searchedItems[cells.index(cell)]::class },
                                 span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) },
-                            ) { index ->
+                            ) { cell ->
+                                val index = cells.index(cell)
+                                if (index < 0) return@items extras.Row(cells, cell, isGridView)
                                 val item = searchedItems[index]
                                 val playback by rememberItemPlayback(item.id, currentSongIdState, isPlayingState)
 

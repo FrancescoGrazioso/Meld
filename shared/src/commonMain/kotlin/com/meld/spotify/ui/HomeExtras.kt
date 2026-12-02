@@ -75,7 +75,7 @@ class HomeExtras internal constructor(
      * What a host puts above the rows: YouTube Music's chips, and its loading and error rows. None of it
      * belongs on a Spotify-only home, whose own state is the Spotify rows.
      */
-    fun header(header: (LazyListScope.() -> Unit)?): (LazyListScope.() -> Unit)? = header.takeUnless { spotifyOnly }
+    fun <T : Any> header(header: T?): T? = header.takeUnless { spotifyOnly }
 
     /** The Spotify rows as items of the home list. They come first: Spotify is what Meld is opened for. */
     fun items(

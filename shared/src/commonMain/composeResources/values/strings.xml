@@ -268,7 +268,7 @@
     <string name="edit_playlist">Edit playlist</string>
     <!-- Translators: Action label for editing the playlist cover image. -->
     <string name="edit_playlist_cover">Edit playlist cover</string>
-    <string name="playlist_cover_local">Only in Metrolist</string>
+    <string name="playlist_cover_local">Only in Meld</string>
     <string name="playlist_cover_local_description">Change the cover on this device without changing YouTube Music.</string>
     <string name="playlist_cover_youtube">Sync with YouTube Music</string>
     <!-- Translators: Notice explaining that a YouTube Music account must be verified to change a synced playlist cover. -->
@@ -1463,7 +1463,7 @@
     <string name="automatic_backup_daily">Daily</string>
     <string name="automatic_backup_weekly">Weekly</string>
     <string name="automatic_backup_monthly">Monthly</string>
-    <string name="automatic_backup_location">Backups stay on this device. Mobile operating systems may defer them. Desktop backups run while Metrolist is open.</string>
+    <string name="automatic_backup_location">Backups stay on this device. Mobile operating systems may defer them. Desktop backups run while Meld is open.</string>
     <string name="automatic_backup_restore">Restore an automatic backup</string>
     <string name="automatic_backup_restore_empty">No automatic backups are available.</string>
     <string name="automatic_backup_restore_desc">Choose a saved automatic backup to restore.</string>
@@ -1825,11 +1825,11 @@
     <string name="updates_pending_title">Pending update</string>
     <string name="updates_installing_title">Installing the update</string>
     <string name="updates_installing_description">Downloading and installing the update</string>
-    <string name="updates_installing_prompt_description">Confirm the system update prompt if shown. Metrolist will close briefly while Android applies the update.</string>
+    <string name="updates_installing_prompt_description">Confirm the system update prompt if shown. Meld will close briefly while Android applies the update.</string>
     <string name="updates_install_prompt_notification_title">Update ready to install</string>
     <string name="updates_install_prompt_notification_text">Tap to confirm the Android update prompt</string>
     <string name="updates_install_failed_title">Couldn\u0027t install the update</string>
-    <string name="updates_install_failed_notification_title">Metrolist update failed</string>
+    <string name="updates_install_failed_notification_title">Meld update failed</string>
     <string name="updates_install_failed_notification_text">Tap to view update details and try again</string>
     <string name="updates_install_status_blocked">Installation was blocked by the system or device security settings.</string>
     <string name="updates_install_status_conflict">The downloaded package conflicts with the currently installed app.</string>
@@ -3650,7 +3650,7 @@
     <!-- Translators: Message explaining WebView not writable in the Spotify playlist import. -->
     <string name="spotify_webview_not_writable">Spotify sign-in cannot start because its WebView profile is not writable.</string>
     <!-- Translators: Error message shown when the Windows embedded browser (Microsoft Edge WebView2) cannot start. Keep the product name "Microsoft Edge WebView2 Runtime" untranslated. -->
-    <string name="webview_runtime_unavailable">The embedded browser could not start. Install or repair Microsoft Edge WebView2 Runtime, then restart Metrolist.</string>
+    <string name="webview_runtime_unavailable">The embedded browser could not start. Install or repair Microsoft Edge WebView2 Runtime, then restart Meld.</string>
     <!-- Translators: Error message about session read in the Spotify playlist import. -->
     <string name="spotify_session_read_failed">Could not read the Spotify session.</string>
     <!-- Translators: Imperative action label for session sign in in the Spotify playlist import. -->
@@ -5579,7 +5579,7 @@
     <string name="crash_updates_error" translatable="false">Couldn\u0027t check for updates</string>
     <string name="crash_updates_install" translatable="false">Install</string>
     <string name="crash_updates_install_failed_title" translatable="false">Couldn\u0027t install the update</string>
-    <string name="crash_updates_install_failed_notification_title" translatable="false">Metrolist update failed</string>
+    <string name="crash_updates_install_failed_notification_title" translatable="false">Meld update failed</string>
     <string name="crash_updates_install_failed_notification_text" translatable="false">Tap to view update details and try again</string>
     <string name="crash_updates_install_prompt_notification_title" translatable="false">Update ready to install</string>
     <string name="crash_updates_install_prompt_notification_text" translatable="false">Tap to confirm the Android update prompt</string>
@@ -5590,7 +5590,7 @@
     <string name="crash_updates_install_status_storage" translatable="false">Not enough storage space to install the update.</string>
     <string name="crash_updates_installer_failed" translatable="false">Android\u0027s package installer is unavailable or app installation is restricted on this device.</string>
     <string name="crash_updates_installing_description" translatable="false">Downloading and installing the update</string>
-    <string name="crash_updates_installing_prompt_description" translatable="false">Confirm the system update prompt if shown. Metrolist will close briefly while Android applies the update.</string>
+    <string name="crash_updates_installing_prompt_description" translatable="false">Confirm the system update prompt if shown. Meld will close briefly while Android applies the update.</string>
     <string name="crash_updates_installing_title" translatable="false">Installing the update</string>
     <string name="crash_updates_last_check" translatable="false">Last successful update check</string>
     <string name="crash_updates_no_updates" translatable="false">Meld is up to date</string>
@@ -5761,7 +5761,7 @@
     <string name="discord_example_song_title" translatable="false">Never Gonna Give You Up</string>
     <string name="discord_example_artist_name" translatable="false">Rick Astley</string>
     <string name="discord_example_album_name" translatable="false">Whenever You Need Somebody</string>
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Meld Wrapped</string>
     <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">You pressed play.</string>
     <string name="wrapped_time_heading">Time well spent</string>
@@ -5803,8 +5803,8 @@
     <string name="car_lights_enable">Enable car lights</string>
     <string name="car_lights_enable_description">Send theme colors to your car lights over Bluetooth</string>
     <string name="car_lights_auto_connect">Auto-connect</string>
-    <string name="car_lights_auto_connect_description">Connect to saved lights in range while Metrolist is running</string>
-    <string name="car_lights_auto_connect_description_legacy">Connect while Metrolist is open or playing. Android 10 and 11 restrict background scans.</string>
+    <string name="car_lights_auto_connect_description">Connect to saved lights in range while Meld is running</string>
+    <string name="car_lights_auto_connect_description_legacy">Connect while Meld is open or playing. Android 10 and 11 restrict background scans.</string>
     <string name="car_lights_zone_all">Light color</string>
     <string name="car_lights_status">Status</string>
     <string name="car_lights_status_off">Not connected</string>
@@ -5840,7 +5840,7 @@
     <string name="car_lights_send_now">Send colors now</string>
     <string name="car_lights_send_now_description">Send the current theme colors again</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="diagnostics_report" translatable="false">Metrolist: %1$s\n%2$s: %3$s\nDevice: %4$s\nAccount: %5$s\nIntegrations: Discord [%6$s], Last.fm [%7$s]\nCrashes: %8$s\nDevtools: %9$s, %10$s</string>
+    <string name="diagnostics_report" translatable="false">Meld: %1$s\n%2$s: %3$s\nDevice: %4$s\nAccount: %5$s\nIntegrations: Discord [%6$s], Last.fm [%7$s]\nCrashes: %8$s\nDevtools: %9$s, %10$s</string>
     <string name="diagnostics_logged_in" translatable="false">Logged in</string>
     <string name="diagnostics_logged_out" translatable="false">Logged out</string>
     <string name="diagnostics_signed_in" translatable="false">signed in</string>
@@ -5852,7 +5852,7 @@
     <string name="diagnostics_override" translatable="false">%1$s override</string>
     <string name="diagnostics_unavailable" translatable="false">unavailable</string>
     <string name="diagnostics_android" translatable="false">Android</string>
-    <string name="linux_audio_legacy_fallback">Metrolist uses PipeWire for audio on Linux. PipeWire is unavailable, so playback is using the legacy audio output. PulseAudio users can keep listening or switch to PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld uses PipeWire for audio on Linux. PipeWire is unavailable, so playback is using the legacy audio output. PulseAudio users can keep listening or switch to PipeWire.</string>
     <string name="meld_spotify_overview">Your Spotify library in Meld</string>
     <string name="meld_spotify_status_not_connected">Not connected</string>
     <string name="meld_spotify_status_expired">Session expired</string>

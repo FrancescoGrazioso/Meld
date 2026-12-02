@@ -93,6 +93,8 @@ fun SupportPrompt() {
 
     fun dismiss() {
         SupportPromptSchedule.dismissForLaunch()
+        // Meld: closed either way, it is not shown again for a while.
+        SupportPromptSchedule.closed()
         visible = false
     }
 

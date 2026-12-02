@@ -2539,7 +2539,7 @@
     <string name="desktop_minimize_to_tray_desc">Al cerrar la ventana, Meld se minimizará a la bandeja del sistema en lugar de cerrarse</string>
     <string name="desktop_tray_toggle_on_click">Ocultar o mostrar al hacer clic en el icono de la bandeja</string>
     <string name="desktop_tray_toggle_on_click_desc">Al hacer clic con el botón izquierdo en el icono de la bandeja, se mostrará u ocultará la ventana de Meld</string>
-    <string name="discord_continue_in_browser">Continúa iniciando sesión en Discord desde el navegador. Vuelve a Metrolist cuando hayas terminado.</string>
+    <string name="discord_continue_in_browser">Continúa iniciando sesión en Discord desde el navegador. Vuelve a Meld cuando hayas terminado.</string>
     <string name="discord_open_browser_again">Volver a abrir</string>
     <string name="discord_browser_open_failed">No se ha podido abrir el navegador. Inténtalo de nuevo.</string>
     <string name="channel_switch_recovery_hint">No se han podido cargar tus canales de YouTube. Vuelve a iniciar sesión para actualizarla y, después, elige un canal.</string>
@@ -2565,7 +2565,7 @@
     <string name="ai_setup_description">Crea una cuenta de OpenRouter, inicia sesión y elige un modelo gratuito.</string>
     <string name="ai_setup_step">Paso %1$d de %2$d</string>
     <string name="ai_setup_account">Crear una cuenta de OpenRouter</string>
-    <string name="ai_setup_account_description">OpenRouter conecta Metrolist con modelos de IA que traducen letras de canciones.</string>
+    <string name="ai_setup_account_description">OpenRouter conecta Meld con modelos de IA que traducen letras de canciones.</string>
     <string name="ai_setup_limits">Los modelos gratuitos permiten hasta %1$d solicitudes por minuto y %2$d al día, o %4$d al día tras comprar al menos %3$d créditos.</string>
     <string name="ai_setup_create_account">Crear cuenta</string>
     <string name="ai_setup_view_limits">Consultar los límites actuales</string>

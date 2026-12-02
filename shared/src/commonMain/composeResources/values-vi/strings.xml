@@ -642,23 +642,23 @@
     <string name="open_github_profile">Mở trang GitHub</string>
     <string name="sponsor_developer">Tài trợ cho lập trình viên</string>
     <string name="credits_license_name">Giấy phép</string>
-    <string name="credits_license_desc">Metrolist được cấp phép theo GPL-3.0</string>
+    <string name="credits_license_desc">Meld được cấp phép theo GPL-3.0</string>
     <string name="credits_collaborators_section">Cộng tác viên</string>
     <string name="credits_leads_section">Trưởng nhóm</string>
     <string name="credits_creator_section">Người tạo</string>
     <string name="devmode_already_active" translatable="true">Chế độ nhà phát triển đã được bật</string>
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
-    <string name="discord_listen_to_metrolist">Nghe Metrolist</string>
+    <string name="discord_listen_to_metrolist">Nghe Meld</string>
     <string name="discord_login_description">Kết nối tài khoản Discord của bạn</string>
     <string name="discord_rich_presence">Rich presence</string>
     <string name="discord_state">Trạng thái</string>
     <string name="discord_button1_text_default">Nghe trên YouTube Music</string>
-    <string name="discord_button2_text_default">Truy cập Metrolist</string>
+    <string name="discord_button2_text_default">Truy cập Meld</string>
     <string name="discord_status_authorizing">Đang ủy quyền…</string>
     <string name="discord_status_not_initialized">Chưa khởi tạo</string>
     <string name="discord_status_authorized">Đã ủy quyền</string>
     <string name="discord_error_denied">Discord đã từ chối ủy quyền.</string>
-    <string name="discord_error_connection_failed">Không thể kết nối với Discord. Metrolist sẽ tự động thử lại.</string>
+    <string name="discord_error_connection_failed">Không thể kết nối với Discord. Meld sẽ tự động thử lại.</string>
     <string name="discord_error_no_browser">Không có ứng dụng nào để mở trang ủy quyền Discord.</string>
     <string name="discord_error_token_exchange_failed">Trao đổi mã thông báo thất bại. Hãy thử lại.</string>
     <string name="discord_error_token_refresh_failed">Làm mới mã thông báo thất bại. Hãy đăng nhập lại.</string>
@@ -696,8 +696,8 @@
     <string name="settings_application_about">Ứng dụng &amp; giới thiệu</string>
     <string name="settings_open_supported_links_title">Mở liên kết được hỗ trợ</string>
     <string name="settings_updates_title">Cập nhật</string>
-    <string name="settings_updates_available_description">Đã có bản cập nhật Metrolist mới</string>
-    <string name="settings_about_title">Giới thiệu Metrolist</string>
+    <string name="settings_updates_available_description">Đã có bản cập nhật Meld mới</string>
+    <string name="settings_about_title">Giới thiệu Meld</string>
     <string name="devtools_render_backend">Nền tảng kết xuất</string>
     <string name="devtools_render_backend_description">Thay đổi có hiệu lực sau khi khởi động lại. Ghi đè API kết xuất của môi trường và JVM được ưu tiên. Skiko có thể chuyển sang phương án khác nếu nền tảng đã chọn không khởi tạo được.</string>
     <string name="devtools_render_backend_auto">Tự động</string>
@@ -729,7 +729,7 @@
     <string name="app_icon_original">Nguyên bản</string>
     <string name="app_icon_static">Tĩnh</string>
     <string name="app_font_choose">Chọn tệp phông chữ</string>
-    <string name="app_font_picker_desc">Chọn tệp TTF hoặc OTF. Metrolist sao chép tệp vào bộ nhớ riêng của ứng dụng.</string>
+    <string name="app_font_picker_desc">Chọn tệp TTF hoặc OTF. Meld sao chép tệp vào bộ nhớ riêng của ứng dụng.</string>
     <string name="app_font_applied">Đang dùng %1$s</string>
     <string name="app_font_invalid">Không thể dùng phông chữ này. Hãy chọn tệp TTF hoặc OTF hợp lệ nhỏ hơn 20 MB.</string>
     <string name="app_font_downloads">Tải nhanh phông chữ</string>
@@ -852,7 +852,7 @@
     <string name="voice_search_setting_desc">Dùng nút micro để tìm kiếm bằng giọng nói. Nhấn giữ mục điều hướng Tìm kiếm để nhận diện nhạc đang phát gần đó.</string>
     <string name="spotify_sign_in">Đăng nhập Spotify</string>
     <string name="spotify_sign_in_again">Đăng nhập lại</string>
-    <string name="spotify_choose_playlists_supporting">Chọn các danh sách phát bạn muốn nhập vào Metrolist.</string>
+    <string name="spotify_choose_playlists_supporting">Chọn các danh sách phát bạn muốn nhập vào Meld.</string>
     <plurals name="spotify_selected_playlist_count">
         <item quantity="other">Đã chọn %1$d danh sách phát</item>
     </plurals>
@@ -872,7 +872,7 @@
         <item quantity="other">Đã nhập %1$d bài hát</item>
     </plurals>
     <string name="backup_restore_export_desc">Xuất cài đặt, cơ sở dữ liệu thư viện, danh sách phát, lượt thích và lịch sử ra tệp zip</string>
-    <string name="backup_restore_import_desc">Khôi phục bản sao lưu Metrolist. Ứng dụng sẽ khởi động lại sau khi khôi phục thành công.</string>
+    <string name="backup_restore_import_desc">Khôi phục bản sao lưu Meld. Ứng dụng sẽ khởi động lại sau khi khôi phục thành công.</string>
     <string name="backup_restore_busy">Đang xử lý…</string>
     <string name="foreign_import_title">Nhập từ ứng dụng khác</string>
     <string name="foreign_import_desc">Nhập lượt thích, danh sách phát và lịch sử nghe từ bản sao lưu InnerTune, OuterTune, ViMusic, RiMusic, Kreate, SimpMusic hoặc Prism. Ứng dụng giữ nguyên thư viện hiện tại của bạn.</string>
@@ -881,7 +881,7 @@
     <string name="foreign_import_failed">Nhập thất bại: %1$s</string>
     <string name="backup_sensitive_title">Bản sao lưu nhạy cảm</string>
     <string name="backup_sensitive_message">Bản sao lưu chứa khóa API, thông tin xác thực tài khoản, cookie xác thực, mã thông báo phiên và các thông tin nhạy cảm khác. Bất kỳ ai có tệp này đều có thể truy cập tài khoản của bạn. Hãy lưu trữ an toàn và tuyệt đối không chia sẻ.</string>
-    <string name="restore_in_progress">Đang khôi phục bản sao lưu của bạn…\nMetrolist sẽ tự động khởi động lại.</string>
+    <string name="restore_in_progress">Đang khôi phục bản sao lưu của bạn…\nMeld sẽ tự động khởi động lại.</string>
     <string name="scrobble_tap_to_disconnect">Chạm để ngắt kết nối</string>
     <string name="scrobble_enable">Scrobble</string>
     <string name="scrobble_now_playing">Cập nhật “Đang phát”</string>
@@ -903,7 +903,7 @@
     <string name="listenbrainz_connect_title">Kết nối ListenBrainz</string>
     <string name="listenbrainz_user_token">Mã thông báo người dùng</string>
     <string name="scrobble_create_account">Tạo tài khoản</string>
-    <string name="restore_database_incompatible">Bản sao lưu này dùng cơ sở dữ liệu phiên bản %1$d, nhưng ứng dụng này hỗ trợ tối đa phiên bản %2$d. Hãy cập nhật Metrolist rồi thử lại.</string>
+    <string name="restore_database_incompatible">Bản sao lưu này dùng cơ sở dữ liệu phiên bản %1$d, nhưng ứng dụng này hỗ trợ tối đa phiên bản %2$d. Hãy cập nhật Meld rồi thử lại.</string>
     <string name="restore_failed_detail">Không thể khôi phục bản sao lưu ở bước: %1$s.\n\nLý do: %2$s</string>
     <string name="restore_error_unknown">Không có thông tin chi tiết bổ sung.</string>
     <string name="restore_stage_reading_backup">Đọc tệp sao lưu</string>
@@ -993,9 +993,9 @@
     <string name="updates_title">Cập nhật ứng dụng</string>
     <string name="updates_check">Kiểm tra bản cập nhật</string>
     <string name="updates_checking">Đang kiểm tra bản cập nhật…</string>
-    <string name="updates_no_updates">Metrolist đã được cập nhật</string>
+    <string name="updates_no_updates">Meld đã được cập nhật</string>
     <string name="updates_error">Không thể kiểm tra bản cập nhật</string>
-    <string name="updates_status_current">Đã cập nhật lên Metrolist %1$s</string>
+    <string name="updates_status_current">Đã cập nhật lên Meld %1$s</string>
     <string name="updates_auto_check">Tự động kiểm tra bản cập nhật</string>
     <string name="updates_notifications">Thông báo cập nhật</string>
     <string name="updates_share_app">Chia sẻ ứng dụng</string>
@@ -1006,27 +1006,27 @@
     <string name="updates_pending_title">Bản cập nhật đang chờ</string>
     <string name="updates_installing_title">Đang cài đặt bản cập nhật</string>
     <string name="updates_installing_description">Đang tải xuống và cài đặt bản cập nhật</string>
-    <string name="updates_version">Phiên bản Metrolist</string>
+    <string name="updates_version">Phiên bản Meld</string>
     <string name="updates_size">Dung lượng bản cập nhật</string>
     <string name="updates_date">Ngày</string>
     <string name="updates_changelog">Nhật ký thay đổi</string>
     <string name="updates_install">Cài đặt</string>
     <string name="updates_retry">Thử lại</string>
-    <string name="updates_available_title">Metrolist %1$s đã có sẵn</string>
+    <string name="updates_available_title">Meld %1$s đã có sẵn</string>
     <string name="updates_available_message">Chạm Cập nhật để tải bản cập nhật và tiếp tục đến trình cài đặt của Android.</string>
     <string name="updates_changelog_preview">Có gì mới</string>
     <string name="updates_pending_parenthetical">(đang chờ cập nhật)</string>
     <string name="update_pending">Đang chờ cập nhật</string>
     <string name="updates_action">Cập nhật</string>
-    <string name="updates_notification_title">Metrolist %1$s đã sẵn sàng</string>
+    <string name="updates_notification_title">Meld %1$s đã sẵn sàng</string>
     <string name="updates_notification_text">Chạm để tải xuống và cài đặt bản cập nhật</string>
     <string name="updates_channel_name">Cập nhật ứng dụng</string>
-    <string name="updates_channel_description">Thông báo về các phiên bản Metrolist mới</string>
+    <string name="updates_channel_description">Thông báo về các phiên bản Meld mới</string>
     <string name="updates_download_failed">Không thể tải xuống bản cập nhật.</string>
     <string name="updates_digest_failed">Bản cập nhật đã tải không khớp với giá trị kiểm tra của GitHub.</string>
     <string name="updates_installer_failed">Trình cài đặt gói của Android không khả dụng hoặc việc cài đặt ứng dụng bị hạn chế trên thiết bị này.</string>
     <string name="updates_release_unavailable">Bản phát hành này không có APK tương thích.</string>
-    <string name="updates_release_notes_title">Có gì mới trong Metrolist %1$s</string>
+    <string name="updates_release_notes_title">Có gì mới trong Meld %1$s</string>
     <string name="device_connect_title">Kết nối thiết bị</string>
     <string name="device_connect_summary">Ghép nối các thiết bị tin cậy trên mạng cục bộ. Kết nối được mã hóa.</string>
     <string name="device_connect_beta">Beta</string>
@@ -1062,7 +1062,7 @@
     <string name="device_connect_device_type_and_model">%1$s · %2$s</string>
     <string name="device_connect_picker_title">Kết nối với thiết bị</string>
     <string name="device_connect_available">Khả dụng</string>
-    <string name="side_menu_welcome">Chào mừng đến với Metrolist</string>
+    <string name="side_menu_welcome">Chào mừng đến với Meld</string>
     <string name="action_cannot_be_undone">Không thể hoàn tác thao tác này.</string>
     <string name="add">Thêm</string>
     <string name="add_a_song">Thêm bài hát</string>
@@ -1575,7 +1575,7 @@
     <string name="play_pause">Phát/tạm dừng</string>
     <string name="next">Tiếp</string>
     <string name="not_playing">Không có bài hát đang phát</string>
-    <string name="tap_to_play">Chạm để mở Metrolist</string>
+    <string name="tap_to_play">Chạm để mở Meld</string>
     <string name="widget_description">Tiện ích trình phát nhạc với điều khiển phát</string>
     <string name="turntable_widget_description">Tiện ích ảnh bìa tròn với điều khiển phát</string>
     <string name="widget_turntable">Mâm đĩa than</string>
@@ -1794,7 +1794,7 @@
     <string name="menu_keyboard_shortcuts">Phím tắt</string>
     <string name="menu_application_logs">Nhật ký ứng dụng</string>
     <string name="menu_report_issue">Báo cáo sự cố…</string>
-    <string name="menu_about_metrolist">Giới thiệu Metrolist</string>
+    <string name="menu_about_metrolist">Giới thiệu Meld</string>
     <string name="menu_song">Bài hát</string>
     <string name="menu_stop">Dừng</string>
     <string name="menu_go_to_current_song">Đến bài hát hiện tại</string>
@@ -1854,11 +1854,11 @@
     <string name="create_backup">Tạo bản sao lưu</string>
     <string name="create_backup_desc">Xuất tất cả cài đặt, tài khoản, thông tin xác thực và dữ liệu thư viện</string>
     <string name="restore_backup">Khôi phục bản sao lưu</string>
-    <string name="restore_backup_desc">Nhập bản sao lưu Metrolist trên Android hoặc máy tính và khởi động lại</string>
+    <string name="restore_backup_desc">Nhập bản sao lưu Meld trên Android hoặc máy tính và khởi động lại</string>
     <string name="sensitive_backup">Bản sao lưu nhạy cảm</string>
     <string name="restore_backup_confirm">Khôi phục bản sao lưu?</string>
     <string name="restore">Khôi phục</string>
-    <string name="restoring_backup">Đang khôi phục bản sao lưu của bạn…\nMetrolist sẽ tự động khởi động lại.</string>
+    <string name="restoring_backup">Đang khôi phục bản sao lưu của bạn…\nMeld sẽ tự động khởi động lại.</string>
     <string name="hidden_items_count">Mục đã ẩn (%1$d)</string>
     <string name="hidden_library_items">Mục thư viện đã ẩn</string>
     <string name="delete_playlist_confirm">Xóa danh sách phát?</string>
@@ -1965,12 +1965,12 @@
         <item quantity="other">%1$d bài hát</item>
     </plurals>
     <string name="app_data">Dữ liệu ứng dụng</string>
-    <string name="backup_picker_title">Khôi phục bản sao lưu Metrolist</string>
-    <string name="create_backup_dialog_title">Tạo bản sao lưu Metrolist</string>
+    <string name="backup_picker_title">Khôi phục bản sao lưu Meld</string>
+    <string name="create_backup_dialog_title">Tạo bản sao lưu Meld</string>
     <string name="backup_created">Đã tạo bản sao lưu</string>
     <string name="backup_failed">Sao lưu thất bại: %1$s</string>
     <string name="could_not_open_file_picker">Không thể mở bộ chọn tệp: %1$s</string>
-    <string name="restore_replaces_data">Thao tác này thay thế cài đặt, thông tin xác thực, tài khoản và dữ liệu thư viện hiện tại của bạn. Metrolist sẽ tự động khởi động lại.</string>
+    <string name="restore_replaces_data">Thao tác này thay thế cài đặt, thông tin xác thực, tài khoản và dữ liệu thư viện hiện tại của bạn. Meld sẽ tự động khởi động lại.</string>
     <string name="create_backup_countdown">Tạo bản sao lưu (%1$d)</string>
     <string name="listen_together_how_it_works">Cách hoạt động</string>
     <string name="listen_together_how_it_works_body">Nghe nhạc đồng bộ với bạn bè. Chủ phòng điều khiển phát nhạc và khách tự động theo dõi.</string>
@@ -2044,9 +2044,9 @@
     <string name="desktop_tray_toggle_on_click_desc_mac">Nhấp chuột phải vào biểu tượng khay sẽ mở hoặc đóng cửa sổ Meld</string>
     <string name="tray_show_miniplayer">Hiện trình phát thu nhỏ</string>
     <string name="tray_settings">Cài đặt</string>
-    <string name="tray_quit_metrolist">Thoát Metrolist</string>
+    <string name="tray_quit_metrolist">Thoát Meld</string>
     <string name="sign_in_discord">Đăng nhập Discord</string>
-    <string name="discord_continue_in_browser">Hãy tiếp tục đăng nhập Discord trong trình duyệt của bạn. Quay lại Metrolist khi hoàn tất.</string>
+    <string name="discord_continue_in_browser">Hãy tiếp tục đăng nhập Discord trong trình duyệt của bạn. Quay lại Meld khi hoàn tất.</string>
     <string name="discord_open_browser_again">Mở lại</string>
     <string name="discord_browser_open_failed">Không thể mở trình duyệt. Hãy thử mở lại.</string>
     <string name="discord_sign_in_unavailable">Đăng nhập Discord không khả dụng</string>
@@ -2261,7 +2261,7 @@
     <string name="no_match_found">Không tìm thấy kết quả</string>
     <string name="recognition_error">Lỗi nhận diện</string>
     <string name="try_again">Thử lại</string>
-    <string name="play_on_app">Phát trong Metrolist</string>
+    <string name="play_on_app">Phát trong Meld</string>
     <string name="re_listen">Nghe lại</string>
     <string name="stands_with_palestine">Dự án này ủng hộ Palestine</string>
     <string name="about_play_favorite_song">Bạn có muốn phát bài hát yêu thích của họ không?</string>
@@ -2287,7 +2287,7 @@
     <string name="playback_event_log_raw_description">Chẩn đoán phát nhạc luôn bật. Hãy sao chép hoặc xuất nhật ký thô này khi việc phát nhạc gặp sự cố.</string>
     <string name="playback_event_log_raw_empty">Chưa ghi nhận sự kiện phát nào. Hãy phát một bài để thu thập chẩn đoán.</string>
     <string name="audio_boost">Bộ tiền khuếch đại</string>
-    <string name="equalizer_usage_warning">Nhóm Metrolist không chịu trách nhiệm về việc bạn sử dụng MetroEQ.</string>
+    <string name="equalizer_usage_warning">Nhóm Meld không chịu trách nhiệm về việc bạn sử dụng MetroEQ.</string>
     <string name="playlist_cover_updated">Đã cập nhật ảnh bìa danh sách phát</string>
     <string name="playlist_cover_removed">Đã xóa ảnh bìa tùy chỉnh</string>
     <string name="login">Đăng nhập</string>
@@ -2486,7 +2486,7 @@
     <string name="ai_setup_description">Tạo tài khoản OpenRouter, đăng nhập và chọn một mô hình miễn phí.</string>
     <string name="ai_setup_step">Bước %1$d/%2$d</string>
     <string name="ai_setup_account">Tạo tài khoản OpenRouter</string>
-    <string name="ai_setup_account_description">OpenRouter kết nối Metrolist với các mô hình AI dịch lời bài hát.</string>
+    <string name="ai_setup_account_description">OpenRouter kết nối Meld với các mô hình AI dịch lời bài hát.</string>
     <string name="ai_setup_limits">Mô hình miễn phí cho phép tối đa %1$d yêu cầu mỗi phút và %2$d mỗi ngày, hoặc %4$d mỗi ngày sau khi mua ít nhất %3$d tín dụng.</string>
     <string name="ai_setup_create_account">Tạo tài khoản</string>
     <string name="ai_setup_view_limits">Xem giới hạn hiện tại</string>

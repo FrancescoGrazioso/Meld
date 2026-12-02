@@ -87,6 +87,8 @@ import coil3.compose.setSingletonImageLoaderFactory
 import com.materialkolor.ktx.isLight
 import com.materialkolor.utils.ColorUtils
 import com.metrolist.desktop.backup.DesktopAutomaticBackupScheduler
+import com.meld.branding.MeldWindowIcon
+import com.meld.branding.meldWindowIconPainter
 import com.meld.desktop.meldModule
 import com.metrolist.desktop.backup.DesktopBackupRestoreManager
 import com.metrolist.desktop.crash.DesktopCrashRecovery
@@ -273,6 +275,7 @@ import sun.misc.Signal
 import sun.misc.SignalHandler
 import java.awt.Desktop
 import java.awt.Frame
+import java.awt.EventQueue
 import java.awt.GraphicsEnvironment
 import java.awt.Taskbar
 import java.awt.Toolkit
@@ -959,49 +962,6 @@ private fun exitOnOmarchy(): Nothing {
     exitProcess(1)
 }
 
-private fun iconGradient(
-    iconColor: Color,
-    start: Offset,
-    end: Offset,
-): Brush =
-    Brush.linearGradient(
-        colors = listOf(iconColor.copy(alpha = 0.8f), iconColor, iconColor.copy(alpha = 0.6f)),
-        start = start,
-        end = end,
-    )
-
-private fun DrawScope.drawIconForeground(
-    logoPainter: Painter,
-    iconColor: Color,
-    contentTopLeft: Offset,
-    contentSize: Size,
-) {
-    val center = contentTopLeft + Offset(contentSize.width / 2f, contentSize.height / 2f)
-    drawCircle(color = iconColor, radius = contentSize.minDimension / 2.5f, center = center)
-
-    with(logoPainter) {
-        val logoSize = contentSize * 0.75f
-        val offset = contentTopLeft + Offset((contentSize.width - logoSize.width) / 2f, (contentSize.height - logoSize.height) / 2f)
-        translate(offset.x, offset.y) {
-            draw(
-                logoSize,
-                colorFilter =
-                    ColorFilter.tint(
-                        color =
-                            if (ColorUtils.calculateLuminance(iconColor.toArgb()) > 0.4) {
-                                Color(
-                                    red = (iconColor.red / 255) * (32 / 255),
-                                    green = (iconColor.green / 255) * (32 / 255),
-                                    blue = (iconColor.blue / 255) * (32 / 255),
-                                )
-                            } else {
-                                Color.White
-                            },
-                    ),
-            )
-        }
-    }
-}
 
 private fun runDesktopApp(args: Array<String>) {
     if (OsUtil.isLinux && isOmarchy()) exitOnOmarchy()
@@ -1372,67 +1332,6 @@ private fun runDesktopApp(args: Array<String>) {
             UiState.isNativeFullscreen = windowState.placement == WindowPlacement.Fullscreen
         }
 
-        @Suppress("DEPRECATION")
-        val logoPainter = painterResource("logo.svg")
-        val iconColor =
-            UiState.seedColor
-
-        val dynamicIcon =
-            remember(iconColor) {
-                object : Painter() {
-                    override val intrinsicSize: Size = Size(256f, 256f)
-
-                    override fun DrawScope.onDraw() {
-                        drawCircle(
-                            brush = iconGradient(iconColor, Offset.Zero, Offset(size.width, size.height)),
-                            radius = size.minDimension / 2,
-                            center = center,
-                        )
-                        drawIconForeground(logoPainter, iconColor, Offset.Zero, size)
-                    }
-                }
-            }
-
-        // macOS icons sit inside a "squircle" (rounded-square) inset from the full canvas,
-        // unlike the plain circle used elsewhere. Taskbar.setIconImage() doesn't mask this
-        // automatically, so the shape has to be baked in to match other Dock icons.
-        val macDockIcon =
-            remember(iconColor) {
-                object : Painter() {
-                    override val intrinsicSize: Size = Size(256f, 256f)
-
-                    override fun DrawScope.onDraw() {
-                        val inset = size.minDimension * 0.1f
-                        val contentTopLeft = Offset(inset, inset)
-                        val contentSize = Size(size.width - inset * 2, size.height - inset * 2)
-                        drawRoundRect(
-                            brush = iconGradient(iconColor, contentTopLeft, contentTopLeft + Offset(contentSize.width, contentSize.height)),
-                            topLeft = contentTopLeft,
-                            size = contentSize,
-                            cornerRadius = CornerRadius(contentSize.minDimension * 0.22f),
-                        )
-                        drawIconForeground(logoPainter, iconColor, contentTopLeft, contentSize)
-                    }
-                }
-            }
-
-        if (OsUtil.isMac) {
-            val density = LocalDensity.current
-            val layoutDirection = LocalLayoutDirection.current
-            LaunchedEffect(macDockIcon, density, layoutDirection) {
-                runCatching {
-                    if (Taskbar.isTaskbarSupported()) {
-                        val taskbar = Taskbar.getTaskbar()
-                        if (taskbar.isSupported(Taskbar.Feature.ICON_IMAGE)) {
-                            taskbar.setIconImage(macDockIcon.toAwtImage(density, layoutDirection))
-                        }
-                    }
-                }.onFailure {
-                    AppLogger.warning("Main", "Failed to update macOS Dock icon", it)
-                }
-            }
-        }
-
         val startRoute =
             remember {
                 when (defaultOpenTabRoot(Settings.shared.desktopDefaultOpenTab())) {
@@ -1549,20 +1448,8 @@ private fun runDesktopApp(args: Array<String>) {
                 }
                 return@DesktopWindow
             }
-            LaunchedEffect(awtFrame) {
-                val frame = awtFrame ?: return@LaunchedEffect
-                runCatching {
-                    val icon =
-                        withContext(Dispatchers.IO) {
-                            Thread
-                                .currentThread()
-                                .contextClassLoader
-                                .getResourceAsStream("logo.png")
-                                ?.use(ImageIO::read)
-                        }
-                    if (icon != null) (frame as? Frame)?.iconImage = icon
-                }
-            }
+            // Meld: the window carries Meld's icon, in the shape the user picked.
+            asComposeFrameWindowScope()?.apply { MeldWindowIcon() }
 
             if (OsUtil.isMac) {
                 asComposeFrameWindowScope()?.apply {

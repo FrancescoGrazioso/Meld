@@ -2382,8 +2382,8 @@
     <string name="listen_together_custom_server_name">Vlastní server</string>
     <string name="listen_together_custom_server_maintainer">Uživatel</string>
     <string name="listen_together_edit_server">Upravit podrobnosti serveru</string>
-    <string name="account_keyring_required">Metrolist potřebuje přístup k vaší systémové klíčence, aby mohla obnovit váš účet. Odemkněte klíčenku. Metrolist to zkusí znovu automaticky.</string>
-    <string name="account_linux_keyring_required">Metrolist potřebuje pro obnovení vašeho účtu systémovou klíčenku. Nainstalujte balíček libsecret-tools nebo balíček vaší distribuce, který poskytuje nástroj secret-tool, a ujistěte se, že je klíčenka spuštěná a odemčená. Metrolist to zkusí znovu automaticky.</string>
+    <string name="account_keyring_required">Meld potřebuje přístup k vaší systémové klíčence, aby mohla obnovit váš účet. Odemkněte klíčenku. Meld to zkusí znovu automaticky.</string>
+    <string name="account_linux_keyring_required">Meld potřebuje pro obnovení vašeho účtu systémovou klíčenku. Nainstalujte balíček libsecret-tools nebo balíček vaší distribuce, který poskytuje nástroj secret-tool, a ujistěte se, že je klíčenka spuštěná a odemčená. Meld to zkusí znovu automaticky.</string>
     <string name="spotify_import_create_new_local_playlist">Vytvořit nový lokální playlist</string>
     <string name="switch_to_audio">Přepnout na zvuk</string>
     <string name="prefer_word_synced_lyrics">Upřednostňovat text synchronizovaný po slovech</string>
@@ -2395,11 +2395,11 @@
     </plurals>
     <string name="window_title_now_playing">%1$s • %2$s</string>
     <string name="desktop_minimize_to_tray">Minimalizovat na lištu</string>
-    <string name="desktop_minimize_to_tray_desc">Zavření okna minimalizuje Metrolist na lištu</string>
+    <string name="desktop_minimize_to_tray_desc">Zavření okna minimalizuje Meld na lištu</string>
     <string name="desktop_tray_toggle_on_click">Skrýt nebo zobrazit po kliknutí na liště</string>
-    <string name="desktop_tray_toggle_on_click_desc">Kliknutí levým tlačítkem na ikonu na liště otevře nebo zavře okno Metrolist</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Kliknutí pravým tlačítkem na ikonu na liště otevře nebo zavře okno Metrolist</string>
-    <string name="discord_continue_in_browser">Pokračujte v přihlašování k Discordu v prohlížeči. Po dokončení se vraťte do Metrolistu.</string>
+    <string name="desktop_tray_toggle_on_click_desc">Kliknutí levým tlačítkem na ikonu na liště otevře nebo zavře okno Meld</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Kliknutí pravým tlačítkem na ikonu na liště otevře nebo zavře okno Meld</string>
+    <string name="discord_continue_in_browser">Pokračujte v přihlašování k Discordu v prohlížeči. Po dokončení se vraťte do Meldu.</string>
     <string name="discord_open_browser_again">Otevřít znovu</string>
     <string name="discord_browser_open_failed">Prohlížeč se nepodařilo otevřít. Zkuste jej otevřít znovu.</string>
     <string name="channel_switch_recovery_hint">Nepodařilo se načíst vaše YouTube kanály. Přihlaste se znovu pro obnovení relace a poté vyberte kanál.</string>
@@ -2643,7 +2643,7 @@
     <string name="automatic_backup_description">Automaticky ukládat místní zálohu a uchovávat 10 nejnovějších kopií.</string>
     <string name="automatic_backup_frequency">Interval zálohování</string>
     <string name="automatic_backup_monthly">Měsíčně</string>
-    <string name="automatic_backup_location">Zálohy zůstávají v tomto zařízení. Mobilní operační systémy je mohou odložit. Zálohování na počítači probíhá, když je Metrolist spuštěný.</string>
+    <string name="automatic_backup_location">Zálohy zůstávají v tomto zařízení. Mobilní operační systémy je mohou odložit. Zálohování na počítači probíhá, když je Meld spuštěný.</string>
     <string name="share_song_to_story">Sdílet do příběhu</string>
     <string name="widget_expressive_player">Expresivní přehrávač</string>
     <string name="widget_expressive_description">Obal ve tvaru kapsle s vlnitými ovládacími prvky přehrávání</string>
@@ -2660,7 +2660,7 @@
     <string name="settings_cast_title">Odesílání</string>
     <string name="about_play_favorite_song">Chcete přehrát jejich oblíbenou skladbu?</string>
     <string name="audio_boost">Předzesilovač</string>
-    <string name="equalizer_usage_warning">Tým Metrolist nenese žádnou odpovědnost za vaše používání MetroEQ.</string>
+    <string name="equalizer_usage_warning">Tým Meld nenese žádnou odpovědnost za vaše používání MetroEQ.</string>
     <string name="together">Společné</string>
     <string name="equalizer_create_custom">Vytvořit vlastní ekvalizér</string>
     <string name="credits">Poděkování</string>
@@ -2673,7 +2673,7 @@
     <string name="canvas_cache">Mezipaměť plátna</string>
     <string name="metroeq_preset_v_shape">Do V</string>
     <string name="metroeq_peak_reduction">Omezení špiček: %1$s dB</string>
-    <string name="desktop_omarchy_unsupported">Metrolist nefunguje v systému Omarchy. Použijte jinou distribuci Linuxu, Windows 10 nebo novější, nebo macOS.</string>
+    <string name="desktop_omarchy_unsupported">Meld nefunguje v systému Omarchy. Použijte jinou distribuci Linuxu, Windows 10 nebo novější, nebo macOS.</string>
     <string name="chip_content_description">%1$s, štítek</string>
     <string name="global_lyrics_offset">Globální posun textů skladeb</string>
     <string name="global_lyrics_offset_description">Tento posun se použije u všech skladeb navíc k úpravě u jednotlivých skladeb. Kladné hodnoty zobrazí text dříve. Záporné hodnoty jej zobrazí později.</string>
@@ -2714,7 +2714,7 @@
     <string name="ai_translation_failed_incomplete">AI překlad selhal: neúplná odpověď</string>
     <string name="ai_setup_title">Nastavit AI překlad textů skladeb</string>
     <string name="ai_setup_account">Vytvořte si OpenRouter účet</string>
-    <string name="ai_setup_account_description">OpenRouter připojí Metrolist k AI modelům, které přeloží texty skladeb.</string>
+    <string name="ai_setup_account_description">OpenRouter připojí Meld k AI modelům, které přeloží texty skladeb.</string>
     <string name="ai_setup_sign_in">Přihlašte se do OpenRouter</string>
     <string name="ai_setup_configure">Vyberte si model a jazyk</string>
     <string name="ai_setup_model_description">Tento model překládá texty skladeb zdarma v rámci OpenRouter limitů. Na jednu skladbu může být potřeba více než jeden požadavek. Další modely a poskytovatele si můžete zvolit v pokročilém nastavení.</string>
@@ -2767,7 +2767,7 @@
     <string name="dislikes">Nelíbí se (odhad pomocí Return YouTube Dislike)</string>
     <string name="resume_on_bluetooth_connect">Obnovit přehrávání po připojení Bluetooth</string>
     <string name="resume_on_bluetooth_connect_desc">Obnoví pozastavené přehrávání, když se připojí zvukové zařízení Bluetooth a je spuštěna služba přehrávání.</string>
-    <string name="webview_runtime_unavailable">Vestavěný prohlížeč se nepodařilo spustit. Nainstalujte nebo opravte Microsoft Edge WebView2 Runtime a poté Metrolist restartujte.</string>
+    <string name="webview_runtime_unavailable">Vestavěný prohlížeč se nepodařilo spustit. Nainstalujte nebo opravte Microsoft Edge WebView2 Runtime a poté Meld restartujte.</string>
     <string name="cast_volume_step">Krok hlasitosti při odesílání</string>
     <string name="cast_volume_step_description">O kolik každé stisknutí tlačítek hlasitosti na telefonu změní hlasitost reproduktoru nebo televize při odesílání</string>
     <string name="metroeq_preset_commute">Cestování</string>
@@ -2775,17 +2775,17 @@
     <string name="metroeq_preset_pop">Pop</string>
     <string name="metroeq_preset_electronic">Elektronická</string>
     <string name="metroeq_preset_acoustic">Akustická</string>
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Meld Wrapped</string>
     <string name="wrapped_cover_heading">Stiskli jste přehrát.</string>
     <string name="wrapped_time_heading">Skvěle strávený čas</string>
-    <string name="wrapped_history_scope">Uložená historie z Metrolistu a YouTube, a také z Last.fm, pokud je účet připojen a načten. V nedávné historii z YouTube mohou starší přehrání chybět.</string>
+    <string name="wrapped_history_scope">Uložená historie z Meldu a YouTube, a také z Last.fm, pokud je účet připojen a načten. V nedávné historii z YouTube mohou starší přehrání chybět.</string>
     <string name="wrapped_year">Váš %1$s Wrapped</string>
     <string name="wrapped_chapter">%1$s z %2$s</string>
     <string name="wrapped_summary">Váš hudební rok</string>
     <string name="wrapped_empty">Pro tento rok zatím nejsou uložena žádná přehrání. Poslouchejte hudbu nebo synchronizujte historii z YouTube pro vytvoření vašeho Wrapped.</string>
     <string name="wrapped_measured_time">Naměřená doba poslechu</string>
     <string name="wrapped_time_coverage">Podle %1$s přehrání se zaznamenanou délkou z celkového počtu %2$s přehrání. Importované délky mohou být neúplné.</string>
-    <string name="wrapped_merge_note">Zahrnuje uloženou historii z Metrolistu a YouTube, a také z Last.fm, pokud je účet připojen a načten. U jednoznačně spárovaných dvojic umělce a názvu se použije nejvyšší denní počet. Nespárované skladby z Last.fm se přičtou, zatímco nejednoznačné shody jsou vyloučeny, takže celkový počet samostatných přehrání může být nižší. Do doby poslechu se započítávají pouze zaznamenané délky.</string>
+    <string name="wrapped_merge_note">Zahrnuje uloženou historii z Meldu a YouTube, a také z Last.fm, pokud je účet připojen a načten. U jednoznačně spárovaných dvojic umělce a názvu se použije nejvyšší denní počet. Nespárované skladby z Last.fm se přičtou, zatímco nejednoznačné shody jsou vyloučeny, takže celkový počet samostatných přehrání může být nižší. Do doby poslechu se započítávají pouze zaznamenané délky.</string>
     <string name="wrapped_share_summary">Sdílet souhrn</string>
     <string name="wrapped_soundtrack">Soundtrack</string>
     <string name="wrapped_lastfm_loading">Načítání letošní historie z Last.fm…</string>
@@ -2811,7 +2811,7 @@
     <string name="car_lights_enable_description">Odesílat barvy motivu aplikace do osvětlení vozu přes Bluetooth</string>
     <string name="car_lights_auto_connect">Automaticky připojit</string>
     <string name="car_lights_auto_connect_description">Automaticky se připojí k uloženému osvětlení, kdykoli bude v dosahu</string>
-    <string name="car_lights_auto_connect_description_legacy">Připojí se k uloženému osvětlení, když Metrolist přehrává nebo je otevřený. Android 10 a 11 blokuje vyhledávání na pozadí bez dodatečného oprávnění k poloze</string>
+    <string name="car_lights_auto_connect_description_legacy">Připojí se k uloženému osvětlení, když Meld přehrává nebo je otevřený. Android 10 a 11 blokuje vyhledávání na pozadí bez dodatečného oprávnění k poloze</string>
     <string name="car_lights_zone_all">Barva osvětlení</string>
     <string name="car_lights_status">Stav</string>
     <string name="car_lights_status_off">Nepřipojeno</string>

@@ -194,7 +194,7 @@ internal class PipeWireAudioSink(
     init {
         require(Native.POINTER_SIZE == 8 && bufferSize > 0)
         try {
-            val threadLoop = api.pw_thread_loop_new("Metrolist audio", null) ?: unavailable("Cannot create PipeWire loop")
+            val threadLoop = api.pw_thread_loop_new("Meld audio", null) ?: unavailable("Cannot create PipeWire loop")
             loop = threadLoop
             val properties = api.pw_properties_new_string("") ?: unavailable("Cannot create PipeWire properties")
             var transferred = false
@@ -203,7 +203,7 @@ internal class PipeWireAudioSink(
                     "media.type" to "Audio",
                     "media.category" to "Playback",
                     "media.role" to "Music",
-                    "application.name" to "Metrolist",
+                    "application.name" to "Meld",
                     "node.name" to "metrolist-audio",
                 )) {
                     checkResult(api.pw_properties_set(properties, key, value))
@@ -213,7 +213,7 @@ internal class PipeWireAudioSink(
                 }
                 // pw_stream_new_simple takes ownership of properties, including on failure.
                 transferred = true
-                stream = api.pw_stream_new_simple(api.pw_thread_loop_get_loop(threadLoop), "Metrolist", properties, events, null)
+                stream = api.pw_stream_new_simple(api.pw_thread_loop_get_loop(threadLoop), "Meld", properties, events, null)
                     ?: unavailable("Cannot create PipeWire stream")
             } finally {
                 if (!transferred) api.pw_properties_free(properties)

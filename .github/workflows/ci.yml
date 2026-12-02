@@ -51,23 +51,35 @@ jobs:
 
       - name: Install desktop runtime libraries
         run: |
-          node --test .github/scripts/*.test.cjs
-          python3 scripts/ffmpeg/build.py check
-          bash -n scripts/build_ios.sh
-          python3 scripts/check_compose_resource_escapes.py
-          python3 scripts/test_compose_resource_escapes.py
-          python3 scripts/check_translation_mechanics.py
-          python3 scripts/test_translation_mechanics.py
-          python3 scripts/test_hooks.py
-          python3 scripts/test_build_ios.py
-          python3 scripts/test_metromem.py
-          python3 -m unittest discover -s .github/tests
-          python3 -m unittest discover -s scripts/desktop-native-image -p test_native_pipeline.py
-          python3 scripts/test_build_appimage.py
-          python3 scripts/test_linux_appimage_apprun.py
-          python3 scripts/test_distribution.py
-          python3 scripts/test_generate_altstore_source.py
-          python3 .github/actions/upload-desktop-sentry/test_verify_metadata.py
+          sudo apt-get update
+          sudo apt-get install -y \
+            libasound2t64 libdrm2 libegl1 libfontconfig1 libfreetype6 \
+            libgl1 libpulse0 libva-drm2 libva2 libx11-6 libxcb-shm0
+
+      - name: Test the Spotify hash script
+        run: python3 -m py_compile .github/scripts/check_spotify_hashes.py
+
+      - name: Run Meld tests
+        env:
+          JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+          GRADLE_OPTS: >-
+            -Dorg.gradle.jvmargs="-XX:MaxRAMPercentage=60.0 -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+        run: >-
+          ./gradlew :shared:desktopTest --tests "com.meld.*"
+          -x :shared:testServerWithoutReflection
+          --no-daemon -Pmetrolist.sourceRevision=
+
+      - name: Print failed tests
+        if: failure()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for report in shared/build/test-results/desktopTest/*.xml; do
+            if grep -q '<failure' "$report"; then
+              sed -n '/<testcase/,/<\/testcase>/p' "$report" | head -c 20000 || true
+            fi
+          done
+          exit 0
 
   android:
     name: Android

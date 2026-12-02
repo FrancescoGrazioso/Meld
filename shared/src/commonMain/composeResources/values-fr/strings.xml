@@ -792,7 +792,7 @@
     <string name="go_back">Retour</string>
     <string name="gradient">Dégradé</string>
     <string name="grid_view">Grille</string>
-    <string name="search_songs_artists_podcasts">Rechercher sur Metrolist</string>
+    <string name="search_songs_artists_podcasts">Rechercher sur Meld</string>
     <string name="account_login_with_token">Se connecter avec un jeton</string>
     <string name="token_login_title">Jeton de connexion</string>
     <string name="token_adv_login_description">Méthode de connexion avancée, alternative au portail web.\nVous pouvez saisir ou mettre à jour directement votre jeton de connexion ici. Tout jeton dont le format est invalide sera rejeté.\nCette méthode permet par exemple se connecter rapidement sur plusieurs appareils différents en copiant le jeton de l'un vers les autres.\n\nNe partagez jamais ce jeton.</string>
@@ -2398,7 +2398,7 @@
     <string name="settings_storage_summary">%1$s utilisés • %2$s disponibles</string>
     <string name="live">EN DIRECT</string>
     <string name="audio_boost">Preamp</string>
-    <string name="equalizer_usage_warning">L'équipe de Metrolist décline toute responsabilité quant à votre utilisation de MetroEQ.</string>
+    <string name="equalizer_usage_warning">L'équipe de Meld décline toute responsabilité quant à votre utilisation de MetroEQ.</string>
     <string name="login">Se connecter</string>
     <string name="scrobble_login_failed">Échec de la connexion</string>
     <string name="together">Ensemble</string>
@@ -2537,7 +2537,7 @@
     <string name="ai_setup_description">Créez un compte OpenRouter, connectez-vous et choisissez un modèle gratuit.</string>
     <string name="ai_setup_step">Étape %1$d sur %2$d</string>
     <string name="ai_setup_account">Créez un compte OpenRouter</string>
-    <string name="ai_setup_account_description">OpenRouter permet à Metrolist d'accéder à des modèles d'IA pour traduire les paroles.</string>
+    <string name="ai_setup_account_description">OpenRouter permet à Meld d'accéder à des modèles d'IA pour traduire les paroles.</string>
     <string name="ai_setup_limits">Les modèles gratuits permettent jusqu'à %1$d requêtes par minute et %2$d par jour ; ou %4$d par jour après avoir acheté plus de %3$d crédits.</string>
     <string name="ai_setup_create_account">Créer un compte</string>
     <string name="ai_setup_view_limits">Vérifiez les limites actuelles</string>
@@ -2662,7 +2662,7 @@
     <string name="sync_playlist">Synchroniser la playlist</string>
     <string name="spotify_import_create_new_local_playlist">Créer une nouvelle playlist locale</string>
     <string name="window_title_now_playing">%1$s • %2$s</string>
-    <string name="desktop_omarchy_unsupported">Metrolist ne fonctionne pas sur Omarchy. Essayez avec une autre distribution Linux, Windows 10 et 11, ou macOS.</string>
+    <string name="desktop_omarchy_unsupported">Meld ne fonctionne pas sur Omarchy. Essayez avec une autre distribution Linux, Windows 10 et 11, ou macOS.</string>
     <string name="slider_standard_buffered">Standard avec chargement</string>
     <string name="song_share_link">Type de liens</string>
     <string name="upload_date">Date de mise en ligne</string>
@@ -2675,7 +2675,7 @@
     <string name="widget_play_item">Lire %1$s</string>
     <string name="account_downloading_nightly_update">Téléchargement de la version de développement</string>
     <string name="account_nightly_update_available">Nouvelle version de développement disponible</string>
-    <string name="webview_runtime_unavailable">Le navigateur intégré n'a pas pu démarrer. Installez ou réparez Microsoft Edge WebView2 Runtime, puis redémarrez Metrolist.</string>
+    <string name="webview_runtime_unavailable">Le navigateur intégré n'a pas pu démarrer. Installez ou réparez Microsoft Edge WebView2 Runtime, puis redémarrez Meld.</string>
     <string name="tray_hide_miniplayer">Masquer le mini-lecteur</string>
     <string name="lyrics_share_story_style">Personnalisez l'image</string>
     <string name="application_failure_log_raw_description">Les évènements liés à la lecture et les erreurs de l'application sont enregistrés ici. Les évènements liés à l'interface ne sont pas inclus.</string>
@@ -2690,7 +2690,7 @@
     <string name="discord_preview_edit_hint">Appuyez sur un texte de l'aperçu pour le modifier</string>
     <string name="discord_time_left">%1$s restant</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Meld Wrapped</string>
     <string name="wrapped_year">Votre Wrapped %1$s</string>
     <string name="wrapped_chapter">%1$s sur %2$s</string>
     <string name="wrapped_summary">Votre année en musique</string>
