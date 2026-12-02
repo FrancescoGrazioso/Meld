@@ -1,0 +1,152 @@
+package com.meld.desktop.local
+
+import com.meld.local.LocalFiles
+import com.meld.local.LocalTrack
+import com.meld.local.localTrackId
+import com.metrolist.shared.playback.ffmpeg.FFmpegFrameGrabber
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import org.bytedeco.ffmpeg.avformat.AVFormatContext
+import org.bytedeco.ffmpeg.avformat.AVInputFormat
+import org.bytedeco.ffmpeg.avutil.AVDictionary
+import org.bytedeco.ffmpeg.avutil.AVDictionaryEntry
+import org.bytedeco.ffmpeg.global.avformat.avformat_close_input
+import org.bytedeco.ffmpeg.global.avformat.avformat_find_stream_info
+import org.bytedeco.ffmpeg.global.avformat.avformat_open_input
+import org.bytedeco.ffmpeg.global.avutil.av_dict_get
+import org.bytedeco.javacpp.PointerPointer
+import java.nio.file.Files
+import java.nio.file.Path
+import kotlin.io.path.extension
+import kotlin.io.path.isRegularFile
+import kotlin.io.path.nameWithoutExtension
+
+/** What a song file is told by: the kinds of file the desktop player opens that are music. */
+private val AUDIO_EXTENSIONS = setOf("mp3", "flac", "m4a", "aac", "ogg", "oga", "opus", "wav", "wma", "aiff", "aif", "alac")
+
+/** A folder of music is not this deep, and a walk that is has left it: a link back up, a backup of a disk. */
+private const val MAX_DEPTH = 8
+
+/** More files than this are not read: the list is one screen, and each file is opened to read its tags. */
+private const val MAX_FILES = 20_000
+
+/** Shorter than this is a ringtone or a sound of an app, as on Android. */
+private const val MIN_DURATION_MS = 20_000L
+
+/**
+ * The song files of the computer's music folder, read with the FFmpeg the player has: title, artist, album
+ * and length from the file's own tags, the file's name where it has none. No picture is read from the files.
+ *
+ * A file's number is made from where it is, so it is the same at every start; a file that is moved is another
+ * song, as it is for Android's collection. [folders] are the places looked in.
+ */
+class DesktopLocalFiles(
+    private val folders: () -> List<Path> = ::musicFolders,
+) : LocalFiles {
+    @Volatile
+    private var byId: Map<Long, Path> = emptyMap()
+
+    override suspend fun tracks(): List<LocalTrack> =
+        withContext(Dispatchers.IO) {
+            val files = songFiles()
+            byId = files.associateBy { fileNumber(it) }
+            FFmpegFrameGrabber.tryLoad()
+            files
+                .mapNotNull { file ->
+                    currentCoroutineContext().ensureActive()
+                    read(file)
+                }.sortedByDescending { it.addedAt }
+        }
+
+    /**
+     * Where the file behind [songId] is, as an address the player opens, or null when the song is none of these
+     * files or the file is gone. A song kept in the likes or in a playlist is asked for before the list was
+     * ever read: the folders are then walked once, without opening the files.
+     */
+    fun addressOf(songId: String): String? {
+        val id = localTrackId(songId) ?: return null
+        if (byId.isEmpty()) byId = songFiles().associateBy { fileNumber(it) }
+        return byId[id]?.takeIf { it.isRegularFile() }?.toUri()?.toString()
+    }
+
+    private fun songFiles(): List<Path> =
+        folders()
+            .filter(Files::isDirectory)
+            .flatMap { folder ->
+                runCatching {
+                    Files.walk(folder, MAX_DEPTH).use { walk ->
+                        walk.filter { it.isRegularFile() && it.extension.lowercase() in AUDIO_EXTENSIONS }.limit(MAX_FILES.toLong()).toList()
+                    }
+                }.getOrDefault(emptyList())
+            }.distinct()
+            .take(MAX_FILES)
+
+    private fun read(file: Path): LocalTrack? {
+        val tags = runCatching { readTags(file) }.getOrNull()
+        val duration = tags?.durationMs ?: 0
+        if (duration in 1 until MIN_DURATION_MS) return null
+        return LocalTrack(
+            id = fileNumber(file),
+            title = tags?.title?.takeIf(String::isNotBlank) ?: file.nameWithoutExtension,
+            artist = tags?.artist,
+            album = tags?.album,
+            durationMs = duration,
+            artwork = null,
+            addedAt = runCatching { Files.getLastModifiedTime(file).toMillis() / 1000 }.getOrDefault(0),
+        )
+    }
+
+    companion object {
+        /** The one the app uses; the player asks it where a file is. */
+        val shared by lazy { DesktopLocalFiles() }
+    }
+}
+
+private class Tags(
+    val title: String?,
+    val artist: String?,
+    val album: String?,
+    val durationMs: Long,
+)
+
+/** The tags of the file and of its first streams: Ogg and Opus keep theirs on the stream. */
+private fun readTags(file: Path): Tags? {
+    val input = AVFormatContext(null)
+    if (avformat_open_input(input, file.toString(), null as AVInputFormat?, null as AVDictionary?) < 0) return null
+    try {
+        avformat_find_stream_info(input, null as PointerPointer<*>?)
+        val sources = listOfNotNull(input.metadata()) + (0 until input.nb_streams()).mapNotNull { input.streams(it)?.metadata() }
+
+        fun tag(name: String): String? =
+            sources.firstNotNullOfOrNull { dictionary ->
+                av_dict_get(dictionary, name, null as AVDictionaryEntry?, 0)?.value()?.getString(Charsets.UTF_8)?.trim()?.takeIf(String::isNotEmpty)
+            }
+        // In microseconds; a file whose length FFmpeg cannot tell has none.
+        val duration = input.duration().takeIf { it > 0 }?.div(1000) ?: 0
+        return Tags(tag("title"), tag("artist") ?: tag("album_artist"), tag("album"), duration)
+    } finally {
+        avformat_close_input(input)
+    }
+}
+
+/**
+ * A number for the file from where it is: the same at every start and on every read, and never negative,
+ * as the ids of the songs are written with it.
+ */
+internal fun fileNumber(file: Path): Long {
+    // FNV-1a over the path as the system writes it.
+    var hash = -0x340d631b7bdddcdbL
+    file.toAbsolutePath().normalize().toString().forEach { char ->
+        hash = (hash xor char.code.toLong()) * 0x100000001b3L
+    }
+    return hash and Long.MAX_VALUE
+}
+
+/** The user's music folder: the system's own where it names one, the usual place otherwise. */
+private fun musicFolders(): List<Path> {
+    val home = System.getProperty("user.home")?.let(Path::of) ?: return emptyList()
+    val named = System.getenv("XDG_MUSIC_DIR")?.takeIf(String::isNotBlank)?.let(Path::of)
+    return listOfNotNull(named, home.resolve("Music")).distinct()
+}

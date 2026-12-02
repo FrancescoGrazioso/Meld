@@ -2,6 +2,18 @@
 
 package com.meld.desktop.spotify
 
+import org.koin.mp.KoinPlatform
+import com.metrolist.shared.ui.navigation.LocalFilesScreen
+import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.generated.resources.meld_local_files
+import com.metrolist.desktop.ui.components.SongContextMenu
+import com.metrolist.desktop.state.playback.PlayerState
+import com.meld.local.LocalFilesStore
+import com.meld.local.LocalFilesContent
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,6 +57,10 @@ fun spotifyDestination(destination: Screen): Boolean {
             }
         }
 
+        LocalFilesScreen -> {
+            LocalFilesDestination()
+        }
+
         // Desktop settings are an overlay, not a route: open it over the screen that asked.
         SpotifySettingsScreen -> {
             LaunchedEffect(Unit) {
@@ -58,6 +74,31 @@ fun spotifyDestination(destination: Screen): Boolean {
         }
     }
     return true
+}
+
+/**
+ * The song files of the music folder. A computer asks no permission to read it; the menu of a song is the
+ * desktop's own, so a file is queued, liked and put in playlists as any song is.
+ */
+@Composable
+private fun LocalFilesDestination() {
+    val store = remember { KoinPlatform.getKoin().get<LocalFilesStore>() }
+    val title = stringResource(Res.string.meld_local_files)
+    var menuSong by remember { mutableStateOf<SongItem?>(null) }
+    LaunchedEffect(store) { store.refresh() }
+    SpotifyScreenHost(title, store::refresh) {
+        LocalFilesContent(
+            store = store,
+            granted = true,
+            onRequestAccess = {},
+            onPlay = { songs, index, shuffle -> songs.getOrNull(index)?.let { PlayerState.playTrack(it, songs, songsOnly = true, shuffleModeEnabled = shuffle) } },
+            onShowMenu = { menuSong = it },
+            currentSongId = PlayerState.currentTrack?.id,
+            isPlaying = PlayerState.isPlaying,
+            contentPadding = PaddingValues(bottom = 16.dp),
+        )
+    }
+    menuSong?.let { song -> SongContextMenu(song = song, expanded = true, onDismiss = { menuSong = null }) }
 }
 
 /** The desktop's frame around the shared screen: back, and refresh as a button because a mouse cannot pull to refresh. */

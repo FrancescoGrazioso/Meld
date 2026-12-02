@@ -5,6 +5,7 @@
 
 package com.metrolist.desktop.state.playback
 
+import com.meld.desktop.local.DesktopLocalFiles
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -190,7 +191,8 @@ internal fun localPlaybackResource(
     videoId: String,
     hints: ContentHints,
 ): PlaybackResource? {
-    val uri = validatedLocalMediaUrl(hints.endpointParams ?: videoId.takeIf { it.startsWith("file:") }) ?: return null
+    // Meld: a song file of the music folder is known by its number alone.
+    val uri = validatedLocalMediaUrl(hints.endpointParams ?: DesktopLocalFiles.shared.addressOf(videoId) ?: videoId.takeIf { it.startsWith("file:") }) ?: return null
     return PlaybackResource(
         videoId = videoId,
         url = uri,
