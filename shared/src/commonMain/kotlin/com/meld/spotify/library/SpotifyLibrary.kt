@@ -24,6 +24,9 @@ interface SpotifyLibrary {
 
     suspend fun artists(offset: Int): SpotifyPage<SpotifyArtist>
 
+    /** New albums of the artists the user follows, newest first. A source without that feed has none. */
+    suspend fun newReleases(offset: Int): SpotifyPage<SpotifyAlbum> = SpotifyPage(emptyList(), 0, null)
+
     suspend fun likedSongs(offset: Int): SpotifyPage<SpotifyTrackItem>
 
     suspend fun playlist(

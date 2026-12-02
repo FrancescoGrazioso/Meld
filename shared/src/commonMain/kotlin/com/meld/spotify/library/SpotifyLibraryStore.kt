@@ -82,6 +82,8 @@ class SpotifyLibraryStore(
 
     fun artists(): SpotifyPager<SpotifyArtist> = cached("artists") { SpotifyPager(scope) { library.artists(it) } }
 
+    fun newReleases(): SpotifyPager<SpotifyAlbum> = cached("new-releases") { SpotifyPager(scope) { library.newReleases(it) } }
+
     fun collection(
         type: SpotifyCollectionType,
         id: String,
