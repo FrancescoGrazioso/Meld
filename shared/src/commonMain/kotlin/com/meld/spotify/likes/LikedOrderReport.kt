@@ -1,5 +1,6 @@
 package com.meld.spotify.likes
 
+import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import kotlin.time.Clock
@@ -89,5 +90,5 @@ fun likedOrderReport(): String =
         held = HeldLikes.likes,
         now = Clock.System.now().toEpochMilliseconds(),
         firstImportAt = Settings.shared.meldSpotifyLikesFirstImportAt,
-        appVersion = Settings.shared.lastRunAppVersion,
+        appVersion = BuildConfig.APP_VERSION,
     )
