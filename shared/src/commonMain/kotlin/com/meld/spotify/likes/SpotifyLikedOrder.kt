@@ -114,6 +114,9 @@ private class OrderedLikes(
  *
  * An anchor dated later than one above it is held to that one's date, so the order of the user's own likes
  * never changes. Two copies of the same instant keep upstream's order.
+ *
+ * A song without a date that stands among the copies of a library brought in at once ([straysAmongCopies]) was
+ * brought in with it and is no like the user made there: it goes under the copies, its date being unknown.
  */
 internal fun orderLikes(
     recency: List<String>,
@@ -126,11 +129,17 @@ internal fun orderLikes(
 
     val copies = recency.filter(::isCopy).sortedByDescending { dates.getValue(it) }
     if (copies.isEmpty()) return recency
+    val strays = straysAmongCopies(recency, dates, ::isCopy)
     val result = ArrayList<String>(recency.size)
+    val under = ArrayList<String>()
     var next = 0
     var ceiling = Long.MAX_VALUE
-    for (id in recency) {
-        if (isCopy(id)) continue
+    recency.forEachIndexed { index, id ->
+        if (isCopy(id)) return@forEachIndexed
+        if (index in strays) {
+            under += id
+            return@forEachIndexed
+        }
         if (data.origins[id] == LikeOrigin.ANCHOR) {
             ceiling = minOf(ceiling, dates[id] ?: ceiling)
             while (next < copies.size && dates.getValue(copies[next]) > ceiling) result += copies[next++]
@@ -138,7 +147,60 @@ internal fun orderLikes(
         result += id
     }
     while (next < copies.size) result += copies[next++]
+    result += under
     return if (result == recency) recency else result
+}
+
+/** A stray is one of at most this many undated songs in a row, with a copy right above and right below them. */
+private const val MAX_STRAYS_IN_A_ROW = 3
+
+/** The copies on either side of a stray that are looked at, and how far from it they may be. */
+private const val STRAY_NEIGHBOURS = 5
+private const val STRAY_REACH = 15
+
+/**
+ * Where upstream's list has songs without a date that a library brought in left among its copies, as indexes
+ * of [recency].
+ *
+ * A library is brought in within minutes, and upstream lists likes by when they arrived: nothing the user
+ * liked there by hand can stand between two of its copies. What does is a song the same run liked and that
+ * no liked track stands for any more, an older version of Meld having matched the track to another song
+ * than is matched today. Its date is not known.
+ *
+ * Copies of two runs can also stand on either side of a like the user made between them. Then every copy
+ * above is newer than every copy below, the later run holding what was liked since the earlier one; within
+ * one run the dates above and below are mixed. Only that is taken for a library: at least two of the copies
+ * above older than the newest below.
+ */
+internal fun straysAmongCopies(
+    recency: List<String>,
+    dates: Map<String, Long>,
+    isCopy: (String) -> Boolean,
+): Set<Int> {
+    val copyAt = recency.indices.filter { isCopy(recency[it]) }
+    if (copyAt.size < BULK_RUN) return emptySet()
+    val found = HashSet<Int>()
+    var copiesAbove = 0
+    var start = 0
+    while (start < recency.size) {
+        val id = recency[start]
+        if (isCopy(id)) copiesAbove++
+        if (id in dates) {
+            start++
+            continue
+        }
+        var end = start
+        while (end < recency.size && recency[end] !in dates) end++
+        val between = start > 0 && end < recency.size && isCopy(recency[start - 1]) && isCopy(recency[end])
+        if (between && end - start <= MAX_STRAYS_IN_A_ROW) {
+            val above = copyAt.subList(maxOf(0, copiesAbove - STRAY_NEIGHBOURS), copiesAbove).filter { start - it <= STRAY_REACH }
+            val below = copyAt.subList(copiesAbove, minOf(copyAt.size, copiesAbove + STRAY_NEIGHBOURS)).filter { it - end < STRAY_REACH }
+            val newestBelow = below.maxOf { dates.getValue(recency[it]) }
+            if (above.count { dates.getValue(recency[it]) < newestBelow } >= 2) (start until end).forEach { found += it }
+        }
+        start = end
+    }
+    return found
 }
 
 /** A liked track as the origins are told from: its song, Spotify's date, and when Meld first matched the two. */
@@ -154,6 +216,15 @@ internal const val ANCHOR_WINDOW_MILLIS = 7L * 24 * 60 * 60 * 1000
 
 /** This many old likes in a row, with no like of the user's between them, is a library brought in at once. */
 internal const val BULK_RUN = 10
+
+/**
+ * Under the lowest row of a library, this many songs at a time are looked at; while at least [DENSE_SHARE] of
+ * them, and no fewer than [MIN_DENSE_LIKES], are Spotify likes, they are still the library. The likes a user
+ * made on YouTube over the years have a Spotify like among them now and then, never most of them.
+ */
+internal const val DENSE_STRETCH = 20
+internal const val DENSE_SHARE = 0.5
+internal const val MIN_DENSE_LIKES = 5
 
 /** A library is brought in within this long: its tracks are all matched in one go. */
 private const val IMPORT_SPAN_MILLIS = 24L * 60 * 60 * 1000
@@ -182,9 +253,11 @@ internal fun estimateFirstImport(likes: List<UnresolvedLike>): Long? {
  * A like made since Meld came ([firstImportAt], less [ANCHOR_WINDOW_MILLIS]) was made here or copied soon
  * after: the list has it where it belongs, an anchor. An older like was there before. Where [BULK_RUN] or
  * more of the older ones stand in one row of Spotify likes, from the first to the last of them is a library
- * brought in at once, by this device or by another of the account, and all of it is copied. An older like
- * that the list has under the lowest of those rows was liked on YouTube before anything was brought in: the
- * user's own. Any other older like is a copy made on its own.
+ * brought in at once, by this device or by another of the account, and all of it is copied. Such a library
+ * is seldom one unbroken row: songs it brought in that have no date here stand among its copies and cut it
+ * into pieces, so under the lowest row it is taken to go on for as long as most of the songs are Spotify
+ * likes ([DENSE_STRETCH], [DENSE_SHARE]). An older like that the list has under all of that was liked on
+ * YouTube before anything was brought in: the user's own. Any other older like is a copy made on its own.
  *
  * Whether a like is older is told by the date alone, never by how late this device matched it: a device
  * that is opened once a month learns of every like late, and they are no less the user's.
@@ -223,6 +296,17 @@ internal fun resolveLikeOrigins(
             lowestBulk = olderOnes.last()
         }
         start = end + 1
+    }
+    // Under the lowest row, stretch by stretch: the same library, cut up by the songs it brought in without a date.
+    if (lowestBulk >= 0) {
+        var from = lowestBulk + 1
+        while (from < recency.size) {
+            val stretch = from until minOf(recency.size, from + DENSE_STRETCH)
+            val likes = stretch.filter { recency[it] in dated }
+            if (likes.size < MIN_DENSE_LIKES || likes.size < stretch.count() * DENSE_SHARE) break
+            lowestBulk = likes.last()
+            from = stretch.last + 1
+        }
     }
     // A small library brought in makes no row long enough: the lowest like this device is known to have copied marks it.
     if (lowestBulk < 0) lowestBulk = recency.indexOfLast { it in copied }
