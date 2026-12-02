@@ -1,5 +1,7 @@
 package com.meld.spotify.library
 
+import kotlin.random.Random
+import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.SpotifyAlbum
 import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyArtistOverview
@@ -39,6 +41,27 @@ internal fun rankListenedArtists(
         .map { (name, millis) -> ListenedArtist(name, millis.toDouble() + RECENT_FACTOR * (recent[name] ?: 0L)) }
         .sortedWith(compareByDescending<ListenedArtist> { it.weight }.thenBy { it.name })
 
+/** A song the user played, as the listening history has it. */
+data class PlayedSong(
+    val title: String,
+    val artists: List<String>,
+    val album: String?,
+    val plays: Int,
+)
+
+/** A list of tracks Meld made; what [SpotifyCollectionType.MIX] shows. */
+data class SpotifyMix(
+    val title: String,
+    val imageUrl: String?,
+    val tracks: List<SpotifyTrack>,
+)
+
+/** How the mixes are called, in the user's language. */
+class SpotifyMixTitles(
+    val unplayedLikes: suspend () -> String = { "Liked on Spotify, not played here" },
+    val ofArtist: suspend (artist: String) -> String = { "$it mix" },
+)
+
 /** How many of the most played artists are looked up on Spotify: each costs a search and a page. */
 private const val MAX_ARTISTS = 6
 
@@ -53,6 +76,28 @@ private const val NEW_RELEASE_DAYS = 120L
 
 private const val MAX_NEW_RELEASES = 20
 
+/** The newest Spotify likes the mix of songs not played here is drawn from, how many it holds, and how few are not worth a mix. */
+private const val LIKES_LOOKED_AT = 300
+private const val MIX_SIZE = 50
+private const val MIN_LIKES_FOR_A_MIX = 20
+
+/** At most this many mixes by artist, of this many tracks of each artist played and of each one suggested. */
+private const val MAX_ARTIST_MIXES = 4
+private const val TRACKS_OF_A_PLAYED_ARTIST = 5
+private const val SUGGESTED_ARTISTS = 4
+private const val TRACKS_OF_A_SUGGESTED_ARTIST = 3
+
+/** Two artists played belong together when one is among the other's related artists, or they share this many. */
+private const val SHARED_RELATED = 2
+
+/** An album is half heard with this many of its songs played, at most, and at least this many plays of them. */
+private const val SONGS_OF_A_HALF_HEARD_ALBUM = 3
+private const val PLAYS_OF_A_HALF_HEARD_ALBUM = 3
+private const val MIN_ALBUM_CARDS = 2
+
+private const val LIKES_MIX = "likes"
+private const val ARTIST_MIX = "artist-"
+
 /** What Spotify said of an artist is kept this long: its related artists and releases change slowly. */
 private const val KEEP_MILLIS = DAY_MILLIS
 
@@ -61,8 +106,10 @@ private const val KEEP_MILLIS = DAY_MILLIS
  * played on Spotify, and stands still for someone who listens here; these follow the app's listening
  * history instead, which never leaves the device, and ask Spotify only about the artists it names.
  *
- * Two rows: artists like one the user plays a lot, and what the most played artists released lately,
- * followed on Spotify or not. Either is left out when there is too little for it, so a new user has none.
+ * The rows: mixes, see [mix]; artists like one the user plays a lot; what the most played artists released
+ * lately, followed on Spotify or not; and albums of theirs the user plays a few songs of and has never heard
+ * the rest. Each is left out when there is too little for it: a new user has the mix of Spotify likes alone,
+ * and without Spotify likes none.
  *
  * [listened] is the history's answer, heaviest first. [findArtist] is Spotify's artist of that name, null
  * when it has none. Nothing here throws a [SpotifyError]: an artist that cannot be read is skipped.
@@ -73,6 +120,13 @@ class SpotifyFromListening(
     private val artist: suspend (id: String) -> SpotifyArtistOverview,
     private val now: () -> Long,
     private val logger: (String) -> Unit = {},
+    /** The songs played in the last months. */
+    private val played: suspend () -> List<PlayedSong> = { emptyList() },
+    /** The newest of the user's Spotify likes, at most that many. */
+    private val likedTracks: suspend (atMost: Int) -> List<SpotifyTrack> = { emptyList() },
+    /** Which of those tracks were ever played here, by id. */
+    private val playedHere: suspend (tracks: List<SpotifyTrack>) -> Set<String> = { emptySet() },
+    private val titles: SpotifyMixTitles = SpotifyMixTitles(),
 ) {
     private val mutex = Mutex()
 
@@ -82,8 +136,14 @@ class SpotifyFromListening(
     suspend fun shelves(): List<SpotifyHomeShelf> {
         val played = listened()
         // Side by side: the home screen waits for these rows only so long.
-        val artists = coroutineScope { played.take(MAX_ARTISTS).map { async { overview(it.name) } }.awaitAll() }.filterNotNull()
-        val rows = if (artists.isEmpty()) emptyList() else listOfNotNull(similar(artists, played), newReleases(artists))
+        val artists = overviews(played)
+        val rows =
+            listOfNotNull(
+                mixes(artists),
+                similar(artists, played).takeIf { artists.isNotEmpty() },
+                newReleases(artists).takeIf { artists.isNotEmpty() },
+                halfHeardAlbums(artists),
+            )
         // Numbers only: who is played is the user's own business, in a log as anywhere.
         logger("From listening: ${played.size} artists played, ${artists.size} found on Spotify, rows ${rows.map { "${it.key}=${it.entries.size}" }}")
         return rows
@@ -101,6 +161,161 @@ class SpotifyFromListening(
             }
         mutex.withLock { known[name] = at to found }
         return found
+    }
+
+    /**
+     * The mix of that id, as the row of mixes names them, or null when there is nothing to make it of.
+     *
+     * The mix of Spotify likes is drawn from the newest of them that were never played here: a library
+     * brought over from Spotify is mostly that, at first. A mix by artist holds songs of artists the user
+     * plays who belong together, and with them songs of artists like them that the user does not play.
+     * Either is drawn anew each day and stays the same within it.
+     */
+    suspend fun mix(id: String): SpotifyMix? =
+        try {
+            if (id == LIKES_MIX) likesMix() else artistMix(id.removePrefix(ARTIST_MIX))
+        } catch (_: SpotifyError) {
+            null
+        }
+
+    private fun today() = now() / DAY_MILLIS
+
+    private suspend fun likesMix(): SpotifyMix? {
+        val liked = likedTracks(LIKES_LOOKED_AT)
+        if (liked.isEmpty()) return null
+        val heard = playedHere(liked)
+        val tracks = liked.filterNot { it.id in heard }.shuffled(Random(today())).take(MIX_SIZE)
+        return SpotifyMix(titles.unplayedLikes(), tracks.firstNotNullOfOrNull { it.album?.images?.url(MIX_IMAGE_SIZE) }, tracks)
+    }
+
+    private suspend fun artistMix(leadId: String): SpotifyMix? {
+        val listened = listened()
+        val artists = overviews(listened)
+        val group = groupsOf(artists).firstOrNull { it.first().artist.id == leadId } ?: return null
+        val heard = listened.mapTo(hashSetOf()) { it.name.comparable() }
+        // Who most of the group's artists are related to comes first.
+        val suggested =
+            group
+                .flatMap { it.relatedArtists }
+                .filterNot { it.name.comparable() in heard }
+                .groupBy { it.id }
+                .values
+                .sortedByDescending { it.size }
+                .take(SUGGESTED_ARTISTS)
+                .map { it.first() }
+        val theirs =
+            coroutineScope {
+                suggested
+                    .map { artist ->
+                        async {
+                            try {
+                                this@SpotifyFromListening.artist(artist.id).topTracks.take(TRACKS_OF_A_SUGGESTED_ARTIST)
+                            } catch (_: SpotifyError) {
+                                emptyList()
+                            }
+                        }
+                    }.awaitAll()
+                    .flatten()
+            }
+        val tracks =
+            (group.flatMap { it.topTracks.take(TRACKS_OF_A_PLAYED_ARTIST) } + theirs)
+                .filter { it.playable != false }
+                .distinctBy { it.id }
+                .shuffled(Random(today() + leadId.hashCode()))
+        val lead = group.first().artist
+        return SpotifyMix(titles.ofArtist(lead.name), lead.images.url(MIX_IMAGE_SIZE), tracks)
+    }
+
+    private suspend fun overviews(listened: List<ListenedArtist>): List<SpotifyArtistOverview> =
+        coroutineScope { listened.take(MAX_ARTISTS).map { async { overview(it.name) } }.awaitAll() }.filterNotNull()
+
+    /**
+     * [artists] in groups that belong together, each in the order given: the first of a group, the one played
+     * most, leads it. Artists are of one group when one is among the other's related artists, or when
+     * they share several, directly or through others of the group.
+     */
+    private fun groupsOf(artists: List<SpotifyArtistOverview>): List<List<SpotifyArtistOverview>> {
+        fun together(
+            one: SpotifyArtistOverview,
+            other: SpotifyArtistOverview,
+        ): Boolean {
+            val related = one.relatedArtists.mapTo(hashSetOf()) { it.id }
+            return other.artist.id in related || other.relatedArtists.any { it.id == one.artist.id } ||
+                other.relatedArtists.count { it.id in related } >= SHARED_RELATED
+        }
+        val groups = ArrayList<MutableList<SpotifyArtistOverview>>()
+        artists.forEach { artist ->
+            val joined = groups.filter { group -> group.any { together(it, artist) } }
+            when {
+                joined.isEmpty() -> {
+                    groups += mutableListOf(artist)
+                }
+
+                else -> {
+                    // An artist related to two groups makes them one.
+                    val first = joined.first()
+                    joined.drop(1).forEach { other ->
+                        first += other
+                        groups -= other
+                    }
+                    first += artist
+                }
+            }
+        }
+        return groups.map { group -> group.sortedBy { artists.indexOf(it) } }
+    }
+
+    private suspend fun mixes(artists: List<SpotifyArtistOverview>): SpotifyHomeShelf? {
+        val entries = ArrayList<SpotifyLibraryEntry>()
+        val liked =
+            try {
+                likedTracks(MIN_LIKES_FOR_A_MIX)
+            } catch (_: SpotifyError) {
+                emptyList()
+            }
+        if (liked.size >= MIN_LIKES_FOR_A_MIX) {
+            entries += SpotifyLibraryEntry(SpotifyLibraryEntryKind.MIX, LIKES_MIX, titles.unplayedLikes(), imageUrl = liked.firstNotNullOfOrNull { it.album?.images?.url(ROW_IMAGE) })
+        }
+        groupsOf(artists).take(MAX_ARTIST_MIXES).forEach { group ->
+            val lead = group.first().artist
+            entries +=
+                SpotifyLibraryEntry(
+                    kind = SpotifyLibraryEntryKind.MIX,
+                    id = ARTIST_MIX + lead.id,
+                    name = titles.ofArtist(lead.name),
+                    // Who else is in it.
+                    detail = group.drop(1).joinToString { it.artist.name }.ifEmpty { null },
+                    imageUrl = lead.images.url(ROW_IMAGE),
+                )
+        }
+        return entries.takeIf { it.isNotEmpty() }?.let { SpotifyHomeShelf(SpotifyHomeShelf.MIXES, null, it) }
+    }
+
+    /**
+     * Albums of the artists played of which the user plays a few songs, over and over, and never the others.
+     * Told from the history by the album's name, which is then looked for among the artist's albums on Spotify:
+     * a single or an EP is not something to hear the rest of.
+     */
+    private suspend fun halfHeardAlbums(artists: List<SpotifyArtistOverview>): SpotifyHomeShelf? {
+        if (artists.isEmpty()) return null
+        val songs = played().filter { !it.album.isNullOrBlank() }
+        val entries =
+            artists
+                .flatMap { overview ->
+                    val name = overview.artist.name.comparable()
+                    songs
+                        .filter { song -> song.artists.any { it.comparable() == name } }
+                        .groupBy { it.album!!.comparable() }
+                        .filterValues { of -> of.distinctBy { it.title.comparable() }.size <= SONGS_OF_A_HALF_HEARD_ALBUM && of.sumOf { it.plays } >= PLAYS_OF_A_HALF_HEARD_ALBUM }
+                        .mapNotNull { (album, of) ->
+                            overview.albums
+                                .firstOrNull { it.type == "album" && it.name.comparable() == album }
+                                ?.let { found -> Triple(found, overview.artist.name, of.sumOf { it.plays }) }
+                        }
+                }.sortedByDescending { it.third }
+                .map { (album, artist, _) -> album.toEntry().let { entry -> entry.copy(detail = entry.detail ?: artist) } }
+                .distinctBy { it.key }
+        return entries.takeIf { it.size >= MIN_ALBUM_CARDS }?.let { SpotifyHomeShelf(SpotifyHomeShelf.FINISH_ALBUMS, null, it) }
     }
 
     private fun similar(
@@ -136,6 +351,9 @@ class SpotifyFromListening(
         return entries.takeIf { it.size >= MIN_CARDS }?.let { SpotifyHomeShelf(SpotifyHomeShelf.NEW_FROM_LISTENED, null, it) }
     }
 }
+
+private const val ROW_IMAGE = 150
+private const val MIX_IMAGE_SIZE = 300
 
 private val NOT_A_LETTER = Regex("""[^\p{L}\p{N}]+""")
 
