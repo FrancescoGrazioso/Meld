@@ -24,6 +24,28 @@ private fun data(vararg songs: Pair<String, Long>) =
 
 class SpotifyLikedOrderTest {
     @Test
+    fun theReportSaysWhereEverySongIsAndNothingOfWhichSongItIs() {
+        val recency = listOf("aNew", "yTwo", "yOne", "cOld", "cNew", "kept", "oOwn", "yLast")
+        val now = 100 * DAY
+        val report =
+            likedOrderReport(
+                recency = recency,
+                data = data("aNew" to 99 * DAY, "cOld" to 40 * DAY, "cNew" to 90 * DAY, "oOwn" to 10 * DAY, "gone" to DAY),
+                held = mapOf("kept" to 97 * DAY),
+                now = now,
+                firstImportAt = 95 * DAY,
+                appVersion = "0.9.7",
+            )
+        val lines = report.lines()
+        assertEquals("app=0.9.7 firstImportDaysAgo=5", lines[1])
+        assertEquals("songs=8 dated=4 held=1 copied=2 anchor=1 own=1 unknown=0 datedNotListed=1", lines[2])
+        // Shown: the anchor, the two undated songs, the held like, then the copies by date around the own like.
+        assertEquals("shownTop=" + orderLikes(recency, data("aNew" to 99 * DAY, "cOld" to 40 * DAY, "cNew" to 90 * DAY, "oOwn" to 10 * DAY).withHeld(mapOf("kept" to 97 * DAY))).joinToString(" ") { recency.indexOf(it).toString() }, lines[3])
+        assertEquals("a1 .2 c60 c10 h3 o90 .1", lines[4])
+        recency.forEach { id -> assertEquals(false, id in report, id) }
+    }
+
+    @Test
     fun nothingFromSpotifyLeavesTheListAsItIs() {
         val recency = listOf("y1", "y2")
         assertSame(recency, orderLikes(recency, SpotifyLikeOrderData()))

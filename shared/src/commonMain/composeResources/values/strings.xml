@@ -5961,6 +5961,8 @@
     <string name="meld_spotify_likes_pull">Bring in Spotify likes</string>
     <string name="meld_spotify_likes_pull_description">Songs in your Spotify Liked Songs are liked in Meld, and on YouTube Music when you are signed in there and "Send likes to YouTube Music" is on. A song is un-liked only after you remove it on Spotify.</string>
     <string name="meld_spotify_likes_sync_now">Sync now</string>
+    <string name="meld_liked_order_report">Copy a report of the liked songs order</string>
+    <string name="meld_liked_order_report_description">For a bug report on the order of your liked songs. It holds positions and dates only: no song, artist or account.</string>
     <string name="meld_spotify_likes_never_synced">Not synced yet</string>
     <string name="meld_spotify_likes_last_sync">Last sync %1$s</string>
     <string name="meld_spotify_likes_pending">%1$d waiting to be sent</string>
