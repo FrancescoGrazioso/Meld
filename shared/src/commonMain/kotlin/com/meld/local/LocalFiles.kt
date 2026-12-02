@@ -150,3 +150,54 @@ class LocalFilesStore(
         mutableState.value = LocalFilesState.Idle
     }
 }
+
+/** How the files are looked at: one by one, or gathered by what their tags say. */
+enum class LocalFilesView {
+    SONGS,
+    ALBUMS,
+    ARTISTS,
+}
+
+/**
+ * The songs of one album or of one artist, as the files' own tags name them. [key] tells groups of the same
+ * name apart; [detail] is the artist of an album; [thumbnail] is the cover of the first song that has one.
+ */
+data class LocalFilesGroup(
+    val key: String,
+    val name: String,
+    val detail: String?,
+    val thumbnail: String?,
+    val songs: List<SongItem>,
+)
+
+/**
+ * [songs] gathered for [view], by name. A file whose tags do not name an album, or an artist, is in no group:
+ * it is still in the list of songs, and a group called "unknown" would only gather what has nothing in common.
+ * Two albums of one name by different artists are two groups; the same name written with other capitals is one.
+ * An artist's group holds every file that credits the artist, alone or with others.
+ */
+fun List<SongItem>.groupedForLocalFiles(view: LocalFilesView): List<LocalFilesGroup> {
+    fun group(
+        key: String,
+        name: String,
+        detail: String?,
+        songs: List<SongItem>,
+    ) = LocalFilesGroup(key, name, detail, songs.firstNotNullOfOrNull { it.thumbnail }, songs)
+    return when (view) {
+        LocalFilesView.SONGS -> {
+            emptyList()
+        }
+
+        LocalFilesView.ALBUMS -> {
+            filter { !it.album?.name.isNullOrBlank() }
+                .groupBy { song -> song.album!!.name.trim().lowercase() to song.artists.firstOrNull()?.name?.trim()?.lowercase() }
+                .map { (key, songs) -> group("album:${key.first}:${key.second}", songs.first().album!!.name.trim(), songs.first().artists.firstOrNull()?.name, songs) }
+        }
+
+        LocalFilesView.ARTISTS -> {
+            flatMap { song -> song.artists.map { it.name.trim() }.filter(String::isNotBlank).distinctBy { it.lowercase() }.map { it to song } }
+                .groupBy({ it.first.lowercase() }, { it })
+                .map { (key, credits) -> group("artist:$key", credits.first().first, null, credits.map { it.second }) }
+        }
+    }.sortedBy { it.name.lowercase() }
+}
