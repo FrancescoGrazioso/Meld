@@ -803,6 +803,10 @@ compose.desktop {
                         throw GradleException("Windows package version must fit MAJOR(0..255).MINOR(0..255): $major.$minor.$patch")
                     }
                     "$major.$minor.$patch"
+                } else if (platform == "mac" && versionComponents[0] == 0) {
+                    // Meld: jpackage refuses a macOS bundle whose version starts with 0. The bundle of a 0.x
+                    // release says 1.x; the version the app shows comes from appVersion and stays as it is.
+                    (listOf(1) + versionComponents.drop(1)).joinToString(".")
                 } else {
                     versionComponents.joinToString(".")
                 }
