@@ -1,5 +1,6 @@
 package com.meld.desktop.local
 
+import com.metrolist.shared.youtube.playback.PlaybackResource
 import com.meld.local.LocalFiles
 import com.meld.local.LocalTrack
 import com.meld.local.localTrackId
@@ -61,14 +62,32 @@ class DesktopLocalFiles(
         }
 
     /**
-     * Where the file behind [songId] is, as an address the player opens, or null when the song is none of these
-     * files or the file is gone. A song kept in the likes or in a playlist is asked for before the list was
-     * ever read: the folders are then walked once, without opening the files.
+     * Where the file behind [songId] is, or null when the song is none of these files or the file is gone. A
+     * song kept in the likes or in a playlist is asked for before the list was ever read: the folders are then
+     * walked once, without opening the files.
      */
-    fun addressOf(songId: String): String? {
+    fun fileOf(songId: String): Path? {
         val id = localTrackId(songId) ?: return null
         if (byId.isEmpty()) byId = songFiles().associateBy { fileNumber(it) }
-        return byId[id]?.takeIf { it.isRegularFile() }?.toUri()?.toString()
+        return byId[id]?.takeIf { it.isRegularFile() }
+    }
+
+    /**
+     * What the player opens for [songId]. The file is named by its path, as a downloaded song is: the player's
+     * FFmpeg opens a path on every system, and on Windows it does not open the same file written as a `file:`
+     * address.
+     */
+    fun resourceOf(songId: String): PlaybackResource? {
+        val file = fileOf(songId) ?: return null
+        return PlaybackResource(
+            videoId = songId,
+            url = file.toAbsolutePath().toString(),
+            headers = emptyMap(),
+            loudnessDb = null,
+            expiresAt = null,
+            clientName = "local",
+            profileId = "device-file",
+        )
     }
 
     private fun songFiles(): List<Path> =
