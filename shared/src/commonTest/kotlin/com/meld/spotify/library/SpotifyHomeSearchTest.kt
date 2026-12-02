@@ -67,6 +67,7 @@ private class Home(
     var feed = SpotifyHomeFeed("Good afternoon", listOf(section("Mixes", playlistItem("p1"), playlistItem("p0"))))
     var failure: Exception? = null
     var releases: () -> List<SpotifyAlbum> = { emptyList() }
+    var fromListening: suspend () -> List<SpotifyHomeShelf> = { emptyList() }
     var asked = 0
     var chips: () -> List<SpotifyBrowseCategory> = { emptyList() }
     var pages = mapOf<String, SpotifyHomeFeed>()
@@ -88,6 +89,7 @@ private class Home(
                 failure?.let { throw it }
                 pages.getValue(uri)
             },
+            fromListening = { fromListening() },
         )
     val state get() = home.state.value
     val titles get() = state.shelves.map { it.title }
@@ -104,6 +106,45 @@ class SpotifyInHomeTest {
         fixture.body()
         fixture.scope.cancel()
     }
+
+    @Test
+    fun theRowsMadeFromListeningComeAfterTheNewReleasesAndDoNotRepeatThem() =
+        test(enabled = false) {
+            feed = SpotifyHomeFeed("Good afternoon", listOf(section("Mixes", playlistItem("p1"), playlistItem("p0")), section("More", playlistItem("p2"), playlistItem("p3"))))
+            releases = { listOf(album("a1")) }
+            fromListening = {
+                listOf(
+                    SpotifyHomeShelf(SpotifyHomeShelf.LIKE_LISTENED, null, listOf(album("x1").toEntry(), album("x2").toEntry()), subject = "Band"),
+                    SpotifyHomeShelf(SpotifyHomeShelf.NEW_FROM_LISTENED, null, listOf(album("a1").toEntry(), album("n1").toEntry(), album("n2").toEntry())),
+                )
+            }
+            enabled.value = true
+            assertEquals(listOf("0:spotify:section:Mixes", SpotifyHomeShelf.NEW_RELEASES, SpotifyHomeShelf.LIKE_LISTENED, SpotifyHomeShelf.NEW_FROM_LISTENED, "1:spotify:section:More"), state.shelves.map { it.key })
+            assertEquals("Band", state.shelves[2].subject)
+            // The album the followed artists' row has already is not shown twice.
+            assertEquals(listOf("n1", "n2"), state.shelves[3].entries.map { it.id })
+
+            // With one album left the row is not worth its place; a failure of theirs is not the feed's.
+            fromListening = { listOf(SpotifyHomeShelf(SpotifyHomeShelf.NEW_FROM_LISTENED, null, listOf(album("a1").toEntry(), album("n1").toEntry()))) }
+            home.refresh()
+            assertEquals(3, state.shelves.size)
+            assertNull(state.error)
+        }
+
+    @Test
+    fun theHomeScreenDoesNotWaitForTheRowsMadeFromListening() =
+        runTest {
+            val fixture = Home(this, Session(), false)
+            fixture.fromListening = {
+                kotlinx.coroutines.delay(60_000)
+                listOf(SpotifyHomeShelf(SpotifyHomeShelf.LIKE_LISTENED, null, listOf(album("x1").toEntry(), album("x2").toEntry()), subject = "Band"))
+            }
+            fixture.enabled.value = true
+            testScheduler.advanceTimeBy(8_001)
+            testScheduler.runCurrent()
+            assertEquals(listOf<String?>("Mixes"), fixture.titles)
+            fixture.scope.cancel()
+        }
 
     @Test
     fun theFeedIsLoadedOnceAndKeptForTheSession() =

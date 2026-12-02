@@ -1,5 +1,7 @@
 package com.meld.spotify.ui
 
+import com.metrolist.shared.generated.resources.meld_home_new_from_listened
+import com.metrolist.shared.generated.resources.meld_home_more_like
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -176,14 +178,15 @@ private fun SpotifyShelf(
     onOpen: (Screen) -> Unit,
 ) {
     val margin = if (isWide) 24.dp else 16.dp
-    val fallback =
-        when (shelf.key) {
-            SpotifyHomeShelf.NEW_RELEASES -> Res.string.new_releases
-            SpotifyHomeShelf.MORE -> Res.string.meld_spotify_more_for_you
-            else -> Res.string.import_provider_spotify
-        }
     Column(Modifier.fillMaxWidth()) {
-        val title = shelf.title ?: stringResource(fallback)
+        val title =
+            shelf.title ?: when (shelf.key) {
+                SpotifyHomeShelf.NEW_RELEASES -> stringResource(Res.string.new_releases)
+                SpotifyHomeShelf.MORE -> stringResource(Res.string.meld_spotify_more_for_you)
+                SpotifyHomeShelf.LIKE_LISTENED -> stringResource(Res.string.meld_home_more_like, shelf.subject.orEmpty())
+                SpotifyHomeShelf.NEW_FROM_LISTENED -> stringResource(Res.string.meld_home_new_from_listened)
+                else -> stringResource(Res.string.import_provider_spotify)
+            }
         SectionTitle(
             title = title,
             modifier = Modifier.padding(horizontal = margin),
