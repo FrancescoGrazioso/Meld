@@ -1,5 +1,6 @@
 package com.meld.desktop
 
+import com.meld.desktop.local.DesktopLocalFiles
 import com.meld.spotify.download.SongDownloads
 import com.meld.spotify.meldModule
 import com.meld.spotify.playback.PlayerQueueTarget
@@ -40,4 +41,5 @@ val meldModule: Module =
         downloadedSongIds = {
             DownloadManager.downloadStates.map { states -> states.filterValues { it == DownloadState.DOWNLOADED }.keys }
         },
+        localFiles = { DesktopLocalFiles.shared },
     )
