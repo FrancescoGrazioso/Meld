@@ -5,6 +5,8 @@
 
 package com.metrolist.android.utils
 
+import com.meld.sendMeldReportsToSentry
+import com.meld.stopMeldReports
 import android.app.Application
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.playback.PlaybackClientStats
@@ -44,6 +46,7 @@ object SentryManager {
     private fun applyEnabled(enabled: Boolean) {
         if (!enabled || !isCrashReportingAvailable() || BuildConfig.SENTRY_DSN.isBlank()) {
             Sentry.close()
+            stopMeldReports()
             return
         }
         if (Sentry.isEnabled()) return
@@ -79,5 +82,6 @@ object SentryManager {
                     event.takeUnless { it.getTag("playback.recovered") == "true" }?.let(::sanitizeSentryEvent)
                 }
         }
+        sendMeldReportsToSentry()
     }
 }

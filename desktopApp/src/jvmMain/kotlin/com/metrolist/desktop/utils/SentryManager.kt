@@ -5,6 +5,8 @@
 
 package com.metrolist.desktop.utils
 
+import com.meld.sendMeldReportsToSentry
+import com.meld.stopMeldReports
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.playback.PlaybackClientStats
 import com.metrolist.shared.settings.Settings
@@ -57,6 +59,7 @@ object SentryManager {
             )
         }
         isEnabled = Sentry.isEnabled()
+        sendMeldReportsToSentry()
         Sentry.startSession()
         DesktopNativeCrashRecovery.reportPending()
     }
@@ -73,6 +76,7 @@ object SentryManager {
 
     @Synchronized
     fun shutdown() {
+        stopMeldReports()
         if (!isEnabled) return
         isEnabled = false
         Sentry.endSession()
