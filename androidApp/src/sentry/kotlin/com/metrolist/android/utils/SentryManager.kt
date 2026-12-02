@@ -89,6 +89,7 @@ object SentryManager {
                         consented && (it.body == PLAYBACK_CLIENT_STATS_MESSAGE || it.body.startsWith(PLAYBACK_FAILURE_LOG_PREFIX))
                     }
                 }
+            options.addInAppInclude("com.meld")
             options.beforeBreadcrumb =
                 SentryOptions.BeforeBreadcrumbCallback { breadcrumb, _ ->
                     sanitizeBreadcrumb(breadcrumb)

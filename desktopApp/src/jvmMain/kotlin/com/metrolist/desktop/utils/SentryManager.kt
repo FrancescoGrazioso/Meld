@@ -21,7 +21,7 @@ import io.sentry.SentryLevel
 import io.sentry.SentryOptions
 import io.sentry.protocol.SentryId
 
-internal fun desktopSentryRelease(version: String): String = "com.metrolist.desktop@$version"
+internal fun desktopSentryRelease(version: String): String = "com.meld.desktop@$version"
 
 object SentryManager {
     // Even Sentry.isEnabled() loads the SDK; keep opted-out sessions independent of it.
@@ -125,6 +125,7 @@ internal fun configureDesktopSentry(
         SentryOptions.Logs.BeforeSendLogCallback { log ->
             log.takeIf { it.body == PLAYBACK_CLIENT_STATS_MESSAGE || it.body.startsWith(PLAYBACK_FAILURE_LOG_PREFIX) }
         }
+    options.addInAppInclude("com.meld")
     options.beforeBreadcrumb =
         SentryOptions.BeforeBreadcrumbCallback { breadcrumb, _ ->
             sanitizeBreadcrumb(breadcrumb)
