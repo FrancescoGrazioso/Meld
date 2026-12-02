@@ -1,5 +1,7 @@
 package com.meld.spotify.library
 
+import kotlinx.coroutines.CancellationException
+import com.metrolist.shared.model.SongItem
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.SpotifyError
@@ -105,6 +107,8 @@ class SpotifyTracksViewModel(
     private val editor: SpotifyPlaylistEditor? = null,
     private val downloads: SpotifyDownloads? = null,
     resolver: SpotifyTrackResolver? = null,
+    /** The songs Meld keeps in this list beside Spotify's tracks: the files of the device added to a playlist. */
+    private val localSongs: (suspend () -> List<SongItem>)? = null,
 ) {
     private val preparingShuffle = MutableStateFlow(false)
     private val deletion = MutableStateFlow(Deletion())
@@ -309,7 +313,28 @@ class SpotifyTracksViewModel(
         val tracks = items.mapNotNull { it.playableTrack }
         if (tracks.isEmpty()) return
         val start = items.take(itemIndex ?: 0).count { it.playableTrack != null }
-        playback?.play(tracks, start, title, more = moreOf(pager, items))
+        val more = moreOf(pager, items)
+        withLocalSongs { local -> playback?.play(tracks, start, title, more = more, then = local) }
+    }
+
+    /**
+     * Runs [play] with the songs that follow Spotify's tracks in the queue. At once where the list has none to
+     * ask for, so that nothing changes for an album, an artist or the liked songs.
+     */
+    private fun withLocalSongs(play: (List<SongItem>) -> Unit) {
+        val source = localSongs ?: return play(emptyList())
+        scope.launch {
+            val local =
+                try {
+                    source()
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (_: Exception) {
+                    // The playlist plays without them rather than not at all.
+                    emptyList()
+                }
+            play(local)
+        }
     }
 
     /**
@@ -333,7 +358,7 @@ class SpotifyTracksViewModel(
         scope.launch {
             try {
                 val tracks = collection.tracks.loadAll().mapNotNull { it.playableTrack }
-                if (tracks.isNotEmpty()) playback.play(tracks, tracks.indices.random(), title, shuffle = true)
+                if (tracks.isNotEmpty()) playback.play(tracks, tracks.indices.random(), title, shuffle = true, then = localSongs?.invoke().orEmpty())
             } catch (error: SpotifyError) {
                 // Already in the pager's state, where the list shows it with a retry.
             } finally {

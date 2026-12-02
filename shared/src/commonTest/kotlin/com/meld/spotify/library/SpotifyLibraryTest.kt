@@ -1,5 +1,6 @@
 package com.meld.spotify.library
 
+import com.metrolist.shared.model.SongItem
 import com.meld.spotify.SpotifyAlbum
 import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyArtistOverview
@@ -123,6 +124,7 @@ private class FakeLibrary(
 private class FakePlayback : SpotifyPlayback {
     var tracks = emptyList<SpotifyTrack>()
     var startIndex = -1
+    var then = emptyList<SongItem>()
     var shuffle = false
     var more: (suspend () -> List<SpotifyTrack>?)? = null
     val queued = mutableListOf<String>()
@@ -132,9 +134,11 @@ private class FakePlayback : SpotifyPlayback {
         startIndex: Int,
         title: String?,
         shuffle: Boolean,
+        then: List<SongItem>,
         more: (suspend () -> List<SpotifyTrack>?)?,
     ) {
         this.tracks = tracks
+        this.then = then
         this.startIndex = startIndex
         this.shuffle = shuffle
         this.more = more
