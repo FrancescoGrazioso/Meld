@@ -191,7 +191,8 @@ internal fun localPlaybackResource(
     hints: ContentHints,
 ): PlaybackResource? {
     // Meld: a song file of the music folder is known by its number alone.
-    val uri = validatedLocalMediaUrl(hints.endpointParams ?: DesktopLocalFiles.shared.addressOf(videoId) ?: videoId.takeIf { it.startsWith("file:") }) ?: return null
+    DesktopLocalFiles.shared.resourceOf(videoId)?.let { return it }
+    val uri = validatedLocalMediaUrl(hints.endpointParams ?: videoId.takeIf { it.startsWith("file:") }) ?: return null
     return PlaybackResource(
         videoId = videoId,
         url = uri,

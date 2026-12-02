@@ -69,16 +69,19 @@ class DesktopLocalFilesTest {
             assertNull(song.artist)
             assertTrue(song.id >= 0)
 
-            // The player finds the file by the song's id, also in a run that never read the list.
-            val address = assertNotNull(files.addressOf("local_${song.id}"))
-            assertEquals(folder.resolve("album/A Song.wav").toUri().toString(), address)
-            assertEquals(address, DesktopLocalFiles { listOf(folder) }.addressOf("local_${song.id}"))
-            assertNull(files.addressOf("local_12345"))
-            assertNull(files.addressOf("dQw4w9WgXcQ"))
+            // The player finds the file by the song's id, also in a run that never read the list, and is handed
+            // its path: a `file:` address is not something its FFmpeg opens on Windows.
+            val resource = assertNotNull(files.resourceOf("local_${song.id}"))
+            assertEquals(folder.resolve("album/A Song.wav").toAbsolutePath().toString(), resource.url)
+            assertEquals("local_${song.id}", resource.videoId)
+            assertEquals("device-file", resource.profileId)
+            assertEquals(resource.url, DesktopLocalFiles { listOf(folder) }.resourceOf("local_${song.id}")?.url)
+            assertNull(files.resourceOf("local_12345"))
+            assertNull(files.resourceOf("dQw4w9WgXcQ"))
 
             // The same number at every read; a file that is gone has no address.
             assertEquals(song.id, fileNumber(folder.resolve("album/../album/A Song.wav")))
             Files.delete(folder.resolve("album/A Song.wav"))
-            assertNull(files.addressOf("local_${song.id}"))
+            assertNull(files.resourceOf("local_${song.id}"))
         }
 }
