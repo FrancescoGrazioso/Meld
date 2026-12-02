@@ -15,6 +15,8 @@ internal class SessionSpotifyLibrary(
 
     override suspend fun artists(offset: Int) = owner.call { libraryArtists(offset) }
 
+    override suspend fun newReleases(offset: Int) = owner.call { newReleases(offset) }
+
     override suspend fun likedSongs(offset: Int) = owner.call { likedSongs(offset) }
 
     override suspend fun playlist(
