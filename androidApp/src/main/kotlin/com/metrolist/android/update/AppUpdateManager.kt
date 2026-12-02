@@ -368,7 +368,7 @@ object AppUpdateManager {
                 .url(NIGHTLY_RELEASE_URL)
                 .header("Accept", "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2022-11-28")
-                .header("User-Agent", "Metrolist/${BuildConfig.VERSION_NAME}")
+                .header("User-Agent", "Meld/${BuildConfig.VERSION_NAME}")
                 .build()
         return client
             .newCall(request)

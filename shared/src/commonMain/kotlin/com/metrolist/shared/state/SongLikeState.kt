@@ -9,6 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import com.meld.spotify.likes.HeldLikes
+import com.meld.spotify.likes.LocalVotes
+import com.meld.spotify.likes.SpotifyLikedOrder
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.shared.api.PlaylistPage
 import com.metrolist.shared.api.SongVote
@@ -72,10 +75,11 @@ object SongLikeState {
     private val _newLikes = MutableSharedFlow<SongItem>(extraBufferCapacity = 16)
     private val _likedSongsFlow = MutableStateFlow(loadLikedSongs())
     private val _likedSongRecency = MutableStateFlow<List<String>>(loadLikedSongRecency())
-    val likedSongRecency: StateFlow<List<String>> = _likedSongRecency.asStateFlow()
+    // Meld: the likes brought in from Spotify take the order they were liked in there.
+    val likedSongRecency: StateFlow<List<String>> = SpotifyLikedOrder.ordered(_likedSongRecency)
 
     // Meld: the list as upstream keeps it, which is what the order above is worked out from.
-    internal val upstreamLikedSongRecency: List<String> get() = storedLikedSongRecency
+    internal val upstreamLikedSongRecency: List<String> get() = _likedSongRecency.value
     private val remoteSyncMutex = Mutex()
 
     private data class RemoteRefresh(
@@ -188,9 +192,9 @@ object SongLikeState {
             remoteSyncGate.withLock {
                 if (Settings.shared !== settings || currentOrderAccount(settings) != account) return
                 persistenceGate.withLock {
-                    if (settings.recoverDatabaseLikes(songs, likedSongs.value, storedLikedSongRecency.value)) {
+                    if (settings.recoverDatabaseLikes(songs, likedSongs.value, _likedSongRecency.value)) {
                         persistenceRevision.incrementAndGet()
-                        _storedLikedSongRecency.value = loadLikedSongRecency()
+                        _likedSongRecency.value = loadLikedSongRecency()
                         updateLikedSongs(loadLikedSongs())
                     }
                 }
@@ -213,7 +217,7 @@ object SongLikeState {
                 customOrdersSettings = null
                 customOrdersCache = null
                 customOrderUpdates = emptyMap()
-                _storedLikedSongRecency.value = loadLikedSongRecency()
+                _likedSongRecency.value = loadLikedSongRecency()
                 updateLikedSongs(loadLikedSongs())
                 updateDislikedSongIds { loadDislikedSongIds() }
             }
@@ -235,7 +239,7 @@ object SongLikeState {
 
     private fun updateLikedSongRecency(songs: List<SongItem>) {
         val ids = songs.mapTo(linkedSetOf(), SongItem::id)
-        _storedLikedSongRecency.update { recency ->
+        _likedSongRecency.update { recency ->
             val retained = recency.filter { it in ids }
             val retainedIds = retained.toHashSet()
             ids.filterNot { it in retainedIds } + retained
@@ -495,7 +499,7 @@ object SongLikeState {
         persistenceGate.withLock {
             persistenceRevision.incrementAndGet()
             settings.likedSongsJson = Json.encodeToString(_likedSongsFlow.value)
-            settings.likedSongsRecencyJson = Json.encodeToString(storedLikedSongRecency.value)
+            settings.likedSongsRecencyJson = Json.encodeToString(_likedSongRecency.value)
             settings.likedSongIds = _likedSongsFlow.value.joinToString(",", transform = SongItem::id)
             if (offlineOrder != null) {
                 settings.likedSongsCustomOrdersJson = Json.encodeToString(offlineOrder)
@@ -538,7 +542,7 @@ object SongLikeState {
                     _likedSongsFlow.value,
                     orders,
                     customOrderUpdates,
-                    storedLikedSongRecency.value,
+                    _likedSongRecency.value,
                 ),
             )
     }
@@ -579,6 +583,9 @@ object SongLikeState {
         } catch (_: Exception) {
         }
     }
+
+    // Meld: its tests of the like state wait here for the snapshot to be written.
+    internal suspend fun awaitPersistence() = remoteSyncGate.withLock { pendingWrite }.await()
 
     private fun updateLikedSongs(
         songs: List<SongItem>,
@@ -628,11 +635,11 @@ object SongLikeState {
         val reconciledRemote = (pendingLikes + songs.filter { pending[it.id] == null }).distinctBy(SongItem::id)
         val snapshotIds = localSnapshot.mapTo(hashSetOf(), SongItem::id)
         val concurrentLikes =
-            storedLikedSongRecency.value
+            _likedSongRecency.value
                 .filter { it !in snapshotIds || it in locallyLikedIds }
                 .takeUnless { accountChanged }
                 .orEmpty()
-        _storedLikedSongRecency.value =
+        _likedSongRecency.value =
             if (accountChanged) {
                 reconciledRemote
             } else {
@@ -1084,7 +1091,7 @@ object SongLikeState {
                 }
             }
             setRemotePreview(
-                mutableRemotePreview.value?.filterKeys { forYouTube[it].let { vote -> vote == null || vote == SongVote.LIKE } },
+                mutableRemotePreview.value?.filterKeys { votes[it].let { vote -> vote == null || vote == SongVote.LIKE } },
             )
             savePendingVotes(pendingVotes() + forYouTube)
         }

@@ -3,6 +3,13 @@ package com.meld.spotify.likes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.concurrent.Volatile
 
 /**
@@ -66,11 +73,33 @@ object SpotifyLikedOrder {
         if (data != this.data) this.data = data
     }
 
+    /**
+     * [recency], upstream's own list as it changes, in the order of [apply]. It follows what Spotify and the
+     * held likes say as well, and its value is always worked out from the list as it is at that moment.
+     */
+    fun ordered(recency: StateFlow<List<String>>): StateFlow<List<String>> = OrderedLikes(recency)
+
     /** [recency] is upstream's list; it is returned as it is while nothing from Spotify is known. */
     fun apply(recency: List<String>): List<String> {
         val data = data.withHeld(HeldLikes.likes)
         last?.let { (from, with, result) -> if (from === recency && with == data) return result }
         return orderLikes(recency, data).also { last = Triple(recency, data, it) }
+    }
+}
+
+@OptIn(ExperimentalForInheritanceCoroutinesApi::class)
+private class OrderedLikes(
+    private val recency: StateFlow<List<String>>,
+) : StateFlow<List<String>> {
+    override val value: List<String> get() = SpotifyLikedOrder.apply(recency.value)
+
+    override val replayCache: List<List<String>> get() = listOf(value)
+
+    override suspend fun collect(collector: FlowCollector<List<String>>): Nothing {
+        combine(recency, snapshotFlow { SpotifyLikedOrder.data }, snapshotFlow { HeldLikes.likes }) { list, _, _ -> SpotifyLikedOrder.apply(list) }
+            .distinctUntilChanged()
+            .collect(collector)
+        awaitCancellation()
     }
 }
 
