@@ -85,6 +85,14 @@ jobs:
             test -n "$SENTRY_AUTH_TOKEN" || { echo "SENTRY_AUTH_TOKEN is required when Sentry upload is enabled" >&2; exit 1; }
           fi
 
+      # Meld: GitHub's Windows image leaves Chocolatey's NASM off the PATH of the job that installs it.
+      - name: Put NASM on the PATH
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nasm -y --no-progress
+          Add-Content $env:GITHUB_PATH 'C:\Program Files\NASM'
+
       - name: Prepare desktop FFmpeg
         uses: ./.github/actions/desktop-ffmpeg
         with:
