@@ -2533,7 +2533,7 @@
     <string name="desktop_minimize_to_tray_desc">En tancar la finestra, Meld es minimitzarà a la safata del sistema en lloc de tancar-se</string>
     <string name="desktop_tray_toggle_on_click">Amaga o mostra en fer clic a la icona de la safata</string>
     <string name="desktop_tray_toggle_on_click_desc">En fer clic amb el botó esquerre a la icona de la safata, es mostrarà o s’amagarà la finestra de Meld</string>
-    <string name="discord_continue_in_browser">Continua iniciant la sessió al Discord des del navegador. Torna al Metrolist quan hagis acabat.</string>
+    <string name="discord_continue_in_browser">Continua iniciant la sessió al Discord des del navegador. Torna al Meld quan hagis acabat.</string>
     <string name="discord_open_browser_again">Torna a obrir</string>
     <string name="discord_browser_open_failed">No s’ha pogut obrir el navegador. Torna-ho a provar.</string>
     <string name="channel_switch_recovery_hint">No s’han pogut carregar els teus canals de YouTube. Torna a iniciar la sessió per actualitzar-la i, després, tria un canal.</string>
@@ -2559,7 +2559,7 @@
     <string name="ai_setup_description">Crea un compte d’OpenRouter, inicia la sessió i tria un model gratuït.</string>
     <string name="ai_setup_step">Pas %1$d de %2$d</string>
     <string name="ai_setup_account">Crea un compte d’OpenRouter</string>
-    <string name="ai_setup_account_description">OpenRouter connecta Metrolist amb models d’IA que tradueixen lletres de cançons.</string>
+    <string name="ai_setup_account_description">OpenRouter connecta Meld amb models d’IA que tradueixen lletres de cançons.</string>
     <string name="ai_setup_limits">Els models gratuïts permeten fins a %1$d sol·licituds per minut i %2$d al dia, o %4$d al dia després de comprar com a mínim %3$d crèdits.</string>
     <string name="ai_setup_create_account">Crea un compte</string>
     <string name="ai_setup_view_limits">Consulta els límits actuals</string>

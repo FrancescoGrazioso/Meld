@@ -43,7 +43,7 @@ internal fun registerDesktopDiscordCallback(displayName: String): Boolean =
                     linuxDiscordLauncher(
                         appImage = System.getenv("APPIMAGE"),
                         launcher = launcher,
-                        packageLauncher = System.getenv("MELD_LAUNCHER"),
+                        packageLauncher = System.getenv("METROLIST_LAUNCHER"),
                     ) ?: return@runCatching false
                 val desktopFile = File(XdgUtils.getSystemXdgDataHome(), "applications/$DISCORD_DESKTOP_FILE")
                 desktopFile.parentFile.mkdirs()

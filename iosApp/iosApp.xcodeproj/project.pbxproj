@@ -115,7 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				C2DBF4EF9D605889B54F6416 /* Meld.app */,
-				5BD10189EFF94ADC9C2BF439 /* MeldWidget.appex */,
+				5BD10189EFF94ADC9C2BF439 /* MetrolistWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";

@@ -788,7 +788,7 @@
     <string name="voice_search_setting_desc">మాటతో వెతకడానికి మైక్రోఫోన్ బటన్ ని వాడండి. చుట్టుపక్కల వినిపిస్తున్న పాటను వెతకడానికి 'వెతికే నావిగేషన్' అంశాన్ని ఎక్కువ సేపు నొక్కండి.</string>
     <string name="spotify_sign_in">స్పాటిఫై లోకి ప్రవేశించండి</string>
     <string name="spotify_sign_in_again">మళ్ళి ప్రవేశించండి</string>
-    <string name="spotify_choose_playlists_supporting">Metrolist లోపలకి తేవడానికి ప్లేలిస్ట్‌లు ఎంచుకోండి.</string>
+    <string name="spotify_choose_playlists_supporting">Meld లోపలకి తేవడానికి ప్లేలిస్ట్‌లు ఎంచుకోండి.</string>
     <plurals name="spotify_selected_playlist_count">
         <item quantity="one">%1$d ప్లేలిస్ట్ ఎంచుకున్నారు</item>
         <item quantity="other">%1$d ప్లేలిస్ట్‌లు ఎంచుకున్నారు</item>
@@ -812,7 +812,7 @@
         <item quantity="other">%1$d పాటలు దిగుమతి అయింది</item>
     </plurals>
     <string name="backup_restore_export_desc">సెట్టింగ్‌లు, గ్రంథాలయం కోసం డేటాబేస్, నచ్చినవి, మరియు చరిత్రను జిప్ (zip) ఫైల్‌లోకి ఎగుమతి చేయండి</string>
-    <string name="backup_restore_import_desc">Metrolist బ్యాకప్‌ను పునరుద్ధరించండి. సరిగా పునరుద్ధరిస్తే యాప్ పునఃప్రారంభమవుతుంది.</string>
+    <string name="backup_restore_import_desc">Meld బ్యాకప్‌ను పునరుద్ధరించండి. సరిగా పునరుద్ధరిస్తే యాప్ పునఃప్రారంభమవుతుంది.</string>
     <string name="backup_restore_busy">పునరుద్ధరిస్తోంది…</string>
     <string name="foreign_import_title">ఇంకొక యాప్ నుండి దిగుమతి చేయండి</string>
     <string name="foreign_import_desc">నచ్చిన పాటలు, ప్లేలిస్ట్‌లు మరియు వినే చరిత్రను InnerTune, OuterTune, ViMusic, RiMusic, Kreate, SimpMusic లేదా Prism బ్యాకప్ నుండి దిగుమతి చేయండి. యాప్ మీ ప్రస్తుత గ్రంథాలయం అలాగే ఉంచుతుంది.</string>
@@ -820,7 +820,7 @@
     <string name="foreign_import_unsupported">ఈ ఫైల్ మద్దతు ఉన్న పాట యాప్ నుండి బ్యాకప్ కాదు</string>
     <string name="foreign_import_failed">దిగుమతి అవ్వలేకపోయింది : %1$s</string>
     <string name="backup_sensitive_title">రహస్యమైన బ్యాకప్</string>
-    <string name="restore_in_progress">మీ బ్యాకప్ పునరుద్ధరిస్తున్నాము…\nMetrolist స్వయంచాలకంగా పునఃప్రారంభిస్తుంది.</string>
+    <string name="restore_in_progress">మీ బ్యాకప్ పునరుద్ధరిస్తున్నాము…\nMeld స్వయంచాలకంగా పునఃప్రారంభిస్తుంది.</string>
     <string name="scrobble_tap_to_disconnect">జోడి తొలగించడానికి నొక్కండి</string>
     <string name="scrobble_enable">స్క్రోబ్లింగ్ (Scrobbling) మోదల పేట్టండి</string>
     <string name="scrobble_connecting">అనుసంధానిస్తోంది…</string>
@@ -840,7 +840,7 @@
     <string name="listenbrainz_connect_title">ListenBrainz ని జోడించండి</string>
     <string name="listenbrainz_user_token">వినియోగదారుల టోకెన్</string>
     <string name="scrobble_create_account">ఖాతాని సృష్టించండి</string>
-    <string name="restore_database_incompatible">ఈ బ్యాకప్ డేటాబేస్ వెర్షన్ %1$d వాడుతుండి, గాని యాప్ వెర్షన్ %2$d వరకే పనిచేస్తుంది. Metrolist ని నవీకరించి మళ్ళి ప్రయతనించండి.</string>
+    <string name="restore_database_incompatible">ఈ బ్యాకప్ డేటాబేస్ వెర్షన్ %1$d వాడుతుండి, గాని యాప్ వెర్షన్ %2$d వరకే పనిచేస్తుంది. Meld ని నవీకరించి మళ్ళి ప్రయతనించండి.</string>
     <string name="restore_failed_detail">%1$s అవ్వుతునప్పుడు బ్యాకప్ ని పునరుద్ధరించలేకపోయాము\n\nఎందుకంటే : %2$s</string>
     <string name="restore_error_unknown">ఇంకా ఏమీ వివరాలు లేవు.</string>
     <string name="restore_stage_reading_backup">బ్యాకప్ ఫైల్ ను చదువుతున్నాము</string>

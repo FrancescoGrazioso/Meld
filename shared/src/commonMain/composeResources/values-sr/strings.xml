@@ -1155,17 +1155,17 @@
     <string name="credits_multiplatform_developer">Multiplatformski programer</string>
     <string name="credits_lyrics_ui_services">Interfejs za tekstove pesama i servisi</string>
     <string name="open_github_profile">Otvori GitHub profil</string>
-    <string name="credits_license_desc">Metrolist je licenciran pod GPL-3.0</string>
+    <string name="credits_license_desc">Meld je licenciran pod GPL-3.0</string>
     <string name="credits_collaborators_section">Saradnici</string>
     <string name="credits_leads_section">Vodiči</string>
     <string name="credits_creator_section">Autor</string>
     <string name="devmode_already_active" translatable="true">Režim za programere je već uključen</string>
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
-    <string name="discord_listen_to_metrolist">Slušaj Metrolist</string>
+    <string name="discord_listen_to_metrolist">Slušaj Meld</string>
     <string name="discord_login_description">Poveži svoj Discord nalog</string>
     <string name="discord_button1_text_default">Slušaj na YouTube Music-u</string>
     <string name="discord_error_denied">Discord je odbio autorizaciju.</string>
-    <string name="discord_error_connection_failed">Povezivanje sa Discord-om nije uspelo. Metrolist će automatski pokušati ponovo.</string>
+    <string name="discord_error_connection_failed">Povezivanje sa Discord-om nije uspelo. Meld će automatski pokušati ponovo.</string>
     <string name="discord_error_no_browser">Nema dostupne aplikacije za otvaranje Discord autorizacije.</string>
     <string name="discord_error_token_exchange_failed">Razmena tokena nije uspela. Pokušajte ponovo.</string>
     <string name="discord_error_token_refresh_failed">Osvežavanje tokena nije uspelo. Prijavite se ponovo.</string>

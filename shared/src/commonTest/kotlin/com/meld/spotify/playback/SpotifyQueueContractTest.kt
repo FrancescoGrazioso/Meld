@@ -73,7 +73,7 @@ class SpotifyQueueContractTest {
             runCurrent()
             assertEquals(yt(20..27) + yt(10..19) + yt(0..9), player.ids)
             assertEquals("yt20", player.queue.currentItem()?.id)
-            assertNull(player.queue.peekPrevious())
+            assertFalse(player.queue.hasPrevious())
             assertFalse(spotifySourcePending())
             assertTrue(player.continuation(listOf("mix0")))
             assertEquals("mix0", player.ids.last())

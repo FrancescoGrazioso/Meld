@@ -9,5 +9,5 @@ internal actual suspend fun diagnosticDeviceInfo(): DiagnosticDeviceInfo =
         platform = System.getProperty("os.name"),
         version = System.getProperty("os.version"),
         device = System.getProperty("os.arch"),
-        crashes = runCatching { FileCrashStore(File(XdgUtils.getXdgDataHome(), "metrolist/crashes")).count() }.getOrNull(),
+        crashes = runCatching { FileCrashStore(File(XdgUtils.getXdgDataHome(), "meld/crashes")).count() }.getOrNull(),
     )

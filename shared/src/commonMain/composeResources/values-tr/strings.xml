@@ -2519,7 +2519,7 @@
     <string name="desktop_tray_toggle_on_click">Sistem tepsisi simgesine tıklandığında gizle veya göster</string>
     <string name="desktop_tray_toggle_on_click_desc">Sistem tepsisi simgesine sol tıklandığında Meld penceresi açılır veya kapatılır</string>
     <string name="desktop_tray_toggle_on_click_desc_mac">Sistem tepsisi simgesine sağ tıklandığında Meld penceresi açılır veya kapatılır</string>
-    <string name="discord_continue_in_browser">Tarayıcınızda Discord oturum açma işlemine devam edin. İşlem tamamlandığında Metrolist'e geri dönün.</string>
+    <string name="discord_continue_in_browser">Tarayıcınızda Discord oturum açma işlemine devam edin. İşlem tamamlandığında Meld'e geri dönün.</string>
     <string name="discord_open_browser_again">Tekrar aç</string>
     <string name="discord_browser_open_failed">Tarayıcı açılamadı. Tekrar açmayı deneyin.</string>
     <string name="channel_switch_recovery_hint">YouTube kanallarınız yüklenemedi. Oturumunuzu yenilemek için yeniden giriş yapın, ardından bir kanal seçin.</string>
@@ -2550,7 +2550,7 @@
     <string name="ai_setup_description">OpenRouter hesabı oluşturun, oturum açın ve ücretsiz bir model seçin.</string>
     <string name="ai_setup_step">%2$d adımın %1$d. adımı</string>
     <string name="ai_setup_account">OpenRouter hesabı oluştur</string>
-    <string name="ai_setup_account_description">OpenRouter, Metrolist'i şarkı sözlerini çeviren yapay zekâ modellerine bağlar.</string>
+    <string name="ai_setup_account_description">OpenRouter, Meld'i şarkı sözlerini çeviren yapay zekâ modellerine bağlar.</string>
     <string name="ai_setup_limits">Ücretsiz modeller dakikada en fazla %1$d, günde %2$d istek hakkı sunar. En az %3$d kredi satın aldığınızda günlük istek limiti %4$d olur.</string>
     <string name="ai_setup_create_account">Hesap oluştur</string>
     <string name="ai_setup_view_limits">Güncel limitleri kontrol et</string>

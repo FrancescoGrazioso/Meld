@@ -89,6 +89,8 @@ import coil3.compose.setSingletonImageLoaderFactory
 import com.materialkolor.ktx.isLight
 import com.materialkolor.utils.ColorUtils
 import com.metrolist.desktop.backup.DesktopAutomaticBackupScheduler
+import com.meld.branding.MeldWindowIcon
+import com.meld.branding.meldWindowIconPainter
 import com.meld.desktop.meldModule
 import com.metrolist.desktop.backup.DesktopBackupRestoreManager
 import com.metrolist.desktop.crash.DesktopCrashRecovery
@@ -282,6 +284,7 @@ import sun.misc.Signal
 import sun.misc.SignalHandler
 import java.awt.Desktop
 import java.awt.Frame
+import java.awt.EventQueue
 import java.awt.GraphicsEnvironment
 import java.awt.Toolkit
 import java.awt.desktop.AppReopenedListener
