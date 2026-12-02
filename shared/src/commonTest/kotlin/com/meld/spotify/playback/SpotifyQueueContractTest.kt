@@ -1,5 +1,8 @@
 package com.meld.spotify.playback
 
+import com.meld.local.LocalTrack
+import com.meld.local.toSong
+import com.metrolist.shared.model.SongItem
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -36,6 +39,8 @@ class SpotifyQueueContractTest {
 
     private fun yt(range: IntRange) = range.map { "yt$it" }
 
+    private fun file(number: Long): SongItem = LocalTrack(number, "File $number", null, null, 60_000, null, 0).toSong()
+
     @Test
     fun androidQueuesTheSourceInItsOrderAroundTheTappedTrack() = runTest { sourceIsQueuedInOrder(android) }
 
@@ -62,6 +67,27 @@ class SpotifyQueueContractTest {
         assertEquals(yt(0..27) + "mix0", player.ids)
         assertEquals(yt(0..19).reversed(), List(20) { player.queue.getPrevious()?.id }, "\"previous\" reaches every earlier track")
     }
+
+    @Test
+    fun whatFollowsTheSourceIsQueuedBehindItsLastTrackOnce() =
+        eachPlayer { player ->
+            val files = listOf(file(1), file(2))
+            playback(player).play(tracks(0..27), startIndex = 20, title = "Mix", then = files)
+            runCurrent()
+            // Every track of Spotify's first, the ones before the tapped track included, and the files after the last.
+            assertEquals(yt(0..27) + listOf("local_1", "local_2"), player.ids.sortedBy { id -> if (id.startsWith("local_")) 100 + id.last().digitToInt() else id.removePrefix("yt").toInt() })
+            assertEquals(listOf("local_1", "local_2"), player.ids.takeLast(2))
+            assertEquals("yt20", player.queue.currentItem()?.id)
+            assertFalse(spotifySourcePending())
+        }
+
+    @Test
+    fun aSourceWithNothingOfSpotifysPlaysWhatFollowsIt() =
+        eachPlayer { player ->
+            playback(player).play(emptyList(), title = "Only files", then = listOf(file(1)))
+            runCurrent()
+            assertEquals(listOf("local_1"), player.ids)
+        }
 
     /** A Listen Together guest's player takes no reorder: the earlier tracks stay where they were appended. */
     @Test

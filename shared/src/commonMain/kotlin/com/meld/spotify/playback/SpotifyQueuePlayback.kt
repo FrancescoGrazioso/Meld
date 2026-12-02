@@ -101,14 +101,19 @@ class SpotifyQueuePlayback(
         startIndex: Int,
         title: String?,
         shuffle: Boolean,
+        then: List<SongItem>,
         more: (suspend () -> List<SpotifyTrack>?)?,
     ) {
         request?.cancel()
         _summary.value = SpotifyPlaybackSummary(title)
-        if (tracks.isEmpty()) return
+        if (tracks.isEmpty()) {
+            // Nothing of Spotify's to match: what follows the source is all there is to play.
+            if (then.isNotEmpty()) target.start(then, title, shuffle)
+            return
+        }
         val start = startIndex.coerceIn(tracks.indices)
         val queueAtRequest = target.queueState.value
-        request = scope.launch { guarded { feed(tracks, start, title, shuffle, more, queueAtRequest) } }
+        request = scope.launch { guarded { feed(tracks, start, title, shuffle, more, queueAtRequest, then) } }
     }
 
     override fun playNext(tracks: List<SpotifyTrack>) {
@@ -138,6 +143,7 @@ class SpotifyQueuePlayback(
         shuffle: Boolean,
         more: (suspend () -> List<SpotifyTrack>?)?,
         queueAtRequest: MusicQueueState,
+        then: List<SongItem> = emptyList(),
     ) {
         // Marks this request's queue entries, so a queue started elsewhere is never mistaken for it.
         val tag = "$QUEUE_SOURCE_PREFIX${random.nextLong()}"
@@ -225,6 +231,8 @@ class SpotifyQueuePlayback(
                     }
                 }
             }
+            // The source has given all it has: what follows it is queued behind it, once, while the queue is still this one.
+            if (started && then.isNotEmpty() && target.queueState.value.has(tag)) target.addToQueue(then.map { it.copy(queueSourceTitle = tag) })
         } finally {
             if (feeding == tag) feeding = null
         }
