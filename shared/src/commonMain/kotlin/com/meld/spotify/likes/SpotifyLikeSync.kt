@@ -550,7 +550,8 @@ class SpotifyLikeSync(
             settings().meldSpotifyLikeOriginsVersion = ORIGINS_VERSION
             liked = dao.likedTracks()
         }
-        if (resolveOrigins(liked)) liked = dao.likedTracks()
+        val unsure = unsureDates(liked)
+        if (resolveOrigins(liked, unsure)) liked = dao.likedTracks()
         val dates = HashMap<String, Long>()
         val origins = HashMap<String, Int>()
         liked.forEach { row ->
@@ -560,14 +561,43 @@ class SpotifyLikeSync(
             if (at > (dates[id] ?: Long.MIN_VALUE)) dates[id] = at
             if (row.origin > (origins[id] ?: LikeOrigin.UNKNOWN)) origins[id] = row.origin
         }
+        // Placed by their date like any copy: where the list has them says nothing either.
+        unsure.forEach { (id, at) ->
+            if (id !in dates) {
+                dates[id] = at
+                origins[id] = LikeOrigin.COPIED
+            }
+        }
         onLikeOrder(SpotifyLikeOrderData(dates, origins))
+    }
+
+    /**
+     * Spotify's date for the songs that are liked here and that no liked track stands for, by song: a track
+     * whose match is not sure enough to like the song in the user's name is kept without one, and yet the
+     * song of that match can be among the likes, an older version of Meld having liked it or the user. The
+     * date is only used to place the song; nothing is liked, un-liked or sent on the strength of it.
+     */
+    private suspend fun unsureDates(liked: List<SpotifyLikedTrackEntity>): Map<String, Long> {
+        val unmatched = liked.filter { it.youtubeId == null && !it.pending && it.addedAt != null }.associate { it.spotifyId to it.addedAt!! }
+        if (unmatched.isEmpty()) return emptyMap()
+        val likedHere = local.order().toSet()
+        val dates = HashMap<String, Long>()
+        matches.getAll(unmatched.keys.toList()).forEach { match ->
+            val song = match.youtubeId?.takeIf { it in likedHere } ?: return@forEach
+            val at = unmatched.getValue(match.spotifyId)
+            if (at > (dates[song] ?: Long.MIN_VALUE)) dates[song] = at
+        }
+        return dates
     }
 
     /**
      * Tells the origin of the likes written before it was kept, once the whole library is in: a list still
      * being brought in has not taken its shape. True when rows were changed.
      */
-    private suspend fun resolveOrigins(liked: List<SpotifyLikedTrackEntity>): Boolean {
+    private suspend fun resolveOrigins(
+        liked: List<SpotifyLikedTrackEntity>,
+        unsure: Map<String, Long> = emptyMap(),
+    ): Boolean {
         val unknown = liked.filter { it.origin == LikeOrigin.UNKNOWN && it.youtubeId != null && it.addedAt != null }
         if (unknown.isEmpty() || liked.any { it.pending }) return false
         val dated = liked.filter { it.youtubeId != null && it.addedAt != null }
@@ -578,8 +608,9 @@ class SpotifyLikeSync(
             resolveLikeOrigins(
                 recency = local.order(),
                 unresolved = unknown.map { it.asLike() },
-                dated = dated.mapTo(hashSetOf()) { it.youtubeId!! },
-                copied = dated.filter { it.origin == LikeOrigin.COPIED }.mapTo(hashSetOf()) { it.youtubeId!! },
+                // The songs dated without a liked track are Spotify likes in the list all the same, and part of its shape.
+                dated = dated.mapTo(hashSetOf()) { it.youtubeId!! } + unsure.keys,
+                copied = dated.filter { it.origin == LikeOrigin.COPIED }.mapTo(hashSetOf()) { it.youtubeId!! } + unsure.keys,
                 // Noted when this installation brought its first library in; before that was kept, worked out.
                 firstImportAt = settings().meldSpotifyLikesFirstImportAt.takeIf { it > 0 } ?: estimateFirstImport(dated.map { it.asLike() }),
             )
@@ -678,7 +709,9 @@ class SpotifyLikeSync(
         // Part of the remembered fingerprint: raising it makes every install read the whole list once more.
         // 2: the like dates are kept.
         const val FINGERPRINT_VERSION = 2
-        const val ORIGINS_VERSION = 2
+        // Raising it has every install tell the origins again.
+        // 3: a library cut up by songs without a date is still one library.
+        const val ORIGINS_VERSION = 3
         const val IMPORT_BATCH = 10
         val PULL_INTERVAL = 1.hours
         val PROFILE_RETRY = 5.minutes
