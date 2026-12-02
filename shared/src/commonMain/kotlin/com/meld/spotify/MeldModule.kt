@@ -1,5 +1,10 @@
 package com.meld.spotify
 
+import com.metrolist.shared.db.historyArtistStatistics
+import com.metrolist.shared.db.MusicDatabase
+import com.meld.spotify.library.rankListenedArtists
+import com.meld.spotify.library.comparable
+import com.meld.spotify.library.SpotifyFromListening
 import androidx.compose.runtime.snapshotFlow
 import com.meld.db.MeldDatabase
 import com.meld.db.SpotifyLikeDao
@@ -129,6 +134,28 @@ fun meldModule(
         single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get()) }
         single {
             val owner = get<SpotifySessionOwner>()
+            val database = getOrNull<MusicDatabase>()
+            SpotifyFromListening(
+                listened = {
+                    val now = Clock.System.now().toEpochMilliseconds()
+
+                    suspend fun listenedSince(days: Int) =
+                        database
+                            ?.historyArtistStatistics(now - days * DAY_MILLIS, now)
+                            .orEmpty()
+                            .groupBy({ it.name }, { it.playTimeMs })
+                            .mapValues { it.value.sum() }
+                    rankListenedArtists(recent = listenedSince(RECENT_LISTENING_DAYS), longer = listenedSince(LISTENING_DAYS))
+                },
+                // Spotify's first artists for the name; the one written the same way is the one meant.
+                findArtist = { name -> owner.call { search(name, limit = ARTIST_LOOKUP_RESULTS).artists.items.firstOrNull { it.name.comparable() == name.comparable() } } },
+                artist = { id -> owner.call { artist(id) } },
+                now = { Clock.System.now().toEpochMilliseconds() },
+                logger = { YtLogger.d("MeldSpotify", it) },
+            )
+        }
+        single {
+            val owner = get<SpotifySessionOwner>()
             SpotifyInHome(
                 scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
                 connection = owner,
@@ -137,6 +164,7 @@ fun meldModule(
                 newReleases = { owner.call { newReleases().items } },
                 categories = { owner.call { musicCategories() } },
                 browse = { uri -> owner.call { browsePage(uri) } },
+                fromListening = { if (Settings.shared.meldHomeFromListening) get<SpotifyFromListening>().shelves() else emptyList() },
             )
         }
         single {
@@ -219,3 +247,12 @@ fun meldModule(
 
 /** Where upstream's playlist import saves the shared session instead of writing the setting itself. */
 fun saveSpotifyGuestSession(value: String) = KoinPlatform.getKoin().get<SpotifySessionOwner>().saveFromGuest(value)
+
+private const val DAY_MILLIS = 24L * 60 * 60 * 1000
+
+/** The two windows of the listening history the home rows are made from, see [rankListenedArtists]. */
+private const val RECENT_LISTENING_DAYS = 14
+private const val LISTENING_DAYS = 90
+
+/** How many of Spotify's artists for a name are looked at to find the one written the same way. */
+private const val ARTIST_LOOKUP_RESULTS = 5
