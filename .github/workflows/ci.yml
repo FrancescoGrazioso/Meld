@@ -56,6 +56,12 @@ jobs:
             libasound2t64 libdrm2 libegl1 libfontconfig1 libfreetype6 \
             libgl1 libpulse0 libva-drm2 libva2 libx11-6 libxcb-shm0
 
+      # The desktop test task needs the FFmpeg natives this action restores or builds.
+      - name: Prepare desktop FFmpeg
+        uses: ./.github/actions/desktop-ffmpeg
+        with:
+          platform: linux-x86_64
+
       - name: Test the Spotify hash script
         run: python3 -m py_compile .github/scripts/check_spotify_hashes.py
 
