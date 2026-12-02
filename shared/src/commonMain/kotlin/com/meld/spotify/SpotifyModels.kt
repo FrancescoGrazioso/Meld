@@ -1,5 +1,7 @@
 package com.meld.spotify
 
+import com.meld.MeldReports
+
 /**
  * One page of a Spotify listing. [nextOffset] is derived from Spotify's own total and the raw
  * item count of the response, never from [items], which may be shorter after parsing.
@@ -184,9 +186,16 @@ sealed class SpotifyError(
         operation: String,
     ) : SpotifyError("$operation: forbidden")
 
-    /** Spotify no longer accepts what this client sends or returns something it cannot read. */
+    /**
+     * Spotify no longer accepts what this client sends or returns something it cannot read. Unlike the others
+     * it is Meld that has to change, so each is reported where it is made: see [MeldReports].
+     */
     class Changed(
         message: String,
         cause: Throwable? = null,
-    ) : SpotifyError(message, cause)
+    ) : SpotifyError(message, cause) {
+        init {
+            MeldReports.handled(this, "spotify")
+        }
+    }
 }

@@ -5,6 +5,8 @@
 
 package com.metrolist.android.utils
 
+import com.meld.sendMeldReportsToSentry
+import com.meld.stopMeldReports
 import android.app.Application
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.playback.PlaybackClientStats
@@ -99,5 +101,6 @@ object SentryManager {
                     event.takeUnless { !consented || it.getTag("playback.recovered") == "true" }?.let(::sanitizeSentryEvent)
                 }
         }
+        sendMeldReportsToSentry()
     }
 }
