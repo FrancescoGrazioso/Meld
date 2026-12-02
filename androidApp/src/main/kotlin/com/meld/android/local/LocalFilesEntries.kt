@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -28,6 +29,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,6 +39,7 @@ import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.meld.local.LocalCovers
 import com.meld.local.LocalFilesContent
 import com.meld.local.LocalFilesStore
 import com.metrolist.android.LocalMiniPlayerBottomInset
@@ -45,14 +49,19 @@ import com.metrolist.android.ui.menu.SongMenu
 import com.metrolist.android.ui.navTabMetadata
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
+import com.metrolist.shared.generated.resources.meld_local_cover_change
+import com.metrolist.shared.generated.resources.meld_local_cover_change_description
+import com.metrolist.shared.generated.resources.meld_local_cover_remove
 import com.metrolist.shared.generated.resources.meld_local_files
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.LocalFilesScreen
 import com.metrolist.shared.ui.navigation.Navigator
 import com.metrolist.shared.ui.tv.tvFocusHighlight
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -77,6 +86,17 @@ private fun LocalFilesHost(navigator: Navigator) {
     var granted by remember { mutableStateOf(context.canReadLocalFiles()) }
     var refused by remember { mutableStateOf(false) }
     var menuSong by remember { mutableStateOf<SongItem?>(null) }
+    val covers = koinInject<LocalCovers>()
+    val chosenCovers by covers.covers.collectAsState()
+    val scope = rememberCoroutineScope()
+    // The song whose cover is being picked: the system picker answers after the menu has closed.
+    var coverFor by rememberSaveable { mutableStateOf<String?>(null) }
+    val pickCover =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { picked ->
+            val songId = coverFor
+            coverFor = null
+            if (picked != null && songId != null) scope.launch { runCatching { covers.set(songId, picked.toString()) } }
+        }
     val title = stringResource(Res.string.meld_local_files)
     val request =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
@@ -141,6 +161,22 @@ private fun LocalFilesHost(navigator: Navigator) {
             onPlayNext = { connection.addToQueue(listOf(song), playNext = true) },
             onAddToQueue = { connection.addToQueue(listOf(song)) },
             onLike = { SongLikeState.toggleLike(song) },
+            trailingPrimaryActions =
+                listOfNotNull(
+                    PlayerMenuAction(
+                        MetrolistIcons.Outlined.Image,
+                        stringResource(Res.string.meld_local_cover_change),
+                        stringResource(Res.string.meld_local_cover_change_description),
+                    ) {
+                        menuSong = null
+                        coverFor = song.id
+                        pickCover.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
+                    PlayerMenuAction(MetrolistIcons.Outlined.Delete, stringResource(Res.string.meld_local_cover_remove)) {
+                        menuSong = null
+                        scope.launch { covers.clear(song.id) }
+                    }.takeIf { song.id in chosenCovers },
+                ),
         )
     }
 }

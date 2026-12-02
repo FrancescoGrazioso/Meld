@@ -1,5 +1,7 @@
 package com.meld.spotify.library
 
+import com.meld.local.SpotifyPlaylistLocalSongs
+import com.meld.local.isLocalFile
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.SpotifyError
@@ -23,6 +25,8 @@ import kotlinx.coroutines.launch
 data class SpotifyPickerState(
     val title: String,
     val track: SpotifyTrack? = null,
+    /** A song file of the device: it is kept in the playlist by Meld alone and Spotify is told nothing. */
+    val local: SongItem? = null,
     /** The whole list being added, when it is more than [track]. */
     val tracks: List<SpotifyTrack> = emptyList(),
     val notFound: Boolean = false,
@@ -52,6 +56,7 @@ class SpotifyPlaylistPicker(
     private val connection: SpotifyConnection,
     private val findOnSpotify: suspend (SongItem) -> SpotifyTrack?,
     private val scope: CoroutineScope,
+    private val localSongs: SpotifyPlaylistLocalSongs? = null,
 ) {
     private val mutableState = MutableStateFlow<SpotifyPickerState?>(null)
     private var load: (suspend () -> Unit)? = null
@@ -60,7 +65,25 @@ class SpotifyPlaylistPicker(
     /** Null while the dialog is closed. */
     val state: StateFlow<SpotifyPickerState?> = mutableState.asStateFlow()
 
-    fun open(song: SongItem) = open(song.title) { listOfNotNull(song.takeUnless { it.isLocal }?.let { findOnSpotify(it) }) }
+    fun open(song: SongItem) = if (song.isLocalFile()) openLocal(song) else open(song.title) { listOfNotNull(findOnSpotify(song)) }
+
+    /** The playlists the user may edit, for a file that only Meld will keep in the one chosen. */
+    private fun openLocal(song: SongItem) {
+        val localSongs = localSongs ?: return
+        job?.cancel()
+        mutableState.value = SpotifyPickerState(song.title, local = song)
+        val load: suspend () -> Unit = {
+            try {
+                val session = connection.state.value
+                val playlists = playlists(null).distinctBy { it.id }.filter { canEditPlaylist(it.ownerId, session) }
+                mutableState.update { it?.copy(loading = false, playlists = playlists, containing = localSongs.playlistsWith(song.id)) }
+            } catch (error: SpotifyError) {
+                mutableState.update { it?.copy(loading = false, error = error) }
+            }
+        }
+        this.load = load
+        job = scope.launch { load() }
+    }
 
     fun open(track: SpotifyTrack) = open(track.name) { listOf(track) }
 
@@ -88,6 +111,13 @@ class SpotifyPlaylistPicker(
     /** The edit is the editor's from here on: closing the dialog does not take it back. */
     fun add(playlist: SpotifyPlaylist) {
         val current = mutableState.value ?: return
+        current.local?.let { song ->
+            scope.launch {
+                localSongs?.add(playlist.id, song)
+                mutableState.update { state -> if (state?.local != song) state else state.copy(added = state.added + playlist.id) }
+            }
+            return
+        }
         val track = current.track ?: return
         if (current.adding != null) return
         mutableState.value = current.copy(adding = playlist.id, error = null)

@@ -36,6 +36,7 @@ import com.meld.spotify.library.url
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.close
 import com.metrolist.shared.generated.resources.meld_spotify_add_to_playlist
+import com.metrolist.shared.generated.resources.meld_local_playlist_note
 import com.metrolist.shared.generated.resources.meld_spotify_added
 import com.metrolist.shared.generated.resources.meld_spotify_songs_count
 import com.metrolist.shared.generated.resources.meld_spotify_already_in_playlist
@@ -72,7 +73,7 @@ fun spotifyPlaylistMenuActions(
     val koin = remember { KoinPlatform.getKoinOrNull() }
     val picker = remember { koin?.getOrNull<SpotifyPlaylistPicker>() }
     val session = remember { koin?.getOrNull<SpotifyConnection>() }?.state?.collectAsState()
-    if (picker == null || song == null || song.isLocal || session?.value !is SpotifyConnectionState.Connected) return emptyList()
+    if (picker == null || song == null || session?.value !is SpotifyConnectionState.Connected) return emptyList()
     return listOf(
         PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd, stringResource(Res.string.meld_spotify_add_to_playlist)) {
             picker.open(song)
@@ -135,7 +136,7 @@ private fun ColumnScope.PickerBody(
         state.loading -> {
             Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 ContainedLoadingIndicator()
-                if (state.track == null) Text(stringResource(Res.string.meld_spotify_searching), Modifier.padding(top = 12.dp))
+                if (state.track == null && state.local == null) Text(stringResource(Res.string.meld_spotify_searching), Modifier.padding(top = 12.dp))
             }
         }
 
@@ -145,12 +146,20 @@ private fun ColumnScope.PickerBody(
         }
 
         state.playlists.isEmpty() -> {
-            NewPlaylistRow(state, picker)
+            if (state.local == null) NewPlaylistRow(state, picker)
             if (state.adding != null) LinearProgressIndicator(Modifier.fillMaxWidth())
             SpotifyNotice(stringResource(Res.string.no_editable_playlists), null, {})
         }
 
         else -> {
+            if (state.local != null) {
+                Text(
+                    text = stringResource(Res.string.meld_local_playlist_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                )
+            }
             OutlinedTextField(
                 value = state.query,
                 onValueChange = picker::setQuery,
@@ -173,7 +182,8 @@ private fun ColumnScope.PickerBody(
             val shown = state.shown
             if (shown.isEmpty()) SpotifyNotice(stringResource(Res.string.search_no_results), null, {})
             DragScrollableColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
-                if (state.query.isBlank()) item(key = "new") { NewPlaylistRow(state, picker) }
+                // A file is not something a new Spotify playlist can be started with: that would make an empty one there.
+                if (state.query.isBlank() && state.local == null) item(key = "new") { NewPlaylistRow(state, picker) }
                 items(shown, key = { it.id }) { playlist ->
                     SpotifyLibraryRow(
                         title = playlist.name,

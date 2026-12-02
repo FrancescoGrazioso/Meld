@@ -8,7 +8,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Upstream tells a song that is a file on the device by this start of its id, next to [SongItem.isLocal]. */
@@ -100,6 +103,7 @@ sealed interface LocalFilesState {
  */
 class LocalFilesStore(
     private val files: LocalFiles?,
+    covers: LocalCovers?,
     private val scope: CoroutineScope,
 ) {
     private val mutableState = MutableStateFlow<LocalFilesState>(LocalFilesState.Idle)
@@ -108,7 +112,19 @@ class LocalFilesStore(
     /** False where the platform gives Meld no collection to read: nothing about local files is shown there. */
     val available: Boolean get() = files != null
 
-    val state: StateFlow<LocalFilesState> = mutableState.asStateFlow()
+    /** What was read, each song with the cover the user chose for it. */
+    val state: StateFlow<LocalFilesState> =
+        if (covers == null) {
+            mutableState.asStateFlow()
+        } else {
+            combine(mutableState, covers.covers) { read, chosen ->
+                if (read is LocalFilesState.Loaded && chosen.isNotEmpty()) {
+                    LocalFilesState.Loaded(read.songs.map { song -> chosen[song.id]?.let { song.copy(thumbnail = it) } ?: song })
+                } else {
+                    read
+                }
+            }.stateIn(scope, SharingStarted.Eagerly, LocalFilesState.Idle)
+        }
 
     /** Reads the collection again. The list on screen stays until the new one is there. */
     fun refresh() {

@@ -29,8 +29,12 @@ import com.meld.spotify.match.SearchScope
 import com.meld.spotify.playback.ManualMatchBackup
 import com.meld.spotify.playback.SpotifyPlayback
 import com.meld.spotify.playback.SpotifyQueuePlayback
+import com.meld.db.LocalSongDao
+import com.meld.local.LocalCoverFiles
+import com.meld.local.LocalCovers
 import com.meld.local.LocalFiles
 import com.meld.local.LocalFilesStore
+import com.meld.local.SpotifyPlaylistLocalSongs
 import com.meld.spotify.playback.SpotifyQueueTarget
 import com.meld.spotify.playback.SpotifyTrackResolver
 import com.meld.spotify.playback.SpotifyVersionPicker
@@ -59,7 +63,8 @@ import kotlin.time.Clock
  * [com.meld.spotify.playback.PlayerQueueTarget], built on the scope the feeder runs on; [onLogout] lets a
  * platform drop Spotify clients it keeps alive outside the session owner. [songDownloads] is the platform's own
  * download queue; without it Spotify tracks cannot be downloaded there. [downloadedSongIds] are the songs it holds.
- * [localFiles] is the device's music collection, where the platform has one Meld can read.
+ * [localFiles] is the device's music collection, where the platform has one Meld can read; [localCoverFiles]
+ * is where it keeps the pictures picked as covers for those songs.
  */
 fun meldModule(
     queueTarget: Scope.(CoroutineScope) -> SpotifyQueueTarget,
@@ -67,9 +72,13 @@ fun meldModule(
     songDownloads: (Scope.() -> SongDownloads)? = null,
     downloadedSongIds: (Scope.() -> Flow<Set<String>>)? = null,
     localFiles: (Scope.() -> LocalFiles)? = null,
+    localCoverFiles: (Scope.() -> LocalCoverFiles)? = null,
 ): Module =
     module {
-        single { LocalFilesStore(localFiles?.invoke(this), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+        single<LocalSongDao> { get<MeldDatabase>().localSongDao() }
+        single { LocalCovers(get(), localCoverFiles?.invoke(this), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+        single { SpotifyPlaylistLocalSongs(get(), get()) }
+        single { LocalFilesStore(localFiles?.invoke(this), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
         single<MeldDatabase> { buildMeldDatabase() }
         single<SpotifyMatchDao> { get<MeldDatabase>().spotifyMatchDao() }
         single {
@@ -167,6 +176,7 @@ fun meldModule(
                 remote = get(),
                 connection = get(),
                 findOnSpotify = get<SpotifyLikeSync>()::spotifyTrackFor,
+                localSongs = get(),
                 scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
             )
         }

@@ -1,5 +1,6 @@
 package com.meld.android
 
+import com.meld.android.local.AndroidLocalCoverFiles
 import com.meld.android.local.AndroidLocalFiles
 import com.meld.spotify.download.SongDownloads
 import com.meld.spotify.meldModule
@@ -37,4 +38,5 @@ val meldModule: Module =
         },
         downloadedSongIds = { get<MusicDatabase>().dao().cachedAudioIdsByKind("DOWNLOAD").map { it.toSet() } },
         localFiles = { AndroidLocalFiles(androidContext()) },
+        localCoverFiles = { AndroidLocalCoverFiles(androidContext()) },
     )
