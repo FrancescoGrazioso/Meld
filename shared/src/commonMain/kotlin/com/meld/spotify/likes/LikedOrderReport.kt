@@ -69,7 +69,7 @@ internal fun likedOrderReport(
     val origins = data.origins.filterKeys { it in listed }.values.groupingBy { it }.eachCount()
     return buildString {
         appendLine("Meld liked order report 1")
-        appendLine("app=$appVersion firstImportDaysAgo=${if (firstImportAt > 0) daysAgo(firstImportAt).toString() else "-"}")
+        appendLine("app=$appVersion firstImportDaysAgo=${if (firstImportAt > 0) daysAgo(firstImportAt).toString() else "-"} spotifyInUse=${data.spotifyInUse}")
         appendLine(
             "songs=${recency.size} dated=${recency.count { it in data.dates }} held=${recency.count { it in held }} " +
                 "copied=${origins[LikeOrigin.COPIED] ?: 0} anchor=${origins[LikeOrigin.ANCHOR] ?: 0} " +

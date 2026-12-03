@@ -37,6 +37,8 @@ object LikeOrigin {
 data class SpotifyLikeOrderData(
     val dates: Map<String, Long> = emptyMap(),
     val origins: Map<String, Int> = emptyMap(),
+    /** Whether the user was liking songs on Spotify when Meld came, see [spotifyWasInUse]. */
+    val spotifyInUse: Boolean = false,
 ) {
     /**
      * With the likes kept off YouTube Music. Upstream's list puts those on top at every read of YouTube,
@@ -47,7 +49,7 @@ data class SpotifyLikeOrderData(
         if (held.isEmpty()) {
             this
         } else {
-            SpotifyLikeOrderData(
+            copy(
                 dates = held + dates,
                 origins = origins + held.keys.associateWith { LikeOrigin.COPIED },
             )
@@ -117,6 +119,12 @@ private class OrderedLikes(
  *
  * A song without a date that stands among the copies of a library brought in at once ([straysAmongCopies]) was
  * brought in with it and is no like the user made there: it goes under the copies, its date being unknown.
+ *
+ * What YouTube lists under the library ([libraryEnd]) was liked there before Meld came, nobody knows when.
+ * For someone who had left Spotify by then, those are the newer likes, and they stay above the library as
+ * said. For someone who was liking songs on Spotify all along ([SpotifyLikeOrderData.spotifyInUse]) they are
+ * of any age, and above the likes of last week they would be wrong: there Spotify's date places the ones
+ * liked on Spotify too, the only date there is, and the others go last.
  */
 internal fun orderLikes(
     recency: List<String>,
@@ -127,7 +135,15 @@ internal fun orderLikes(
 
     fun isCopy(id: String) = id in dates && (data.origins[id] ?: LikeOrigin.UNKNOWN).let { it == LikeOrigin.COPIED || it == LikeOrigin.UNKNOWN }
 
-    val copies = recency.filter(::isCopy).sortedByDescending { dates.getValue(it) }
+    val before = if (data.spotifyInUse) libraryEnd(recency, ::isCopy) else Int.MAX_VALUE
+
+    // A copy, or the user's own like of before Meld came where Spotify's dates are what orders those.
+    fun byDate(
+        index: Int,
+        id: String,
+    ) = isCopy(id) || (index > before && data.origins[id] == LikeOrigin.OWN && id in dates)
+
+    val copies = recency.filterIndexed(::byDate).sortedByDescending { dates.getValue(it) }
     if (copies.isEmpty()) return recency
     val strays = straysAmongCopies(recency, dates, ::isCopy)
     val result = ArrayList<String>(recency.size)
@@ -135,8 +151,8 @@ internal fun orderLikes(
     var next = 0
     var ceiling = Long.MAX_VALUE
     recency.forEachIndexed { index, id ->
-        if (isCopy(id)) return@forEachIndexed
-        if (index in strays) {
+        if (byDate(index, id)) return@forEachIndexed
+        if (index in strays || (index > before && id !in dates)) {
             under += id
             return@forEachIndexed
         }
@@ -149,6 +165,38 @@ internal fun orderLikes(
     while (next < copies.size) result += copies[next++]
     result += under
     return if (result == recency) recency else result
+}
+
+/** Someone who liked a song on Spotify within this long before Meld came was using Spotify then. */
+internal const val SPOTIFY_IN_USE_MILLIS = 90L * 24 * 60 * 60 * 1000
+
+/**
+ * Whether the user was liking songs on Spotify when Meld came, at [cameAt]: one of [dates], Spotify's dates of
+ * the likes, is of the months before. It says which of the two the older likes on YouTube are, see
+ * [orderLikes]. A day that is not known says nothing, and nothing changes. What was liked since does not
+ * count, so the answer stays what it is.
+ */
+internal fun spotifyWasInUse(
+    dates: Collection<Long>,
+    cameAt: Long,
+): Boolean = cameAt > 0 && dates.any { it < cameAt && it >= cameAt - SPOTIFY_IN_USE_MILLIS }
+
+/**
+ * Where the library brought in from Spotify ends in upstream's list: the index of the last song of its lowest
+ * row of [BULK_RUN] copies or more, or of the lowest copy where no row is that long. What the list has under
+ * it was liked on YouTube before anything was brought in.
+ */
+internal fun libraryEnd(
+    recency: List<String>,
+    isCopy: (String) -> Boolean,
+): Int {
+    var end = -1
+    var row = 0
+    recency.forEachIndexed { index, id ->
+        row = if (isCopy(id)) row + 1 else 0
+        if (row >= BULK_RUN) end = index
+    }
+    return if (end >= 0) end else recency.indexOfLast(isCopy).takeIf { it >= 0 } ?: Int.MAX_VALUE
 }
 
 /** A stray is one of at most this many undated songs in a row, with a copy right above and right below them. */

@@ -568,7 +568,7 @@ class SpotifyLikeSync(
                 origins[id] = LikeOrigin.COPIED
             }
         }
-        onLikeOrder(SpotifyLikeOrderData(dates, origins))
+        onLikeOrder(SpotifyLikeOrderData(dates, origins, spotifyWasInUse(dates.values, settings().meldSpotifyLikesFirstImportAt)))
     }
 
     /**
