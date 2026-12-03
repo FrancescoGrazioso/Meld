@@ -38,7 +38,7 @@ class SpotifyLikedOrderTest {
                 appVersion = "0.9.7",
             )
         val lines = report.lines()
-        assertEquals("app=0.9.7 firstImportDaysAgo=5", lines[1])
+        assertEquals("app=0.9.7 firstImportDaysAgo=5 spotifyInUse=false", lines[1])
         assertEquals("songs=8 dated=4 held=1 copied=2 anchor=1 own=1 unknown=0 datedNotListed=1", lines[2])
         // Shown: the anchor, the two undated songs, the held like, then the copies by date around the own like.
         assertEquals("shownTop=" + orderLikes(recency, data("aNew" to 99 * DAY, "cOld" to 40 * DAY, "cNew" to 90 * DAY, "oOwn" to 10 * DAY).withHeld(mapOf("kept" to 97 * DAY))).joinToString(" ") { recency.indexOf(it).toString() }, lines[3])
@@ -226,6 +226,64 @@ class SpotifyLikedOrderTest {
         // And the order of everything the user liked there is the list's.
         val shown = orderLikes(recency, SpotifyLikeOrderData(likes.associate { it.youtubeId to it.likedAt }, origins))
         assertEquals(tail, shown.filter { it.startsWith("y") || it.startsWith("d") })
+    }
+
+    @Test
+    fun forSomeoneWhoWasOnSpotifyTheOlderLikesOnYouTubeGoByDateAndTheUndatedOnesLast() {
+        // The report of 0.9.7: likes on Spotify up to last week; a library an old version brought in, oldest like on
+        // top as that version sent them, every seventh song without a date here; and under it years of likes on
+        // YouTube Music, four in ten of them liked on Spotify too at one time or another.
+        val block = (1..240).map { if (it % 7 == 0) "s$it" else "b$it" }
+        val tail = (1..90).map { if (it % 5 < 2) "d$it" else "y$it" }
+        val recency = listOf("p1", "n1") + block + tail
+        val dates =
+            mapOf("p1" to 250 * DAY) +
+                block.filter { it.startsWith("b") }.associateWith { it.drop(1).toLong() * DAY } +
+                tail.filter { it.startsWith("d") }.associateWith { (it.drop(1).toLong() * 37 % 230 + 1) * DAY }
+        val origins =
+            dates.keys.associateWith {
+                when (it.first()) {
+                    'p' -> LikeOrigin.ANCHOR
+                    'd' -> LikeOrigin.OWN
+                    else -> LikeOrigin.COPIED
+                }
+            }
+        assertTrue(spotifyWasInUse(dates.values, cameAt = 250 * DAY))
+
+        val shown = orderLikes(recency, SpotifyLikeOrderData(dates, origins, spotifyInUse = true))
+        // What was liked since Meld came stays on top, with or without a date.
+        assertEquals(listOf("p1", "n1"), shown.take(2))
+        // Then every song Spotify has a date for, the library and the older likes on YouTube alike, newest first.
+        val dated = shown.drop(2).takeWhile { it in dates }
+        assertEquals(dates.size - 1, dated.size)
+        assertEquals(dated.map { dates.getValue(it) }.sortedDescending(), dated.map { dates.getValue(it) })
+        // And last the songs nobody has a date for, in the list's own order.
+        assertEquals((block + tail).filter { it !in dates }, shown.drop(2 + dated.size))
+
+        // Someone who had left Spotify long before: the same list, and the likes on YouTube stay above the library.
+        val asBefore = orderLikes(recency, SpotifyLikeOrderData(dates, origins))
+        assertEquals(tail, asBefore.filter { it.startsWith("y") || it.startsWith("d") })
+        assertTrue(asBefore.indexOf(tail.last()) < asBefore.indexOf("b1"))
+    }
+
+    @Test
+    fun spotifyWasInUseWhenSomethingWasLikedThereInTheMonthsBeforeMeldCame() {
+        val cameAt = 1_000 * DAY
+        assertTrue(spotifyWasInUse(listOf(100 * DAY, 991 * DAY), cameAt))
+        // The last like on Spotify half a year before: YouTube Music was where the user liked songs by then.
+        assertEquals(false, spotifyWasInUse(listOf(100 * DAY, 800 * DAY), cameAt))
+        // What was liked since Meld came says nothing of before, and neither does a day that is not known.
+        assertEquals(false, spotifyWasInUse(listOf(100 * DAY, 1_200 * DAY), cameAt))
+        assertEquals(false, spotifyWasInUse(listOf(991 * DAY), 0))
+    }
+
+    @Test
+    fun theLibraryEndsAtItsLowestRowOrItsLowestCopy() {
+        val copies = (1..12).map { "c$it" }
+        // A row of ten or more, then a few copies that came on their own among the user's likes.
+        assertEquals(12, libraryEnd(listOf("y1") + copies + listOf("y2", "c20", "y3")) { it.startsWith("c") })
+        assertEquals(3, libraryEnd(listOf("y1", "c1", "y2", "c2", "y3")) { it.startsWith("c") })
+        assertEquals(Int.MAX_VALUE, libraryEnd(listOf("y1", "y2")) { it.startsWith("c") })
     }
 
     @Test
