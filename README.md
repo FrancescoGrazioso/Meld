@@ -23,7 +23,7 @@ Meld is built on [Metrolist](https://github.com/MetrolistGroup/Metrolist). Every
 - **YouTube Music's catalogue** — every Spotify track is matched to a YouTube Music song and played from there, rare tracks, live versions and remixes included
 - **No setup** — sign in to Spotify inside the app. No developer dashboard, no Client ID
 - **No Spotify Premium needed** — Meld reads your library from Spotify and never streams from it, so a free account is enough
-- **More than a phone app** — the same app runs on Android, Windows and Linux
+- **More than a phone app** — the same app runs on Android and Windows, with Linux, macOS and iOS on the way
 
 ## Platforms
 
@@ -31,7 +31,7 @@ Meld is built on [Metrolist](https://github.com/MetrolistGroup/Metrolist). Every
 |---|---|
 | Android | Available |
 | Windows | Available |
-| Linux | Available (AppImage) |
+| Linux | In progress (AppImage, not tested yet) |
 | macOS | In progress |
 | iOS | In progress |
 
@@ -52,7 +52,7 @@ Meld is built on [Metrolist](https://github.com/MetrolistGroup/Metrolist). Every
 
 ### Playback
 - **Matching** — each Spotify track is matched to a YouTube Music song by title, artists, album and length, and the match is remembered
-- **The queue fills as you listen** — a playlist of a thousand songs starts at once; shuffle draws from the whole list
+- **The queue fills as you listen** — a playlist of a thousand songs starts at once; shuffle draws from the whole list, and a queue you closed the app on goes on from where it was
 - **Choose the YouTube version** — when a track is matched to the wrong video, pick another result or paste a YouTube link; the choice is kept, and it is included in backups
 - **Radio** from any Spotify track
 - **Downloads** — download a list, or keep it downloaded so that new songs are fetched by themselves
@@ -69,7 +69,7 @@ Meld is built on [Metrolist](https://github.com/MetrolistGroup/Metrolist). Every
 - On Android, a cover of your choice for any file
 
 ### Everything Metrolist does
-Background playback, synced lyrics, Listen Together, a YouTube Music account with library sync, downloads and offline playback, audio normalization, tempo and pitch, sleep timer, widgets, Discord Rich Presence, Last.fm and ListenBrainz scrobbling, casting, themes, and the rest of what [Metrolist](https://github.com/MetrolistGroup/Metrolist) offers. Meld adds one thing of its own there: SponsorBlock can also skip the non-music parts of songs.
+Background playback, synced lyrics, Listen Together, a YouTube Music account with library sync, downloads and offline playback, audio normalization, tempo and pitch, sleep timer, widgets, Discord Rich Presence, Last.fm and ListenBrainz scrobbling, casting, themes, your year in music each December, and the rest of what [Metrolist](https://github.com/MetrolistGroup/Metrolist) offers. Meld adds one thing of its own there: SponsorBlock can also skip the non-music parts of songs.
 
 ### Not here yet: Qobuz lossless
 
@@ -83,7 +83,7 @@ The previous, Android-only version of Meld had an experimental option to play lo
 
 > **Android:** tap the badge above, or download **Meld.apk** from the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases) and open it on your device. You may need to allow installation from unknown sources in your phone's settings.
 >
-> **Windows and Linux:** the desktop builds are on the same [Releases page](https://github.com/FrancescoGrazioso/Meld/releases).
+> **Windows:** the desktop build is on the same [Releases page](https://github.com/FrancescoGrazioso/Meld/releases).
 >
 > **Coming from an older Meld?** Install the new version over it: your library, likes, playlists and the YouTube versions you chose are carried over.
 
@@ -98,7 +98,7 @@ The previous, Android-only version of Meld had an experimental option to play lo
 ## Setup
 
 1. In Meld, open **Integrations → Spotify** from the profile menu
-2. Sign in: a Spotify sign-in page opens inside the app
+2. Sign in: a Spotify sign-in page opens inside the app. E-mail and password, Facebook and, on Android, Google all work there
 3. Your library appears in the Library and Spotify's feed on Home. Both can be switched off in the same settings page
 4. Optional, in the same page: **Only Spotify on Home**, the like options, and the rows made from your listening
 
@@ -132,7 +132,7 @@ Meld's own code lives in the `com.meld` packages; the rest is Metrolist's, kept 
 
 ### Q: How do I download and install Meld?
 
-Go to the [latest release](https://github.com/FrancescoGrazioso/Meld/releases/latest). On Android download **Meld.apk** and open it; you may need to allow "Install from unknown sources". For Windows and Linux take the desktop build from the same page. You do **not** need the source code files.
+Go to the [latest release](https://github.com/FrancescoGrazioso/Meld/releases/latest). On Android download **Meld.apk** and open it; you may need to allow "Install from unknown sources". For Windows take the desktop build from the same page. You do **not** need the source code files.
 
 ### Q: I saw a Meld APK on a third-party website, is it safe?
 
@@ -144,15 +144,15 @@ No, it is a false positive. Meld is based on [Metrolist](https://github.com/Metr
 
 ### Q: Is there a Meld for PC?
 
-Yes: Windows and Linux builds are on the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases). macOS and iOS are in progress.
+Yes: the Windows build is on the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases). Linux, macOS and iOS are in progress.
 
 ### Q: I signed in to Spotify but I do not see my playlists
 
 They are in the **Library**; the **Spotify** chip at the top shows them alone. On Home, pull down to refresh (on the desktop, use the refresh button). If a notice says the Spotify session has expired, sign in again from **Integrations → Spotify**.
 
-### Q: I cannot sign in to Spotify with Google
+### Q: Can I sign in to Spotify with Google?
 
-Signing in with a Google account does not complete inside the app at the moment. Sign in with your Spotify e-mail and password or with Facebook. If your Spotify account only has a Google sign-in, set a password for it on Spotify's website first.
+On Android, yes: choose "Continue with Google" on Spotify's sign-in page and Google's own sign-in opens inside the app. On the desktop it has not been confirmed to work yet: if it does not complete there, sign in with your Spotify e-mail and password or with Facebook, setting a password for the account on Spotify's website first if it only has a Google sign-in.
 
 ### Q: Songs are not playing, or take long to start
 
