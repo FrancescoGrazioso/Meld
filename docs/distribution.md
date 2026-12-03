@@ -56,7 +56,7 @@ The source recipe and verification live in `aur/`. The generator writes `aur/rel
 
 The sandbox includes PipeWire's client library and plugins for native audio output. It includes `glib-networking` and adds its GIO modules to `GIO_EXTRA_MODULES` for WebKitGTK TLS, preserving any existing module paths.
 
-Nix and Arch install `Metrolist.desktop`, matching the AppImage and native AppImage desktop files, `StartupWMClass=Metrolist` and the Linux window's `Metrolist` app ID.
+Nix and Arch install `meld-music.desktop`, matching the AppImage desktop file, `StartupWMClass=meld-music` and the Linux window's `meld-music` app ID. On Linux the technical name is `meld-music` everywhere a name is shared with other software (package, command, desktop entry, window class): `meld` is GNOME's diff tool. The application is still shown as Meld.
 
 ```sh
 nix build path:./build/distribution/nix
