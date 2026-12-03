@@ -48,6 +48,24 @@ interface SpotifyQueueTarget {
     fun reorder(entryKeys: List<Long>): Boolean
 }
 
+/** What a source has when it is read again: its tracks in its own order, and the songs that follow them. */
+class SpotifySourceContent(
+    val tracks: List<SpotifyTrack>,
+    val then: List<SongItem> = emptyList(),
+)
+
+/**
+ * Where the feeder keeps the name of the source it is feeding from, so that the queue the player brings back
+ * at the next start is gone on with: [read] and [write] are one kept text, empty when no source is unfinished.
+ * [content] reads a source again by the name [SpotifyPlayback.play] was given; it has no tracks when the name
+ * is of nothing any more, and throws as a page does when it could not be read.
+ */
+class SpotifyQueueMemory(
+    val read: () -> String,
+    val write: (String) -> Unit,
+    val content: suspend (source: String) -> SpotifySourceContent,
+)
+
 /**
  * True while the playing queue is a Spotify source that still has tracks to queue. The player asks
  * before it adds recommendations of its own: they belong after the last track of the source.
@@ -82,6 +100,7 @@ class SpotifyQueuePlayback(
     private val target: SpotifyQueueTarget,
     private val scope: CoroutineScope,
     private val random: Random = Random,
+    private val memory: SpotifyQueueMemory? = null,
 ) : SpotifyPlayback {
     private val _summary = MutableStateFlow(SpotifyPlaybackSummary())
     val summary: StateFlow<SpotifyPlaybackSummary> = _summary.asStateFlow()
@@ -102,6 +121,7 @@ class SpotifyQueuePlayback(
         title: String?,
         shuffle: Boolean,
         then: List<SongItem>,
+        source: String?,
         more: (suspend () -> List<SpotifyTrack>?)?,
     ) {
         request?.cancel()
@@ -113,8 +133,69 @@ class SpotifyQueuePlayback(
         }
         val start = startIndex.coerceIn(tracks.indices)
         val queueAtRequest = target.queueState.value
-        request = scope.launch { guarded { feed(tracks, start, title, shuffle, more, queueAtRequest, then) } }
+        request =
+            scope.launch {
+                guarded {
+                    // Marks this request's queue entries, so a queue started elsewhere is never mistaken for it.
+                    val tag = "$QUEUE_SOURCE_PREFIX${random.nextLong()}"
+                    val before = ArrayDeque(tracks.subList(0, start))
+                    val after = ArrayDeque(tracks.subList(start, tracks.size))
+                    feed(tag, before, after, more, then, source, Start(title, shuffle, queueAtRequest))
+                }
+            }
     }
+
+    /**
+     * Goes on with the source the last run of the app was feeding from, once the player has brought that queue
+     * back: the source is read again and what the queue does not have of it follows as it would have. Nothing
+     * happens when no source was left unfinished, when the player comes back with another queue, or when the
+     * source no longer has any of the queued songs. Called once, when the app starts.
+     */
+    fun resume() {
+        val memory = memory ?: return
+        if (request != null) return
+        val kept = memory.read().split('\n', limit = 2)
+        if (kept.size != 2) return
+        val (tag, source) = kept
+        // From now on, so the player adds nothing of its own behind a source that is about to go on.
+        feeding = tag
+        YtLogger.d(TAG, "A queue of $source was left unfinished: waiting for the player to bring it back")
+        request = scope.launch { guarded { resume(memory, tag, source) } }
+    }
+
+    private suspend fun resume(
+        memory: SpotifyQueueMemory,
+        tag: String,
+        source: String,
+    ) {
+        try {
+            // The player brings its queue back a moment after it starts; any other queue ends this.
+            val restored = target.queueState.first { it.entries.isNotEmpty() }
+            if (!restored.has(tag)) {
+                YtLogger.d(TAG, "Not going on with $source: the player came back with another queue of ${restored.entries.size} songs")
+                return forget(tag)
+            }
+            val content = asked({ target.queueState.value.has(tag) }) { memory.content(source) } ?: return forget(tag)
+            val queue = target.queueState.value
+            val left = remainderOf(content.tracks, queue.tagged(tag).songIds(queue), resolver.links().first(), target.shuffleEnabled.value)
+            if (left == null) {
+                YtLogger.d(TAG, "Not going on with $source: none of its ${content.tracks.size} tracks is among the ${queue.tagged(tag).size} queued songs")
+                return forget(tag)
+            }
+            YtLogger.d(TAG, "Going on with $source: ${left.before.size} tracks before the queued ones, ${left.after.size} after")
+            val queued = queue.entries.mapTo(hashSetOf()) { it.song.id }
+            feed(tag, ArrayDeque(left.before), ArrayDeque(left.after), null, content.then.filterNot { it.id in queued }, source, start = null)
+        } finally {
+            if (feeding == tag) feeding = null
+        }
+    }
+
+    /** How a queue is started: absent for one that is already playing, see [resume]. */
+    private class Start(
+        val title: String?,
+        val shuffle: Boolean,
+        val queueAtRequest: MusicQueueState,
+    )
 
     override fun playNext(tracks: List<SpotifyTrack>) {
         scope.launch {
@@ -136,21 +217,21 @@ class SpotifyQueuePlayback(
         }
     }
 
+    /**
+     * Queues [after] ahead of the listener and [before] in front of the queued tracks, then [more] and at last
+     * [then]. With [start] the first of [after] starts the queue; without, the queue tagged [tag] is playing.
+     */
     private suspend fun feed(
-        tracks: List<SpotifyTrack>,
-        start: Int,
-        title: String?,
-        shuffle: Boolean,
+        tag: String,
+        before: ArrayDeque<SpotifyTrack>,
+        after: ArrayDeque<SpotifyTrack>,
         more: (suspend () -> List<SpotifyTrack>?)?,
-        queueAtRequest: MusicQueueState,
-        then: List<SongItem> = emptyList(),
+        then: List<SongItem>,
+        source: String?,
+        start: Start?,
     ) {
-        // Marks this request's queue entries, so a queue started elsewhere is never mistaken for it.
-        val tag = "$QUEUE_SOURCE_PREFIX${random.nextLong()}"
-        val before = ArrayDeque(tracks.subList(0, start))
-        val after = ArrayDeque(tracks.subList(start, tracks.size))
         var nextPage = more
-        var started = false
+        var started = start == null
         try {
             while (before.isNotEmpty() || after.isNotEmpty() || nextPage != null) {
                 var low = true
@@ -162,18 +243,18 @@ class SpotifyQueuePlayback(
                         combine(target.queueState, target.shuffleEnabled, ::Pair).first { (queue, on) ->
                             !queue.has(tag) || on || queue.upcoming(tag) < LOW_WATER || before.isNotEmpty()
                         }
-                    if (!state.has(tag)) return
+                    if (!state.has(tag)) return forget(tag)
                     low = state.upcoming(tag) < LOW_WATER
                     shuffled = shuffleOn
                 }
                 val current = {
                     val queue = target.queueState.value
-                    if (started) queue.has(tag) else !queue.replacedSince(queueAtRequest)
+                    if (start == null || started) queue.has(tag) else !queue.replacedSince(start.queueAtRequest)
                 }
                 // A shuffled source is drawn from as a whole, so all its pages are read before the next draw.
                 do {
                     val page = nextPage?.takeIf { shuffled || (low && after.isEmpty()) } ?: break
-                    val loaded = loadPage(page, current)
+                    val loaded = asked(current, page)
                     if (loaded == null) nextPage = null else after += loaded
                 } while (shuffled && current())
                 if (!started && after.isEmpty()) return
@@ -205,17 +286,19 @@ class SpotifyQueuePlayback(
                 if (songs.isEmpty()) continue
                 currentCoroutineContext().ensureActive()
                 val queue = target.queueState.value
-                if (!started) {
-                    if (queue.replacedSince(queueAtRequest)) return
+                if (start != null && !started) {
+                    if (queue.replacedSince(start.queueAtRequest)) return
                     feeding = tag
-                    target.start(songs, title, shuffle)
+                    target.start(songs, start.title, start.shuffle)
                     withTimeoutOrNull(START_TIMEOUT) {
                         target.queueState.first { it.has(tag) }
-                        if (shuffle) target.shuffleEnabled.first { it }
+                        if (start.shuffle) target.shuffleEnabled.first { it }
                     } ?: return
                     started = true
+                    // Kept from here: a queue that never started is not one to go on with.
+                    memory?.write(source?.let { "$tag\n$it" }.orEmpty())
                 } else {
-                    if (!queue.has(tag)) return
+                    if (!queue.has(tag)) return forget(tag)
                     val known = queue.tagged(tag)
                     target.addToQueue(songs)
                     // Without this the next round would read the queue from before the append and feed again.
@@ -233,24 +316,34 @@ class SpotifyQueuePlayback(
             }
             // The source has given all it has: what follows it is queued behind it, once, while the queue is still this one.
             if (started && then.isNotEmpty() && target.queueState.value.has(tag)) target.addToQueue(then.map { it.copy(queueSourceTitle = tag) })
+            forget(tag)
         } finally {
             if (feeding == tag) feeding = null
         }
     }
 
-    /** The next page, asked again after a growing pause while it fails; null when there is none or the queue is no longer [current]. */
-    private suspend fun loadPage(
-        more: suspend () -> List<SpotifyTrack>?,
+    /** The source this feeder was on is finished or is no longer the queue: there is nothing to go on with. */
+    private fun forget(tag: String) {
+        val memory = memory ?: return
+        if (memory.read().startsWith("$tag\n")) memory.write("")
+    }
+
+    /**
+     * What [ask] answers, the next page of a source or a source read again: asked again after a growing pause
+     * while it fails. Null when it answers that there is nothing, or the queue is no longer [current].
+     */
+    private suspend fun <T : Any> asked(
         current: () -> Boolean,
-    ): List<SpotifyTrack>? {
+        ask: suspend () -> T?,
+    ): T? {
         var pause = RETRY_PAUSE
         while (true) {
             try {
-                return more()
+                return ask()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                YtLogger.e(TAG, "Spotify page failed, asking again in $pause", e)
+                YtLogger.e(TAG, "Spotify source failed, asking again in $pause", e)
             }
             delay(pause)
             if (!current()) return null
@@ -299,6 +392,44 @@ class SpotifyQueuePlayback(
 }
 
 private fun MusicQueueState.tagged(tag: String): List<Long> = entries.filter { it.song.queueSourceTitle == tag }.map { it.key }
+
+private fun List<Long>.songIds(queue: MusicQueueState): List<String> {
+    val songs = queue.entries.associate { it.key to it.song.id }
+    return mapNotNull(songs::get)
+}
+
+/** What a source still has to give to a queue that holds part of it. */
+internal class SourceRemainder(
+    /** The tracks that go in front of the queued ones, in the source's order. */
+    val before: List<SpotifyTrack>,
+    /** The tracks that follow the queued ones. */
+    val after: List<SpotifyTrack>,
+)
+
+/**
+ * What of [tracks], a source in its own order, the queue does not have yet. [queued] are the songs of the
+ * source in the queue, in the queue's order, and [links] the YouTube song each Spotify track was matched to.
+ *
+ * A queue that follows the source's order is one played from a track on: what comes after its last song
+ * follows, what comes before its first goes in front. A queue in any other order, and a [shuffled] one, takes
+ * every track it does not have. Null when none of the queued songs is a track of the source: the source
+ * changed, or its tracks were matched anew, and there is no telling where the queue stands in it.
+ */
+internal fun remainderOf(
+    tracks: List<SpotifyTrack>,
+    queued: List<String>,
+    links: Map<String, String?>,
+    shuffled: Boolean,
+): SourceRemainder? {
+    val places = HashMap<String, Int>()
+    tracks.forEachIndexed { index, track -> links[track.id]?.let { if (it !in places) places[it] = index } }
+    val there = queued.mapNotNull(places::get)
+    if (there.isEmpty()) return null
+    val inOrder = !shuffled && there.zipWithNext().all { (a, b) -> a < b }
+    if (inOrder) return SourceRemainder(tracks.subList(0, there.first()), tracks.subList(there.last() + 1, tracks.size))
+    val has = there.toSet()
+    return SourceRemainder(emptyList(), tracks.filterIndexed { index, _ -> index !in has })
+}
 
 private fun MusicQueueState.has(tag: String): Boolean = entries.any { it.song.queueSourceTitle == tag }
 

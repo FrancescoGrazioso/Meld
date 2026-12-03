@@ -15,6 +15,10 @@ interface SpotifyPlayback {
      *
      * [then] are songs that follow the source and are no Spotify tracks, such as the files of the device
      * kept in a playlist: queued as they are, behind the last track, once the source has given all it has.
+     *
+     * [source] names the list [tracks] and [more] are, in its own order, for a player that can read it again:
+     * a queue the app was closed on is then gone on with at the next start. Null for anything else, such as a
+     * searched or sorted view of a list.
      */
     fun play(
         tracks: List<SpotifyTrack>,
@@ -22,6 +26,7 @@ interface SpotifyPlayback {
         title: String? = null,
         shuffle: Boolean = false,
         then: List<SongItem> = emptyList(),
+        source: String? = null,
         more: (suspend () -> List<SpotifyTrack>?)? = null,
     )
 

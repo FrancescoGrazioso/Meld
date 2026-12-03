@@ -408,6 +408,7 @@ private class Player : SpotifyPlayback {
         title: String?,
         shuffle: Boolean,
         then: List<SongItem>,
+        source: String?,
         more: (suspend () -> List<SpotifyTrack>?)?,
     ) {
         calls += "play:${tracks.joinToString(",") { it.id }}@$startIndex:$title"
