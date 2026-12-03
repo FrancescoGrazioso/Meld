@@ -51,9 +51,11 @@ private const val APP_DIR_NAME = "meld"
 private const val SETTINGS_FILE_NAME = "settings.properties"
 private const val SECRETS_FILE_NAME = "secrets.properties"
 private const val WINDOWS_SECRET_ENTROPY = "MetrolistDesktopSecretsV1"
-private const val MAC_KEYCHAIN_KEY_SERVICE = "com.metrolist.desktop.encryption-key-v1"
+// Meld: its own keychain entry. With Metrolist's name the two apps shared one key, and losing it signed both out.
+private const val MAC_KEYCHAIN_KEY_SERVICE = "com.meld.desktop.encryption-key-v1"
 private const val MAC_KEYCHAIN_KEY_ACCOUNT = "desktop-secrets"
-private const val MAC_LEGACY_KEYCHAIN_SERVICE = "com.metrolist.desktop"
+// Meld: it never had an entry of the old kind, and Metrolist's is not Meld's to bring in and delete.
+private const val MAC_LEGACY_KEYCHAIN_SERVICE = "com.meld.desktop"
 private const val MAC_SECRET_KEY_BYTES = 32
 private const val MAC_GCM_NONCE_BYTES = 12
 private val MAC_ENCRYPTED_FILE_MAGIC = byteArrayOf(0x4d, 0x4c, 0x53, 0x4b, 0x31)
@@ -572,13 +574,8 @@ private fun migrateLegacyPreferences(
 ) {
     // Global preferences belong to the installed copy; a portable copy must not import or clear its credentials.
     if (PortableMode.directory != null) return
-    val root = Preferences.userRoot()
-    val legacyNodes =
-        listOf(
-            root,
-            root.node("/com/metrolist/composeApp/state"),
-            root.node("/com/metrolist/desktop/state"),
-        )
+    // Meld: none. Those of upstream hold the sign-ins of an old Metrolist, which are not Meld's to take and remove.
+    val legacyNodes = emptyList<Preferences>()
     val legacySecretAliases =
         mapOf(
             "innerTubeCookie" to listOf("innerTubeCookie", "COOKIES"),
@@ -998,12 +995,13 @@ internal class LinuxSecretServiceStore(
         const val CLEAR_KEY = "__metrolist_clear__"
 
         // Portable copies keep their own keyring entry so they never share sign-ins with an installed copy.
+        // Meld: its own keyring item, not the one Metrolist keeps its sign-ins in.
         val attributes =
             listOf(
                 "service",
-                "com.metrolist.desktop",
+                "com.meld.desktop",
                 "schema",
-                "metrolist-settings",
+                "meld-settings",
                 "account",
                 PortableMode.id?.let { "desktop-secrets-portable-$it" } ?: "desktop-secrets",
             )
