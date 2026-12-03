@@ -48,7 +48,6 @@ import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
 import com.metrolist.shared.ui.components.SectionTitle
 import com.metrolist.shared.ui.components.images.AsyncImage
-import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.SpotifyFolderScreen
 import com.metrolist.shared.settings.Settings
@@ -157,7 +156,7 @@ private class OnlyItems(
  * account, the feed switched off in the Spotify settings, or the feed still loading. It holds the
  * app's own recommendations back only on the Spotify-only home the user can ask for in the settings.
  *
- * [onOpen] opens a Spotify route; a host that provides upstream's [LocalNavigator] leaves it out.
+ * [onOpen] opens a Spotify route; left out, the route is opened as [spotifyRouteOpener] says.
  */
 @Composable
 fun spotifyHomeExtras(onOpen: ((Screen) -> Unit)? = null): HomeExtras {
@@ -167,7 +166,7 @@ fun spotifyHomeExtras(onOpen: ((Screen) -> Unit)? = null): HomeExtras {
     val spotifyOnly = state.replacesHome(Settings.shared.meldHomeSpotifyOnly)
     if (!state.expired && error == null && state.shelves.isEmpty()) return if (spotifyOnly) HomeExtras.Waiting else HomeExtras.None
 
-    val open by rememberUpdatedState(onOpen ?: LocalNavigator.current::navigate)
+    val open by rememberUpdatedState(onOpen ?: spotifyRouteOpener())
     return remember(home, state, spotifyOnly) {
         HomeExtras(
             spotifyOnly = spotifyOnly,
