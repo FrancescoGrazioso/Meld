@@ -12,7 +12,7 @@ import com.metrolist.shared.ui.components.LibraryItemContainer
 import com.metrolist.shared.ui.components.ListCard
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.LocalFilesScreen
-import com.metrolist.shared.ui.navigation.LocalNavigator
+import com.meld.spotify.ui.spotifyRouteOpener
 import com.metrolist.shared.ui.screens.LibraryFilter
 import org.jetbrains.compose.resources.stringResource
 import org.koin.mp.KoinPlatform
@@ -30,12 +30,12 @@ fun localFilesLibraryRow(
 ): (@Composable (isGridView: Boolean) -> Unit)? {
     val store = remember { KoinPlatform.getKoinOrNull()?.getOrNull<LocalFilesStore>() }
     if (store?.available != true || hidden || query.isNotBlank() || (filter != null && filter != LibraryFilter.TRACKS)) return null
-    val navigator = LocalNavigator.current
+    val open = spotifyRouteOpener()
     return { isGridView ->
         LibraryItemContainer(
             isGridView = isGridView,
             onMenuClick = null,
-            modifier = Modifier.clickable { navigator.navigate(LocalFilesScreen) },
+            modifier = Modifier.clickable { open(LocalFilesScreen) },
         ) {
             val title = stringResource(Res.string.meld_local_files)
             val subtitle = stringResource(Res.string.meld_local_files_description)

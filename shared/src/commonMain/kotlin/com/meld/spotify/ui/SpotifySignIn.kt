@@ -37,6 +37,22 @@ class SpotifySignIn(
     }
 }
 
+/** The platform's login window: it is shown, then calls `onCookie` with `sp_dc` or `onDismiss`. */
+fun interface SpotifySignInWindow {
+    @Composable
+    fun Show(
+        onCookie: (String) -> Unit,
+        onDismiss: () -> Unit,
+    )
+}
+
+/** The sign-in through the window the platform gave Meld's module, or null where it gave none. */
+@Composable
+fun rememberSpotifySignIn(): (() -> Unit)? {
+    val window = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifySignInWindow>() } ?: return null
+    return rememberSpotifySignIn { onCookie, onDismiss -> window.Show(onCookie, onDismiss) }
+}
+
 /**
  * Returns the action that starts a Spotify sign-in, or null where Meld's module is not registered.
  * [capture] is the platform's whole part: show the login window, then call `onCookie` with `sp_dc`

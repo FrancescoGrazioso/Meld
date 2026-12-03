@@ -111,6 +111,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import coil3.SingletonImageLoader
 import coil3.compose.LocalPlatformContext
+import com.meld.spotify.playback.MeldMobilePlayer
+import com.meld.spotify.ui.SpotifyMobileRoutes
+import com.meld.spotify.ui.SpotifyMobileScreen
 import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.api.artwork.AnimatedArtworkService
 import com.metrolist.shared.auth.YouTubeSessionState
@@ -393,6 +396,7 @@ fun MobileApp(
     val lyricsRepository = remember { KoinPlatform.getKoin().get<LyricsRepository>() }
     val platformContext = LocalPlatformContext.current
     val playerSession = remember(playbackController, scope) { PlaybackControllerPlayerSession(playbackController, scope) }
+    MeldMobilePlayer(playbackController, playerSession) // Meld: the Spotify feeder plays through this player.
     val playerViewModel =
         remember(playerSession, lyricsRepository, scope) {
             PlayerViewModel(
@@ -1853,6 +1857,16 @@ fun MobileApp(
                                     modifier = Modifier.fillMaxSize().padding(routePadding),
                                 )
                             }
+
+                            // Meld: the Spotify screens.
+                            is MobileRoute.Meld -> {
+                                SpotifyMobileScreen(
+                                    screen = route.screen,
+                                    onBack = ::back,
+                                    bottomContentPadding = playerContentPadding,
+                                    modifier = Modifier.fillMaxSize().padding(routePadding),
+                                )
+                            }
                         }
                     }
 
@@ -1868,7 +1882,10 @@ fun MobileApp(
                                 transitionSpec = { navigationMotion.transition() },
                                 label = "mobileNavigation",
                             ) { (_, entry, route) ->
-                                NavigationDestination(route.motionScreen, this) { RenderRoute(route, entry) }
+                                // Meld: its screens open their routes among this app's own.
+                                NavigationDestination(route.motionScreen, this) {
+                                    SpotifyMobileRoutes(::open) { RenderRoute(route, entry) }
+                                }
                             }
                         }
                     }

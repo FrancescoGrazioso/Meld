@@ -92,12 +92,13 @@ import kotlin.time.Instant
 
 /**
  * Registers the Spotify page and returns its id, or null where Meld's module is not registered or
- * the host has no login window to open ([onSignIn] is null).
+ * there is no login window to open: the host passed none ([hostSignIn] is null) and gave Meld's module none.
  */
 @Composable
 @NonRestartableComposable
-internal fun SettingsUiRegistryBuilder.spotifyPage(onSignIn: (() -> Unit)?): SettingsPageId? {
+internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): SettingsPageId? {
     val connection = remember { KoinPlatform.getKoin().getOrNull<SpotifyConnection>() }
+    val onSignIn = hostSignIn ?: rememberSpotifySignIn()
     if (connection == null || onSignIn == null) return null
     // State changes must rebuild the registry that owns these rows.
     val state by connection.state.collectAsState()
