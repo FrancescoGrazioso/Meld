@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -77,21 +78,28 @@ class HomeExtras internal constructor(
     fun loadMore(onLoadMore: (() -> Unit)?): (() -> Unit)? = onLoadMore.takeUnless { spotifyOnly }
 
     /**
-     * What a host puts above the rows: YouTube Music's chips, and its loading and error rows. None of it
-     * belongs on a Spotify-only home, whose own state is the Spotify rows.
+     * What a host puts above the rows: YouTube Music's chips, its loading and error rows, and the card of the
+     * year's Wrapped. On a Spotify-only home the chips are Spotify's and the state is that of the Spotify rows,
+     * so of the host's own only what [staysAboveSpotifyOnlyHome] is left: the card is the app's, not YouTube
+     * Music's, and is shown wherever the host shows it.
      */
-    fun <T : Any> header(header: T?): T? = header.takeUnless { spotifyOnly }
+    fun header(header: HomeHeader?): HomeHeader? {
+        if (!spotifyOnly) return header
+        return { horizontalShelves ->
+            // The Spotify rows arrive after the app's own, and so may the host's card: without something that
+            // is first from the start, the list stays on what it showed first (the Speed dial) and opens
+            // scrolled down to it.
+            item(key = "spotify_home_top", contentType = "spotify_home_top") { Spacer(Modifier.fillMaxWidth().height(1.dp)) }
+            chips?.let { chips -> item(key = "spotify_home_chips", contentType = "spotify_home_chips") { chips() } }
+            header?.invoke(OnlyItems(this, ::staysAboveSpotifyOnlyHome), horizontalShelves)
+        }
+    }
 
     /** The Spotify rows as items of the home list. They come first: Spotify is what Meld is opened for. */
     fun items(
         scope: LazyListScope,
         isWide: Boolean,
     ) {
-        // A Spotify-only home has none of the host's rows on top, and the Spotify rows arrive after the app's
-        // own: without something that is first from the start, the list stays on what it showed first (the
-        // Speed dial) and opens scrolled down to it.
-        if (spotifyOnly) scope.item(key = "spotify_home_top", contentType = "spotify_home_top") { Spacer(Modifier.fillMaxWidth().height(1.dp)) }
-        chips?.let { chips -> scope.item(key = "spotify_home_chips", contentType = "spotify_home_chips") { chips() } }
         status?.let { status ->
             scope.item(key = "spotify_home_status", contentType = "spotify_home_status") { HomeFrame(isWide, inset = true) { status() } }
         }
@@ -106,6 +114,42 @@ class HomeExtras internal constructor(
         /** A Spotify-only home whose feed has not arrived yet. */
         internal val Waiting = HomeExtras(spotifyOnly = true)
     }
+}
+
+/** What a host puts above the rows of the home screen, told whether its shelves scroll sideways. */
+typealias HomeHeader = LazyListScope.(horizontalShelves: Boolean) -> Unit
+
+/**
+ * Whether an item a host puts above the rows, by its key, stays on a Spotify-only home: the card of the
+ * year's Wrapped, which every host that has it names so.
+ */
+internal fun staysAboveSpotifyOnlyHome(key: Any?): Boolean = key == "wrapped_card"
+
+/** A list that takes the single items whose key [keeps] says to and drops everything else put in it. */
+private class OnlyItems(
+    private val list: LazyListScope,
+    private val keeps: (key: Any?) -> Boolean,
+) : LazyListScope {
+    override fun item(
+        key: Any?,
+        contentType: Any?,
+        content: @Composable LazyItemScope.() -> Unit,
+    ) {
+        if (keeps(key)) list.item(key, contentType, content)
+    }
+
+    override fun items(
+        count: Int,
+        key: ((index: Int) -> Any)?,
+        contentType: (index: Int) -> Any?,
+        itemContent: @Composable LazyItemScope.(index: Int) -> Unit,
+    ) = Unit
+
+    override fun stickyHeader(
+        key: Any?,
+        contentType: Any?,
+        content: @Composable LazyItemScope.(Int) -> Unit,
+    ) = Unit
 }
 
 /**
