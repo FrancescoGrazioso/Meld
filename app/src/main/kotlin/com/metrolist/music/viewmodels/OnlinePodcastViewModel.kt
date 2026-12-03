@@ -63,12 +63,32 @@ class OnlinePodcastViewModel @Inject constructor(
                     podcast.value = podcastPage.podcast
                     episodes.value = podcastPage.episodes
                     _isLoading.value = false
+                    loadRemainingEpisodes(podcastPage.podcast, podcastPage.continuation)
                 }.onFailure { throwable ->
                     Timber.e(throwable, "Failed to load podcast: ${throwable.message}")
                     _error.value = throwable.message ?: "Failed to load podcast"
                     _isLoading.value = false
                     reportException(throwable)
                 }
+        }
+    }
+
+    /**
+     * YouTube Music returns podcast episodes in pages of about 20. Keep fetching the next page
+     * until there are none left, appending episodes as they arrive.
+     */
+    private suspend fun loadRemainingEpisodes(podcastItem: PodcastItem, firstContinuation: String?) {
+        var continuation = firstContinuation
+        val seenTokens = mutableSetOf<String>()
+        while (continuation != null && seenTokens.add(continuation) && seenTokens.size <= MAX_CONTINUATION_PAGES) {
+            val page = YouTube.podcastContinuation(continuation, podcastItem)
+                .onFailure { Timber.w(it, "Failed to load more podcast episodes") }
+                .getOrNull() ?: break
+            val knownIds = episodes.value.mapTo(HashSet()) { it.id }
+            val newEpisodes = page.episodes.filter { knownIds.add(it.id) }
+            if (newEpisodes.isEmpty()) break
+            episodes.value = episodes.value + newEpisodes
+            continuation = page.continuation
         }
     }
 
@@ -117,6 +137,10 @@ class OnlinePodcastViewModel @Inject constructor(
      * Legacy method - now calls toggleSubscription
      */
     fun toggleLibrary() = toggleSubscription()
+
+    private companion object {
+        const val MAX_CONTINUATION_PAGES = 100
+    }
 
     fun retry() {
         fetchPodcastData()

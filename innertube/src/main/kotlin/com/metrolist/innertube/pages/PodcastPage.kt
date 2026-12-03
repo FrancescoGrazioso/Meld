@@ -9,6 +9,11 @@ import com.metrolist.innertube.models.PodcastItem
 import com.metrolist.innertube.models.splitBySeparator
 import com.metrolist.innertube.utils.parseTime
 
+data class PodcastContinuationPage(
+    val episodes: List<EpisodeItem>,
+    val continuation: String?,
+)
+
 data class PodcastPage(
     val podcast: PodcastItem,
     val episodes: List<EpisodeItem>,
