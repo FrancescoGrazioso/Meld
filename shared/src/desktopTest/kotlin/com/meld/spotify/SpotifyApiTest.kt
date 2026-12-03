@@ -697,9 +697,12 @@ class SpotifyApiTest {
             val spotify = FakeSpotify().signedIn(accessToken = "access")
             spotify.onQuery = {
                 respond(
-                    """{"data":{"me":{"editablePlaylists":{"__typename":"EditablePlaylistPage","totalCount":4,"items":[""" +
+                    """{"data":{"me":{"editablePlaylists":{"__typename":"EditablePlaylistPage","totalCount":5,"items":[""" +
                         """{"item":{"__typename":"LibraryPseudoPlaylistResponseWrapper","data":{"__typename":"PseudoPlaylist",""" +
                         """"uri":"spotify:collection:tracks","name":"Liked Songs"}},"pinned":false,"curates":false},""" +
+                        // The saved podcast episodes come the same way, and are no playlist a track goes into either.
+                        """{"item":{"__typename":"LibraryPseudoPlaylistResponseWrapper","data":{"__typename":"PseudoPlaylist",""" +
+                        """"uri":"spotify:collection:your-episodes","name":"Your Episodes"}},"pinned":false,"curates":false},""" +
                         """{"item":{"__typename":"PlaylistResponseWrapper","data":{"__typename":"Playlist","uri":"spotify:playlist:p3",""" +
                         """"name":"Theirs","images":{"items":[]}}},"pinned":false,"curates":true},""" +
                         """{"item":{"__typename":"LibraryFolderResponseWrapper","data":{"__typename":"Folder",""" +
