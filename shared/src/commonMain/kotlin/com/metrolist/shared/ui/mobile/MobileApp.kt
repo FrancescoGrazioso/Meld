@@ -111,7 +111,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import coil3.SingletonImageLoader
 import coil3.compose.LocalPlatformContext
-import com.meld.spotify.playback.MeldMobilePlayer
+import com.meld.spotify.ui.SpotifyMobileApp
 import com.meld.spotify.ui.SpotifyMobileRoutes
 import com.meld.spotify.ui.SpotifyMobileScreen
 import com.metrolist.innertubex.utils.YouTubeUrlParser
@@ -396,7 +396,7 @@ fun MobileApp(
     val lyricsRepository = remember { KoinPlatform.getKoin().get<LyricsRepository>() }
     val platformContext = LocalPlatformContext.current
     val playerSession = remember(playbackController, scope) { PlaybackControllerPlayerSession(playbackController, scope) }
-    MeldMobilePlayer(playbackController, playerSession) // Meld: the Spotify feeder plays through this player.
+    SpotifyMobileApp(playbackController, playerSession) // Meld: its player, and the dialogs and notices any screen opens.
     val playerViewModel =
         remember(playerSession, lyricsRepository, scope) {
             PlayerViewModel(
