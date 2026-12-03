@@ -50,7 +50,6 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.SectionTitle
-import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.desktopArrowScroll
@@ -91,7 +90,7 @@ class SearchExtras internal constructor(
  * only while its chip is selected; the choice is kept, as the library's Spotify chip is. The text
  * goes nowhere else from here: the app's own search and history see what they always did.
  *
- * [onOpen] opens a Spotify route; a host that provides upstream's [LocalNavigator] leaves it out.
+ * [onOpen] opens a Spotify route; left out, the route is opened as [spotifyRouteOpener] says.
  */
 @Composable
 fun spotifySearchExtras(
@@ -104,7 +103,7 @@ fun spotifySearchExtras(
     if (session?.value !is SpotifyConnectionState.Connected) return SearchExtras.None
 
     val active = Settings.shared.meldSearchSpotify
-    val open by rememberUpdatedState(onOpen ?: LocalNavigator.current::navigate)
+    val open by rememberUpdatedState(onOpen ?: spotifyRouteOpener())
     LaunchedEffect(search, active, query) { if (active) search.search(query) }
     return remember(search, koin, active) {
         val chip = @Composable { SpotifyChip(active) { Settings.shared.meldSearchSpotify = !active } }

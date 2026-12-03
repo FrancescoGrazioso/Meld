@@ -11,7 +11,6 @@ import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.menu.SpeedDialToggle
 import com.metrolist.shared.ui.menu.rememberSpeedDialToggle
-import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.SpotifyTracksScreen
 import kotlinx.coroutines.launch
@@ -50,12 +49,12 @@ class SpotifySpeedDialTile internal constructor(
 @Composable
 fun rememberSpotifySpeedDialTile(item: YTItem): SpotifySpeedDialTile? {
     if (!isSpotifySpeedDial(item)) return null
-    val navigator = LocalNavigator.current
+    val open = spotifyRouteOpener()
     val scope = rememberCoroutineScope()
     val current by rememberUpdatedState(item)
-    return remember(item.id, navigator) {
+    return remember(item.id, open) {
         SpotifySpeedDialTile(
-            open = { spotifySpeedDialScreen(current)?.let(navigator::navigate) },
+            open = { spotifySpeedDialScreen(current)?.let(open) },
             // The app's own menu for a playlist would play, share and edit a playlist that is not there.
             unpin = {
                 scope.launch {
