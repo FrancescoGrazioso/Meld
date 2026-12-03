@@ -1,6 +1,7 @@
 package com.metrolist.shared.playback
 
 import androidx.compose.runtime.snapshotFlow
+import com.meld.spotify.playback.spotifySourcePending
 import com.metrolist.innertubex.extraction.ContentHints
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.api.musicvideo.CounterpartPositionMap
@@ -420,7 +421,9 @@ internal class IosPlaybackController(
         get() =
             Settings.shared.autoLoadMore &&
                 repeatMode.value != RepeatMode.ONE &&
-                !(repeatMode.value == RepeatMode.ALL && Settings.shared.disableLoadMoreWhenRepeatAll)
+                !(repeatMode.value == RepeatMode.ALL && Settings.shared.disableLoadMoreWhenRepeatAll) &&
+                // Meld: a Spotify source is queued lazily; recommendations belong after its last track.
+                !spotifySourcePending()
     private var preResolveKey: String? = null
     private var promotedSuggestion: PromotedSuggestion? = null
     private var requestGeneration = 0L

@@ -55,6 +55,7 @@ import com.meld.local.SpotifyPlaylistLocalSongs
 import com.meld.spotify.playback.SpotifyQueueTarget
 import com.meld.spotify.playback.SpotifyTrackResolver
 import com.meld.spotify.playback.SpotifyVersionPicker
+import com.meld.spotify.ui.SpotifySignInWindow
 import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.network.createHttpClient
@@ -82,7 +83,8 @@ import kotlin.time.Clock
  * platform drop Spotify clients it keeps alive outside the session owner. [songDownloads] is the platform's own
  * download queue; without it Spotify tracks cannot be downloaded there. [downloadedSongIds] are the songs it holds.
  * [localFiles] is the device's music collection, where the platform has one Meld can read; [localCoverFiles]
- * is where it keeps the pictures picked as covers for those songs.
+ * is where it keeps the pictures picked as covers for those songs. [signInWindow] is the platform's login
+ * window, for a host that leaves the sign-in to Meld instead of passing its own to the settings.
  */
 fun meldModule(
     queueTarget: Scope.(CoroutineScope) -> SpotifyQueueTarget,
@@ -91,8 +93,10 @@ fun meldModule(
     downloadedSongIds: (Scope.() -> Flow<Set<String>>)? = null,
     localFiles: (Scope.() -> LocalFiles)? = null,
     localCoverFiles: (Scope.() -> LocalCoverFiles)? = null,
+    signInWindow: SpotifySignInWindow? = null,
 ): Module =
     module {
+        if (signInWindow != null) single { signInWindow }
         single<LocalSongDao> { get<MeldDatabase>().localSongDao() }
         single { LocalCovers(get(), localCoverFiles?.invoke(this), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
         single { SpotifyPlaylistLocalSongs(get(), get()) }

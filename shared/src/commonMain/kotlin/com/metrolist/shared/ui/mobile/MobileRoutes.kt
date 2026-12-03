@@ -88,6 +88,11 @@ internal sealed interface MobileRoute {
         val title: String,
         val localPlaylistId: String? = null,
     ) : MobileRoute
+
+    // Meld: a route of Meld's, named by the Screen it is on every platform.
+    data class Meld(
+        val screen: Screen,
+    ) : MobileRoute
 }
 
 internal sealed interface MobileDeepLink {
@@ -365,4 +370,5 @@ internal val MobileRoute.motionScreen: Screen
             is MobileRoute.Browse -> Screen.Browse(destination.id, destination.params, destination.title, artistId = destination.artistId)
             is MobileRoute.LocalShelf -> Screen.HomeSection(key, section.title, section)
             is MobileRoute.SongCollection -> Screen.AutoPlaylist(type)
+            is MobileRoute.Meld -> screen // Meld: its routes are Screens already.
         }

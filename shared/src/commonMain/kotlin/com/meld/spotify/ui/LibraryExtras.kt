@@ -59,7 +59,6 @@ import com.metrolist.shared.ui.components.GridCard
 import com.metrolist.shared.ui.components.LibraryItemContainer
 import com.metrolist.shared.ui.components.ListCard
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.SpotifySettingsScreen
 import com.metrolist.shared.ui.screens.LibraryFilter
@@ -112,8 +111,7 @@ class LibraryExtras internal constructor(
  * both selected the library shows only the Spotify items of that kind. An expired session keeps
  * the chip, so the way back in stays where the content was.
  *
- * [onOpen] opens a Spotify route. A host that provides upstream's [LocalNavigator] can leave it
- * out; one that does not (iOS) has to pass it.
+ * [onOpen] opens a Spotify route; left out, the route is opened as [spotifyRouteOpener] says.
  */
 @Composable
 fun spotifyLibraryExtras(
@@ -134,8 +132,8 @@ fun spotifyLibraryExtras(
 
     val spotifyOnly = stored && filter != LibraryFilter.PODCASTS
     val currentOnFilterChange by rememberUpdatedState(onFilterChange)
-    // Read here and not as the parameter's default: a host without Meld's module has no navigator, and stops above.
-    val currentOnOpen by rememberUpdatedState(onOpen ?: LocalNavigator.current::navigate)
+    // Read here and not as the parameter's default: a host without Meld's module has no way to open a route, and stops above.
+    val currentOnOpen by rememberUpdatedState(onOpen ?: spotifyRouteOpener())
     val likedTitle = stringResource(Res.string.meld_spotify_liked_songs)
     return remember(library, state, filter, spotifyOnly, likedTitle) {
         val session = state.session
