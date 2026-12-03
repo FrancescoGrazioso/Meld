@@ -413,6 +413,9 @@ class Settings(
     // The user's own choices of a YouTube version, kept here as well so that a backup carries them (meld.db is not in one).
     var meldManualMatches by preference("")
 
+    // The Spotify list the queue is being fed from, as the queue's tag and the list's name on two lines: gone on with at the next start.
+    var meldSpotifyQueueSource by preference("")
+
     // The order the user gave each Spotify track list, as "key=SORT" lines; a list in Spotify's own order is not kept.
     var meldSpotifySorts by preference("")
 

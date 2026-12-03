@@ -7,8 +7,30 @@ import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.download.SpotifyDownloads
 import com.meld.spotify.download.notice
 import com.meld.spotify.playback.SpotifyPlayback
+import com.meld.spotify.playback.SpotifySourceContent
+import com.metrolist.shared.model.SongItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+
+/** The name a list of tracks has for the queue that plays it, see [SpotifyPlayback.play]. */
+fun queueSourceOf(
+    type: SpotifyCollectionType,
+    id: String,
+): String = "${type.name}:$id"
+
+/**
+ * The list a queue was played from, read again to its end by the name [queueSourceOf] gave it, with the songs
+ * [localSongs] keeps in a playlist. Without tracks when the name is of no list.
+ */
+suspend fun SpotifyLibraryStore.queueSourceContent(
+    source: String,
+    localSongs: suspend (playlistId: String) -> List<SongItem> = { emptyList() },
+): SpotifySourceContent {
+    val type = SpotifyCollectionType.entries.firstOrNull { source.startsWith("${it.name}:") } ?: return SpotifySourceContent(emptyList())
+    val id = source.substringAfter(':')
+    val tracks = collection(type, id).tracks.loadAll().mapNotNull { it.playableTrack }
+    return SpotifySourceContent(tracks, if (type == SpotifyCollectionType.PLAYLIST) localSongs(id) else emptyList())
+}
 
 /**
  * What can be done with a whole playlist, album, artist or the liked songs without opening it: the menu
@@ -30,7 +52,7 @@ class SpotifyCollectionActions(
         title: String?,
         shuffle: Boolean = false,
     ) = with(type, id) { tracks ->
-        playback?.play(tracks, if (shuffle) tracks.indices.random() else 0, title, shuffle = shuffle)
+        playback?.play(tracks, if (shuffle) tracks.indices.random() else 0, title, shuffle = shuffle, source = queueSourceOf(type, id))
     }
 
     fun playNext(

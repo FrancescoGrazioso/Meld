@@ -78,7 +78,7 @@ class SpotifyInAuto(
         val tracks = items.mapNotNull { it.playableTrack }
         val start = tracks.indexOfFirst { it.id == songId.removePrefix(TRACK) }
         // Not among the tracks any more: the list changed under the car. Taken, so the app does not play the stand-in.
-        if (start >= 0) playback.play(tracks, start, collection.info.value?.title, more = moreOf(pager, items))
+        if (start >= 0) playback.play(tracks, start, collection.info.value?.title, source = queueSource(listId), more = moreOf(pager, items))
         return true
     }
 
@@ -95,6 +95,13 @@ class SpotifyInAuto(
             ?.let { playback.addToQueue(listOf(it)) }
         return true
     }
+
+    private fun queueSource(mediaId: String): String? =
+        when {
+            mediaId == LIKED -> queueSourceOf(SpotifyCollectionType.LIKED, "")
+            mediaId.startsWith(PLAYLIST) -> queueSourceOf(SpotifyCollectionType.PLAYLIST, mediaId.removePrefix(PLAYLIST))
+            else -> null
+        }
 
     private fun collection(mediaId: String): SpotifyCollection? =
         when {

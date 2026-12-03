@@ -314,7 +314,7 @@ class SpotifyTracksViewModel(
         if (tracks.isEmpty()) return
         val start = items.take(itemIndex ?: 0).count { it.playableTrack != null }
         val more = moreOf(pager, items)
-        withLocalSongs { local -> playback?.play(tracks, start, title, more = more, then = local) }
+        withLocalSongs { local -> playback?.play(tracks, start, title, then = local, source = queueSourceOf(type, id), more = more) }
     }
 
     /**
@@ -358,7 +358,9 @@ class SpotifyTracksViewModel(
         scope.launch {
             try {
                 val tracks = collection.tracks.loadAll().mapNotNull { it.playableTrack }
-                if (tracks.isNotEmpty()) playback.play(tracks, tracks.indices.random(), title, shuffle = true, then = localSongs?.invoke().orEmpty())
+                if (tracks.isNotEmpty()) {
+                    playback.play(tracks, tracks.indices.random(), title, shuffle = true, then = localSongs?.invoke().orEmpty(), source = queueSourceOf(type, id))
+                }
             } catch (error: SpotifyError) {
                 // Already in the pager's state, where the list shows it with a retry.
             } finally {
