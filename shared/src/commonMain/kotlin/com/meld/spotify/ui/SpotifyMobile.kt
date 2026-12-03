@@ -21,13 +21,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import com.meld.spotify.playback.MeldMobilePlayer
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
+import com.metrolist.shared.playback.PlayerSession
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.mobile.MobileRoute
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.SpotifySettingsScreen
+import com.metrolist.shared.ui.playback.PlaybackController
 import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Meld's part of the shared mobile app that is there whatever the screen shows: its player, for the Spotify
+ * feeder, and the dialogs and notices any screen can open.
+ */
+@Composable
+internal fun SpotifyMobileApp(
+    controller: PlaybackController,
+    session: PlayerSession,
+) {
+    MeldMobilePlayer(controller, session)
+    SpotifyPlaylistPickerHost()
+}
 
 /**
  * Lets Meld's screens open their routes in the shared mobile app, whose routes are its own. The Spotify
