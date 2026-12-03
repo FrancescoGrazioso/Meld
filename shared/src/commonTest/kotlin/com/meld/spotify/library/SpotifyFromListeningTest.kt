@@ -38,6 +38,10 @@ private class Spotify {
     val searched = mutableListOf<String>()
     val opened = mutableListOf<String>()
     var failing = emptySet<String>()
+
+    /** The albums Spotify finds by name, as "artist/album", and what it was asked for. */
+    val albumsByName = HashMap<String, SpotifyAlbum>()
+    val albumsAsked = mutableListOf<String>()
     var played = listOf<ListenedArtist>()
     var day = TODAY
 
@@ -70,6 +74,11 @@ private class Spotify {
                 likes.take(atMost)
             },
             playedHere = { tracks -> tracks.map { it.id }.filterTo(hashSetOf()) { it in heardHere } },
+            findAlbum = { name, artist ->
+                albumsAsked += "$artist/$name"
+                if (name in failing) throw SpotifyError.Unavailable(503)
+                albumsByName["$artist/$name"]
+            },
         )
 }
 
@@ -262,6 +271,51 @@ class SpotifyFromListeningTest {
             // One album alone is not a row.
             spotify.songs = spotify.songs.filterNot { it.album == "Demon Days" }
             assertTrue(spotify.rows.shelves().none { it.key == SpotifyHomeShelf.FINISH_ALBUMS })
+        }
+
+    @Test
+    fun anAlbumTheArtistsPageDoesNotListIsLookedForByItsName() =
+        runTest {
+            val spotify = Spotify()
+            spotify.played = listOf(ListenedArtist("Muse", 9.0))
+            // The page of an artist has the newest albums only.
+            spotify.has("Muse", albums = listOf(album("wotp", "2022-08-26").copy(name = "Will of the People", type = "album")))
+            spotify.albumsByName["Muse/Black Holes and Revelations"] = album("bhar", "2006-07-03").copy(name = "Black Holes and Revelations", type = "album")
+            spotify.songs =
+                listOf(
+                    PlayedSong("Compliance", listOf("Muse"), "Will of the People", 3),
+                    PlayedSong("Starlight", listOf("Muse"), "Black Holes and Revelations", 5),
+                    PlayedSong("Hysteria", listOf("Muse"), "Absolution", 4),
+                )
+            val row = spotify.rows.shelves().single { it.key == SpotifyHomeShelf.FINISH_ALBUMS }
+            assertEquals(listOf("bhar", "wotp"), row.entries.map { it.id })
+            // Only what the page does not list is asked for, the most played first.
+            assertEquals(listOf("Muse/Black Holes and Revelations", "Muse/Absolution"), spotify.albumsAsked)
+
+            // What Spotify answered, an album or none, holds for the day.
+            spotify.rows.shelves()
+            assertEquals(2, spotify.albumsAsked.size)
+            spotify.day = TODAY + 1
+            spotify.rows.shelves()
+            assertEquals(4, spotify.albumsAsked.size)
+        }
+
+    @Test
+    fun aFewAlbumsAreLookedForAtATimeAndAFailureIsAskedAgain() =
+        runTest {
+            val spotify = Spotify()
+            spotify.played = listOf(ListenedArtist("Muse", 9.0))
+            spotify.has("Muse")
+            spotify.songs = (1..6).map { PlayedSong("Song $it", listOf("Muse"), "Album $it", 10 - it) }
+            spotify.failing = setOf("Album 1")
+            spotify.rows.shelves()
+            assertEquals((1..4).map { "Muse/Album $it" }, spotify.albumsAsked)
+
+            // The next time: the one that failed again, and with it those that had to wait.
+            spotify.albumsAsked.clear()
+            spotify.failing = emptySet()
+            spotify.rows.shelves()
+            assertEquals(listOf("Muse/Album 1", "Muse/Album 5", "Muse/Album 6"), spotify.albumsAsked)
         }
 
     @Test

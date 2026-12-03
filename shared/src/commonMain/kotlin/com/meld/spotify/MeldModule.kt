@@ -165,6 +165,14 @@ fun meldModule(
                 // Spotify's first artists for the name; the one written the same way is the one meant.
                 findArtist = { name -> owner.call { search(name, limit = ARTIST_LOOKUP_RESULTS).artists.items.firstOrNull { it.name.comparable() == name.comparable() } } },
                 artist = { id -> owner.call { artist(id) } },
+                // An album and not a single of that name, by that artist among others.
+                findAlbum = { name, artist ->
+                    owner.call {
+                        search("$name $artist", limit = ARTIST_LOOKUP_RESULTS).albums.items.firstOrNull { album ->
+                            album.type == "album" && album.name.comparable() == name.comparable() && album.artists.any { it.name.comparable() == artist.comparable() }
+                        }
+                    }
+                },
                 now = { Clock.System.now().toEpochMilliseconds() },
                 logger = { YtLogger.d("MeldSpotify", it) },
                 played = {
