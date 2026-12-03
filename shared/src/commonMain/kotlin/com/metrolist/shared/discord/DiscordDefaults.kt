@@ -30,7 +30,8 @@ object DiscordDefaults {
 
     const val DISCORD_OAUTH_AUTHORIZE = "https://discord.com/oauth2/authorize"
     const val DISCORD_OAUTH_TOKEN = "$API/oauth2/token"
-    const val DISCORD_REDIRECT_URI = "metrolist-auth://discord/callback"
+    // Meld: its own scheme, see DiscordAuth.
+    const val DISCORD_REDIRECT_URI = "meld-auth://discord/callback"
 
     const val DISCORD_SCOPES = "openid sdk.social_layer_presence"
 }
