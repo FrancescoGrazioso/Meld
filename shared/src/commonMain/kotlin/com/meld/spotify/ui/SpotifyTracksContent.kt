@@ -63,13 +63,10 @@ import com.meld.spotify.library.spotifySortOf
 import com.meld.spotify.library.withSpotifySort
 import com.meld.spotify.library.playableTrack
 import com.meld.spotify.library.toEntry
-import com.meld.spotify.playback.SpotifyResolution
-import com.meld.spotify.playback.SpotifyTrackResolver
 import com.meld.spotify.library.toLibraryEntry
 import com.meld.spotify.download.SpotifyKeptDownloads
 import com.meld.spotify.download.keptKey
 import com.meld.spotify.likes.SpotifyLikeSync
-import com.meld.spotify.playback.SpotifyVersionPicker
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.albums
 import com.metrolist.shared.generated.resources.cancel
@@ -180,8 +177,6 @@ internal fun SpotifyTracksContent(
         val title = info?.title ?: titleHint ?: likedTitle.takeIf { type == SpotifyCollectionType.LIKED }.orEmpty()
         val listState = rememberLazyListState()
         val picker = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyPlaylistPicker>() }
-        val versions = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyVersionPicker>() }
-        val resolver = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyTrackResolver>() }
         val speedDial = rememberSpotifySpeedDialToggle(type, id, state.info?.title ?: title.orEmpty(), state.info?.imageUrl)
         val keptDownloads = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyKeptDownloads>() }
         val keptKeys = keptDownloads?.keys?.collectAsState()
@@ -191,6 +186,8 @@ internal fun SpotifyTracksContent(
             if (kept && state.tracks.complete) keptDownloads?.opened(type, id)
         }
         val player = LocalPlaybackController.current
+        // What the menu of a track does is the same wherever a Spotify track is shown.
+        val menu = rememberSpotifyTrackMenu(viewModel.canPlay, onOpen)
         val nowPlaying by remember(player) { player.listState }.collectAsState(player.state.value.listState())
         var editingDetails by remember { mutableStateOf(false) }
         var confirmingDelete by remember { mutableStateOf(false) }
@@ -577,28 +574,16 @@ internal fun SpotifyTracksContent(
                                 modifier = itemModifier.padding(horizontal = CollectionHeaderHorizontalPadding),
                                 onAddToPlaylist = picker?.let { { track: SpotifyTrack -> it.open(track) } },
                                 onDownload = if (viewModel.canDownload) viewModel::download else null,
-                                onChooseVersion = versions?.takeIf { canPlay }?.let { { track: SpotifyTrack -> it.open(track) } },
+                                onChooseVersion = menu.chooseVersion,
                                 onToggleLike =
-                                    likeSync?.let { sync ->
-                                        { track: SpotifyTrack -> sync.setLiked(track, track.id !in likedIds?.value.orEmpty()) }
+                                    menu.setLiked?.let { setLiked ->
+                                        { track: SpotifyTrack -> setLiked(track, track.id !in likedIds?.value.orEmpty()) }
                                     },
-                                onCopyLink = { track: SpotifyTrack -> copyLink("https://open.spotify.com/track/${track.id}") },
-                                // The radio YouTube Music makes from the song that plays for the track.
-                                onStartRadio =
-                                    resolver?.takeIf { canPlay }?.let { resolver ->
-                                        { track: SpotifyTrack ->
-                                            uiScope.launch {
-                                                val song = (resolver.resolve(track) as? SpotifyResolution.Matched)?.song
-                                                if (song != null) player.startRadio(song) else SpotifyNotices.show(SpotifyNotice.NO_MATCH)
-                                            }.let { }
-                                        }
-                                    },
-                                onOpenAlbum =
-                                    { track: SpotifyTrack -> track.album?.let { onOpen(it.toLibraryEntry().screen()) } ?: Unit }
-                                        .takeIf { type != SpotifyCollectionType.ALBUM },
-                                onOpenArtist =
-                                    { track: SpotifyTrack -> track.artists.firstOrNull()?.let { onOpen(it.toEntry().screen()) } ?: Unit }
-                                        .takeIf { type != SpotifyCollectionType.ARTIST },
+                                onCopyLink = menu.copyLink,
+                                onStartRadio = menu.startRadio,
+                                // Not from inside that same album or artist.
+                                onOpenAlbum = menu.openAlbum.takeIf { type != SpotifyCollectionType.ALBUM },
+                                onOpenArtist = menu.openArtist.takeIf { type != SpotifyCollectionType.ARTIST },
                                 onRemove = if (state.canEdit && item.uid != null) ({ viewModel.remove(item) }) else null,
                                 leading = leading,
                             )
