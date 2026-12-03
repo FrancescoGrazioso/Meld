@@ -135,6 +135,7 @@ private class FakePlayback : SpotifyPlayback {
         title: String?,
         shuffle: Boolean,
         then: List<SongItem>,
+        source: String?,
         more: (suspend () -> List<SpotifyTrack>?)?,
     ) {
         this.tracks = tracks
