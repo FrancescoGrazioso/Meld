@@ -171,7 +171,7 @@ object LinuxSecretServiceProbe {
                     1,
                     runLinuxCredentialCommand(
                         listOf("secret-tool", "store", "--label=Metrolist Desktop Secrets") +
-                            listOf("service", "com.metrolist.desktop", "schema", "metrolist-settings", "account", "desktop-secrets"),
+                            listOf("service", "com.meld.desktop", "schema", "meld-settings", "account", "desktop-secrets"),
                         "innerTubeCookie=must-not-replace-unreadable",
                     ).exit,
                 )
