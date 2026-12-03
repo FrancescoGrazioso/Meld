@@ -33,6 +33,12 @@ on:
         required: false
         default: false
         type: boolean
+      # Meld: the release link of the Kotlin framework needs more memory than GitHub's macOS runners have.
+      debug-framework:
+        description: Link the debug Kotlin framework into the IPA instead of the release one
+        required: false
+        default: false
+        type: boolean
       cache-read-only:
         description: Keep the Gradle cache read-only
         required: false
@@ -244,13 +250,15 @@ jobs:
 
       - name: Compile iOS release framework
         env:
-          CONFIGURATION: Release
+          CONFIGURATION: ${{ inputs.debug-framework && 'Debug' || 'Release' }}
           ORG_GRADLE_PROJECT_metrolist.verifyPackaging: ${{ inputs.run-verification }}
-        run: ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache
+        run: ./gradlew :shared:link${{ inputs.debug-framework && 'Debug' || 'Release' }}FrameworkIosArm64 --no-configuration-cache
 
       - name: Build iOS IPA
         env:
           ORG_GRADLE_PROJECT_metrolist.verifyPackaging: ${{ inputs.run-verification }}
+          # Meld: read by scripts/build_ios.sh; empty leaves the framework to the Xcode configuration.
+          KOTLIN_FRAMEWORK_BUILD_TYPE: ${{ inputs.debug-framework && 'debug' || '' }}
         run: |
           ./scripts/build_ios.sh --ipa
 
