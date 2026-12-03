@@ -794,7 +794,8 @@ private fun startupRuntimeAvailable(): Boolean {
 
 private fun configureLinuxWindowIdentity() {
     if (!OsUtil.isLinux) return
-    System.setProperty("awt.app.id", "Meld")
+    // Meld: not "Meld", the class of the windows of GNOME's diff tool, which would take them under its icon.
+    System.setProperty("awt.app.id", "meld-music")
     if (WaylandScale.isNativeWaylandActive()) return
     runCatching {
         // XToolkit's constructor names the X11 class after the creating thread, so create it here and then rename it.
@@ -802,7 +803,7 @@ private fun configureLinuxWindowIdentity() {
         if (toolkit.javaClass.name != "sun.awt.X11.XToolkit") return@runCatching
         toolkit.javaClass.getDeclaredField("awtAppClassName").apply {
             isAccessible = true
-            set(null, "Meld")
+            set(null, "meld-music")
         }
     }
 }

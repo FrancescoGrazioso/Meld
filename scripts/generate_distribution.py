@@ -93,9 +93,9 @@ def generate(assets_dir, metadata, output):
         winget.mkdir(parents=True)
         for source in sorted((ROOT / "packaging/winget").glob("*.yaml.in")):
             (winget / source.name.removesuffix(".in")).write_text(render(source, substitutions))
-        cask = stage / "homebrew/Casks/meld.rb"
+        cask = stage / "homebrew/Casks/meld-music.rb"
         cask.parent.mkdir(parents=True)
-        cask.write_text(render(ROOT / "packaging/homebrew/meld.rb.in", substitutions))
+        cask.write_text(render(ROOT / "packaging/homebrew/meld-music.rb.in", substitutions))
         release = {
             "version": version, "releaseUrl": metadata["url"], "date": date,
             "linux": {system: assets[key] for system, key in (

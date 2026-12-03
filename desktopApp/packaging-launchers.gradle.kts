@@ -39,7 +39,7 @@ tasks.register("createAppImageLocal") {
             .forEach { source -> File(appDir, source.relativeTo(packageAppDir).path).setExecutable(true, false) }
 
         // Compose desktop files can omit the AudioVideo category.
-        val desktopFile = file("${appDir.absolutePath}/Meld.desktop")
+        val desktopFile = file("${appDir.absolutePath}/meld-music.desktop")
         desktopFile.parentFile.mkdirs()
         desktopFile.writeText(
             """
@@ -47,8 +47,8 @@ tasks.register("createAppImageLocal") {
 Type=Application
 Name=Meld
 Exec=Meld %u
-Icon=Meld
-StartupWMClass=Meld
+Icon=meld-music
+StartupWMClass=meld-music
 Comment=Meld music client
 Categories=AudioVideo;Player;
 Terminal=false
@@ -60,7 +60,7 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
         rootProject.file("scripts/linux-appimage-apprun.sh").copyTo(appRunFile, overwrite = true)
         appRunFile.setExecutable(true, false)
 
-        val appIconFile = file("${appDir.absolutePath}/Meld.png")
+        val appIconFile = file("${appDir.absolutePath}/meld-music.png")
         val sourceIcon = file("src/desktopMain/resources/logo.png")
         if (!sourceIcon.exists()) {
             throw GradleException("Missing AppImage icon source at ${sourceIcon.absolutePath}")

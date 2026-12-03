@@ -61,7 +61,7 @@ class DistributionTest(unittest.TestCase):
         self.assertFalse((self.output / 'flatpak').exists())
         self.assertFalse((self.output / 'aur/PKGBUILD').exists())
         if shutil.which('ruby'):
-            subprocess.run(['ruby', '-c', str(self.output / 'homebrew/Casks/meld.rb')], check=True, capture_output=True)
+            subprocess.run(['ruby', '-c', str(self.output / 'homebrew/Casks/meld-music.rb')], check=True, capture_output=True)
 
     def test_generated_nix_flake_keeps_the_matching_input_lock(self):
         self.generate()
@@ -137,7 +137,7 @@ class DistributionTest(unittest.TestCase):
                 if "ls-remote" in args:
                     return "abc refs/heads/build/meld-14.0.0" if state == "OPEN" else ""
                 if "diff" in args:
-                    return "Casks/meld.rb"
+                    return "Casks/meld-music.rb"
                 if args[:3] == ("gh", "pr", "create"):
                     self.assertIn("--draft", args)
                     self.assertEqual(args[args.index("--base") + 1], "main")
@@ -187,12 +187,12 @@ class DistributionTest(unittest.TestCase):
         with patch.dict(os.environ, {"GH_TOKEN": "test"}), patch('propose_distribution.run', side_effect=local_run):
             propose('homebrew', self.output, 'owner/tap', self.version)
             state = "OPEN"
-            cask = self.output / "homebrew/Casks/meld.rb"
+            cask = self.output / "homebrew/Casks/meld-music.rb"
             cask.write_text(cask.read_text() + "# Updated recipe\n")
             propose('homebrew', self.output, 'owner/tap', self.version)
         self.assertEqual(len(created), 1)
         branch = "build/meld-14.0.0"
-        self.assertIn("# Updated recipe", run("git", "show", f"{branch}:Casks/meld.rb", cwd=remote))
+        self.assertIn("# Updated recipe", run("git", "show", f"{branch}:Casks/meld-music.rb", cwd=remote))
         self.assertEqual(run("git", "show", f"{branch}:unrelated", cwd=remote), "keep this file")
         self.assertEqual(run("git", "rev-list", "--count", f"main..{branch}", cwd=remote), "2")
 

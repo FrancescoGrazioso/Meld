@@ -1,6 +1,6 @@
 { lib, stdenv, appimageTools, fetchurl, glib-networking, makeWrapper, release }:
 let
-  pname = "meld";
+  pname = "meld-music";
   version = release.version;
   asset = release.linux.${stdenv.hostPlatform.system};
   src = fetchurl { inherit (asset) url hash; };
@@ -17,10 +17,10 @@ appimageTools.wrapType2 {
     export GIO_EXTRA_MODULES="${glib-networking}/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
   '';
   extraInstallCommands = ''
-    wrapProgram "$out/bin/metrolist" --set METROLIST_LAUNCHER "$out/bin/metrolist"
-    install -Dm644 ${contents}/Meld.desktop $out/share/applications/Meld.desktop
-    sed -i "s|^Exec=.*|Exec=$out/bin/meld %u|" $out/share/applications/Meld.desktop
-    install -Dm644 ${contents}/Meld.png $out/share/icons/hicolor/512x512/apps/Meld.png
+    wrapProgram "$out/bin/meld-music" --set METROLIST_LAUNCHER "$out/bin/meld-music"
+    install -Dm644 ${contents}/meld-music.desktop $out/share/applications/meld-music.desktop
+    sed -i "s|^Exec=.*|Exec=$out/bin/meld-music %u|" $out/share/applications/meld-music.desktop
+    install -Dm644 ${contents}/meld-music.png $out/share/icons/hicolor/512x512/apps/meld-music.png
   '';
   meta = {
     description = "YouTube Music desktop client";

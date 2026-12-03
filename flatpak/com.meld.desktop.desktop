@@ -6,6 +6,6 @@ Exec=com.meld.desktop %u
 Icon=com.meld.desktop
 Terminal=false
 Categories=AudioVideo;Player;Music;
-StartupWMClass=Meld
+StartupWMClass=meld-music
 Keywords=music;player;youtube;streaming;
 MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
