@@ -95,6 +95,9 @@ private const val SONGS_OF_A_HALF_HEARD_ALBUM = 3
 private const val PLAYS_OF_A_HALF_HEARD_ALBUM = 3
 private const val MIN_ALBUM_CARDS = 2
 
+/** An artist's page has the newest albums only: this many older ones are looked for by name each time the rows are made. */
+private const val ALBUM_LOOKUPS = 4
+
 private const val LIKES_MIX = "likes"
 private const val ARTIST_MIX = "artist-"
 
@@ -112,7 +115,8 @@ private const val KEEP_MILLIS = DAY_MILLIS
  * and without Spotify likes none.
  *
  * [listened] is the history's answer, heaviest first. [findArtist] is Spotify's artist of that name, null
- * when it has none. Nothing here throws a [SpotifyError]: an artist that cannot be read is skipped.
+ * when it has none, and [findAlbum] its album of that name by that artist. Nothing here throws a
+ * [SpotifyError]: an artist that cannot be read is skipped.
  */
 class SpotifyFromListening(
     private val listened: suspend () -> List<ListenedArtist>,
@@ -127,8 +131,12 @@ class SpotifyFromListening(
     /** Which of those tracks were ever played here, by id. */
     private val playedHere: suspend (tracks: List<SpotifyTrack>) -> Set<String> = { emptySet() },
     private val titles: SpotifyMixTitles = SpotifyMixTitles(),
+    private val findAlbum: suspend (name: String, artist: String) -> SpotifyAlbum? = { _, _ -> null },
 ) {
     private val mutex = Mutex()
+
+    // By artist and album name as compared; an album Spotify does not have is remembered as that.
+    private val knownAlbums = HashMap<String, Pair<Long, SpotifyAlbum?>>()
 
     // By artist name as the history has it; a name Spotify does not know is remembered as that.
     private val known = HashMap<String, Pair<Long, SpotifyArtistOverview?>>()
@@ -294,11 +302,15 @@ class SpotifyFromListening(
     /**
      * Albums of the artists played of which the user plays a few songs, over and over, and never the others.
      * Told from the history by the album's name, which is then looked for among the artist's albums on Spotify:
-     * a single or an EP is not something to hear the rest of.
+     * a single or an EP is not something to hear the rest of. The artist's page lists the newest albums only, so
+     * one that is not there is looked for by its name, the most played first and a few at a time.
      */
     private suspend fun halfHeardAlbums(artists: List<SpotifyArtistOverview>): SpotifyHomeShelf? {
         if (artists.isEmpty()) return null
-        val songs = played().filter { !it.album.isNullOrBlank() }
+        val all = played()
+        val songs = all.filter { !it.album.isNullOrBlank() }
+        var heardInPart = 0
+        var lookups = ALBUM_LOOKUPS
         val entries =
             artists
                 .flatMap { overview ->
@@ -307,15 +319,46 @@ class SpotifyFromListening(
                         .filter { song -> song.artists.any { it.comparable() == name } }
                         .groupBy { it.album!!.comparable() }
                         .filterValues { of -> of.distinctBy { it.title.comparable() }.size <= SONGS_OF_A_HALF_HEARD_ALBUM && of.sumOf { it.plays } >= PLAYS_OF_A_HALF_HEARD_ALBUM }
-                        .mapNotNull { (album, of) ->
-                            overview.albums
-                                .firstOrNull { it.type == "album" && it.name.comparable() == album }
-                                ?.let { found -> Triple(found, overview.artist.name, of.sumOf { it.plays }) }
-                        }
-                }.sortedByDescending { it.third }
-                .map { (album, artist, _) -> album.toEntry().let { entry -> entry.copy(detail = entry.detail ?: artist) } }
-                .distinctBy { it.key }
+                        .also { heardInPart += it.size }
+                        .map { (album, of) -> HalfHeard(overview, album, of.first().album!!, of.sumOf { it.plays }) }
+                }.sortedByDescending { it.plays }
+                .mapNotNull { heard ->
+                    val listed = heard.artist.albums.firstOrNull { it.type == "album" && it.name.comparable() == heard.album }
+                    val found = listed ?: albumByName(heard.name, heard.artist.artist.name) { lookups-- > 0 }
+                    found?.toEntry()?.let { entry -> entry.copy(detail = entry.detail ?: heard.artist.artist.name) }
+                }.distinctBy { it.key }
+        // Numbers only, as above: they tell a history without album names from albums Spotify does not have.
+        logger("Albums heard in part: ${all.size} songs played, ${songs.size} with an album, $heardInPart albums played enough, ${entries.size} of them albums on Spotify")
         return entries.takeIf { it.size >= MIN_ALBUM_CARDS }?.let { SpotifyHomeShelf(SpotifyHomeShelf.FINISH_ALBUMS, null, it) }
+    }
+
+    private class HalfHeard(
+        val artist: SpotifyArtistOverview,
+        /** The album's name as compared, and [name] as the history has it. */
+        val album: String,
+        val name: String,
+        val plays: Int,
+    )
+
+    /** Spotify's album of that name by that artist, as it was found within the day; asked for only where [mayAsk]. */
+    private suspend fun albumByName(
+        name: String,
+        artist: String,
+        mayAsk: () -> Boolean,
+    ): SpotifyAlbum? {
+        val key = "${artist.comparable()}/${name.comparable()}"
+        val at = now()
+        mutex.withLock { knownAlbums[key] }?.let { (readAt, found) -> if (at - readAt < KEEP_MILLIS) return found }
+        if (!mayAsk()) return null
+        val found =
+            try {
+                findAlbum(name, artist)
+            } catch (_: SpotifyError) {
+                // Not remembered: asked again the next time the home screen loads.
+                return null
+            }
+        mutex.withLock { knownAlbums[key] = at to found }
+        return found
     }
 
     private fun similar(
