@@ -1,32 +1,32 @@
-# Maintainer: Metrolist contributors
-pkgname=metrolist-git
-pkgver=14.0.0
+# Maintainer: Meld contributors
+pkgname=meld-music-git
+pkgver=0.9.7
 pkgrel=1
 pkgdesc='YouTube Music desktop client'
 arch=('x86_64')
-url='https://github.com/MetrolistGroup/Metrolist'
+url='https://github.com/FrancescoGrazioso/Meld'
 license=('GPL-3.0-only')
 depends=('alsa-lib' 'dbus' 'fontconfig' 'gtk3' 'hicolor-icon-theme' 'libglvnd' 'libsecret' 'libxi' 'libxrender' 'libxtst' 'webkit2gtk-4.1')
 makedepends=('git' 'jdk21-openjdk>=21.0.13.1' 'jdk25-temurin>=25.0.5.1')
-provides=('metrolist')
-conflicts=('metrolist')
+provides=('meld-music')
+conflicts=('meld-music')
 options=('!strip' '!debug')
 _project_dir="$startdir/.."
 if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
-  source=('metrolist.desktop')
-  sha256sums=('1c1b9dedc07ec7ed0efc27f524c21e35727b934791772296bff8f7a4461cbef0')
+  source=('meld-music.desktop')
+  sha256sums=('4325bb8a8f2996700600c0e9b7c324a133484aef1c7d029a5d85b39fd2c15ab1')
 else
-  source=("metrolist-kmp::git+https://github.com/MetrolistGroup/Metrolist.git#branch=main"
-          'metrolist.desktop')
+  source=("meld-kmp::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main"
+          'meld-music.desktop')
   sha256sums=('SKIP'
-              '1c1b9dedc07ec7ed0efc27f524c21e35727b934791772296bff8f7a4461cbef0')
+              '4325bb8a8f2996700600c0e9b7c324a133484aef1c7d029a5d85b39fd2c15ab1')
 fi
 
 _source_dir() {
   if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
     printf '%s\n' "$_project_dir"
   else
-    printf '%s\n' "$srcdir/metrolist-kmp"
+    printf '%s\n' "$srcdir/meld-kmp"
   fi
 }
 
@@ -50,10 +50,10 @@ build() {
 package() {
   cd "$(_source_dir)"
   local appdir='desktopApp/build/compose/binaries/main-release/app/Meld'
-  install -d "$pkgdir/opt/metrolist" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/512x512/apps"
-  cp -a "$appdir/." "$pkgdir/opt/metrolist/"
-  ln -s /opt/metrolist/bin/Meld "$pkgdir/usr/bin/metrolist"
+  install -d "$pkgdir/opt/meld-music" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/512x512/apps"
+  cp -a "$appdir/." "$pkgdir/opt/meld-music/"
+  ln -s /opt/meld-music/bin/Meld "$pkgdir/usr/bin/meld-music"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 desktopApp/src/desktopMain/resources/logo.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/metrolist.png"
-  install -Dm644 "$srcdir/metrolist.desktop" "$pkgdir/usr/share/applications/Metrolist.desktop"
+  install -Dm644 desktopApp/src/desktopMain/resources/logo.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/meld-music.png"
+  install -Dm644 "$srcdir/meld-music.desktop" "$pkgdir/usr/share/applications/meld-music.desktop"
 }

@@ -815,7 +815,8 @@ private suspend fun startupRuntimeAvailable(): Boolean {
 
 private fun configureLinuxWindowIdentity() {
     if (!OsUtil.isLinux) return
-    System.setProperty("awt.app.id", "Meld")
+    // Meld: not "Meld", the class of the windows of GNOME's diff tool, which would take them under its icon.
+    System.setProperty("awt.app.id", "meld-music")
     if (WaylandScale.isNativeWaylandActive()) return
     val _ =
         runCatching {
@@ -824,7 +825,7 @@ private fun configureLinuxWindowIdentity() {
             if (toolkit.javaClass.name != "sun.awt.X11.XToolkit") return@runCatching
             toolkit.javaClass.getDeclaredField("awtAppClassName").apply {
                 isAccessible = true
-                set(null, "Meld")
+                set(null, "meld-music")
             }
         }
 }

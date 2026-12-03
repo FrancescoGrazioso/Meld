@@ -1,6 +1,6 @@
 /build/
 /src/
 /pkg/
-/metrolist/
-/metrolist-kmp/
+/meld-music/
+/meld-kmp/
 /*.pkg.tar.zst

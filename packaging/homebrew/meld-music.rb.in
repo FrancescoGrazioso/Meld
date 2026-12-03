@@ -1,4 +1,4 @@
-cask "meld" do
+cask "meld-music" do
   arch arm: "arm64", intel: "x64"
 
   version "@VERSION@"

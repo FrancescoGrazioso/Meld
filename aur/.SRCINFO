@@ -1,8 +1,8 @@
-pkgbase = metrolist-git
+pkgbase = meld-music-git
 	pkgdesc = YouTube Music desktop client
-	pkgver = 14.0.0
+	pkgver = 0.9.7
 	pkgrel = 1
-	url = https://github.com/MetrolistGroup/Metrolist
+	url = https://github.com/FrancescoGrazioso/Meld
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = git
@@ -19,13 +19,13 @@ pkgbase = metrolist-git
 	depends = libxrender
 	depends = libxtst
 	depends = webkit2gtk-4.1
-	provides = metrolist
-	conflicts = metrolist
+	provides = meld-music
+	conflicts = meld-music
 	options = !strip
 	options = !debug
-	source = metrolist-kmp::git+https://github.com/MetrolistGroup/Metrolist.git#branch=main
-	source = metrolist.desktop
+	source = meld-kmp::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main
+	source = meld-music.desktop
 	sha256sums = SKIP
-	sha256sums = 1c1b9dedc07ec7ed0efc27f524c21e35727b934791772296bff8f7a4461cbef0
+	sha256sums = 4325bb8a8f2996700600c0e9b7c324a133484aef1c7d029a5d85b39fd2c15ab1
 
-pkgname = metrolist-git
+pkgname = meld-music-git

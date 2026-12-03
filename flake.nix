@@ -17,12 +17,12 @@
         let
           pkgs = import nixpkgs { inherit system; };
           recipe = if pkgs.stdenv.hostPlatform.isDarwin then ./packaging/nix/darwin.nix else ./packaging/nix/package.nix;
-          meld = pkgs.callPackage recipe { inherit release; };
-        in { inherit meld; default = meld; });
+          meld-music = pkgs.callPackage recipe { inherit release; };
+        in { inherit meld-music; default = meld-music; });
       apps = forSystems (system: {
         default = {
           type = "app";
-          program = "${self.packages.${system}.default}/bin/meld";
+          program = "${self.packages.${system}.default}/bin/meld-music";
         };
       });
     };

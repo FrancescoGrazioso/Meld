@@ -1,0 +1,38 @@
+# Maintainer: Meld contributors
+pkgname=meld-music-bin
+pkgver=0.9.7
+pkgrel=1
+pkgdesc='YouTube Music client (prebuilt desktop release)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/FrancescoGrazioso/Meld'
+license=('GPL-3.0-only')
+depends=('alsa-lib' 'dbus' 'fontconfig' 'gtk3' 'hicolor-icon-theme' 'libglvnd' 'libsecret' 'libxi' 'libxrender' 'libxtst' 'webkit2gtk-4.1')
+provides=('meld-music')
+conflicts=('meld-music' 'meld-music-git')
+options=('!strip' '!debug')
+_appimage=meld-desktop-linux
+source_x86_64=("$_appimage-x64-$pkgver.AppImage::$url/releases/download/v$pkgver/$_appimage-x64-$pkgver.AppImage")
+source_aarch64=("$_appimage-arm64-$pkgver.AppImage::$url/releases/download/v$pkgver/$_appimage-arm64-$pkgver.AppImage")
+noextract=("$_appimage-x64-$pkgver.AppImage" "$_appimage-arm64-$pkgver.AppImage")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+prepare() {
+  local arch=x64
+  [[ $CARCH == aarch64 ]] && arch=arm64
+  rm -rf squashfs-root
+  chmod +x "$_appimage-$arch-$pkgver.AppImage"
+  # The AppImage runtime extracts itself without FUSE.
+  "./$_appimage-$arch-$pkgver.AppImage" --appimage-extract >/dev/null
+  sed -i -e 's|^Exec=.*|Exec=/usr/bin/meld-music %u|' squashfs-root/meld-music.desktop
+}
+
+package() {
+  cd squashfs-root
+  install -d "$pkgdir/opt/meld-music" "$pkgdir/usr/bin"
+  cp -a bin lib "$pkgdir/opt/meld-music/"
+  chmod -R u+rwX,go+rX,go-w "$pkgdir/opt/meld-music"
+  ln -s /opt/meld-music/bin/Meld "$pkgdir/usr/bin/meld-music"
+  install -Dm644 meld-music.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/meld-music.png"
+  install -Dm644 meld-music.desktop "$pkgdir/usr/share/applications/meld-music.desktop"
+}

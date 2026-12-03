@@ -864,6 +864,8 @@ compose.desktop {
                 iconFile.set(project.file("src/desktopMain/resources/logo.ico"))
             }
             linux {
+                // Meld: "meld" is GNOME's diff tool in every distribution; a package of that name would replace it.
+                packageName = "meld-music"
                 iconFile.set(project.file("src/desktopMain/resources/logo.png"))
                 jvmArgs += listOf("-Djava.locale.providers=CLDR,SPI", "-Dwebkit.disable.dmabuf.renderer=1")
             }
