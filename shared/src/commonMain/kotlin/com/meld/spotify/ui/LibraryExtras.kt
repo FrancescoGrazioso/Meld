@@ -119,7 +119,7 @@ class LibraryExtras internal constructor(
 fun spotifyLibraryExtras(
     filter: LibraryFilter?,
     onFilterChange: (LibraryFilter?) -> Unit,
-    onOpen: (Screen) -> Unit = LocalNavigator.current::navigate,
+    onOpen: ((Screen) -> Unit)? = null,
 ): LibraryExtras {
     val library = remember { KoinPlatform.getKoin().getOrNull<SpotifyInLibrary>() } ?: return LibraryExtras.None
     val state by library.state.collectAsState()
@@ -134,7 +134,8 @@ fun spotifyLibraryExtras(
 
     val spotifyOnly = stored && filter != LibraryFilter.PODCASTS
     val currentOnFilterChange by rememberUpdatedState(onFilterChange)
-    val currentOnOpen by rememberUpdatedState(onOpen)
+    // Read here and not as the parameter's default: a host without Meld's module has no navigator, and stops above.
+    val currentOnOpen by rememberUpdatedState(onOpen ?: LocalNavigator.current::navigate)
     val likedTitle = stringResource(Res.string.meld_spotify_liked_songs)
     return remember(library, state, filter, spotifyOnly, likedTitle) {
         val session = state.session
