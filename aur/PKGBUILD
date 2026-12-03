@@ -14,12 +14,12 @@ options=('!strip' '!debug')
 _project_dir="$startdir/.."
 if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
   source=('meld-music.desktop')
-  sha256sums=('4325bb8a8f2996700600c0e9b7c324a133484aef1c7d029a5d85b39fd2c15ab1')
+  sha256sums=('8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
 else
   source=("meld-kmp::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main"
           'meld-music.desktop')
   sha256sums=('SKIP'
-              '4325bb8a8f2996700600c0e9b7c324a133484aef1c7d029a5d85b39fd2c15ab1')
+              '8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
 fi
 
 _source_dir() {

@@ -229,7 +229,8 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="metrolist-auth" />
+                <!-- Meld: its own scheme for the answer to a sign-in, so that it never goes to Metrolist. -->
+                <data android:scheme="meld-auth" />
                 <data android:host="discord" />
                 <data android:pathPrefix="/callback" />
             </intent-filter>

@@ -891,7 +891,7 @@ compose.desktop {
                                 <key>CFBundleURLSchemes</key>
                                 <array>
                                     <string>metrolist</string>
-                                    <string>metrolist-auth</string>
+                                    <string>meld-auth</string>
                                 </array>
                             </dict>
                         </array>

@@ -21,7 +21,7 @@ To receive updates in AltStore or SideStore, add the source `https://github.com/
 
 The source bundle ID is `com.meld.app`. Tools may rewrite it. The Xcode project defines the app and a WidgetKit extension. Both use the app group `group.com.meld.app` to share playback state. Re-sign both binaries with the same app group.
 
-`iosApp/Configuration/iosApp.entitlements` requests Associated Domains for `applinks:metrolist.cc`. `Info.plist` declares background audio and `metrolist`/`metrolist-auth` URL schemes. A signing profile may omit Associated Domains; do not assume HTTPS invitations work after re-signing. See [invitation delivery](../listen-together.md#invitation-links).
+`iosApp/Configuration/iosApp.entitlements` requests Associated Domains for `applinks:metrolist.cc`. `Info.plist` declares background audio and `metrolist`/`meld-auth` URL schemes. A signing profile may omit Associated Domains; do not assume HTTPS invitations work after re-signing. See [invitation delivery](../listen-together.md#invitation-links).
 
 For provisioning errors, record the entitlement named by the tool. Use a signing profile that includes the app group entitlement; do not remove the widget, app group or frameworks to bypass signing failures.
 
