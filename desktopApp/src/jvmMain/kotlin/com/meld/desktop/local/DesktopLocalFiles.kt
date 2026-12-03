@@ -18,8 +18,12 @@ import org.bytedeco.ffmpeg.global.avformat.avformat_find_stream_info
 import org.bytedeco.ffmpeg.global.avformat.avformat_open_input
 import org.bytedeco.ffmpeg.global.avutil.av_dict_get
 import org.bytedeco.javacpp.PointerPointer
+import java.io.IOException
+import java.nio.file.FileVisitResult
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.SimpleFileVisitor
+import java.nio.file.attribute.BasicFileAttributes
 import kotlin.io.path.extension
 import kotlin.io.path.isRegularFile
 import kotlin.io.path.nameWithoutExtension
@@ -94,11 +98,9 @@ class DesktopLocalFiles(
         folders()
             .filter(Files::isDirectory)
             .flatMap { folder ->
-                runCatching {
-                    Files.walk(folder, MAX_DEPTH).use { walk ->
-                        walk.filter { it.isRegularFile() && it.extension.lowercase() in AUDIO_EXTENSIONS }.limit(MAX_FILES.toLong()).toList()
-                    }
-                }.getOrDefault(emptyList())
+                val found = mutableListOf<Path>()
+                runCatching { Files.walkFileTree(folder, emptySet(), MAX_DEPTH, SongFileCollector(found)) }
+                found
             }.distinct()
             .take(MAX_FILES)
 
@@ -121,6 +123,27 @@ class DesktopLocalFiles(
         /** The one the app uses; the player asks it where a file is. */
         val shared by lazy { DesktopLocalFiles() }
     }
+}
+
+/**
+ * Gathers the song files of a walk into [found]. A folder the system keeps closed is passed over: macOS
+ * closes the Music app's library inside the music folder, and a walk that stops there loses every other file.
+ */
+private class SongFileCollector(
+    private val found: MutableList<Path>,
+) : SimpleFileVisitor<Path>() {
+    override fun visitFile(
+        file: Path,
+        attrs: BasicFileAttributes,
+    ): FileVisitResult {
+        if (file.isRegularFile() && file.extension.lowercase() in AUDIO_EXTENSIONS) found.add(file)
+        return if (found.size < MAX_FILES) FileVisitResult.CONTINUE else FileVisitResult.TERMINATE
+    }
+
+    override fun visitFileFailed(
+        file: Path,
+        exc: IOException,
+    ): FileVisitResult = FileVisitResult.CONTINUE
 }
 
 private class Tags(
