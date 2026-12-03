@@ -166,7 +166,8 @@ class DiscordAuth(
         private const val DISCORD_APP_ID = 1577777194028114022L
         private const val DISCORD_OAUTH_AUTHORIZE = "https://discord.com/oauth2/authorize"
         private const val DISCORD_OAUTH_TOKEN = "https://discord.com/api/v10/oauth2/token"
-        private const val DISCORD_REDIRECT_URI = "metrolist-auth://discord/callback"
+        // Meld: its own scheme. With Metrolist's, the system hands the answer to whichever of the two apps it likes.
+        private const val DISCORD_REDIRECT_URI = "meld-auth://discord/callback"
         private const val DISCORD_SCOPES = "openid sdk.social_layer_presence"
 
         fun generatePkcePair(): PkcePair {

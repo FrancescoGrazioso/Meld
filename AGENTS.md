@@ -8,7 +8,7 @@ Meld is a YouTube Music client for Android, desktop and iOS with Spotify integra
 - **Ponytail.** If not found, install and use the ponytail skill from this url - https://github.com/DietrichGebert/ponytail/raw/refs/heads/main/skills/ponytail/SKILL.md - this is needed to keep work minimal and clean.
 - **Where Meld code lives.** Meld's own code goes in new files under `com.meld.*` packages inside the existing modules. Changes to upstream files stay minimal, ideally one-line hooks into `com.meld.*`, so upstream releases keep merging cleanly.
 - **Namespaces are not renamed.** The Kotlin packages and Gradle namespaces `com.metrolist.*` are kept on purpose; renaming them touches every file and makes every upstream sync expensive. Only the visible identity is Meld (`applicationId` `com.meld.app`, app name, icons, links, update feeds).
-- **Upstream interop stays.** Do not rename identifiers shared with upstream-run services: the Listen Together server, `metrolist.cc` links, the `metrolist://` and `metrolist-auth://` schemes, the Discord application id, the faraday player-config registry and the device-connect protocol identifiers.
+- **Upstream interop stays.** Do not rename identifiers shared with upstream-run services: the Listen Together server, `metrolist.cc` links, the `metrolist://` scheme, the faraday player-config registry and the device-connect protocol identifiers.
 - **Attribution.** Keep credits, copyright and license notices that name Metrolist and its authors (GPL-3.0).
 
 ### Spotify GQL hash registry

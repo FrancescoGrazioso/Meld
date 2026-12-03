@@ -7,4 +7,4 @@ Icon=meld-music
 Terminal=false
 StartupWMClass=meld-music
 Categories=AudioVideo;Player;
-MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
+MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;
