@@ -59,7 +59,7 @@ tasks.register("createAppImageLocal") {
 Type=Application
 Name=$linuxAppName
 Exec=Meld %u
-Icon=Meld
+Icon=meld-music
 StartupWMClass=$linuxAppId
 Comment=Meld music client
 Categories=AudioVideo;Player;
@@ -87,7 +87,7 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
         rootProject.file("scripts/linux-appimage-apprun.sh").copyTo(appRunFile, overwrite = true)
         appRunFile.setExecutable(true, false)
 
-        val appIconFile = file("${appDir.absolutePath}/Meld.png")
+        val appIconFile = file("${appDir.absolutePath}/meld-music.png")
         val sourceIcon = file("src/desktopMain/resources/logo.png")
         if (!sourceIcon.exists()) {
             throw GradleException("Missing AppImage icon source at ${sourceIcon.absolutePath}")

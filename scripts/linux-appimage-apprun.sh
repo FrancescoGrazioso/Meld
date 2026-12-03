@@ -31,7 +31,7 @@ install_desktop_entry() {
     for directory in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
         [ "${directory%/}" != "${data_home%/}" ] || continue
         if [ -f "$directory/applications/$app_id.desktop" ] ||
-            { [ "$app_id" = com.metrolist.desktop ] && [ -f "$directory/applications/Metrolist.desktop" ]; }; then
+            { [ "$app_id" = com.metrolist.desktop ] && [ -f "$directory/applications/meld-music.desktop" ]; }; then
             IFS="$old_ifs"
             # A leftover per-user entry of the same name would hide the installed package or Flatpak.
             if is_own_entry "$target"; then rm -f "$target"; fi
@@ -47,13 +47,13 @@ install_desktop_entry() {
     esac
     if [ -f "$target" ] && ! is_own_entry "$target"; then return 0; fi
     if [ "$app_id" = com.metrolist.desktop ] && [ -f "$legacy" ] && ! is_own_entry "$legacy"; then return 0; fi
-    icon="$data_home/icons/hicolor/512x512/apps/Metrolist.png"
+    icon="$data_home/icons/hicolor/512x512/apps/meld-music.png"
     mkdir -p "$data_home/applications" "$(dirname "$icon")" || return 1
-    cp "$APPDIR/Metrolist.png" "$icon" || return 1
+    cp "$APPDIR/meld-music.png" "$icon" || return 1
     # Desktop entries unescape strings before parsing quoted Exec arguments.
     launcher="$(printf '%s' "$APPIMAGE" | sed -e 's/\\/\\\\\\\\/g' -e 's/["`$]/\\\\&/g' -e 's/%/%%/g')"
     icon="$(printf '%s' "$icon" | sed 's/\\/\\\\/g')"
-    entry="$(mktemp "$data_home/applications/.Metrolist.XXXXXX")" || return 1
+    entry="$(mktemp "$data_home/applications/.meld-music.XXXXXX")" || return 1
     if ! {
         while IFS= read -r line || [ -n "$line" ]; do
             case "$line" in
@@ -62,7 +62,7 @@ install_desktop_entry() {
                 *) printf '%s\n' "$line" ;;
             esac
         done < "$source" > "$entry" &&
-            printf '%s\n' 'X-Metrolist-AppImage=true' >> "$entry"
+            printf '%s\n' 'X-meld-music-AppImage=true' >> "$entry"
     } || ! chmod 644 "$entry" || ! mv -f "$entry" "$target"; then
         rm -f "$entry"
         return 1
@@ -74,5 +74,5 @@ install_desktop_entry() {
     fi
 }
 
-install_desktop_entry || printf '%s\n' 'Metrolist could not install its AppImage desktop entry' >&2
-exec "$APPDIR/bin/Metrolist" "$@"
+install_desktop_entry || printf '%s\n' 'Meld could not install its AppImage desktop entry' >&2
+exec "$APPDIR/bin/Meld" "$@"

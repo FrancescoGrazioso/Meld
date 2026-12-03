@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Metrolist
+Name=Meld
 Comment=YouTube Music desktop client
-Exec=/usr/bin/metrolist %u
-Icon=metrolist
+Exec=/usr/bin/meld-music %u
+Icon=meld-music
 Terminal=false
 StartupWMClass=com.metrolist.desktop
 Categories=AudioVideo;Player;

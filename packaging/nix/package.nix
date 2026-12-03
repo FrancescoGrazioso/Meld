@@ -1,6 +1,6 @@
 { lib, stdenv, appimageTools, fetchurl, glib-networking, makeWrapper, release }:
 let
-  pname = "meld";
+  pname = "meld-music";
   version = release.version;
   asset = release.linux.${stdenv.hostPlatform.system};
   src = fetchurl { inherit (asset) url hash; };

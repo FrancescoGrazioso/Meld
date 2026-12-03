@@ -28,7 +28,7 @@ class AppRunTest(unittest.TestCase):
             'Icon=Metrolist\nStartupWMClass=com.metrolist.desktop\nTerminal=false\n'
             'MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;\n'
         )
-        (self.app / 'Metrolist.png').write_bytes(b'icon')
+        (self.app / 'meld-music.png').write_bytes(b'icon')
         self.data = self.root / 'user data'
         self.log = self.root / 'launched'
         self.env = {
@@ -50,7 +50,7 @@ class AppRunTest(unittest.TestCase):
         self.launch()
         entry = self.data / 'applications/com.metrolist.desktop.desktop'
         self.assertTrue(entry.is_file())
-        self.assertEqual(b'icon', (self.data / 'icons/hicolor/512x512/apps/Metrolist.png').read_bytes())
+        self.assertEqual(b'icon', (self.data / 'icons/hicolor/512x512/apps/meld-music.png').read_bytes())
         self.assertNotIn(str(self.app), entry.read_text())
         self.assertIn('StartupWMClass=com.metrolist.desktop\n', entry.read_text())
         shutil.rmtree(self.app)
@@ -157,7 +157,7 @@ class AppRunTest(unittest.TestCase):
         applications = self.data / 'applications'
         applications.mkdir(parents=True)
         existing = applications / 'com.metrolist.desktop.desktop'
-        content = b'X-Metrolist-AppImage=true\n'
+        content = b'X-meld-music-AppImage=true\n'
         existing.write_bytes(content)
 
         self.env['DESKTOPINTEGRATION'] = 'appimaged'
