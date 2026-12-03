@@ -43,6 +43,8 @@ import com.meld.spotify.likes.SpotifyLikedOrder
 import com.meld.spotify.match.SearchScope
 import com.meld.spotify.playback.ManualMatchBackup
 import com.meld.spotify.playback.SpotifyPlayback
+import com.meld.spotify.library.queueSourceContent
+import com.meld.spotify.playback.SpotifyQueueMemory
 import com.meld.spotify.playback.SpotifyQueuePlayback
 import com.meld.db.LocalSongDao
 import com.meld.local.LocalCoverFiles
@@ -64,6 +66,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
@@ -276,8 +279,26 @@ fun meldModule(
         single { SpotifyCollectionActions(get(), getOrNull(), getOrNull(), CoroutineScope(SupervisorJob() + Dispatchers.Main)) }
         single {
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-            SpotifyQueuePlayback(get(), queueTarget(scope), scope)
+            val store = get<SpotifyLibraryStore>()
+            val connection = get<SpotifyConnection>()
+            val localSongs = get<SpotifyPlaylistLocalSongs>()
+            val memory =
+                SpotifyQueueMemory(
+                    read = { Settings.shared.meldSpotifyQueueSource },
+                    write = { Settings.shared.meldSpotifyQueueSource = it },
+                    content = { source ->
+                        // At the start of the app the session is still being checked: asking before would only fail.
+                        connection.state.first { it is SpotifyConnectionState.Connected }
+                        store.queueSourceContent(source) { localSongs.songs(it).first() }
+                    },
+                )
+            SpotifyQueuePlayback(get(), queueTarget(scope), scope, memory = memory)
         } bind SpotifyPlayback::class
+        // A queue of a Spotify list the app was closed on is gone on with. Only then: otherwise nothing here
+        // touches the player before a Spotify track list is opened.
+        single(named("meldQueueResumeStart"), createdAtStart = true) {
+            if (Settings.shared.meldSpotifyQueueSource.isNotBlank()) CoroutineScope(Dispatchers.Main).launch { get<SpotifyQueuePlayback>().resume() }
+        }
     }
 
 /** Where upstream's playlist import saves the shared session instead of writing the setting itself. */
