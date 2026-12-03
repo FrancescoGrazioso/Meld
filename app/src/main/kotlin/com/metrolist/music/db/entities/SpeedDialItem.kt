@@ -56,18 +56,34 @@ data class SpeedDialItem(
                 shuffleEndpoint = null,
                 radioEndpoint = null
             )
-            "PLAYLIST", "LOCAL_PLAYLIST" -> PlaylistItem(
-                id = id,
-                title = title,
-                author = subtitle?.let { name ->
-                    Artist(name = name, id = subtitleIds)
-                },
-                songCountText = null,
-                thumbnail = thumbnailUrl,
-                playEndpoint = null,
-                shuffleEndpoint = null,
-                radioEndpoint = null
-            )
+            // Podcasts are stored as "PLAYLIST" (see fromYTItem); restore them as podcasts so they
+            // open the podcast screen instead of an empty playlist. Podcast IDs are "MPSP<playlistId>".
+            "PLAYLIST", "LOCAL_PLAYLIST" -> if (type == "PLAYLIST" && id.startsWith("MPSP")) {
+                PodcastItem(
+                    id = id,
+                    title = title,
+                    author = subtitle?.let { name ->
+                        Artist(name = name, id = subtitleIds)
+                    },
+                    episodeCountText = null,
+                    thumbnail = thumbnailUrl,
+                    playEndpoint = null,
+                    shuffleEndpoint = null,
+                )
+            } else {
+                PlaylistItem(
+                    id = id,
+                    title = title,
+                    author = subtitle?.let { name ->
+                        Artist(name = name, id = subtitleIds)
+                    },
+                    songCountText = null,
+                    thumbnail = thumbnailUrl,
+                    playEndpoint = null,
+                    shuffleEndpoint = null,
+                    radioEndpoint = null
+                )
+            }
             else -> throw IllegalArgumentException("Unknown type: $type")
         }
     }
