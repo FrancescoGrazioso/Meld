@@ -23,7 +23,7 @@ internal fun registerDesktopDiscordCallback(displayName: String): Boolean =
                 .orElse(null)
         when {
             OsUtil.isWindows -> {
-                registerWindowsUriHandler(launcher?.let(::File), displayName, "metrolist-auth") { key, name, value ->
+                registerWindowsUriHandler(launcher?.let(::File), displayName, "meld-auth") { key, name, value ->
                     Advapi32Util.registryCreateKey(WinReg.HKEY_CURRENT_USER, key)
                     Advapi32Util.registrySetStringValue(WinReg.HKEY_CURRENT_USER, key, name, value)
                 }
@@ -124,4 +124,4 @@ private fun runRegistrationCommand(command: List<String>): String? {
 }
 
 private const val DISCORD_DESKTOP_FILE = "com.meld.desktop.discord-auth.desktop"
-private const val DISCORD_MIME_TYPE = "x-scheme-handler/metrolist-auth"
+private const val DISCORD_MIME_TYPE = "x-scheme-handler/meld-auth"

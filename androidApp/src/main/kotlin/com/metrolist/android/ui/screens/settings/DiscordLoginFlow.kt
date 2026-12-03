@@ -36,7 +36,7 @@ object DiscordLoginFlow {
 
     fun handleCallback(intent: Intent): Boolean {
         val data = intent.data ?: return false
-        if (data.scheme != "metrolist-auth" || data.host != "discord") return false
+        if (data.scheme != "meld-auth" || data.host != "discord") return false
         val session = sessions.pending() ?: return true
         val redirect = session.redirectUri.toUri()
         if (data.scheme != redirect.scheme || data.authority != redirect.authority || data.path != redirect.path) return true

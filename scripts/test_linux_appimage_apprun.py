@@ -26,7 +26,7 @@ class AppRunTest(unittest.TestCase):
         (self.app / 'meld-music.desktop').write_text(
             '[Desktop Entry]\nType=Application\nName=Meld\nExec=Meld %u\n'
             'Icon=meld-music\nStartupWMClass=meld-music\nTerminal=false\n'
-            'MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;\n'
+            'MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;\n'
         )
         (self.app / 'meld-music.png').write_bytes(b'icon')
         self.data = self.root / 'user data'
