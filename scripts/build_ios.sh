@@ -69,6 +69,8 @@ if [[ "$mode" == "ipa" ]]; then
   archive_path="$build_dir/Metrolist.xcarchive"
   rm -rf "$archive_path"
   
+  # Meld: KOTLIN_FRAMEWORK_BUILD_TYPE=debug in the environment puts the debug Kotlin framework in the archive,
+  # for a machine that has not the memory the release link takes. Unset or empty, Xcode's configuration decides.
   xcodebuild archive \
     -project "$project_path" \
     -scheme "$scheme" \
@@ -79,6 +81,7 @@ if [[ "$mode" == "ipa" ]]; then
     CODE_SIGNING_REQUIRED=NO \
     CODE_SIGN_IDENTITY="" \
     AD_HOC_CODE_SIGNING_ALLOWED=YES \
+    ${KOTLIN_FRAMEWORK_BUILD_TYPE:+KOTLIN_FRAMEWORK_BUILD_TYPE=$KOTLIN_FRAMEWORK_BUILD_TYPE} \
     ENABLE_DEBUG_DYLIB=NO \
     ARCHS=arm64 \
     COMPILER_INDEX_STORE_ENABLE=NO \
