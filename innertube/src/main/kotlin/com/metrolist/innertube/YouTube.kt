@@ -62,6 +62,7 @@ import com.metrolist.innertube.pages.NextResult
 import com.metrolist.innertube.pages.PageHelper
 import com.metrolist.innertube.pages.PlaylistContinuationPage
 import com.metrolist.innertube.pages.PlaylistPage
+import com.metrolist.innertube.pages.PodcastContinuationPage
 import com.metrolist.innertube.pages.PodcastPage
 import com.metrolist.innertube.pages.RelatedPage
 import com.metrolist.innertube.pages.SearchPage
@@ -1535,8 +1536,61 @@ object YouTube {
                             ?.find { it.musicShelfRenderer != null }
                             ?.musicShelfRenderer
                             ?.continuations
-                            ?.getContinuation(),
+                            ?.getContinuation()
+                        // Newer responses put the token in a continuationItemRenderer at the end of the list
+                        ?: episodeContents?.getContinuation(),
                 isChannelSubscribed = isChannelSubscribed,
+            )
+        }
+
+    /**
+     * Loads the next page of a podcast's episodes. YouTube Music returns podcast episodes in pages
+     * (about 20 at a time); [PodcastPage.continuation] is the token for the next one.
+     */
+    suspend fun podcastContinuation(
+        continuation: String,
+        podcast: PodcastItem,
+    ): Result<PodcastContinuationPage> =
+        runCatching {
+            val response =
+                innerTube
+                    .browse(
+                        client = WEB_REMIX,
+                        continuation = continuation,
+                        setLogin = true,
+                    ).body<BrowseResponse>()
+
+            val contents: List<MusicShelfRenderer.Content> =
+                response.continuationContents
+                    ?.musicShelfContinuation
+                    ?.contents
+                    .orEmpty() +
+                    response.continuationContents
+                        ?.sectionListContinuation
+                        ?.contents
+                        ?.flatMap { it.musicShelfRenderer?.contents.orEmpty() }
+                        .orEmpty() +
+                    response.onResponseReceivedActions
+                        .orEmpty()
+                        .flatMap { it.appendContinuationItemsAction?.continuationItems.orEmpty() }
+
+            val episodes =
+                contents
+                    .mapNotNull { it.musicMultiRowListItemRenderer }
+                    .mapNotNull { PodcastPage.fromMusicMultiRowListItemRenderer(it, podcast) }
+
+            PodcastContinuationPage(
+                episodes = episodes,
+                continuation =
+                    response.continuationContents
+                        ?.musicShelfContinuation
+                        ?.continuations
+                        ?.getContinuation()
+                        ?: response.continuationContents
+                            ?.sectionListContinuation
+                            ?.continuations
+                            ?.getContinuation()
+                        ?: contents.getContinuation(),
             )
         }
 
