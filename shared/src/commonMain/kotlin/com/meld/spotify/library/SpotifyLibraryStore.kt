@@ -198,7 +198,8 @@ class SpotifyLibraryStore(
     }
 
     private companion object {
-        const val HEADER_IMAGE_SIZE = 300
+        // The header is nearly as wide as a phone screen; 640 is the largest Spotify has.
+        const val HEADER_IMAGE_SIZE = 640
     }
 }
 
