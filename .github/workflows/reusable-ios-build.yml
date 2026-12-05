@@ -16,7 +16,7 @@ on:
       artifact-name:
         description: Workflow artifact name
         required: false
-        default: Metrolist-iOS-IPA
+        default: Meld-iOS-IPA
         type: string
       build-ipa:
         description: Build the IPA for stable releases
@@ -170,7 +170,8 @@ jobs:
     name: Package iOS IPA
     if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''
     runs-on: macos-15
-    timeout-minutes: 45
+    # Meld: 60, not 45. The link alone takes 25 minutes on GitHub's own macOS runners.
+    timeout-minutes: 60
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
@@ -234,7 +235,9 @@ jobs:
 
       - name: Compile iOS release framework
         env:
-          CONFIGURATION: ${{ inputs.debug-framework && 'Debug' || 'Release' }}
+          # Meld: Release also with the debug framework. Xcode archives as Release, and the build reads this for its
+          # own debug flag: another value here and the Gradle run Xcode starts compiles and links it all again.
+          CONFIGURATION: Release
           ORG_GRADLE_PROJECT_metrolist.verifyPackaging: ${{ inputs.run-verification }}
         run: ./gradlew :shared:link${{ inputs.debug-framework && 'Debug' || 'Release' }}FrameworkIosArm64 --no-configuration-cache
 
@@ -275,11 +278,11 @@ jobs:
           actual_sha256="$(shasum -a 256 "$cli")"
           [[ "${actual_sha256%% *}" == "$sha256" ]]
           chmod +x "$cli"
-          dsyms="iosApp/build/Metrolist.xcarchive/dSYMs"
+          dsyms="iosApp/build/Meld.xcarchive/dSYMs"
           find "$dsyms" -maxdepth 1 -name '*.dSYM' | grep -q . || { echo "No dSYMs in $dsyms" >&2; exit 1; }
           "$cli" debug-files upload \
-            --org metrolistgroup \
-            --project metrolist-kmp \
+            --org "$SENTRY_ORG" \
+            --project "$SENTRY_PROJECT" \
             --include-sources \
             --wait \
             "$dsyms"
@@ -289,7 +292,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7 / v4
         with:
           name: ${{ inputs.artifact-name }}
-          path: dist/Metrolist.ipa
+          path: dist/Meld.ipa
           if-no-files-found: error
           retention-days: 4
 
@@ -298,4 +301,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STAGING_RELEASE_TAG: ${{ inputs.staging-release-tag }}
-        run: gh release upload "$STAGING_RELEASE_TAG" dist/Metrolist.ipa --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$STAGING_RELEASE_TAG" dist/Meld.ipa --clobber --repo "$GITHUB_REPOSITORY"
