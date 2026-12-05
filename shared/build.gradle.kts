@@ -331,6 +331,11 @@ kotlin {
         compilerOptions.jvmTarget.set(JvmTarget.JVM_21)
     }
 
+    // Meld: the optimizing link of the release framework takes more memory than GitHub's macOS runners have.
+    // With this property the release framework is linked without the optimization passes. A lighter link
+    // cannot be had by asking for the debug framework: the Gradle run Xcode starts picks debug or release
+    // by the name of Xcode's configuration alone, and an archive is always Release.
+    val meldUnoptimizedIosRelease = providers.gradleProperty("meld.ios.unoptimizedRelease").orNull == "true"
     listOf(
         iosArm64(),
         iosSimulatorArm64(),
@@ -342,6 +347,9 @@ kotlin {
             baseName = "Shared"
             isStatic = true
             freeCompilerArgs += "-Xadd-light-debug=enable"
+            if (meldUnoptimizedIosRelease && buildType == org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType.RELEASE) {
+                optimized = false
+            }
         }
     }
 
