@@ -195,6 +195,8 @@ jobs:
         uses: ./.github/actions/upload-desktop-sentry
         with:
           sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          sentry-org: ${{ vars.SENTRY_ORG }}
+          sentry-project: ${{ vars.SENTRY_PROJECT }}
           source-revision: ${{ github.sha }}
 
       - name: Collect macOS DMG

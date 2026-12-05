@@ -4,6 +4,13 @@ inputs:
   sentry-auth-token:
     description: Sentry auth token
     required: true
+  # Meld: its own Sentry organisation and project, from the repository's variables.
+  sentry-org:
+    description: Sentry organisation slug
+    required: true
+  sentry-project:
+    description: Sentry project slug
+    required: true
   source-revision:
     description: Exact commit used to build the package
     required: true
@@ -79,6 +86,8 @@ runs:
       shell: bash
       env:
         SENTRY_AUTH_TOKEN: ${{ inputs.sentry-auth-token }}
+        SENTRY_ORG: ${{ inputs.sentry-org }}
+        SENTRY_PROJECT: ${{ inputs.sentry-project }}
       run: |
         set -euo pipefail
         test -n "$SENTRY_AUTH_TOKEN"
@@ -101,13 +110,13 @@ runs:
           tar -cf - "$source" | tar -C "$source_root" -xf -
         done
         "$SENTRY_CLI" debug-files bundle-jvm \
-          --org metrolistgroup \
+          --org "$SENTRY_ORG" \
           --output "$bundle_dir" \
           --debug-id "$bundle_id" \
           "$source_root"
         "$SENTRY_CLI" debug-files upload \
-          --org metrolistgroup \
-          --project metrolist-kmp \
+          --org "$SENTRY_ORG" \
+          --project "$SENTRY_PROJECT" \
           --auth-token "$SENTRY_AUTH_TOKEN" \
           --type jvm \
           --wait \
