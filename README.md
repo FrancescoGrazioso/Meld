@@ -83,7 +83,9 @@ The previous, Android-only version of Meld had an experimental option to play lo
 
 > **Android:** tap the badge above, or download **Meld.apk** from the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases) and open it on your device. You may need to allow installation from unknown sources in your phone's settings.
 >
-> **Windows:** the desktop build is on the same [Releases page](https://github.com/FrancescoGrazioso/Meld/releases).
+> **Windows:** the same [Releases page](https://github.com/FrancescoGrazioso/Meld/releases) has the installer, which also lets the app update itself, and a portable ZIP.
+>
+> Step-by-step guides for every platform, with how to check a download, are in [docs/install](docs/install/README.md).
 >
 > **Coming from an older Meld?** Install the new version over it: your library, likes, playlists and the YouTube versions you chose are carried over.
 
@@ -132,7 +134,7 @@ Meld's own code lives in the `com.meld` packages; the rest is Metrolist's, kept 
 
 ### Q: How do I download and install Meld?
 
-Go to the [latest release](https://github.com/FrancescoGrazioso/Meld/releases/latest). On Android download **Meld.apk** and open it; you may need to allow "Install from unknown sources". For Windows take the desktop build from the same page. You do **not** need the source code files.
+Go to the [latest release](https://github.com/FrancescoGrazioso/Meld/releases/latest). On Android download **Meld.apk** and open it; you may need to allow "Install from unknown sources". For Windows take the installer, or the portable ZIP, from the same page. You do **not** need the source code files. The [installation guides](docs/install/README.md) go through each platform.
 
 ### Q: I saw a Meld APK on a third-party website, is it safe?
 

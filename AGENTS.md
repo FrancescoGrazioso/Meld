@@ -26,7 +26,7 @@ Meld uses Spotify's internal GraphQL API. Each operation needs a persisted-query
 
 ### Upstream sync
 
-Upstream rewrites its history, so Meld shares no commits with `upstream/main`. Each upstream release is recorded as one snapshot commit on the local branch `vendor/metrolist`, and that branch is merged into the Meld branch. Do not rebase onto or cherry-pick from upstream.
+Meld's commits sit on top of Metrolist's `main`. Moving to a newer Metrolist is always a rebase onto it, never a merge, so that Meld's history stays the list of its own commits. Tag the branch before starting. Do not cherry-pick upstream's fixes ahead of time: they arrive with the next rebase.
 
 ## One task per PR
 

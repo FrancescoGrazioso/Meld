@@ -1,12 +1,12 @@
 # Releasing
 
-Desktop jobs run the [FFmpeg Actions cache action](build-performance.md#ffmpeg-cache) before Gradle. Main and release-tag builds can restore main's caches; a miss builds and verifies the dependency in the packaging job. The six-platform warmer also runs weekly and when main's FFmpeg inputs change. There are no dependency releases or pin files to publish before an app release.
+Meld has two workflows that build packages: [`tester-build.yml`](../.github/workflows/tester-build.yml), for the builds handed to testers, and [`release.yml`](../.github/workflows/release.yml), for a release. Both call the `reusable-*` packaging workflows, which are upstream's, adapted to GitHub's own runners and to Meld's names. Package names and download channels are in [installation](install/README.md#get-the-package).
 
-Change `appVersion` only with release authorization. Workflows own signing, checksums, publication and cleanup. Package names and download channels are in [installation](install/README.md#get-the-package).
+Change `appVersion` in `gradle.properties` and `versionCode` in `androidApp/build.gradle.kts` only with release authorization. `versionCode` must be above the one of the previous release, or Android refuses the update.
 
-## Reuse verification
+## Tester builds
 
-Keep release commits to `appVersion`, `versionCode` and release metadata. `.github/scripts/release_verification.py` follows first-parent history to find the source commit whose tree differs only in `gradle.properties` version assignments, `docs/changelog.md` and `fastlane/metadata/android/*/changelogs/*.txt`. Any other Gradle property or source change ends that search. Manual retries with release fixes must verify those fixes too.
+A commit pushed to the working branch with `[build]` in its message builds the signed release APK and the Windows ZIP as workflow artifacts. `[build-all]`, or a manual run with **all-platforms**, adds the Linux AppImages, the macOS DMGs, the iOS IPA and a check of the Windows installer. Artifacts are kept for a few days and are not a release: nothing updates to them.
 
 Before creating staging or starting platform builds, releases query GitHub for the applicable Android, desktop, iOS and repository jobs in CI. The gate uses the same path rules as PR verification, and accepts scheduled, pushed or dispatched CI runs on main or the release tag. It requires successful, completed GitHub Actions check runs from the expected main-branch workflows. A successful workflow with a skipped required job is insufficient. Android verification must include the debug checks, not just release APK assembly. A failed CI run blocks reuse even if the last commit did not touch that platform, because one push can contain several commits.
 
@@ -36,11 +36,15 @@ Apps on the nightly update channel, the default for nightly builds and a switch 
 
 ## Stable releases
 
-`release.yml` runs on `v*.*.*` tags. The tag must be exactly `vMAJOR.MINOR.PATCH` and equal the suffix-free `appVersion`.
+`release.yml` runs on a `vMAJOR.MINOR.PATCH` tag, which must equal `appVersion`. It builds every package and gathers them in a **draft** release. It never publishes: publishing is what makes the installed apps offer the update, and it is done by hand after the draft has been looked at.
 
-Android 14.0.0 uses `versionCode = 154` in `androidApp/build.gradle.kts`, one above legacy 13.7.0's 153. Raise it above the previous stable release before later tags. Legacy v13 apps update from `MetrolistGroup/Metrolist` `releases/latest`: they read the release title as a dotted version and download `Metrolist.apk` or, for Google Cast builds, `Metrolist-with-Google-Cast.apk`. Keep the title as the bare version and both asset names.
+1. Run the [checks](checks.md) that apply and try the build on real devices before tagging.
+2. The Android job signs with the repository's keystore secrets and checks the APK with `apksigner`. `Meld-with-Google-Cast.apk` is a copy of `Meld.apk` under the name Meld 0.8 and earlier update from.
+3. Android and the Windows ZIP must succeed. The Windows installer, Linux, macOS and iOS are attached when their job succeeds, and one of them failing does not hold the release back; the draft's summary says which are there.
+4. `SHA256SUMS` covers every attached file.
+5. A rerun refreshes a draft and refuses to touch a release that is already published.
 
-IzzyOnDroid takes `Metrolist-izzy.apk`, built from the `izzy` build type in its own Gradle invocation. It has no Sentry, no in-app updater or install permission, and receives no Lyprio credentials; shared `BuildConfig` leaves Lyprio empty whenever an Izzy task is requested.
+The Windows installer is bound to the release it is built in; see [distribution](distribution.md#windows-installer). The desktop app updates itself through it only from a published, stable release.
 
 `buildOpusJni` strips libopus with the pinned NDK's linker. APK packaging must preserve those bytes: a second, optional NDK strip rewrites the ELF section-name table, which caused the v14.1.0 reproducibility failure. `keepDebugSymbols` excludes libopus from that second pass; the library already has no debug symbols.
 
@@ -54,20 +58,31 @@ To check reproducibility, build the same committed source in two fresh recursive
 4. Publication validates expected assets and checksums in a draft, then publishes. A rerun cannot modify a published release; it succeeds only when all expected assets already exist.
 5. Sentry finalization and intermediate-artifact cleanup run after successful publication. Failures keep artifacts for retry within their retention period.
 
-Android release builds preserve class/method names but optimize line numbers. Use the published `Metrolist-KMP-mapping.txt` with `retrace` to restore source lines. The redacted crash trace keeps its R8 map identifier.
+GitHub's own macOS runners are smaller than the ones upstream builds on, and two things follow.
 
-After publication, the workflow downloads assets and generates the `distribution-recipes` artifact. External draft PRs require separate configuration; see [distribution](distribution.md#optional-external-proposals).
+- **iOS.** The release link of the Kotlin framework runs out of memory there, so the IPA links the debug framework (`debug-framework: true`): the same app, without the Kotlin compiler's optimizations. The compile step and the Xcode archive must agree on `CONFIGURATION`, or the framework is compiled and linked twice and the job runs out of time. A release-linked IPA has to be built on a Mac, with `scripts/build_ios.sh --ipa`.
+- **macOS.** Both architectures package on Apple Silicon; the x64 runtime tools run under Rosetta. The packages are unsigned and unnotarized. See [manual package verification](desktop.md#macos-package-verification).
 
-## macOS runners
+The IPA is unsigned as well; testers sign it with their own sideloading tool.
 
-Both architectures normally package on Apple Silicon; x64 runtime tools run under Rosetta. Set `MACOS_X64_USE_INTEL_RUNNER=true` before a new release run to select Intel for x64. Asset names and architecture checks stay the same. See [manual package verification](desktop.md#macos-package-verification).
+## Release notes
 
-## Release notes and metadata
+When `docs/changelog.md` has a `---vX.Y.Z` entry for the version, `.github/scripts/parse_changelog.sh` extracts it for the draft. Otherwise GitHub generates the notes from the commits, and they are edited in the draft before publishing. `docs/changelog.md` is upstream's changelog and carries Metrolist's versions; Meld's notes live in its releases.
 
-`docs/changelog.md` supplies stable release notes. `.github/scripts/parse_changelog.sh vX.Y.Z` reads it by default and extracts the exact `---vX.Y.Z` entry up to the next version marker. It rejects missing or empty entries and TODO markers, ignoring case. Preserve released entries and contributor credits.
+`fastlane/metadata/android/` is upstream's store metadata, kept for the day Meld is submitted to a store that reads it. Its per-version notes follow Metrolist's `versionCode`, not Meld's.
 
-The stable prepare job validates that entry and requires a nonempty `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, using the value in `androidApp/build.gradle.kts`. These checks run before the verification gate and all packaging jobs. Publication uses the extracted notes for new releases and refreshes existing drafts; it never falls back to generated notes or changes a published release. Tester notes keep their separate generation flow.
+## Crash reports and symbols
 
-The 14.0.0 Android store notes are in `fastlane/metadata/android/en-US/changelogs/154.txt`. Keep each store note in plain text, at most 500 characters, and derive it from the corresponding release entry. The first KMP release links to the published tag's commit history because the standalone v13.7.0 tag is not in this repository's history.
+Builds carry the Sentry DSN from the repository's secrets; without it the app sends nothing. Debug files go to the organisation and project named by the repository variables `SENTRY_ORG` and `SENTRY_PROJECT`, and only when a packaging workflow is called with `upload-sentry: true`, which neither workflow does today. Android release builds keep class and method names and optimize line numbers: restore them with the `Meld-mapping.txt` of the same build.
 
-Android store metadata lives in `fastlane/metadata/android/`, with per-version notes under `changelogs/<versionCode>.txt`. The English listing describes KMP; translated listings come from the original app. Keep source provenance. Before store distribution, provide current phone screenshots and `featureGraphic.png` in the English metadata tree. This does not authorize Google Play publication.
+## Spotify hashes
+
+[`spotify-hash-check.yml`](../.github/workflows/spotify-hash-check.yml) is not part of a release, and a release does not depend on it: once a day it reads the persisted-query hashes of Spotify's web player and publishes them on GitHub Pages as `spotify-gql-hashes-v2.json`, where the app looks when Spotify refuses a hash it was built with. A schedule runs only on the default branch.
+
+## Nightly prereleases
+
+Meld has none. The app's nightly update channel, which is upstream's, finds no `nightly` release in this repository and stays on stable releases.
+
+## Reuse verification
+
+Upstream's releases reuse the verification of an earlier CI run through a gate. Meld's do not: `ci.yml` runs Meld's own tests on every push, and the packaging jobs of a release run with `run-verification: false`, except the Windows installer, which is always tried against the packaged ZIP.

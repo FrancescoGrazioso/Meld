@@ -2,7 +2,7 @@
 
 ## Requirements and download
 
-Use iOS or iPadOS 17 or later. Get `Metrolist.ipa` through [the project channels](README.md#get-the-package) and [verify its checksum](README.md#verify-a-download). The workflow produces an unsigned IPA; sign it for your device before installation.
+Use iOS or iPadOS 17 or later. Get `Meld.ipa` from [Meld's releases](README.md#get-the-package) and [verify its checksum](README.md#verify-a-download). Meld is not on the App Store or TestFlight. The workflow produces an unsigned IPA; sign it for your device before installation.
 
 ## Sideloading
 
@@ -15,13 +15,13 @@ Follow your tool's setup and refresh instructions. Its OS support and signing li
 
 Use the same signing account and resulting bundle ID for updates. Check the expiry shown by the tool and refresh before it expires. Refresh renews signing; download a new IPA separately to update Meld. Keep pairing files private.
 
-To receive updates in AltStore or SideStore, add the source `https://github.com/FrancescoGrazioso/Meld/releases/latest/download/metrolist-altstore.json`. Each stable release regenerates it. Meld also shows a notice once per new stable release and opens its release page; it does not install anything.
+Meld publishes no AltStore or SideStore source, so those tools do not update it by themselves. The app shows a notice once per new stable release and opens its release page; it does not install anything.
 
 ## Signing and entitlements
 
 The source bundle ID is `com.meld.app`. Tools may rewrite it. The Xcode project defines the app and a WidgetKit extension. Both use the app group `group.com.meld.app` to share playback state. Re-sign both binaries with the same app group.
 
-`iosApp/Configuration/iosApp.entitlements` requests Associated Domains for `applinks:metrolist.cc`. `Info.plist` declares background audio and `metrolist`/`meld-auth` URL schemes. A signing profile may omit Associated Domains; do not assume HTTPS invitations work after re-signing. See [invitation delivery](../listen-together.md#invitation-links).
+`iosApp/Configuration/iosApp.entitlements` requests Associated Domains for `applinks:metrolist.cc`, the domain of Listen Together invitations, which Meld shares with Metrolist. `Info.plist` declares background audio and the `metrolist` and `meld-auth` URL schemes. A signing profile may omit Associated Domains; do not assume HTTPS invitations work after re-signing. See [invitation delivery](../listen-together.md#invitation-links).
 
 For provisioning errors, record the entitlement named by the tool. Use a signing profile that includes the app group entitlement; do not remove the widget, app group or frameworks to bypass signing failures.
 
