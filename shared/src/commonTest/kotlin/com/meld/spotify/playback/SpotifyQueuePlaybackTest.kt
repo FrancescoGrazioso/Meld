@@ -1,10 +1,14 @@
 package com.meld.spotify.playback
 
+import com.meld.spotify.SpotifyNotice
+import com.meld.spotify.SpotifyNotices
 import com.meld.spotify.SpotifyTrack
 import com.metrolist.shared.playback.MusicQueue
 import com.metrolist.shared.playback.QUEUE_SOURCE_AUTO_MIX
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -307,6 +311,28 @@ class SpotifyQueuePlaybackTest {
             runCurrent()
             assertEquals(21, player.ids.size)
             assertNotEquals(yt(0..20), player.ids)
+        }
+
+    @Test
+    fun theListenerIsToldWhenTheTrackTheyAskedForIsNotOnYouTubeMusic() =
+        runTest {
+            val notices = mutableListOf<SpotifyNotice>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { SpotifyNotices.events.collect { notices += it } }
+            youtube.missing += listOf("Song 3", "Song 5")
+            val playback = playback()
+
+            // The track tapped has no match: the next one plays in its place, and that is said.
+            playback.play(tracks(0..9), startIndex = 3)
+            runCurrent()
+            assertEquals("yt4", player.queue.currentItem()?.id)
+            assertEquals(listOf(SpotifyNotice.NO_MATCH), notices)
+
+            // A track further on that is passed over is not news: the list marks it.
+            notices.clear()
+            playback.play(tracks(0..9), startIndex = 4)
+            runCurrent()
+            assertEquals("yt4", player.queue.currentItem()?.id)
+            assertEquals(emptyList(), notices)
         }
 
     @Test
