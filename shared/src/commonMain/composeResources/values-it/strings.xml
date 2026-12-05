@@ -2625,7 +2625,7 @@
         <item quantity="other">%1$d giorni</item>
     </plurals>
     <string name="support_prompt_title">Ti piace l'app?</string>
-    <string name="support_prompt_message">Sostieni lo sviluppo di Metrolist supportando gli sviluppatori dietro il progetto. Tocca uno di loro per aprire la loro pagina di supporto.</string>
+    <string name="support_prompt_message">Sostieni lo sviluppo di Meld e gli sviluppatori di Metrolist, l'app su cui Meld è costruito. Tocca uno di loro per aprire la sua pagina di supporto.</string>
     <string name="support_prompt_never_show">Non mostrarmelo più</string>
     <string name="account_downloading_nightly_update">Scarica aggiornamento nightly</string>
     <string name="account_nightly_update_available">Nuova nightly disponibile</string>
