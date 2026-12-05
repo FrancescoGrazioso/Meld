@@ -141,7 +141,7 @@ jobs:
       run-verification: false
       build-ipa: true
       # The release link of the Kotlin framework runs out of memory on GitHub's macOS runners.
-      debug-framework: true
+      unoptimized-framework: true
       upload-artifact: true
       artifact-name: release-ios
       cache-read-only: true

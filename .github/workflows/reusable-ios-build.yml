@@ -23,9 +23,9 @@ on:
         required: false
         default: false
         type: boolean
-      # Meld: the release link of the Kotlin framework needs more memory than GitHub's macOS runners have.
-      debug-framework:
-        description: Link the debug Kotlin framework into the IPA instead of the release one
+      # Meld: the optimizing link of the release Kotlin framework needs more memory than GitHub's macOS runners have.
+      unoptimized-framework:
+        description: Link the release Kotlin framework without the optimization passes
         required: false
         default: false
         type: boolean
@@ -170,8 +170,8 @@ jobs:
     name: Package iOS IPA
     if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''
     runs-on: macos-15
-    # Meld: 60, not 45. The link alone takes 25 minutes on GitHub's own macOS runners.
-    timeout-minutes: 60
+    # Meld: 90, not 45. The compile and the link take 25 minutes on GitHub's own macOS runners.
+    timeout-minutes: 90
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
@@ -233,19 +233,20 @@ jobs:
           test -n "$LASTFM_API_KEY" || { echo "LASTFM_API_KEY is required for tester releases" >&2; exit 1; }
           test -n "$LASTFM_SECRET" || { echo "LASTFM_SECRET is required for tester releases" >&2; exit 1; }
 
+      # Meld: a Gradle property in the checkout, so that the Gradle run Xcode starts reads it as this one does.
+      - name: Link the Kotlin framework without optimizations
+        if: inputs.unoptimized-framework
+        run: printf '\nmeld.ios.unoptimizedRelease=true\n' >> gradle.properties
+
       - name: Compile iOS release framework
         env:
-          # Meld: Release also with the debug framework. Xcode archives as Release, and the build reads this for its
-          # own debug flag: another value here and the Gradle run Xcode starts compiles and links it all again.
           CONFIGURATION: Release
           ORG_GRADLE_PROJECT_metrolist.verifyPackaging: ${{ inputs.run-verification }}
-        run: ./gradlew :shared:link${{ inputs.debug-framework && 'Debug' || 'Release' }}FrameworkIosArm64 --no-configuration-cache
+        run: ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache
 
       - name: Build iOS IPA
         env:
           ORG_GRADLE_PROJECT_metrolist.verifyPackaging: ${{ inputs.run-verification }}
-          # Meld: read by scripts/build_ios.sh; empty leaves the framework to the Xcode configuration.
-          KOTLIN_FRAMEWORK_BUILD_TYPE: ${{ inputs.debug-framework && 'debug' || '' }}
         run: |
           ./scripts/build_ios.sh --ipa
 

@@ -26,7 +26,7 @@ The Windows installer is bound to the release it is built in; see [distribution]
 
 GitHub's own macOS runners are smaller than the ones upstream builds on, and two things follow.
 
-- **iOS.** The release link of the Kotlin framework runs out of memory there, so the IPA links the debug framework (`debug-framework: true`): the same app, without the Kotlin compiler's optimizations. The compile step and the Xcode archive must agree on `CONFIGURATION`, or the framework is compiled and linked twice and the job runs out of time. A release-linked IPA has to be built on a Mac, with `scripts/build_ios.sh --ipa`.
+- **iOS.** The optimizing link of the release Kotlin framework runs out of memory there, so the IPA is built with `unoptimized-framework: true`: the workflow sets the Gradle property `meld.ios.unoptimizedRelease`, and the release framework is linked without the optimization passes. It is the same app, slower in its Kotlin code. Asking for the debug framework instead does not work: the Gradle run that Xcode starts picks debug or release by the name of Xcode's configuration alone, and an archive is always Release. An IPA with the optimized framework has to be built on a Mac, with `scripts/build_ios.sh --ipa`.
 - **macOS.** Both architectures package on Apple Silicon; the x64 runtime tools run under Rosetta. The packages are unsigned and unnotarized. See [manual package verification](desktop.md#macos-package-verification).
 
 The IPA is unsigned as well; testers sign it with their own sideloading tool.
