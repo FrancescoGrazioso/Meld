@@ -1,0 +1,147 @@
+name: Windows manager
+
+# Meld's Windows installer: the one file that installs the desktop app, registers it, and lets the app
+# update itself from its settings. It is upstream's manager (MetrolistGroup/MetrolistManager, pinned),
+# with Meld's names put in by scripts/rebrand_windows_manager.py before the build, and bound to the
+# release whose ZIP it downloads. Without it the app can only open the release page.
+
+on:
+  workflow_call:
+    inputs:
+      portable-artifact:
+        description: Portable ZIP the installer is verified against
+        default: release-desktop-windows
+        type: string
+      artifact-name:
+        description: Workflow artifact name
+        default: release-windows-manager
+        type: string
+      run-verification:
+        description: Run the manager's tests and an install, update and uninstall of the packaged ZIP
+        default: true
+        type: boolean
+
+jobs:
+  build:
+    name: Windows manager
+    runs-on: windows-2022
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out Meld
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check out pinned MetrolistManager
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: MetrolistGroup/MetrolistManager
+          ref: 18d2846bcc95847f08ea969d707222c1566d9f65
+          path: manager-source
+          persist-credentials: false
+
+      - name: Read the version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^appVersion=//p' gradle.properties | tr -d '\r')"
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
+            echo "gradle.properties does not declare a stable version: $version" >&2
+            exit 1
+          }
+          echo "APP_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Put Meld's names in the manager
+        shell: bash
+        run: python scripts/rebrand_windows_manager.py manager-source
+
+      - name: Download portable artifact
+        if: inputs.run-verification
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ inputs.portable-artifact }}
+          path: release-input
+
+      - name: Locate portable payload
+        if: inputs.run-verification
+        shell: pwsh
+        run: |
+          $zips = @(Get-ChildItem release-input -Filter *.zip)
+          if ($zips.Count -ne 1) { throw "Expected one portable ZIP, found $($zips.Count)" }
+          "PORTABLE_PAYLOAD=$($zips[0].FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: manager-source/go.mod
+          cache-dependency-path: manager-source/go.sum
+
+      # The release this installer downloads from: this repository's, at the tag of this version.
+      - name: Generate release-bound manager config
+        shell: pwsh
+        run: |
+          $owner, $name = $env:GITHUB_REPOSITORY.Split('/')
+          $config = @"
+          package buildconfig
+
+          const (
+              TargetVersion = "$env:APP_VERSION"
+              ReleaseTag = "v$env:APP_VERSION"
+              DesktopAssetName = "Meld-Desktop-Windows.zip"
+              RepositoryOwner = "$owner"
+              RepositoryName = "$name"
+          )
+          "@
+          Set-Content -Path "manager-source/internal/buildconfig/config.go" -Value $config -Encoding utf8
+
+      - name: Test manager
+        if: inputs.run-verification
+        working-directory: manager-source
+        shell: pwsh
+        run: |
+          go test ./...
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go vet ./...
+
+      - name: Validate portable payload
+        if: inputs.run-verification
+        working-directory: manager-source
+        shell: pwsh
+        run: go run ./cmd/validate-payload "$env:PORTABLE_PAYLOAD" "$env:APP_VERSION"
+
+      - name: Embed Windows resources
+        working-directory: manager-source
+        shell: pwsh
+        run: >-
+          go run github.com/akavel/rsrc@v0.10.2
+          -arch amd64
+          -manifest MeldManager.exe.manifest
+          -ico ../desktopApp/src/desktopMain/resources/logo.ico
+          -o rsrc_windows_amd64.syso
+
+      - name: Build manager
+        working-directory: manager-source
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          go build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/meld-installer-windows-x64-$env:APP_VERSION.exe" .
+
+      - name: Install, repair and uninstall end to end
+        if: inputs.run-verification
+        working-directory: manager-source
+        shell: pwsh
+        run: |
+          $env:MELD_MANAGER_E2E_BINARY = (Resolve-Path "dist/meld-installer-windows-x64-$env:APP_VERSION.exe").Path
+          $env:MELD_MANAGER_E2E_PAYLOAD = $env:PORTABLE_PAYLOAD
+          $env:MELD_MANAGER_E2E_VERSION = $env:APP_VERSION
+          go test -run TestEndToEndInstallUpdateAndUninstall -count=1 -v .
+
+      - name: Upload manager artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: manager-source/dist/meld-installer-windows-x64-${{ env.APP_VERSION }}.exe
+          if-no-files-found: error
+          retention-days: 4
