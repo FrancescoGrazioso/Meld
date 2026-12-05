@@ -3,6 +3,8 @@ name: Tester build
 # The packages handed to testers, as workflow artifacts: the signed release APK and the Windows ZIP.
 # Run it by hand, or put [build] in the message of a commit pushed to the working branch;
 # [build-all] adds the Linux AppImages, the macOS DMGs and the iOS IPA.
+# One platform alone: the "only" input of a manual run, or [build-android], [build-windows], [build-linux],
+# [build-macos] or [build-ios] in the commit message. It saves the runners of the others while one is being fixed.
 
 on:
   workflow_dispatch:
@@ -12,6 +14,12 @@ on:
         required: false
         default: false
         type: boolean
+      only:
+        description: Build this platform alone, whatever the box above says
+        required: false
+        default: all
+        type: choice
+        options: [all, android, windows, linux, macos, ios]
   push:
     branches: [feat/kmp-migration]
 
@@ -28,8 +36,10 @@ jobs:
   android:
     name: Android
     if: >-
-      github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+      (github.event_name == 'workflow_dispatch' && (inputs.only == 'all' || inputs.only == 'android'))
+      || contains(github.event.head_commit.message, '[build]')
       || contains(github.event.head_commit.message, '[build-all]')
+      || contains(github.event.head_commit.message, '[build-android]')
     uses: ./.github/workflows/reusable-android-build.yml
     permissions:
       contents: read
@@ -52,8 +62,10 @@ jobs:
   windows:
     name: Windows
     if: >-
-      github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+      (github.event_name == 'workflow_dispatch' && (inputs.only == 'all' || inputs.only == 'windows'))
+      || contains(github.event.head_commit.message, '[build]')
       || contains(github.event.head_commit.message, '[build-all]')
+      || contains(github.event.head_commit.message, '[build-windows]')
     uses: ./.github/workflows/reusable-desktop-windows.yml
     permissions:
       contents: read
@@ -73,7 +85,7 @@ jobs:
     name: Windows installer
     needs: windows
     if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      (github.event_name == 'workflow_dispatch' && inputs.all-platforms && inputs.only == 'all')
       || contains(github.event.head_commit.message, '[build-all]')
     uses: ./.github/workflows/reusable-windows-manager.yml
     permissions:
@@ -85,8 +97,9 @@ jobs:
   linux:
     name: Linux
     if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      (github.event_name == 'workflow_dispatch' && ((inputs.all-platforms && inputs.only == 'all') || inputs.only == 'linux'))
       || contains(github.event.head_commit.message, '[build-all]')
+      || contains(github.event.head_commit.message, '[build-linux]')
     uses: ./.github/workflows/reusable-desktop-linux.yml
     permissions:
       contents: read
@@ -103,8 +116,9 @@ jobs:
   macos:
     name: macOS
     if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      (github.event_name == 'workflow_dispatch' && ((inputs.all-platforms && inputs.only == 'all') || inputs.only == 'macos'))
       || contains(github.event.head_commit.message, '[build-all]')
+      || contains(github.event.head_commit.message, '[build-macos]')
     uses: ./.github/workflows/reusable-desktop-macos.yml
     permissions:
       contents: read
@@ -121,15 +135,16 @@ jobs:
   ios:
     name: iOS
     if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      (github.event_name == 'workflow_dispatch' && ((inputs.all-platforms && inputs.only == 'all') || inputs.only == 'ios'))
       || contains(github.event.head_commit.message, '[build-all]')
+      || contains(github.event.head_commit.message, '[build-ios]')
     uses: ./.github/workflows/reusable-ios-build.yml
     permissions:
       contents: read
     with:
       run-verification: false
       build-ipa: true
-      # The release link runs out of memory on this runner; testers get the debug Kotlin framework.
+      # The optimizing link of the release framework runs out of memory on this runner.
       unoptimized-framework: true
       upload-artifact: true
       artifact-name: meld-ios
