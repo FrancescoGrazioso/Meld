@@ -333,8 +333,6 @@
     <string name="theme_palette_fruit_salad">Owocowa</string>
     <string name="theme_palette_monochrome">Monochromatyczna</string>
     <string name="theme_palette_neutral">Neutralna</string>
-    <string name="app_icon_original">Original</string>
-    <string name="app_icon_static">Static</string>
     <string name="app_font_choose">Wybierz plik z czcionką</string>
     <string name="app_font_picker_desc">Wybierz plik TTF lub OTF. Meld skopiuje go do prywatnej pamięci aplikacji.</string>
     <string name="app_font_system">Domyślna systemu</string>

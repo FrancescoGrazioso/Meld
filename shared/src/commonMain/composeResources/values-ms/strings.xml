@@ -303,8 +303,6 @@
     <string name="theme_palette_fruit_salad">Salad buah-buahan</string>
     <string name="theme_palette_monochrome">Monokrom</string>
     <string name="theme_palette_neutral">Neutral</string>
-    <string name="app_icon_original">Asal</string>
-    <string name="app_icon_static">Statik</string>
     <string name="app_font_choose">Pilih fail fon</string>
     <string name="app_font_picker_desc">Pilih fail TTF atau OTF. Meld menyalinnya ke storan aplikasi peribadi.</string>
     <string name="app_font_system">Sistem lalai</string>

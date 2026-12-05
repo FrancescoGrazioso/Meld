@@ -4,24 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.app_icon_aurum_dark
-import com.metrolist.shared.generated.resources.app_icon_aurum_light
-import com.metrolist.shared.generated.resources.app_icon_gradient_dark
-import com.metrolist.shared.generated.resources.app_icon_gradient_light
-import com.metrolist.shared.generated.resources.app_icon_haze_dark
-import com.metrolist.shared.generated.resources.app_icon_haze_light
-import com.metrolist.shared.generated.resources.app_icon_leap_dark
-import com.metrolist.shared.generated.resources.app_icon_leap_light
-import com.metrolist.shared.generated.resources.app_icon_metromallow
-import com.metrolist.shared.generated.resources.app_icon_original
-import com.metrolist.shared.generated.resources.app_icon_pride_aurora
-import com.metrolist.shared.generated.resources.app_icon_pride_spectrum
-import com.metrolist.shared.generated.resources.app_icon_static
-import com.metrolist.shared.generated.resources.app_icon_train_black
-import com.metrolist.shared.generated.resources.app_icon_train_white
-import com.metrolist.shared.generated.resources.app_icon_zenith_dark
-import com.metrolist.shared.generated.resources.app_icon_zenith_light
+import com.meld.branding.MeldAppIcon
+import com.meld.branding.meldAppIconChoices
 import com.metrolist.shared.settings.Settings
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
@@ -31,30 +15,7 @@ import platform.UIKit.alternateIconName
 import platform.UIKit.setAlternateIconName
 import platform.UIKit.supportsAlternateIcons
 
-private enum class IosAppIcon(
-    val label: StringResource,
-) {
-    ORIGINAL(Res.string.app_icon_original),
-    AURUM_DARK(Res.string.app_icon_aurum_dark),
-    AURUM_LIGHT(Res.string.app_icon_aurum_light),
-    HAZE_DARK(Res.string.app_icon_haze_dark),
-    ARCTIC_HAZE(Res.string.app_icon_haze_light),
-    LEAP_DARK(Res.string.app_icon_leap_dark),
-    LAVENDER_LEAP(Res.string.app_icon_leap_light),
-    METROMALLOW(Res.string.app_icon_metromallow),
-    PRIDE_SPECIAL(Res.string.app_icon_pride_aurora),
-    PRIDE_SPECTRUM(Res.string.app_icon_pride_spectrum),
-    STATIC(Res.string.app_icon_static),
-    ZENITH_WHITE(Res.string.app_icon_zenith_dark),
-    ZENITH_BLACK(Res.string.app_icon_zenith_light),
-    GRADIENT(Res.string.app_icon_gradient_dark),
-    GRADIENT_LIGHT(Res.string.app_icon_gradient_light),
-    TRAIN_BLACK(Res.string.app_icon_train_black),
-    TRAIN_WHITE(Res.string.app_icon_train_white),
-    ;
-
-    val assetName: String? get() = name.takeUnless { this == ORIGINAL }
-}
+private val MeldAppIcon.assetName: String? get() = name.takeUnless { this == MeldAppIcon.DEFAULT }
 
 private object IosAppIconSelection {
     private var changing = false

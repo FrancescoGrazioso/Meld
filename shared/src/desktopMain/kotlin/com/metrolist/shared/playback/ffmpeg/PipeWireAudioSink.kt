@@ -189,7 +189,7 @@ internal class PipeWireAudioSink(
             setPointer(72, CallbackReference.getFunctionPointer(drainedCallback))
         }
     private val time = Memory(64)
-    private val feeder = Thread(::feedAudio, "Metrolist audio feeder").apply { isDaemon = true }
+    private val feeder = Thread(::feedAudio, "Meld audio feeder").apply { isDaemon = true }
 
     init {
         require(Native.POINTER_SIZE == 8 && bufferSize > 0)

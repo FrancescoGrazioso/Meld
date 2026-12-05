@@ -317,8 +317,6 @@
     <string name="theme_palette_fruit_salad">Fruit Salad</string>
     <string name="theme_palette_monochrome">Monochrome</string>
     <string name="theme_palette_neutral">Neutral</string>
-    <string name="app_icon_original">Original</string>
-    <string name="app_icon_static">Static</string>
     <string name="app_font_choose">Schriftartdatei auswählen</string>
     <string name="app_font_picker_desc">Wähle eine TTF- oder OTF-Datei aus. Meld kopiert sie in den privaten App-Speicher.</string>
     <string name="app_font_system">System-Standard</string>

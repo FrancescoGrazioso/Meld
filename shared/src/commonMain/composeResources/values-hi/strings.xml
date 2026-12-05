@@ -317,8 +317,6 @@
     <string name="theme_palette_fruit_salad">फल सलाद (Fruit salad)</string>
     <string name="theme_palette_monochrome">एकवर्णी (Monochrome)</string>
     <string name="theme_palette_neutral">तटस्थ (Neutral)</string>
-    <string name="app_icon_original">मूल</string>
-    <string name="app_icon_static">स्थिर</string>
     <string name="app_font_choose">फ़ॉन्ट फ़ाइल चुनें</string>
     <string name="app_font_picker_desc">TTF या OTF फ़ाइल चुनें। Meld इसे प्राइवेट ऐप स्टोरेज में कॉपी करता है।</string>
     <string name="app_font_system">सिस्टम डिफ़ॉल्ट</string>

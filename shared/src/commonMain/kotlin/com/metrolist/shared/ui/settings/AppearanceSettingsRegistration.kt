@@ -101,24 +101,24 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             }
             val appIconChoices = host.hostChoices[SettingsHostChoice.APP_ICON].orEmpty()
             if (appIconChoices.isNotEmpty()) {
-                val selectedIconLabel = meldAppIcon.nameChoices.firstOrNull { it.id == settings.meldAppIcon.name }?.label
+                val selectedIconLabel = appIconChoices.firstOrNull { it.id == settings.meldAppIcon.name }?.label
                 val onAppIconClick = host.onAppIconClick
                 if (onAppIconClick != null) {
                     action(
-                        id = "meldAppIcon.name",
+                        id = "appIcon",
                         title = stringResource(Res.string.appearance_app_icon),
                         description = stringResource(Res.string.meld_app_icon_description),
                         valueLabel = selectedIconLabel,
-                        choices = meldAppIcon.nameChoices,
+                        choices = appIconChoices,
                         onClick = onAppIconClick,
                     )
                 } else {
                     choice(
-                        id = "meldAppIcon.name",
+                        id = "appIcon",
                         title = stringResource(Res.string.appearance_app_icon),
                         description = stringResource(Res.string.meld_app_icon_description),
                         valueLabel = selectedIconLabel,
-                        choices = meldAppIcon.nameChoices,
+                        choices = appIconChoices,
                         selectedChoiceId = settings.meldAppIcon.name,
                     ) { host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, it) }
                 }

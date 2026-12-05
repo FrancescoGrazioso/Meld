@@ -334,8 +334,6 @@
     <string name="theme_palette_fruit_salad">Ovocný salát</string>
     <string name="theme_palette_monochrome">Monochromatický</string>
     <string name="theme_palette_neutral">Neutrální</string>
-    <string name="app_icon_original">Originální</string>
-    <string name="app_icon_static">Statický</string>
     <string name="app_font_choose">Vybrat soubor písma</string>
     <string name="app_font_picker_desc">Vyberte TTF nebo OTF soubor. Meld ho zkopíruje do soukromého úložiště aplikace.</string>
     <string name="app_font_system">Podle systému</string>
@@ -2857,7 +2855,7 @@
     <string name="android_auto_play_radio">Rádio mix vybrané skladby</string>
     <string name="view_artists">Zobrazit umělce</string>
     <string name="clipboard_copy_failed">Nepodařilo se zkopírovat do schránky</string>
-    <string name="playlist_cover_local">Pouze v Metrolistu</string>
+    <string name="playlist_cover_local">Pouze v Meldu</string>
     <string name="playlist_cover_local_description">Změnit obal na tomto zařízení bez změny na YouTube Music.</string>
     <string name="playlist_cover_youtube">Synchronizovat s YouTube Music</string>
     <string name="external_activity_unavailable">Tuto akci nemůže otevřít žádná dostupná aplikace, nebo byl odepřen přístup.</string>
@@ -2888,11 +2886,11 @@
     <string name="player_bottom_buttons_description">Zvolit pořadí a viditelnost tlačítek ve spodní části přehrávače</string>
     <string name="player_bottom_buttons_preview_description">Některá tlačítka se zobrazí jen tehdy, když jsou dostupná. Tlačítka, která se nevejdou, se přesunou do rozbalovací nabídky.</string>
     <string name="player_bottom_button_reorder">Změnit pořadí %1$s</string>
-    <string name="updates_installing_prompt_description">Pokud se zobrazí systémová výzva k aktualizaci, potvrďte ji. Během instalace v systému Android se Metrolist na chvíli zavře.</string>
+    <string name="updates_installing_prompt_description">Pokud se zobrazí systémová výzva k aktualizaci, potvrďte ji. Během instalace v systému Android se Meld na chvíli zavře.</string>
     <string name="updates_install_prompt_notification_title">Aktualizace připravena k instalaci</string>
     <string name="updates_install_prompt_notification_text">Klepnutím potvrdíte výzvu k aktualizaci systému Android</string>
     <string name="updates_install_failed_title">Nepodařilo se nainstalovat aktualizaci</string>
-    <string name="updates_install_failed_notification_title">Aktualizace Metrolistu selhala</string>
+    <string name="updates_install_failed_notification_title">Aktualizace Meldu selhala</string>
     <string name="updates_install_failed_notification_text">Klepnutím zobrazíte podrobnosti a zkusíte aktualizaci znovu</string>
     <string name="updates_install_status_blocked">Instalace byla zablokována systémem nebo nastavením zabezpečení zařízení.</string>
     <string name="updates_install_status_conflict">Stažený balíček je v konfliktu s aktuálně nainstalovanou aplikací.</string>

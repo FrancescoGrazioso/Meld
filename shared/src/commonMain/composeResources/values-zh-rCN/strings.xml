@@ -285,8 +285,6 @@
     <string name="theme_palette_fruit_salad">水果沙拉</string>
     <string name="theme_palette_monochrome">单色</string>
     <string name="theme_palette_neutral">中性</string>
-    <string name="app_icon_original">原始</string>
-    <string name="app_icon_static">静态</string>
     <string name="app_font_choose">选择字体文件</string>
     <string name="app_font_picker_desc">选择 TTF 或 OTF 文件。Meld 会将其复制到应用专属存储空间。</string>
     <string name="app_font_system">系统默认</string>
@@ -1252,7 +1250,7 @@
     <string name="unknown_artist">未知艺人</string>
     <string name="search_episodes">搜索分集</string>
     <string name="clipboard_copy_failed">无法复制到剪贴板</string>
-    <string name="playlist_cover_local">仅在 Metrolist 中</string>
+    <string name="playlist_cover_local">仅在 Meld 中</string>
     <string name="playlist_cover_local_description">更改此设备上的封面而不更改 YouTube Music。</string>
     <string name="playlist_cover_youtube">与 YouTube Music 同步</string>
     <string name="external_activity_unavailable">没有可用的应用可以打开此操作，或者访问被拒绝。</string>

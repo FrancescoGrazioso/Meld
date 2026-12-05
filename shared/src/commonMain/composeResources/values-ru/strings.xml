@@ -333,8 +333,6 @@
     <string name="theme_palette_fruit_salad">Фруктовый салат</string>
     <string name="theme_palette_monochrome">Монохромный</string>
     <string name="theme_palette_neutral">Нейтральный</string>
-    <string name="app_icon_original">Оригинал</string>
-    <string name="app_icon_static">Статический</string>
     <string name="app_font_choose">Выбрать файл шрифта</string>
     <string name="app_font_picker_desc">Выберите TTF или OTF файл. Meld копирует его в приватное хранилище приложения.</string>
     <string name="app_font_system">По умолчанию системы</string>
@@ -2854,7 +2852,7 @@
     <string name="android_auto_play_radio">Радиомикс на основе выбранного трека</string>
     <string name="lyrics_always_show_background_lines">Всегда показывать бэк-вокал</string>
     <string name="lyrics_always_show_background_lines_description">Оставлять бэк-вокал видимым, когда основная строка неактивна</string>
-    <string name="playlist_cover_local">Только в Metrolist</string>
+    <string name="playlist_cover_local">Только в Meld</string>
     <string name="playlist_cover_local_description">Изменить обложку на этом устройстве, не затрагивая YouTube Music.</string>
     <string name="playlist_cover_youtube">Синхронизировать с YouTube Music</string>
     <string name="app_icon_aurum_dark">Аурум (тёмная)</string>
@@ -2872,11 +2870,11 @@
     <string name="resume_on_open_continue">Возобновлять при открытии приложения</string>
     <string name="player_actions_at_bottom">Действия плеера внизу</string>
     <string name="player_actions_at_bottom_description">Переместить кнопки сворачивания, трансляции и видео в нижнюю панель, чтобы до них было удобно дотянуться большим пальцем</string>
-    <string name="updates_installing_prompt_description">При появлении системного запроса подтвердите установку обновления. Metrolist ненадолго закроется, пока Android устанавливает его.</string>
+    <string name="updates_installing_prompt_description">При появлении системного запроса подтвердите установку обновления. Meld ненадолго закроется, пока Android устанавливает его.</string>
     <string name="updates_install_prompt_notification_title">Обновление готово к установке</string>
     <string name="updates_install_prompt_notification_text">Нажмите, чтобы подтвердить установку обновления в Android</string>
     <string name="updates_install_failed_title">Не удалось установить обновление</string>
-    <string name="updates_install_failed_notification_title">Не удалось обновить Metrolist</string>
+    <string name="updates_install_failed_notification_title">Не удалось обновить Meld</string>
     <string name="updates_install_failed_notification_text">Нажмите, чтобы посмотреть подробности обновления и повторить попытку</string>
     <string name="updates_install_status_blocked">Установка заблокирована системой или настройками безопасности устройства.</string>
     <string name="updates_install_status_conflict">Загруженный пакет конфликтует с уже установленным приложением.</string>
@@ -2886,7 +2884,7 @@
     <string name="library_albums_liked_empty">Нет понравившихся альбомов. Выберите «Библиотека», чтобы увидеть альбомы из вашей библиотеки.</string>
     <string name="discord_logout_message">Вы выйдете из аккаунта Discord, и статус Rich Presence перестанет обновляться.</string>
     <string name="account_logout_message">Вы выйдете из аккаунта YouTube Music на этом устройстве. Скачанный и локальный контент останется доступным.</string>
-    <string name="linux_audio_legacy_fallback">Metrolist использует PipeWire для работы со звуком в Linux. PipeWire недоступен, поэтому для воспроизведения используется устаревший вывод звука. Пользователи PulseAudio могут и дальше слушать музыку или перейти на PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld использует PipeWire для работы со звуком в Linux. PipeWire недоступен, поэтому для воспроизведения используется устаревший вывод звука. Пользователи PulseAudio могут и дальше слушать музыку или перейти на PipeWire.</string>
     <string name="clipboard_copy_failed">Не удалось скопировать в буфер обмена</string>
     <string name="external_activity_unavailable">Нет доступного приложения для выполнения этого действия, или в доступе отказано.</string>
     <string name="theme_palette_dynamic">Динамический</string>

@@ -325,8 +325,6 @@
     <string name="theme_palette_fruit_salad">Salada de frutas</string>
     <string name="theme_palette_monochrome">Monocromático</string>
     <string name="theme_palette_neutral">Neutro</string>
-    <string name="app_icon_original">Original</string>
-    <string name="app_icon_static">Estático</string>
     <string name="app_font_choose">Escolha o arquivo da fonte</string>
     <string name="app_font_picker_desc">Selecione um arquivo TTF ou OTF. Meld o copiará para o armazenamento privado do app.</string>
     <string name="app_font_system">Padrão do sistema</string>
