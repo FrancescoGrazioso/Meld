@@ -48,7 +48,7 @@
         <string>_sendspin-server._tcp.</string>
     </array>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Metrolist uses the local network to find nearby devices for casting and Device Connect.</string>
+    <string>Meld uses the local network to find nearby devices for casting and Device Connect.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -81,7 +81,7 @@
         <string>UIInterfaceOrientationLandscapeRight</string>
     </array>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Metrolist uses the microphone to recognize music playing nearby.</string>
+    <string>Meld uses the microphone to recognize music playing nearby.</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsArbitraryLoads</key>
