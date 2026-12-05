@@ -1,18 +1,18 @@
 name: Suggest an improvement
-description: Suggest a feature or improvement for Metrolist
+description: Suggest a feature or improvement for Meld
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Writing this with an LLM? Check [rejected features](https://github.com/MetrolistGroup/Metrolist/blob/main/AGENTS.md#rejected-features) and existing issues first, apply [unslop](https://github.com/MetrolistGroup/Metrolist/blob/main/skills/unslop/SKILL.md) to the text and keep it short.
+        Writing this with an LLM? Check [rejected features](https://github.com/FrancescoGrazioso/Meld/blob/main/AGENTS.md#rejected-features) and existing issues first, apply [unslop](https://github.com/FrancescoGrazioso/Meld/blob/main/skills/unslop/SKILL.md) to the text and keep it short.
   - type: checkboxes
     id: checklist
     attributes:
       label: Checklist
       description: Issues that skip these checks or duplicate an existing issue are closed without a response.
       options:
-        - label: This is not already available in the [latest release](https://github.com/MetrolistGroup/Metrolist/releases).
+        - label: This is not already available in the [latest release](https://github.com/FrancescoGrazioso/Meld/releases).
           required: true
         - label: I searched open and closed issues and found no duplicate.
           required: true
