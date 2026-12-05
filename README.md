@@ -6,6 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/FrancescoGrazioso/Meld?style=for-the-badge)](https://github.com/FrancescoGrazioso/Meld/releases/latest)
 [![GitHub license](https://img.shields.io/github/license/FrancescoGrazioso/Meld?style=for-the-badge)](https://github.com/FrancescoGrazioso/Meld/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/FrancescoGrazioso/Meld/total?style=for-the-badge)](https://github.com/FrancescoGrazioso/Meld/releases)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/bmjByBU6c8)
 
 </div>
 
@@ -88,6 +89,10 @@ The previous, Android-only version of Meld had an experimental option to play lo
 > Step-by-step guides for every platform, with how to check a download, are in [docs/install](docs/install/README.md).
 >
 > **Coming from an older Meld?** Install the new version over it: your library, likes, playlists and the YouTube versions you chose are carried over.
+
+## Community
+
+Questions, bug reports, requests and the builds that are tried before a release are on [Meld's Discord server](https://discord.gg/bmjByBU6c8). It is the quickest way to reach the developer and the other people who use the app.
 
 <div align="center">
 
@@ -215,7 +220,7 @@ It is not in this version; see [Not here yet: Qobuz lossless](#not-here-yet-qobu
 
 ### Q: I have a request the dev has not fulfilled
 
-The app is maintained by one developer in his spare time. Please keep questions and requests in their channel on the server rather than in DMs or e-mail. Anything that is not about the Spotify side of the app belongs to [Metrolist](https://github.com/MetrolistGroup/Metrolist), and is best asked there.
+The app is maintained by one developer in his spare time. Please keep questions and requests in their channel on [the Discord server](https://discord.gg/bmjByBU6c8) rather than in DMs or e-mail. Anything that is not about the Spotify side of the app belongs to [Metrolist](https://github.com/MetrolistGroup/Metrolist), and is best asked there.
 
 ## Credits
 
