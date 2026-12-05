@@ -498,7 +498,8 @@ fun SettingsScreen(
                             }
 
                             SettingsHostChoice.APP_ICON -> {
-                                applyAppIcon(AppIcon.fromPreference(selected))
+                                SharedPreferences.shared.appIcon = selected
+                                IconUtils.syncWithPreference(context)
                             }
 
                             SettingsHostChoice.ARTIST_ICON_SOURCE,

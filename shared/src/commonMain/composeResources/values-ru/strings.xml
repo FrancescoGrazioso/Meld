@@ -3142,7 +3142,7 @@
     <string name="car_lights_send_now">Отправить цвета сейчас</string>
     <string name="car_lights_send_now_description">Повторно передать текущие цвета темы</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist использует PipeWire для работы со звуком в Linux. PipeWire недоступен, поэтому для воспроизведения используется устаревший вывод звука. Пользователи PulseAudio могут и дальше слушать музыку или перейти на PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld использует PipeWire для работы со звуком в Linux. PipeWire недоступен, поэтому для воспроизведения используется устаревший вывод звука. Пользователи PulseAudio могут и дальше слушать музыку или перейти на PipeWire.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
     <string name="remote_api_title">Удалённый API</string>
     <string name="settings_remote_api_overview">Позволяет скриптам и ИИ-ассистентам управлять плейлистами и воспроизведением</string>

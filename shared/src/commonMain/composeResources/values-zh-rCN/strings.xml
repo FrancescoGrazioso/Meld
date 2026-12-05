@@ -394,8 +394,6 @@
     <string name="theme_palette_fruit_salad">水果沙拉</string>
     <string name="theme_palette_monochrome">单色</string>
     <string name="theme_palette_neutral">中性</string>
-    <string name="app_icon_original">原始</string>
-    <string name="app_icon_static">静态</string>
     <string name="app_font_choose">选择字体文件</string>
     <string name="app_font_picker_desc">选择 TTF 或 OTF 文件。Meld 会将其复制到应用专属存储空间。</string>
     <string name="app_font_system">系统默认</string>

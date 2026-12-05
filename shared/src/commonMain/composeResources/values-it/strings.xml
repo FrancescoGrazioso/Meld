@@ -3063,7 +3063,7 @@
     <string name="car_lights_send_now">Invia colori ora</string>
     <string name="car_lights_send_now_description">Invia di nuovo i colori del tema attuali</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist usa PipeWire per l'audio su Linux. PipeWire non è disponibile, quindi la riproduzione sta usando l'uscita audio legacy. Gli utenti di PulseAudio possono continuare ad ascoltare o passare a PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld usa PipeWire per l'audio su Linux. PipeWire non è disponibile, quindi la riproduzione sta usando l'uscita audio legacy. Gli utenti di PulseAudio possono continuare ad ascoltare o passare a PipeWire.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
     <string name="remote_api_title">API remota</string>
     <string name="settings_remote_api_overview">Consenti agli script e agli assistenti AI di gestire le playlist e la riproduzione</string>

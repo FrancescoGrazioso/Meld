@@ -207,7 +207,7 @@ internal class PipeWireAudioSink(
         }
     private val time = Memory(64)
     private val feeder =
-        Thread(::feedAudio, "Metrolist audio feeder").apply {
+        Thread(::feedAudio, "Meld audio feeder").apply {
             isDaemon = true
             priority = Thread.MAX_PRIORITY
         }
