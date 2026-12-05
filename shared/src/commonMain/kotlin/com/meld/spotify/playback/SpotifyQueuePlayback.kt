@@ -1,5 +1,7 @@
 package com.meld.spotify.playback
 
+import com.meld.spotify.SpotifyNotice
+import com.meld.spotify.SpotifyNotices
 import com.meld.spotify.SpotifyTrack
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.playback.MusicQueueState
@@ -232,6 +234,8 @@ class SpotifyQueuePlayback(
     ) {
         var nextPage = more
         var started = start == null
+        // The track the listener asked for, until it is found or passed over.
+        var asked = start != null
         try {
             while (before.isNotEmpty() || after.isNotEmpty() || nextPage != null) {
                 var low = true
@@ -282,7 +286,15 @@ class SpotifyQueuePlayback(
                             List(minOf(WINDOW, after.size)) { after.removeFirst() }
                         }
                     }
-                val songs = (resolveCounted(batch) ?: return).map { it.copy(queueSourceTitle = tag) }
+                val resolved = resolveCounted(batch)
+                if (resolved == null) {
+                    YtLogger.w(TAG, "Feeding stopped: YouTube Music answered for none of ${batch.size} tracks")
+                    return
+                }
+                val songs = resolved.map { it.copy(queueSourceTitle = tag) }
+                // Without a word, the next track starting in its place looks like the wrong song playing.
+                if (asked && songs.isEmpty()) SpotifyNotices.show(SpotifyNotice.NO_MATCH)
+                asked = false
                 if (songs.isEmpty()) continue
                 currentCoroutineContext().ensureActive()
                 val queue = target.queueState.value
