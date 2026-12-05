@@ -5,11 +5,6 @@ package com.meld.spotify.ui
 import com.metrolist.shared.generated.resources.meld_home_from_listening_description
 import com.metrolist.shared.generated.resources.meld_home_from_listening
 import com.meld.spotify.library.refreshSpotifyInHome
-import com.meld.spotify.SpotifyNotice
-import com.meld.spotify.SpotifyNotices
-import com.meld.spotify.likes.likedOrderReport
-import com.metrolist.shared.ui.utils.setText
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,8 +22,6 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -64,8 +57,6 @@ import com.metrolist.shared.generated.resources.meld_spotify_likes_pull_descript
 import com.metrolist.shared.generated.resources.meld_spotify_likes_push
 import com.metrolist.shared.generated.resources.meld_spotify_likes_push_description
 import com.metrolist.shared.generated.resources.meld_spotify_likes_sent
-import com.metrolist.shared.generated.resources.meld_liked_order_report
-import com.metrolist.shared.generated.resources.meld_liked_order_report_description
 import com.metrolist.shared.generated.resources.meld_spotify_likes_sync_now
 import com.metrolist.shared.generated.resources.meld_spotify_likes_syncing
 import com.metrolist.shared.generated.resources.meld_spotify_likes_up_to_date
@@ -105,8 +96,6 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
     val likeSync = remember { KoinPlatform.getKoin().getOrNull<SpotifyLikeSync>() }
     val likeStatus = likeSync?.status?.collectAsState()?.value
     val settings = Settings.shared
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
     LaunchedEffect(connection) { connection.refresh() }
 
     val status =
@@ -232,17 +221,6 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
                     enabled = !likeStatus.syncing && (settings.meldSpotifyLikesPush || settings.meldSpotifyLikesPull),
                     onClick = likeSync::syncNow,
                 )
-                // For a bug report on the order of the liked songs: its shape, with no song in it.
-                action(
-                    id = "meldLikedOrderReport",
-                    title = stringResource(Res.string.meld_liked_order_report),
-                    description = stringResource(Res.string.meld_liked_order_report_description),
-                ) {
-                    scope.launch {
-                        clipboard.setText(likedOrderReport())
-                        SpotifyNotices.show(SpotifyNotice.COPIED)
-                    }
-                }
             }
         }
     }
