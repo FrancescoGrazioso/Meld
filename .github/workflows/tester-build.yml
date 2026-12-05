@@ -130,7 +130,7 @@ jobs:
       run-verification: false
       build-ipa: true
       # The release link runs out of memory on this runner; testers get the debug Kotlin framework.
-      debug-framework: true
+      unoptimized-framework: true
       upload-artifact: true
       artifact-name: meld-ios
     secrets:
