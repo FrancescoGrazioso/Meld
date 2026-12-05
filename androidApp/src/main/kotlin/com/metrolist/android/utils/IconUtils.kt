@@ -42,7 +42,6 @@ import com.metrolist.shared.generated.resources.app_icon_zenith_light
 import com.metrolist.shared.settings.Settings
 
 private const val MANIFEST_PACKAGE = "com.metrolist.android"
-private val LEGACY_ALIAS_NAMES = listOf("MainActivityDefault", "MainActivityDynamic", "MainActivityDynamicBg")
 
 enum class AppIcon(
     val aliasName: String,

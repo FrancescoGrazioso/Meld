@@ -354,7 +354,8 @@ object SongLikeState {
         // Keep the source identity until the likes snapshot is written so a failed migration can retry.
         val stagedOrdersJson = Json.encodeToString(orders)
         val songsJson = Json.encodeToString(_likedSongsFlow.value)
-        val recencyJson = Json.encodeToString(likedSongRecency.value)
+        // Meld: the list as upstream keeps it, not the order Spotify gives the likes.
+        val recencyJson = Json.encodeToString(_likedSongRecency.value)
         val songIds = _likedSongsFlow.value.joinToString(",", transform = SongItem::id)
         persistenceGate.withLock {
             persistenceRevision.incrementAndGet()
