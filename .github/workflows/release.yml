@@ -109,6 +109,18 @@ jobs:
       SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
+  # The installer the desktop app updates itself with. Built from the ZIP of this release and tried against it;
+  # if it fails the release still has the ZIP, and the app opens the release page as it does for a portable copy.
+  windows-manager:
+    name: Windows installer
+    needs: windows
+    uses: ./.github/workflows/reusable-windows-manager.yml
+    permissions:
+      contents: read
+    with:
+      portable-artifact: release-desktop-windows
+      artifact-name: release-windows-manager
+
   linux:
     name: Linux
     needs: prepare
@@ -152,6 +164,8 @@ jobs:
     with:
       run-verification: false
       build-ipa: true
+      # The release link of the Kotlin framework runs out of memory on GitHub's macOS runners.
+      debug-framework: true
       upload-artifact: true
       artifact-name: release-ios
       cache-read-only: true
@@ -177,9 +191,8 @@ jobs:
 
   publish:
     name: Draft the release
-    # Android and Windows are what Meld ships today and must be there. Linux, macOS and iOS are
-    # added when their build succeeds: none has been run for Meld yet, and one of them failing
-    # must not hold back the release.
+    # Android and Windows are what Meld ships today and must be there. The Windows installer, Linux,
+    # macOS and iOS are added when their build succeeds: one of them failing must not hold back the release.
     if: ${{ !cancelled() && needs.android.result == 'success' && needs.windows.result == 'success' }}
     needs:
       - prepare
@@ -187,6 +200,7 @@ jobs:
       - android-foss
       - windows-native
       - windows
+      - windows-manager
       - linux
       - macos
       - ios
@@ -254,7 +268,6 @@ jobs:
           done
           # Meld 0.8 and earlier with Google Cast only update from this name; the app has one variant now.
           cp Meld.apk Meld-with-Google-Cast.apk
-          if [[ -f Metrolist.ipa ]]; then mv Metrolist.ipa Meld.ipa; fi
           sha256sum -- * > SHA256SUMS
           {
             echo "## Release assets"
