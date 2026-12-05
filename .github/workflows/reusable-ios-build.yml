@@ -180,8 +180,8 @@ jobs:
     name: Package iOS IPA
     if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''
     runs-on: ${{ inputs.flex-scheduling && 'macos-15;scheduling=flex' || 'macos-15' }}
-    # Meld: 90, not 45. The compile and the link take 25 minutes on GitHub's own macOS runners.
-    timeout-minutes: 90
+    # Meld: 60, not 45. The whole job takes 26 minutes on GitHub's own macOS runners with the caches warm.
+    timeout-minutes: 60
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
