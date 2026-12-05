@@ -3,6 +3,9 @@ name: Spotify GQL hash check
 # Reads the persisted-query hashes of the Spotify web player once a day and publishes them where the
 # app looks for them (GitHub Pages) when Spotify refuses a hash it was built with.
 # A schedule only runs on the default branch.
+#
+# The file is published as spotify-gql-hashes-v2.json. The one without "-v2" stays on Pages as it is, for
+# the Android-only Meld of before: its requests are other than these, and these hashes are not for it.
 
 on:
   schedule:
@@ -56,14 +59,14 @@ jobs:
           git push
 
       # Only the registry goes to Pages: docs/ also holds the project's own documentation.
+      # At every run, changed or not: the first one has a file to put there, and a deployment of what is
+      # already there changes nothing.
       - name: Prepare the published file
-        if: steps.diff.outputs.changed == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/pages"
-          cp docs/spotify-gql-hashes.json "$RUNNER_TEMP/pages/"
+          cp docs/spotify-gql-hashes.json "$RUNNER_TEMP/pages/spotify-gql-hashes-v2.json"
 
       - name: Deploy to GitHub Pages
-        if: steps.diff.outputs.changed == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

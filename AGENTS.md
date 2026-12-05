@@ -16,7 +16,7 @@ Meld is a YouTube Music client for Android, desktop and iOS with Spotify integra
 Meld uses Spotify's internal GraphQL API. Each operation needs a persisted-query SHA-256 hash that Spotify rotates periodically.
 
 - Bundled defaults and the lookup logic are in `shared/src/jvmSharedMain/kotlin/com/meld/spotify/SpotifyHashRegistry.kt`.
-- The remote registry is served at `https://francescograzioso.github.io/Meld/spotify-gql-hashes.json` and its hashes are tried before the bundled defaults when it is reachable.
+- The remote registry is served at `https://francescograzioso.github.io/Meld/spotify-gql-hashes-v2.json` and its hashes are tried before the bundled defaults when it is reachable.
 - The daily checker workflow that kept this JSON current on the old layout has not been re-created on this layout yet. Until it is, a rotated hash has to be updated by hand.
 - When you add a GQL operation, add its hash to the bundled defaults and to the remote JSON.
 
