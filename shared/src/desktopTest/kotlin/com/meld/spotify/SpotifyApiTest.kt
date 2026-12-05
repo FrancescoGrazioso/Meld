@@ -722,7 +722,7 @@ class SpotifyApiTest {
             assertNull(page.nextOffset)
             val query = spotify.queries.single()
             assertEquals("editablePlaylists", query.operation)
-            assertEquals("d5c4b8096437dcc2ac9528c91dfcd299e35b747cda2f8f75d28f41f49c5092ba", query.hash)
+            assertEquals(SpotifyHashRegistry().candidates("editablePlaylists").first(), query.hash)
             assertEquals(
                 """{"offset":0,"limit":50,"textFilter":"","folderUri":"spotify:user:u1:folder:f0","uris":["spotify:track:t1"]}""",
                 query.variables.toString(),
@@ -842,7 +842,8 @@ class SpotifyApiTest {
             )
             val query = spotify.queries.single()
             assertEquals("browsePage", query.operation)
-            assertEquals("f5c4e6d668f5716464a231c1cc8b22c1cbf6ad68b09929fd7de813a30581298b", query.hash)
+            // The hash the app is built with, whichever it is now: Spotify rotates them.
+            assertEquals(SpotifyHashRegistry().candidates("browsePage").first(), query.hash)
             assertEquals(
                 """{"pagePagination":{"offset":0,"limit":10},"sectionPagination":{"offset":0,"limit":99},"uri":"spotify:page:0JQ5DAqbMKFSi39LMRT0Cy",""" +
                     """"browseEndUserIntegration":"INTEGRATION_WEB_PLAYER","includeEpisodeContentRatingsV2":false}""",

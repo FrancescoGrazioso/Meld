@@ -51,7 +51,7 @@ class SpotifyUpstreamParityTest {
                     "https://open.spotify.com/api/token" to emptyList(),
                     "https://api-partner.spotify.com/pathfinder/v2/query" to emptyList(),
                     "https://clienttoken.spotify.com/v1/clienttoken" to emptyList(),
-                    "https://francescograzioso.github.io/Meld/spotify-gql-hashes.json" to emptyList(),
+                    "https://francescograzioso.github.io/Meld/spotify-gql-hashes-v2.json" to emptyList(),
                     "https://api.spotify.com/v1/me" to emptyList(),
                 )
 

@@ -108,13 +108,15 @@ internal class SpotifyHashRegistry(
         }.getOrNull()
 
     companion object {
-        const val DEFAULT_URL = "https://francescograzioso.github.io/Meld/spotify-gql-hashes.json"
+        // Its own file: the one without "-v2" is read by the Android-only Meld of before, whose requests are
+        // other than these and must not be handed the hashes of these.
+        const val DEFAULT_URL = "https://francescograzioso.github.io/Meld/spotify-gql-hashes-v2.json"
         private const val REFRESH_INTERVAL_MS = 10 * 60_000L
         private val HASH = Regex("[0-9a-f]{64}")
         private val lenientJson = Json { ignoreUnknownKeys = true }
 
         // Copied from docs/spotify-gql-hashes.json; regenerate both values together at every release.
-        private val BUNDLED_UPDATED = Instant.parse("2026-12-01T14:00:00Z")
+        private val BUNDLED_UPDATED = Instant.parse("2026-12-05T13:09:56Z")
         private val BUNDLED =
             mapOf(
                 "profileAttributes" to
@@ -124,13 +126,13 @@ internal class SpotifyHashRegistry(
                     ),
                 "libraryV3" to
                     Entry(
+                        "83c39c86ce0bd2f045ba068154ef1bf7a75483951fa1c7f1bf28a77b9540f38c",
                         "390c78e5b951029bad359785e69b07b536a509c581cbcd0aded5e5067f187455",
-                        "973e511ca44261fda7eebac8b653155e7caee3675abb4fb110cc1b8c78b091c3",
                     ),
                 "fetchPlaylist" to
                     Entry(
+                        "9d10e82a075b6d371a5a8161fc8b1b802ca55971d52bb79d127a0251a432c57e",
                         "21ea11a6ac75a5f3e01fd365d29c18e0a4a8b7dc09f89bbb5d73910190c6acaf",
-                        "8964e8eafb21aa992a7d951d256d83285c04be2105d209262901de70cb97584a",
                     ),
                 "fetchLibraryTracks" to
                     Entry("087278b20b743578a6262c2b0b4bcd20d879c503cc359a2285baf083ef944240", null),
@@ -183,7 +185,11 @@ internal class SpotifyHashRegistry(
                         "1ad0d40b3c09660d818b9e770eb1e84745dfbe941df159a64f8772b6fa2bfc3a",
                     ),
                 // From the site's browse pages, which are loaded apart from the rest.
-                "browsePage" to Entry("f5c4e6d668f5716464a231c1cc8b22c1cbf6ad68b09929fd7de813a30581298b", null),
+                "browsePage" to
+                    Entry(
+                        "6725ed9af4252225fb94a93debf333e019889f1e2ee732642a3285d0f342ed2d",
+                        "f5c4e6d668f5716464a231c1cc8b22c1cbf6ad68b09929fd7de813a30581298b",
+                    ),
                 "home" to
                     Entry(
                         "e8cedfc1aa7cc8bad7a83a3f39456164fbca7eb92dd626640a5910991ec898c0",
