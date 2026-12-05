@@ -144,9 +144,12 @@ private fun List<SpotifyLibraryEntry>.shown(
     return if (descending) sorted.asReversed() else sorted
 }
 
-private const val ROW_IMAGE_SIZE = 150
+// Sizes are asked for in the pixels of the densest screens: a 56 dp row is about 170 px wide, a card of the
+// home screen or a tile about 480. Spotify has three sizes of most images, near 64, 300 and 640.
+private const val ROW_IMAGE_SIZE = 300
+internal const val CARD_IMAGE_SIZE = 640
 
-internal fun SpotifyLibraryItem.toEntry(): SpotifyLibraryEntry =
+internal fun SpotifyLibraryItem.toEntry(imageSize: Int = ROW_IMAGE_SIZE): SpotifyLibraryEntry =
     when (this) {
         is SpotifyLibraryItem.Folder -> {
             SpotifyLibraryEntry(SpotifyLibraryEntryKind.FOLDER, folder.uri, folder.name, count = folder.childCount)
@@ -159,21 +162,22 @@ internal fun SpotifyLibraryItem.toEntry(): SpotifyLibraryEntry =
                 name = playlist.name,
                 detail = playlist.ownerName,
                 count = playlist.trackCount,
-                imageUrl = playlist.images.url(ROW_IMAGE_SIZE),
+                imageUrl = playlist.images.url(imageSize),
             )
         }
     }
 
-internal fun SpotifyAlbum.toEntry() =
+internal fun SpotifyAlbum.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
     SpotifyLibraryEntry(
         kind = SpotifyLibraryEntryKind.ALBUM,
         id = id,
         name = name,
         detail = artists.joinToString { it.name }.ifEmpty { null },
-        imageUrl = images.url(ROW_IMAGE_SIZE),
+        imageUrl = images.url(imageSize),
     )
 
-internal fun SpotifyArtist.toEntry() = SpotifyLibraryEntry(SpotifyLibraryEntryKind.ARTIST, id, name, imageUrl = images.url(ROW_IMAGE_SIZE))
+internal fun SpotifyArtist.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
+    SpotifyLibraryEntry(SpotifyLibraryEntryKind.ARTIST, id, name, imageUrl = images.url(imageSize))
 
 /** Shared with the artist page, whose albums are rows of the same kind. */
 internal fun SpotifyAlbum.toLibraryEntry(): SpotifyLibraryEntry = toEntry().copy(detail = releaseDate?.take(4))

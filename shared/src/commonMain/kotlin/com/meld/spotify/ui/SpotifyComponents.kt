@@ -80,6 +80,7 @@ import com.metrolist.shared.generated.resources.view_artist
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.search_no_results
 import com.metrolist.shared.generated.resources.spotify_sign_in_again
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.Artwork
 import com.metrolist.shared.ui.components.CollectionSongsLoadingPlaceholder
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -310,6 +311,8 @@ internal fun SpotifyTrackRow(
                     isExplicit = track?.explicit == true,
                     // The track the player is on stands out, as upstream's own lists do it.
                     color = if (playing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    // The setting of upstream's own song rows: a long title wraps instead of being cut.
+                    maxLines = if (Settings.shared.multilineSongTitles) 3 else 1,
                 )
                 Text(
                     text =
@@ -388,7 +391,8 @@ internal fun SpotifyTrackRow(
     }
 }
 
-private const val TRACK_IMAGE_SIZE = 64
+// A row is about 170 px wide on the densest screens, and the size below 300 is 64.
+private const val TRACK_IMAGE_SIZE = 300
 
 internal fun Long.asDuration(): String {
     if (this <= 0) return ""

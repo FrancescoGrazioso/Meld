@@ -282,7 +282,7 @@ class SpotifyFromListening(
                 emptyList()
             }
         if (liked.size >= MIN_LIKES_FOR_A_MIX) {
-            entries += SpotifyLibraryEntry(SpotifyLibraryEntryKind.MIX, LIKES_MIX, titles.unplayedLikes(), imageUrl = liked.firstNotNullOfOrNull { it.album?.images?.url(ROW_IMAGE) })
+            entries += SpotifyLibraryEntry(SpotifyLibraryEntryKind.MIX, LIKES_MIX, titles.unplayedLikes(), imageUrl = liked.firstNotNullOfOrNull { it.album?.images?.url(CARD_IMAGE_SIZE) })
         }
         groupsOf(artists).take(MAX_ARTIST_MIXES).forEach { group ->
             val lead = group.first().artist
@@ -293,7 +293,7 @@ class SpotifyFromListening(
                     name = titles.ofArtist(lead.name),
                     // Who else is in it.
                     detail = group.drop(1).joinToString { it.artist.name }.ifEmpty { null },
-                    imageUrl = lead.images.url(ROW_IMAGE),
+                    imageUrl = lead.images.url(CARD_IMAGE_SIZE),
                 )
         }
         return entries.takeIf { it.isNotEmpty() }?.let { SpotifyHomeShelf(SpotifyHomeShelf.MIXES, null, it) }
@@ -325,7 +325,7 @@ class SpotifyFromListening(
                 .mapNotNull { heard ->
                     val listed = heard.artist.albums.firstOrNull { it.type == "album" && it.name.comparable() == heard.album }
                     val found = listed ?: albumByName(heard.name, heard.artist.artist.name) { lookups-- > 0 }
-                    found?.toEntry()?.let { entry -> entry.copy(detail = entry.detail ?: heard.artist.artist.name) }
+                    found?.toEntry(CARD_IMAGE_SIZE)?.let { entry -> entry.copy(detail = entry.detail ?: heard.artist.artist.name) }
                 }.distinctBy { it.key }
         // Numbers only, as above: they tell a history without album names from albums Spotify does not have.
         logger("Albums heard in part: ${all.size} songs played, ${songs.size} with an album, $heardInPart albums played enough, ${entries.size} of them albums on Spotify")
@@ -388,15 +388,15 @@ class SpotifyFromListening(
                 .flatMap { overview -> overview.albums.map { it to overview.artist.name } }
                 .mapNotNull { (album, artist) -> album.releasedAt()?.takeIf { it >= since }?.let { Triple(album, artist, it) } }
                 .sortedByDescending { it.third }
-                .map { (album, artist, _) -> album.toEntry().let { entry -> entry.copy(detail = entry.detail ?: artist) } }
+                .map { (album, artist, _) -> album.toEntry(CARD_IMAGE_SIZE).let { entry -> entry.copy(detail = entry.detail ?: artist) } }
                 .distinctBy { it.key }
                 .take(MAX_NEW_RELEASES)
         return entries.takeIf { it.size >= MIN_CARDS }?.let { SpotifyHomeShelf(SpotifyHomeShelf.NEW_FROM_LISTENED, null, it) }
     }
 }
 
-private const val ROW_IMAGE = 150
-private const val MIX_IMAGE_SIZE = 300
+// A mix is drawn as a card and as the header of its own screen.
+private const val MIX_IMAGE_SIZE = 640
 
 private val NOT_A_LETTER = Regex("""[^\p{L}\p{N}]+""")
 
