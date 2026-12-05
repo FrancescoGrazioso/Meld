@@ -255,9 +255,9 @@ internal fun SpotifyHomeFeed.shelves(): List<SpotifyHomeShelf> {
 
 private fun SpotifyHomeItem.toEntry(): SpotifyLibraryEntry =
     when (this) {
-        is SpotifyHomeItem.Playlist -> SpotifyLibraryItem.Playlist(playlist).toEntry()
-        is SpotifyHomeItem.Album -> album.toEntry()
-        is SpotifyHomeItem.Artist -> artist.toEntry()
+        is SpotifyHomeItem.Playlist -> SpotifyLibraryItem.Playlist(playlist).toEntry(CARD_IMAGE_SIZE)
+        is SpotifyHomeItem.Album -> album.toEntry(CARD_IMAGE_SIZE)
+        is SpotifyHomeItem.Artist -> artist.toEntry(CARD_IMAGE_SIZE)
     }
 
 /**
