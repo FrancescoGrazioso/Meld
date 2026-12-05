@@ -67,6 +67,21 @@ jobs:
       SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
+  # Not for testers: no release of this version exists for it to download from. It is built and tried on the
+  # ZIP here so that the release is not the first time it runs.
+  windows-manager:
+    name: Windows installer
+    needs: windows
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.all-platforms)
+      || contains(github.event.head_commit.message, '[build-all]')
+    uses: ./.github/workflows/reusable-windows-manager.yml
+    permissions:
+      contents: read
+    with:
+      portable-artifact: meld-desktop-windows
+      artifact-name: meld-windows-installer-check
+
   linux:
     name: Linux
     if: >-
