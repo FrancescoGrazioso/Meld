@@ -2,9 +2,9 @@
 
 ## Requirements and download
 
-Use Android 7 or later, API 24. Download the universal APK through [the project channels](README.md#get-the-package). The release app ID is `com.meld.app`, so it updates earlier Meld releases in place; debug uses `com.meld.app.debug`.
+Use Android 7 or later, API 24. Download the universal `Meld.apk` from [Meld's releases](README.md#get-the-package). The app ID is `com.meld.app`, so it updates earlier Meld releases in place and installs beside Metrolist without touching it; debug builds use `com.meld.app.debug`.
 
-Metrolist is also listed on [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MetrolistGroup/Metrolist/), [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/com.metrolist.music) and [OpenAPK](https://www.openapk.net/metrolist/com.metrolist.music/). The [nightly prerelease](https://github.com/MetrolistGroup/Metrolist/releases/tag/nightly) ships `Metrolist.apk` built from `main` and may be unstable.
+Meld is not on Google Play, F-Droid, IzzyOnDroid or OpenAPK. To follow releases from a store-like app, add the repository to [Obtainium](https://github.com/ImranR98/Obtainium) by its address, `https://github.com/FrancescoGrazioso/Meld`.
 
 ## Install and verify
 
@@ -13,6 +13,8 @@ Metrolist is also listed on [Obtainium](https://apps.obtainium.imranr.dev/redire
 3. Install, then remove that installation permission if no longer needed.
 4. Complete onboarding and check the version in settings.
 5. Play audio, lock the screen and check system controls. If signing in, verify the account after reopening.
+
+For reliable playback, disable battery optimization for Meld (**Settings → Apps → Meld → Battery → Unrestricted**). Without this Android may throttle the app and songs can take long to start.
 
 ## Android Auto
 

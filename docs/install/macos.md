@@ -2,46 +2,36 @@
 
 ## Download
 
-Choose the ARM64 DMG for Apple Silicon or x64 for Intel from [the download channels](README.md#get-the-package). Packaging runs on macOS 15; compatibility with older systems needs platform verification. The package includes Java.
+Choose the ARM64 DMG for Apple Silicon or the x64 one for Intel from [Meld's releases](README.md#get-the-package). The app needs macOS 15 or later. The package carries everything the app runs on; no Java installation is needed.
+
+Meld is in no Homebrew tap. The `metrolist` cask and formula install Metrolist.
 
 ## Install and verify
 
 1. [Verify the checksum](README.md#verify-a-download).
 2. Open the DMG and drag Meld to Applications.
 3. Eject the image and open Meld.
-4. If macOS blocks the unsigned app, use its per-app Open Anyway option only after verifying the download. Follow [Apple's instructions](https://support.apple.com/en-us/102445).
+4. macOS blocks the app because it is not signed with an Apple developer certificate. Use the per-app **Open Anyway** option in System Settings > Privacy & Security, only after verifying the download. Follow [Apple's instructions](https://support.apple.com/en-us/102445).
 5. Check playback, login and credential restoration after restart.
 
 Packages are unsigned and unnotarized. Do not disable Gatekeeper globally.
 
-## Homebrew
-
-The [Metrolist tap](https://github.com/MetrolistGroup/homebrew-tap) installs the matching DMG for your Mac and follows stable releases:
-
-```sh
-brew trust metrolistgroup/tap
-brew install --cask metrolistgroup/tap/metrolist
-brew install metrolistgroup/tap/metrolist
-```
-
-Homebrew only installs from trusted taps, so `brew trust` is needed once.
-
-The cask installs Metrolist.app. The formula adds a `metrolist` command that launches the installed app. Update the cask with `brew upgrade --cask metrolist`, or the formula with `brew upgrade metrolist`. The first launch still needs Open Anyway as in step 4. `brew uninstall --zap --cask metrolist` also deletes settings, the library database and downloads, so export a backup first.
+Meld keeps the key that encrypts its sign-ins in your login keychain, under its own entry and apart from Metrolist's. macOS can ask you to allow that access.
 
 ## Nix
 
-The repository flake packages the release DMG for Apple Silicon and Intel Macs:
+The repository's flake packages the release DMG for Apple Silicon and Intel Macs, once a release with macOS packages exists and its hashes are in `packaging/release.json`:
 
 ```sh
-nix run github:MetrolistGroup/Metrolist
-nix profile install github:MetrolistGroup/Metrolist
+nix run github:FrancescoGrazioso/Meld
+nix profile install github:FrancescoGrazioso/Meld
 ```
 
-The profile gets `Applications/Metrolist.app` and a `metrolist` command. To use it from a nix-darwin or Home Manager configuration, add `github:MetrolistGroup/Metrolist` as an input and include `inputs.metrolist.packages.${pkgs.stdenv.hostPlatform.system}.default` in your packages. The flake follows the latest stable release; run `nix flake update metrolist` or `nix profile upgrade` to update.
+The profile gets `Applications/Meld.app` and a `meld-music` command. See [distribution](../distribution.md#nix) for the state of that file.
 
 ## Update and uninstall
 
-Back up and quit before replacing the app in Applications. Deleting the app leaves profile data, Keychain credentials and music outside it. Sign out before removing credentials and preserve backups before clearing data.
+Back up and quit before replacing the app in Applications. The app tells you when a release is out and opens its page; it does not replace itself. Deleting the app leaves profile data, Keychain credentials and music outside it. Sign out before removing credentials and preserve backups before clearing data.
 
 ## Common problems
 

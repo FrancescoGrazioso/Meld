@@ -55,7 +55,7 @@ Use macOS with Xcode 27.1 or later, its command-line tools and an installed iOS 
 ./scripts/build_ios.sh --sim --run
 ```
 
-The script builds the shared Kotlin framework through the Xcode project and copies the simulator app to `dist/Metrolist.app`. Open `iosApp/iosApp.xcodeproj` to debug the Swift host or configure signing. Direct Xcode builds and the script both derive bundle version metadata from `appVersion` through `scripts/ios_version.sh`.
+The script builds the shared Kotlin framework through the Xcode project and copies the simulator app to `dist/Meld.app`. Open `iosApp/iosApp.xcodeproj` to debug the Swift host or configure signing. Direct Xcode builds and the script both derive bundle version metadata from `appVersion` through `scripts/ios_version.sh`.
 
 ```bash
 ./scripts/build_ios.sh --ipa
