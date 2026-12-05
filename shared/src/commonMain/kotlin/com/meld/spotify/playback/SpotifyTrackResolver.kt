@@ -11,6 +11,7 @@ import com.meld.spotify.match.TrackMatcher
 import com.meld.spotify.match.buildSearchPlan
 import com.meld.spotify.match.toMatchCandidate
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.youtube.logging.YtLogger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -216,6 +217,8 @@ class SpotifyTrackResolver(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                // What failed, never which track: a search that cannot be made is otherwise told by silence alone.
+                YtLogger.w(TAG, "A track could not be looked up on YouTube Music: ${e::class.simpleName}: ${e.message}")
                 return SpotifyResolution.Failed(e)
             }
         val time = now()
@@ -261,6 +264,8 @@ class SpotifyTrackResolver(
         }
 
     private companion object {
+        const val TAG = "MeldSpotifyMatch"
+
         // A song missing from YouTube today may be uploaded later.
         val NO_MATCH_TTL_MS = 7.days.inWholeMilliseconds
         val RETRY_DELAY = 1.seconds
