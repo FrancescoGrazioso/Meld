@@ -4,12 +4,10 @@ name: CI
 # suites are not gated here: Meld is rebuilt on top of them and only answers for its own code.
 
 on:
-  # Main is verified once a day, which also refreshes the Gradle caches PRs read. Releases dispatch CI on main.
-  schedule:
-    - cron: '0 2 * * *'
+  push:
+    branches: [main, feat/kmp-migration]
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -20,17 +18,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  changes:
-    name: Select checks and repository checks
-    if: ${{ !github.event.pull_request.draft }}
-    runs-on: blacksmith-2vcpu-ubuntu-2604
-    timeout-minutes: 5
-    outputs:
-      android: ${{ steps.paths.outputs.android }}
-      desktop: ${{ steps.paths.outputs.desktop }}
-      ios: ${{ steps.paths.outputs.ios }}
-      ios-specific: ${{ steps.paths.outputs.ios-specific }}
-      shared-only: ${{ steps.paths.outputs.shared-only }}
+  tests:
+    name: Meld tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -88,52 +79,34 @@ jobs:
           exit 0
 
   android:
-    name: Android
-    needs: changes
-    if: needs.changes.outputs.android == 'true'
-    uses: ./.github/workflows/reusable-android-build.yml
-    with:
-      variant: debug
-      assemble: ${{ github.event_name != 'schedule' }}
-      cache-read-only: ${{ github.event_name == 'pull_request' }}
-    secrets:
-      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
-      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
+    name: Android debug build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
-  desktop:
-    name: Desktop
-    needs: changes
-    if: needs.changes.outputs.desktop == 'true'
-    uses: ./.github/workflows/reusable-desktop-verify.yml
-    with:
-      compile: ${{ github.event_name != 'schedule' }}
-      shared-only: ${{ needs.changes.outputs.shared-only == 'true' }}
-      cache-read-only: ${{ github.event_name == 'pull_request' }}
-    secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
+      # Not every submodule: notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        shell: bash
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
 
-  ios:
-    name: iOS
-    needs: changes
-    # macOS minutes cost ten times Linux ones, so PRs that only touch common code leave iOS to the daily run.
-    if: needs.changes.outputs.ios == 'true' && (github.event_name != 'pull_request' || needs.changes.outputs.ios-specific == 'true')
-    uses: ./.github/workflows/reusable-ios-build.yml
-    with:
-      cache-read-only: ${{ github.event_name == 'pull_request' }}
-    secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
-      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      - name: Prepare CI Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: ci-android-debug
+          persist-configuration-cache: 'false'
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: platform-tools
+
+      - name: Assemble the debug APK
+        run: >-
+          ./gradlew :androidApp:assembleDebug --no-daemon
+          "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          -Pmetrolist.sourceRevision=

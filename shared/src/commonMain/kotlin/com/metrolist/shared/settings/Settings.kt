@@ -298,6 +298,7 @@ class Settings(
 
     private fun migrateInitialSettings() {
         migrateLegacySettings(settings)
+        migrateLegacyMeldSettings(settings)
         migrateAnimatedArtworkCacheSettings(settings)
         if (!settings.getBoolean(WrappedCardV141ResetKey, false) &&
             ReleaseVersion.parse(BuildConfig.APP_VERSION)?.let { it >= ReleaseVersion(14, 1, 0, emptyList()) } == true

@@ -307,8 +307,6 @@
     <string name="theme_palette_fruit_salad">Fruit salad</string>
     <string name="theme_palette_monochrome">Monochrome</string>
     <string name="theme_palette_neutral">Neutral</string>
-    <string name="app_icon_original">Orihinal</string>
-    <string name="app_icon_static">Static</string>
     <string name="app_font_choose">Pumili ng font file</string>
     <string name="app_font_picker_desc">Pumili ng TTF o OTF file. Kokopyahin ito ng Meld sa pribadong storage ng app.</string>
     <string name="app_font_system">Default ng sistema</string>

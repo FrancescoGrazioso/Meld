@@ -321,8 +321,6 @@
     <string name="theme_palette_fruit_salad">Meyve salatası (Fruit salad)</string>
     <string name="theme_palette_monochrome">Tek renk (Monochrome)</string>
     <string name="theme_palette_neutral">Doğal (Neutral)</string>
-    <string name="app_icon_original">Orijinal</string>
-    <string name="app_icon_static">Static</string>
     <string name="app_font_choose">Yazı tipi dosyası seç</string>
     <string name="app_font_picker_desc">Bir TTF veya OTF dosyası seçin. Meld bunu uygulamanın özel depolamasına kopyalar.</string>
     <string name="app_font_system">Sistem varsayılanı</string>

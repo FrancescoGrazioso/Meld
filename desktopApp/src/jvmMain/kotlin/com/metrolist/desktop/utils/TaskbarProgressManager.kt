@@ -57,7 +57,7 @@ internal object TaskbarProgressManager {
                     ?.takeIf(String::isNotEmpty)
                     ?.let { "$it.desktop" }
                     ?: LinuxDesktopFileDetector.desktopFilename
-                    ?: "Metrolist.desktop"
+                    ?: "meld-music.desktop" // Meld: the name of its desktop entry on Linux
         } else if (OsUtil.isWindows) {
             windowsHwnd = (window as? ComposeWindow)?.takeIf { it.isDisplayable }?.windowHandle ?: 0L
             if (windowsHwnd == 0L) return

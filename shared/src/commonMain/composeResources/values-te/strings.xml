@@ -313,8 +313,6 @@
     <string name="theme_palette_fruit_salad">పండ్ల సలాడ్</string>
     <string name="theme_palette_monochrome">ఏకవర్ణ</string>
     <string name="theme_palette_neutral">తటస్థం</string>
-    <string name="app_icon_original">మొదలైన</string>
-    <string name="app_icon_static">స్థిర (Static)</string>
     <string name="app_font_choose">ఫాంట్ ఫైలను ఎంచుకోండి</string>
     <string name="app_font_picker_desc">TTF లేకపోతే OTF ఫైల్‌ను ఎంచుకోండి. Meld దినిని సొంత యాప్ నిల్వలోకు కాపీ చేస్తుంది.</string>
     <string name="app_font_system">సిస్టమ్ డిఫాల్ట్</string>

@@ -325,8 +325,6 @@
     <string name="theme_palette_fruit_salad">Salată de fructe</string>
     <string name="theme_palette_monochrome">Monocrom</string>
     <string name="theme_palette_neutral">Neutru</string>
-    <string name="app_icon_original">Originală</string>
-    <string name="app_icon_static">Statică</string>
     <string name="app_font_choose">Alege fișierul fontului</string>
     <string name="app_font_picker_desc">Selectează un fișier TTF sau OTF. Meld îl va copia în stocarea privată a aplicației.</string>
     <string name="app_font_system">Prestabilit de sistem</string>
@@ -2781,7 +2779,7 @@
     <string name="lyrics_share_story_style">Personalizează imaginea</string>
     <string name="application_failure_log_raw_description">Evenimentele de redare și erorile aplicației sunt înregistrate aici. Evenimentele interfeței de utilizator sunt excluse.</string>
     <string name="application_failure_log_raw_empty">Nu există încă evenimente înregistrate.</string>
-    <string name="playlist_cover_local">Doar pe Metrolist</string>
+    <string name="playlist_cover_local">Doar pe Meld</string>
     <string name="playlist_cover_local_description">Modifică coperta pe acest dispozitiv fără a o modifica pe YouTube Music.</string>
     <string name="playlist_cover_youtube">Sincronizează cu YouTube Music</string>
     <string name="app_icon_aurum_dark">Aurum întunecat</string>
@@ -2795,7 +2793,7 @@
     <string name="app_icon_zenith_dark">Zentih întunecat</string>
     <string name="app_icon_zenith_light">Zenith luminos</string>
     <string name="learn_more">Află mai multe</string>
-    <string name="desktop_omarchy_unsupported">Metrolist nu rulează pe Omarchy. Folosește o altă distribuție Linux, Windows 10 sau mai recent sau macOS.</string>
+    <string name="desktop_omarchy_unsupported">Meld nu rulează pe Omarchy. Folosește o altă distribuție Linux, Windows 10 sau mai recent sau macOS.</string>
     <string name="clipboard_copy_failed">Nu s-a putut copia în clipboard</string>
     <string name="external_activity_unavailable">Nicio aplicație disponibilă nu poate face această acțiune sau accesul a fost refuzat.</string>
     <string name="theme_palette_dynamic">Dinamică</string>
