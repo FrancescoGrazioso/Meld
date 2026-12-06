@@ -5902,6 +5902,8 @@
     <string name="meld_spotify_liked_songs">Liked Songs</string>
     <string name="meld_spotify_liked_songs_description">Songs you saved on Spotify</string>
     <string name="meld_spotify_folder">Folder</string>
+    <string name="meld_spotify_single">Single</string>
+    <string name="meld_spotify_ep">EP</string>
     <plurals name="meld_spotify_download_queued">
         <item quantity="one">%1$d song added to downloads</item>
         <item quantity="other">%1$d songs added to downloads</item>

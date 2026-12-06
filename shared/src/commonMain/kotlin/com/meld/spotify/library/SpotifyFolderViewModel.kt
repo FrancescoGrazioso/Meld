@@ -36,6 +36,8 @@ data class SpotifyLibraryEntry(
     val detail: String? = null,
     val count: Int? = null,
     val imageUrl: String? = null,
+    /** What Spotify calls an album: "album", "single", "ep" or "compilation". */
+    val albumType: String? = null,
 ) {
     val key: String get() = "$kind:$id"
 
@@ -174,6 +176,7 @@ internal fun SpotifyAlbum.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
         name = name,
         detail = artists.joinToString { it.name }.ifEmpty { null },
         imageUrl = images.url(imageSize),
+        albumType = type,
     )
 
 internal fun SpotifyArtist.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =

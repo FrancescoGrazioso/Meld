@@ -31,10 +31,12 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.album
 import com.metrolist.shared.generated.resources.artist
 import com.metrolist.shared.generated.resources.meld_spotify_empty_folder
+import com.metrolist.shared.generated.resources.meld_spotify_ep
 import com.metrolist.shared.generated.resources.meld_spotify_folder
 import com.metrolist.shared.generated.resources.meld_spotify_liked_songs_description
 import com.metrolist.shared.generated.resources.meld_spotify_n_items
 import com.metrolist.shared.generated.resources.meld_spotify_order_spotify
+import com.metrolist.shared.generated.resources.meld_spotify_single
 import com.metrolist.shared.generated.resources.n_song
 import com.metrolist.shared.generated.resources.playlist
 import com.metrolist.shared.generated.resources.sort_by_name
@@ -180,7 +182,15 @@ internal fun SpotifyLibraryEntry.subtitle(): String {
             when (kind) {
                 SpotifyLibraryEntryKind.FOLDER -> Res.string.meld_spotify_folder
                 SpotifyLibraryEntryKind.LIKED, SpotifyLibraryEntryKind.PLAYLIST -> Res.string.playlist
-                SpotifyLibraryEntryKind.ALBUM -> Res.string.album
+                // A single or an EP is called what Spotify calls it.
+                SpotifyLibraryEntryKind.ALBUM -> {
+                    when (albumType) {
+                        "single" -> Res.string.meld_spotify_single
+                        "ep" -> Res.string.meld_spotify_ep
+                        else -> Res.string.album
+                    }
+                }
+
                 SpotifyLibraryEntryKind.ARTIST -> Res.string.artist
                 SpotifyLibraryEntryKind.MIX -> Res.string.mix
             },
