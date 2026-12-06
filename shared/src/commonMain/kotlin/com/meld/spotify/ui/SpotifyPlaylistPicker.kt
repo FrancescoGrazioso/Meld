@@ -82,7 +82,7 @@ fun spotifyPlaylistMenuActions(
     val fromSpotify by produceState(false, song?.id, versions) { value = song != null && versions?.playsForSpotify(song) == true }
     if (picker == null || song == null || session?.value !is SpotifyConnectionState.Connected) return emptyList()
     return listOfNotNull(
-        PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd, stringResource(Res.string.meld_spotify_add_to_playlist)) {
+        PlayerMenuAction(SpotifyIcon, stringResource(Res.string.meld_spotify_add_to_playlist)) {
             picker.open(song)
             onDismiss()
         },

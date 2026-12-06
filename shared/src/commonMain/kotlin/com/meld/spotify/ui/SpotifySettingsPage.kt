@@ -109,7 +109,7 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
         id = SettingsPageId.SPOTIFY,
         title = stringResource(Res.string.import_provider_spotify),
         subtitle = settingsPageSubtitle(stringResource(Res.string.meld_spotify_overview), status),
-        icon = MetrolistIcons.Outlined.LibraryMusic,
+        icon = SpotifyIcon,
         tone = SettingsTone.GREEN,
     ) {
         group("spotifyAccount", stringResource(Res.string.account)) {
