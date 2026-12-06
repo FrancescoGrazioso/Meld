@@ -157,6 +157,10 @@ Yes: the Windows build is on the [Releases page](https://github.com/FrancescoGra
 
 They are in the **Library**; the **Spotify** chip at the top shows them alone. On Home, pull down to refresh (on the desktop, use the refresh button). If a notice says the Spotify session has expired, sign in again from **Integrations → Spotify**.
 
+### Q: I restored a backup and Spotify is not connected
+
+A backup does not carry your Spotify sign-in, on purpose: it is the key to your account, and a backup is a file that gets copied and shared. Sign in again from **Integrations → Spotify**. Your Spotify settings, the YouTube versions you chose and which lists you keep downloaded are in the backup, and show again once you are signed in.
+
 ### Q: Can I sign in to Spotify with Google?
 
 On Android, yes: choose "Continue with Google" on Spotify's sign-in page and Google's own sign-in opens inside the app. On the desktop it has not been confirmed to work yet: if it does not complete there, sign in with your Spotify e-mail and password or with Facebook, setting a password for the account on Spotify's website first if it only has a Google sign-in.
@@ -170,7 +174,7 @@ On Android, yes: choose "Continue with Google" on Spotify's sign-in page and Goo
 
 ### Q: I get the wrong song, a cover, or I want another version
 
-1. Open the menu of the track (the three dots, or a right click on the desktop)
+1. Open the menu of the track (the three dots, or a right click on the desktop), in a Spotify list or in the player while it plays
 2. Choose **"Choose the YouTube version"**
 3. Pick one of the results, or paste a YouTube or YouTube Music link
 4. The choice is saved and used from then on; the same menu goes back to the automatic match
