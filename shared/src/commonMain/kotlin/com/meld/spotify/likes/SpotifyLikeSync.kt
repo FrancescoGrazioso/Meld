@@ -5,7 +5,6 @@ import com.meld.db.SpotifyLikeOutboxEntity
 import com.meld.db.SpotifyLikedTrackEntity
 import com.meld.db.SpotifyMatchDao
 import com.meld.db.SpotifyMatchEntity
-import com.meld.spotify.SpotifyAlbum
 import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
@@ -23,6 +22,7 @@ import com.meld.spotify.match.TrackMatcher
 import com.meld.spotify.match.buildSearchPlan
 import com.meld.spotify.playback.SpotifyResolution
 import com.meld.spotify.playback.SpotifyTrackResolver
+import com.meld.spotify.playback.toTrack
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.CancellationException
@@ -723,18 +723,5 @@ class SpotifyLikeSync(
 /** A row good enough to act on in the user's Spotify library: the user's own choice or a confident match. */
 private val SpotifyMatchEntity.isTrusted: Boolean
     get() = youtubeId != null && (isManualOverride || confidence == MatchConfidence.HIGH)
-
-/** Enough of the track to show it in a list; the artwork arrives with the next read from Spotify. */
-private fun SpotifyMatchEntity.toTrack() =
-    SpotifyTrack(
-        id = spotifyId,
-        uri = "spotify:track:$spotifyId",
-        name = title,
-        artists = artists.map { SpotifyArtist("", "", it) },
-        album = album?.let { SpotifyAlbum("", "", it) },
-        durationMs = durationMs ?: 0,
-        explicit = explicit == true,
-        isrc = isrc,
-    )
 
 private fun epochMillisOrNull(iso: String): Long? = runCatching { Instant.parse(iso).toEpochMilliseconds() }.getOrNull()

@@ -64,6 +64,14 @@ class SpotifyVersionPicker(
         load(track)
     }
 
+    /** Whether [song] plays for a Spotify track, which is when the host's own menus offer the dialog. */
+    suspend fun playsForSpotify(song: SongItem): Boolean = resolver.trackPlayedBy(song.id) != null
+
+    /** Opens the dialog for the Spotify track [song] plays for. Nothing happens for a song that plays for none. */
+    fun openFor(song: SongItem) {
+        scope.launch { resolver.trackPlayedBy(song.id)?.let(::open) }
+    }
+
     fun close() {
         job?.cancel()
         mutableState.value = null
