@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.library.SpotifyPickerState
 import com.meld.spotify.library.SpotifyPlaylistPicker
 import com.meld.spotify.library.url
+import com.meld.spotify.playback.SpotifyVersionPicker
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.close
 import com.metrolist.shared.generated.resources.meld_spotify_add_to_playlist
@@ -40,6 +42,7 @@ import com.metrolist.shared.generated.resources.meld_local_playlist_note
 import com.metrolist.shared.generated.resources.meld_spotify_added
 import com.metrolist.shared.generated.resources.meld_spotify_songs_count
 import com.metrolist.shared.generated.resources.meld_spotify_already_in_playlist
+import com.metrolist.shared.generated.resources.meld_spotify_choose_version
 import com.metrolist.shared.generated.resources.meld_spotify_new_playlist
 import com.metrolist.shared.generated.resources.meld_spotify_new_playlist_description
 import com.metrolist.shared.generated.resources.meld_spotify_new_playlist_description_list
@@ -62,8 +65,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.mp.KoinPlatform
 
 /**
- * "Add to Spotify playlist" for the app's own song menus and players, on every platform: empty unless a
- * Spotify account is connected and [song] can be on Spotify. The dialog it opens is drawn by [SpotifyPlaylistPickerHost].
+ * Meld's entries in the app's own song menus and players, on every platform: "Add to Spotify playlist", and
+ * "Choose the YouTube version" for a song that plays for a Spotify track. Empty unless a Spotify account is
+ * connected and [song] can be on Spotify. The dialogs they open are drawn by [SpotifyPlaylistPickerHost].
  */
 @Composable
 fun spotifyPlaylistMenuActions(
@@ -73,11 +77,20 @@ fun spotifyPlaylistMenuActions(
     val koin = remember { KoinPlatform.getKoinOrNull() }
     val picker = remember { koin?.getOrNull<SpotifyPlaylistPicker>() }
     val session = remember { koin?.getOrNull<SpotifyConnection>() }?.state?.collectAsState()
+    val versions = remember { koin?.getOrNull<SpotifyVersionPicker>() }
+    // This menu is where people look for it, and the menu of a row in a Spotify list is not at hand in the player.
+    val fromSpotify by produceState(false, song?.id, versions) { value = song != null && versions?.playsForSpotify(song) == true }
     if (picker == null || song == null || session?.value !is SpotifyConnectionState.Connected) return emptyList()
-    return listOf(
+    return listOfNotNull(
         PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd, stringResource(Res.string.meld_spotify_add_to_playlist)) {
             picker.open(song)
             onDismiss()
+        },
+        versions?.takeIf { fromSpotify }?.let { versions ->
+            PlayerMenuAction(MetrolistIcons.Outlined.Sync, stringResource(Res.string.meld_spotify_choose_version)) {
+                versions.openFor(song)
+                onDismiss()
+            }
         },
     )
 }
