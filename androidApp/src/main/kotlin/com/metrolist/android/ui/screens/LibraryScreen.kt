@@ -509,6 +509,7 @@ fun LibraryScreen(
                                 onSelected = { selectedPodcastTab = it },
                             )
                         },
+                        leadingContent = spotifyLibraryExtras(selectedFilter, onFilterChange).chip,
                     )
                     PodcastLibraryScreen(
                         selectedTab = selectedPodcastTab,
