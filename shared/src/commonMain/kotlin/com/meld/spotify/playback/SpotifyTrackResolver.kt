@@ -2,6 +2,8 @@ package com.meld.spotify.playback
 
 import com.meld.db.SpotifyMatchDao
 import com.meld.db.SpotifyMatchEntity
+import com.meld.spotify.SpotifyAlbum
+import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.match.MatchConfidence
 import com.meld.spotify.match.MatchQuery
@@ -189,6 +191,13 @@ class SpotifyTrackResolver(
 
     suspend fun isManual(track: SpotifyTrack): Boolean = dao.get(track.id)?.isManualOverride == true
 
+    /**
+     * The Spotify track the song [youtubeId] plays for, as it was matched or chosen, the most trustworthy first when
+     * there are several. It is what the host's own song menu has of a song that came from Spotify. Null for a song
+     * that plays for no track.
+     */
+    suspend fun trackPlayedBy(youtubeId: String): SpotifyTrack? = dao.getByYoutubeId(youtubeId).firstOrNull()?.toTrack()
+
     /** Callers asking for the same track share one search; it is cancelled when the last of them leaves. */
     private suspend fun searchShared(track: SpotifyTrack): SpotifyResolution {
         val flight =
@@ -272,6 +281,19 @@ class SpotifyTrackResolver(
         const val MAX_CANDIDATES = 30
     }
 }
+
+/** The track as the match table remembers it: enough to list it and to search for it again; the artwork is not kept. */
+internal fun SpotifyMatchEntity.toTrack() =
+    SpotifyTrack(
+        id = spotifyId,
+        uri = "spotify:track:$spotifyId",
+        name = title,
+        artists = artists.map { SpotifyArtist("", "", it) },
+        album = album?.let { SpotifyAlbum("", "", it) },
+        durationMs = durationMs ?: 0,
+        explicit = explicit == true,
+        isrc = isrc,
+    )
 
 internal fun SpotifyTrack.toMatchQuery(): MatchQuery =
     MatchQuery(
