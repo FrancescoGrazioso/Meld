@@ -86,7 +86,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
-                    android:scheme="meld"
+                    android:scheme="meldley"
                     android:host="spotify"
                     android:pathPrefix="/callback" />
             </intent-filter>
