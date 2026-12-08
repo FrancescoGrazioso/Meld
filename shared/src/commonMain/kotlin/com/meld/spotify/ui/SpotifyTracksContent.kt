@@ -131,6 +131,7 @@ import com.metrolist.shared.ui.components.HeaderPlaybackButtons
 import com.metrolist.shared.ui.components.RefreshIndicator
 import com.metrolist.shared.ui.components.ReorderMenu
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.components.LazyListScrollbar
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.LocalPlaybackController
 import com.metrolist.shared.ui.playback.listState
@@ -694,6 +695,14 @@ internal fun SpotifyTracksContent(
                     }
                     item(key = "end") { Spacer(Modifier.height(32.dp)) }
                 }
+                // The bar upstream's own lists have at their side: a long playlist is crossed by dragging it.
+                LazyListScrollbar(
+                    state = listState,
+                    modifier =
+                        Modifier
+                            .align(Alignment.CenterEnd)
+                            .padding(top = contentPadding.calculateTopPadding(), bottom = contentPadding.calculateBottomPadding()),
+                )
                 state.editFailure?.let { error ->
                     Snackbar(
                         modifier =
