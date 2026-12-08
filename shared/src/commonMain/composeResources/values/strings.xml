@@ -753,10 +753,6 @@
     <string name="credits_desktop_lead">Lead Desktop developer</string>
     <!-- Translators: Label for credits creator in the About screen. -->
     <string name="credits_creator">Creator of Metrolist</string>
-    <!-- Translators: Role of the Meld maintainer in the About screen. -->
-    <string name="credits_meld_developer">Developer of Meld</string>
-    <!-- Translators: Credit shown above the upstream Metrolist team in the About screen. -->
-    <string name="credits_based_on_metrolist">Meld is based on Metrolist, an open-source YouTube Music client.</string>
     <!-- Translators: Heading for Rich Presence in the Discord integration. -->
     <string name="discord_rpc_title" translatable="false">Discord Rich Presence</string>
     <!-- Translators: Label for credits android developer in the About screen. -->
