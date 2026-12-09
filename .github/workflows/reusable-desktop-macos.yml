@@ -68,7 +68,7 @@ on:
 jobs:
   package:
     name: ${{ matrix.arch }}
-    runs-on: ${{ matrix.arch == 'x64' && inputs.x64-use-intel-runner && 'macos-15-intel' || format('blacksmith-6vcpu-macos-15{0}', inputs.flex-scheduling && ';scheduling=flex' || '') }}
+    runs-on: ${{ matrix.arch == 'x64' && inputs.x64-use-intel-runner && 'macos-15-intel' || format('macos-15{0}', inputs.flex-scheduling && ';scheduling=flex' || '') }}
     timeout-minutes: 35
     strategy:
       fail-fast: false
@@ -80,16 +80,17 @@ jobs:
         with:
           persist-credentials: false
 
+      # Not every submodule: notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        shell: bash
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
+
       - name: Set nightly app version
         if: inputs.app-version != ''
         shell: bash
         env:
           APP_VERSION_OVERRIDE: ${{ inputs.app-version }}
         run: echo "ORG_GRADLE_PROJECT_appVersion=$APP_VERSION_OVERRIDE" >> "$GITHUB_ENV"
-      # Not every submodule: notes is private and nothing in the build reads it.
-      - name: Check out the public submodules
-        shell: bash
-        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
 
       - name: Install Rosetta for x64 packaging
         if: matrix.arch == 'x64' && runner.arch == 'ARM64'
