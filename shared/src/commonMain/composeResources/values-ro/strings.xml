@@ -3088,7 +3088,7 @@
     <string name="car_lights_send_now">Trimite culorile acum</string>
     <string name="car_lights_send_now_description">Trimite culorile curente ale temei din nou</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist folosește PipeIre pentru audio pe Linux. PipeWire este indisponibil, așadar redarea se face folosind ieșirea audio moștenită. Utilizatorii PulseAudio pot asculta în continuare sau pot trece la PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld folosește PipeIre pentru audio pe Linux. PipeWire este indisponibil, așadar redarea se face folosind ieșirea audio moștenită. Utilizatorii PulseAudio pot asculta în continuare sau pot trece la PipeWire.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
     <string name="remote_api_title">API la distanță</string>
     <string name="settings_remote_api_overview">Permite scripturilor și asistenților AI să gestioneze playlisturile și redarea</string>

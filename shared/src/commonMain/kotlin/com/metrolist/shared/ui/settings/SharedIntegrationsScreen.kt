@@ -702,6 +702,7 @@ private fun buildIntegrationsRegistry(
         }
     }
 
+    val spotifyPage = builder.spotifyPage(host.onSpotifySignIn)
     host.deviceConnect?.let { builder.deviceConnectPage(it) }
     if (remoteApiSupported) {
         builder.remoteApiPage(host.onCopyText, host.onCopySensitiveText, host.onRequestLocalNetworkAccess, host.onMessage)

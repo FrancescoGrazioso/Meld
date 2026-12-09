@@ -3084,7 +3084,7 @@
     <string name="car_lights_send_now">Odeslat barvy</string>
     <string name="car_lights_send_now_description">Znovu odeslat aktuální barvy motivu</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist v Linuxu využívá pro zvuk PipeWire. PipeWire není k dispozici, proto přehrávání využívá starší zvukový výstup. Uživatelé PulseAudio mohou pokračovat v poslechu, nebo přepnout na PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld v Linuxu využívá pro zvuk PipeWire. PipeWire není k dispozici, proto přehrávání využívá starší zvukový výstup. Uživatelé PulseAudio mohou pokračovat v poslechu, nebo přepnout na PipeWire.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
     <string name="remote_api_title">Vzdálené API</string>
     <string name="settings_remote_api_overview">Umožnit skriptům a AI asistentům spravovat playlisty a přehrávání</string>

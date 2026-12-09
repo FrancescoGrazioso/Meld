@@ -2857,17 +2857,17 @@
     <string name="ai_translation_failed_invalid">AI 번역 실패: 잘못된 응답</string>
     <string name="ai_translation_failed_incomplete">AI 번역 실패: 불완전한 응답</string>
     <string name="ai_setup_summary">가사를 내 언어로 볼 수 있습니다. 무료이며 계정이 필요 없습니다.</string>
-    <string name="ai_setup_intro">Metrolist에서 노래 가사의 각 줄 아래에 번역을 표시할 수 있습니다. 노래를 듣는 동안 AI가 번역합니다.</string>
+    <string name="ai_setup_intro">Meld에서 노래 가사의 각 줄 아래에 번역을 표시할 수 있습니다. 노래를 듣는 동안 AI가 번역합니다.</string>
     <string name="ai_setup_language">대상 언어</string>
-    <string name="ai_setup_free_facts">무료이며 계정이 필요 없습니다. Metrolist가 온라인 AI 서비스인 %1$s에 노래 가사를 보내며, 이 서비스가 가사를 보관할 수도 있습니다.</string>
-    <string name="ai_setup_openrouter_facts">OpenRouter에 로그인되어 있습니다. 무료 계정은 하루에 약 %1$d회 요청할 수 있으며, 긴 노래는 한 곡에 요청이 여러 번 쓰일 수 있습니다. Metrolist가 노래 가사를 OpenRouter로 보내면 OpenRouter가 AI 회사에 전달하며, 그 회사가 가사를 보관할 수도 있습니다.</string>
+    <string name="ai_setup_free_facts">무료이며 계정이 필요 없습니다. Meld가 온라인 AI 서비스인 %1$s에 노래 가사를 보내며, 이 서비스가 가사를 보관할 수도 있습니다.</string>
+    <string name="ai_setup_openrouter_facts">OpenRouter에 로그인되어 있습니다. 무료 계정은 하루에 약 %1$d회 요청할 수 있으며, 긴 노래는 한 곡에 요청이 여러 번 쓰일 수 있습니다. Meld가 노래 가사를 OpenRouter로 보내면 OpenRouter가 AI 회사에 전달하며, 그 회사가 가사를 보관할 수도 있습니다.</string>
     <string name="ai_setup_turn_on">번역 켜기</string>
     <string name="ai_setup_checking">작동 여부 확인 중…</string>
     <string name="ai_setup_use_openrouter">대신 OpenRouter 계정 사용</string>
     <string name="ai_setup_use_free">계정 없이 무료 서비스 사용</string>
-    <string name="ai_setup_openrouter_intro">OpenRouter는 앱에서 AI를 사용할 수 있게 해 주는 웹사이트입니다. Metrolist와 연결하는 방법:</string>
+    <string name="ai_setup_openrouter_intro">OpenRouter는 앱에서 AI를 사용할 수 있게 해 주는 웹사이트입니다. Meld와 연결하는 방법:</string>
     <string name="ai_setup_openrouter_step_open">1. 브라우저에서 OpenRouter를 열고 로그인하거나 무료 계정을 만드세요.</string>
-    <string name="ai_setup_openrouter_step_copy">2. Metrolist의 접근을 허용하세요. 그러면 OpenRouter에 코드가 표시됩니다. 그 코드를 복사하세요.</string>
+    <string name="ai_setup_openrouter_step_copy">2. Meld의 접근을 허용하세요. 그러면 OpenRouter에 코드가 표시됩니다. 그 코드를 복사하세요.</string>
     <string name="ai_setup_openrouter_step_paste">3. 이 화면으로 돌아와 코드를 붙여넣으세요.</string>
     <string name="ai_setup_openrouter_open">OpenRouter 열기</string>
     <string name="ai_setup_openrouter_open_again">OpenRouter 다시 열기</string>
@@ -2896,7 +2896,7 @@
     <string name="discord_time_left">%1$s 남음</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Meld Wrapped</string>
     <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">재생을 누른 한 해.</string>
     <string name="wrapped_time_heading">잘 보낸 시간</string>
@@ -2935,8 +2935,8 @@
     <string name="car_lights_enable">차량 조명 사용</string>
     <string name="car_lights_enable_description">블루투스로 차량 조명에 테마 색상 전송</string>
     <string name="car_lights_auto_connect">자동 연결</string>
-    <string name="car_lights_auto_connect_description">Metrolist 실행 중 범위 안의 저장된 조명에 연결</string>
-    <string name="car_lights_auto_connect_description_legacy">Metrolist가 열려 있거나 재생 중일 때 연결합니다. Android 10 및 11은 백그라운드 검색을 제한합니다.</string>
+    <string name="car_lights_auto_connect_description">Meld 실행 중 범위 안의 저장된 조명에 연결</string>
+    <string name="car_lights_auto_connect_description_legacy">Meld가 열려 있거나 재생 중일 때 연결합니다. Android 10 및 11은 백그라운드 검색을 제한합니다.</string>
     <string name="car_lights_zone_all">조명 색상</string>
     <string name="car_lights_status">상태</string>
     <string name="car_lights_status_off">연결 안 됨</string>
@@ -2972,13 +2972,13 @@
     <string name="car_lights_send_now">지금 색상 보내기</string>
     <string name="car_lights_send_now_description">현재 테마 색상 다시 보내기</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist는 Linux에서 오디오에 PipeWire를 사용합니다. PipeWire를 사용할 수 없어 기존 오디오 출력으로 재생 중입니다. PulseAudio 사용자는 그대로 들어도 되고 PipeWire로 전환해도 됩니다.</string>
+    <string name="linux_audio_legacy_fallback">Meld는 Linux에서 오디오에 PipeWire를 사용합니다. PipeWire를 사용할 수 없어 기존 오디오 출력으로 재생 중입니다. PulseAudio 사용자는 그대로 들어도 되고 PipeWire로 전환해도 됩니다.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
     <string name="remote_api_title">원격 API</string>
     <string name="settings_remote_api_overview">스크립트와 AI 어시스턴트로 재생목록과 재생 관리</string>
     <string name="remote_api_enable">원격 API 사용</string>
     <string name="remote_api_summary">스크립트와 AI 어시스턴트가 HTTP로 노래를 검색하고, 재생목록을 만들고 편집하고, 재생을 제어할 수 있습니다. 클라이언트마다 별도의 액세스 토큰이 필요합니다.</string>
-    <string name="remote_api_footer">API는 Metrolist가 열려 있는 동안 실행됩니다. 기본적으로 이 기기의 앱만 연결할 수 있습니다.</string>
+    <string name="remote_api_footer">API는 Meld가 열려 있는 동안 실행됩니다. 기본적으로 이 기기의 앱만 연결할 수 있습니다.</string>
     <string name="remote_api_failed">원격 API를 시작하지 못했습니다</string>
     <string name="remote_api_mcp">MCP 어댑터</string>
     <string name="remote_api_mcp_summary">AI 어시스턴트용 Model Context Protocol도 제공합니다. API와 같은 클라이언트와 권한을 사용합니다.</string>
@@ -2998,7 +2998,7 @@
     <string name="remote_api_new_token_done">완료</string>
     <string name="remote_api_client_last_used">마지막 사용: %1$s</string>
     <string name="remote_api_client_never_used">사용한 적 없음</string>
-    <string name="remote_api_local_network_denied">로컬 네트워크 권한이 없으면 다른 기기가 Metrolist에 연결할 수 없습니다. 이 기능을 켜려면 시스템 설정에서 권한을 허용하세요.</string>
+    <string name="remote_api_local_network_denied">로컬 네트워크 권한이 없으면 다른 기기가 Meld에 연결할 수 없습니다. 이 기능을 켜려면 시스템 설정에서 권한을 허용하세요.</string>
     <string name="remote_api_revoke">권한 취소</string>
     <string name="remote_api_revoke_message">%1$s의 연결이 끊기며 다시 연결할 수 없습니다. 이 작업은 되돌릴 수 없습니다.</string>
 </resources>
