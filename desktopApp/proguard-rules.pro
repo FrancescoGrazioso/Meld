@@ -3,6 +3,8 @@
     public static void main(java.lang.String[]);
     public static void main();
 }
+# Meld: its own code is reached by name too (Room builds MeldDatabase_Impl by reflection).
+-keep,includedescriptorclasses class com.meld.** { *; }
 
 -keepclasseswithmembernames class * {
     native <methods>;

@@ -774,6 +774,7 @@ private fun buildIntegrationsRegistry(
         }
     }
 
+    val spotifyPage = builder.spotifyPage(host.onSpotifySignIn)
     host.deviceConnect?.let { builder.deviceConnectPage(it) }
     if (host.listenTogetherManager != null || host.onOpenListenTogether != null) {
         builder.customPage(

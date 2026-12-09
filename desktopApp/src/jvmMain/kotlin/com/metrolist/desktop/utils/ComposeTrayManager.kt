@@ -174,7 +174,8 @@ object ComposeTrayManager {
         val currentTrack = PlayerState.currentTrack
         val isListenTogetherGuest = ListenTogetherState.isListenTogetherGuest()
 
-        val icon = painterResource(Res.drawable.logo)
+        // Meld: the chosen app icon; upstream's macOS menu bar icon is a template image the system tints.
+        val icon = meldTrayIcon(darkMenuBar = true)
 
         val strUnknownTitle = stringResource(Res.string.tray_unknown_title)
         val strUnknown = stringResource(Res.string.tray_unknown)

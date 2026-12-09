@@ -1282,12 +1282,12 @@
     <string name="scrobble_now_playing">正在播放更新</string>
     <string name="scrobble_connecting">正在连接…</string>
     <string name="lastfm_connect_account">连接您的 Last.fm 账号</string>
-    <string name="backup_restore_import_desc">恢复 Metrolist 备份。恢复成功后，应用将自动重启。</string>
+    <string name="backup_restore_import_desc">恢复 Meld 备份。恢复成功后，应用将自动重启。</string>
     <string name="scrobble_min_duration_description">可进行记录的最短曲目时长（以秒为单位）</string>
     <string name="lastfm_enable_description">将已播放的曲目记录同步到您的 Last.fm 账号</string>
     <string name="scrobble_delay">记录延迟</string>
     <string name="foreign_import_success">已导入 %1$d 首歌曲、%2$d 首点赞的歌曲、%3$d 个播放列表和 %4$d 次播放</string>
-    <string name="restore_in_progress">正在恢复您的备份…\nMetrolist 将自动重启。</string>
+    <string name="restore_in_progress">正在恢复您的备份…\nMeld 将自动重启。</string>
     <string name="listenbrainz_connect_title">连接 ListenBrainz</string>
     <string name="scrobble_delay_description">开始记录前需等待的歌曲时长百分比</string>
     <string name="block_ai_slop_artists_desc">隐藏 Override92/AiSList 上的频道。该 CC BY-NC 4.0 列表每天更新，并支持离线查看。</string>
@@ -1331,14 +1331,14 @@
     <string name="updates_install_prompt_notification_title">更新已就绪，可安装</string>
     <string name="updates_install_prompt_notification_text">点击确认 Android 更新提示</string>
     <string name="updates_install_failed_title">无法安装更新</string>
-    <string name="updates_install_failed_notification_title">Metrolist 更新失败</string>
+    <string name="updates_install_failed_notification_title">Meld 更新失败</string>
     <string name="updates_install_failed_notification_text">点击查看更新详情并重试</string>
     <string name="updates_install_status_blocked">安装被系统或设备安全设置阻止。</string>
     <string name="updates_install_status_conflict">下载的安装包与当前已安装的应用冲突。</string>
     <string name="updates_install_status_incompatible">此 APK 与您的设备不兼容。</string>
     <string name="updates_install_status_invalid">下载的 APK 无效或已损坏。</string>
     <string name="updates_install_status_storage">存储空间不足，无法安装更新。</string>
-    <string name="updates_installing_prompt_description">如果显示系统更新提示，请确认。Metrolist 将在 Android 应用更新时短暂关闭。</string>
+    <string name="updates_installing_prompt_description">如果显示系统更新提示，请确认。Meld 将在 Android 应用更新时短暂关闭。</string>
     <string name="clear_song_cache_dialog">要清除所有已缓存的歌曲吗？</string>
     <string name="clear_image_cache_dialog">要清除所有已缓存的图片吗？</string>
     <string name="export_failed">无法导出播放列表</string>
@@ -1421,7 +1421,7 @@
     <string name="menu_repeat_one">单曲</string>
     <string name="menu_forward">前进</string>
     <string name="offset_ms">%1$d 毫秒</string>
-    <string name="menu_about_metrolist">关于 Metrolist</string>
+    <string name="menu_about_metrolist">关于 Meld</string>
     <string name="menu_set_volume_maximum">将音量设置为最大</string>
     <string name="lyrics_editor_undo">撤销</string>
     <string name="menu_hide_lyrics">隐藏歌词</string>
@@ -1465,7 +1465,7 @@
     <string name="settings_crop_album_art_description">裁剪专辑封面以适应播放器界面</string>
     <string name="menu_share">分享</string>
     <string name="menu_go_to_current_song">转到当前歌曲</string>
-    <string name="restore_backup_desc">导入 Android 或桌面版 Metrolist 备份并重启</string>
+    <string name="restore_backup_desc">导入 Android 或桌面版 Meld 备份并重启</string>
     <string name="menu_seek_forward">快进</string>
     <string name="menu_keyboard_shortcuts">键盘快捷键</string>
     <string name="hide_lyrics">隐藏歌词</string>
@@ -1498,14 +1498,14 @@
     <string name="search_ellipsis">搜索…</string>
     <string name="hidden_items_count">隐藏的项目（%1$d）</string>
     <string name="follow_agent_positioning_hints">遵循代理定位提示</string>
-    <string name="restoring_backup">正在恢复您的备份…\nMetrolist 将自动重启。</string>
+    <string name="restoring_backup">正在恢复您的备份…\nMeld 将自动重启。</string>
     <string name="song_count_with_hidden">%1$s，%2$s</string>
     <string name="downloading_percent">正在下载… %1$d%2$s</string>
     <string name="shortcut_reload_app">重新加载应用程序</string>
     <string name="shortcut_toggle_fullscreen_video">切换全屏视频</string>
     <string name="shortcut_volume_up_down">音量增大/减小 10%</string>
     <string name="shortcut_jump_percent" formatted="false">跳转到 0% – 90%</string>
-    <string name="backup_picker_title">恢复 Metrolist 备份</string>
+    <string name="backup_picker_title">恢复 Meld 备份</string>
     <string name="detail_in_library">在库中</string>
     <string name="backup_failed">备份失败：%1$s</string>
     <string name="switch_to_audio">切换到音频</string>
@@ -1561,7 +1561,7 @@
     </plurals>
     <string name="no_lyrics_for_this_track">此曲目无歌词</string>
     <string name="shortcut_mute_unmute">静音/取消静音</string>
-    <string name="restore_replaces_data">这将替换您当前的设置、凭据、账号和库数据。Metrolist 将自动重启。</string>
+    <string name="restore_replaces_data">这将替换您当前的设置、凭据、账号和库数据。Meld 将自动重启。</string>
     <string name="close_miniplayer">关闭迷你播放器</string>
     <string name="restore_from_backup">从备份恢复</string>
     <string name="shortcut_developer_log">开发者日志查看器</string>
@@ -1588,7 +1588,7 @@
     <string name="tray_previous_track">上一首</string>
     <string name="sensitive_backup">敏感备份</string>
     <string name="hide_queue">隐藏队列</string>
-    <string name="create_backup_dialog_title">创建 Metrolist 备份</string>
+    <string name="create_backup_dialog_title">创建 Meld 备份</string>
     <string name="switch_to_video">切换到视频</string>
     <string name="go_forward">前进</string>
 </resources>

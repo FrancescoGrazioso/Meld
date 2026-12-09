@@ -2809,11 +2809,11 @@
     <string name="resume_on_open_continue">Continuă la deschiderea aplicației</string>
     <string name="player_actions_at_bottom">Acțiuni player în partea de jos</string>
     <string name="player_actions_at_bottom_description">Mută butoanele pentru restrângere, difuzare și video în zona cu comenzile din partea de jos, la îndemâna degetului mare</string>
-    <string name="updates_installing_prompt_description">Confirmă solicitarea sistemului dacă aceasta apare. Metrolist se va închide pentru scurt timp în timp ce Android aplică actualizarea.</string>
+    <string name="updates_installing_prompt_description">Confirmă solicitarea sistemului dacă aceasta apare. Meld se va închide pentru scurt timp în timp ce Android aplică actualizarea.</string>
     <string name="updates_install_prompt_notification_title">Actualizare pregătită pentru instalare</string>
     <string name="updates_install_prompt_notification_text">Atinge pentru a confirma solicitarea pentru actualizare de la Android</string>
     <string name="updates_install_failed_title">Nu s-a putut instala actualizarea</string>
-    <string name="updates_install_failed_notification_title">Actualizarea Metrolist a eșuat</string>
+    <string name="updates_install_failed_notification_title">Actualizarea Meld a eșuat</string>
     <string name="updates_install_failed_notification_text">Atinge pentru a vedea detaliile actualizării și încearcă din nou</string>
     <string name="updates_install_status_blocked">Instalarea a fost blocată de sistem sau de setările de securitate ale dispozitivului.</string>
     <string name="updates_install_status_conflict">Pachetul descărcat intră în conflict cu aplicația curentă instalată.</string>
@@ -2835,7 +2835,7 @@
     <string name="wrapped_longest_streak">Cea mai lungă serie a ta</string>
     <string name="wrapped_longest_session">Cea mai lungă sesiune a ta</string>
     <string name="wrapped_biggest_day">Cea mai mare zi a ta</string>
-    <string name="linux_audio_legacy_fallback">Metrolist folosește PipeIre pentru audio pe Linux. PipeWire este indisponibil, așadar redarea se face folosind ieșirea audio moștenită. Utilizatorii PulseAudio pot asculta în continuare sau pot trece la PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld folosește PipeIre pentru audio pe Linux. PipeWire este indisponibil, așadar redarea se face folosind ieșirea audio moștenită. Utilizatorii PulseAudio pot asculta în continuare sau pot trece la PipeWire.</string>
     <string name="wrapped_listening_age_eyebrow">Vârsta ta de ascultare</string>
     <string name="wrapped_listening_age_headline">Asculți ca și cum ai avea %1$d (de) ani</string>
     <string name="wrapped_listening_age_detail">Fluxurile tale au o medie de %1$d, cu o energide de %2$ds în frunte.</string>
@@ -2846,7 +2846,7 @@
     <string name="discord_preview_edit_hint">Atinge o linie din previzualizare pentru a o edita</string>
     <string name="discord_time_left">%1$s rămas(e)</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
-    <string name="wrapped">Retrospectiva Metrolist</string>
+    <string name="wrapped">Retrospectiva Meld</string>
     <string name="wrapped_cover_heading">Ai apăsat pe butonul de redare.</string>
     <string name="wrapped_time_heading">Timp bine petrecut</string>
     <string name="wrapped_year">Retrospectiva ta pentru %1$s</string>

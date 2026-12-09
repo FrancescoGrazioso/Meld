@@ -70,7 +70,7 @@ jobs:
   build-ios:
     name: Validate iOS
     if: inputs.run-verification
-    runs-on: ${{ inputs.flex-scheduling && 'macos-15;scheduling=flex' || 'macos-15' }}
+    runs-on: ${{ inputs.flex-scheduling && 'macos-26;scheduling=flex' || 'macos-26' }}
     timeout-minutes: 45
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
@@ -179,7 +179,7 @@ jobs:
   package-ios:
     name: Package iOS IPA
     if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''
-    runs-on: ${{ inputs.flex-scheduling && 'macos-15;scheduling=flex' || 'macos-15' }}
+    runs-on: ${{ inputs.flex-scheduling && 'macos-26;scheduling=flex' || 'macos-26' }}
     # Meld: 60, not 45. The whole job takes 26 minutes on GitHub's own macOS runners with the caches warm.
     timeout-minutes: 60
     env:
