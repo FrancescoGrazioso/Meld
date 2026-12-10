@@ -93,6 +93,12 @@ private class FakeSpotify : SpotifyLikesRemote {
 
     fun like(vararg numbers: Int) = like(numbers.asList())
 
+    /** Liked at a moment of the test's choosing, as the newest like. */
+    fun likeAt(
+        epochMillis: Long,
+        number: Int,
+    ) = liked.add(0, SpotifyTrackItem(null, uri(number), Instant.fromEpochMilliseconds(epochMillis).toString(), track(number)))
+
     fun unlike(numbers: Iterable<Int>) {
         val uris = numbers.mapTo(hashSetOf(), ::uri)
         liked.removeAll { it.uri in uris }
@@ -895,6 +901,50 @@ class SpotifyLikeSyncTest {
             assertTrue(sync.pull(force = true))
             assertTrue("yt7" in songs)
             assertNull(likeOrder.dates["yt7"])
+        }
+
+    @Test
+    fun aDeviceSetUpAgainStillKnowsWhenItsLibraryCameIn() =
+        withFile { file ->
+            val day = 24L * 60 * 60 * 1000
+            val local = FakeLocal()
+            val first = App(file, this, local = local)
+            val noted: Long
+            val onSpotify: List<SpotifyTrackItem>
+            try {
+                first.sync.adopt(first.connection.state.value)
+                // A library of old likes, and one made three weeks before Meld came (the app's clock starts at day 400).
+                first.spotify.like(1..12)
+                first.spotify.likeAt(380 * day, 13)
+                assertTrue(first.sync.pull(force = true))
+                noted = first.settings.meldSpotifyLikesFirstImportAt
+                assertTrue(noted > 0)
+                assertTrue(first.likeOrder.spotifyInUse)
+                onSpotify = first.spotify.liked.toList()
+            } finally {
+                first.close()
+            }
+
+            // The app is installed again: Android brings the database back, and the settings are new.
+            val again = App(file, this, stored = MapSettings(), local = local)
+            try {
+                again.spotify.liked += onSpotify
+                assertEquals(0L, again.settings.meldSpotifyLikesFirstImportAt)
+                again.sync.adopt(again.connection.state.value)
+                // Every liked track is known, so nothing comes in for the first time again: the day is told from the matches.
+                val told = again.settings.meldSpotifyLikesFirstImportAt
+                assertTrue(told > 0, "the day the library came in is on record again")
+                assertTrue(kotlin.math.abs(told - noted) < day, "and it is the day it came in")
+                assertTrue(again.likeOrder.spotifyInUse)
+                assertEquals(first.likeOrder.origins, again.likeOrder.origins)
+
+                // Reading Spotify again changes none of it.
+                assertTrue(again.sync.pull(force = true))
+                assertEquals(told, again.settings.meldSpotifyLikesFirstImportAt)
+                assertTrue(again.likeOrder.spotifyInUse)
+            } finally {
+                again.close()
+            }
         }
 
     @Test
