@@ -541,6 +541,11 @@ class SpotifyLikeSync(
         return !failed
     }
 
+    private var loggedShape = ""
+
+    /** How many dated tracks [firstImportAt] last looked through without finding a library, so it does not look again. */
+    private var firstImportSoughtIn = -1
+
     private suspend fun publishLiked() {
         var liked = dao.likedTracks()
         mutableLikedIds.value = liked.mapTo(hashSetOf()) { it.spotifyId }
@@ -550,6 +555,8 @@ class SpotifyLikeSync(
             settings().meldSpotifyLikeOriginsVersion = ORIGINS_VERSION
             liked = dao.likedTracks()
         }
+        // Before the origins are told: they are told by this day as well.
+        val cameAt = firstImportAt(liked)
         val unsure = unsureDates(liked)
         if (resolveOrigins(liked, unsure)) liked = dao.likedTracks()
         val dates = HashMap<String, Long>()
@@ -568,7 +575,46 @@ class SpotifyLikeSync(
                 origins[id] = LikeOrigin.COPIED
             }
         }
-        onLikeOrder(SpotifyLikeOrderData(dates, origins, spotifyWasInUse(dates.values, settings().meldSpotifyLikesFirstImportAt)))
+        val inUse = spotifyWasInUse(dates.values, cameAt)
+        // What the order is worked out from, in numbers alone, for a report of an order that is wrong on someone's account.
+        val shape =
+            "Liked order: liked=${local.order().size} dated=${dates.size} unsure=${unsure.size} " +
+                "copied=${origins.values.count { it == LikeOrigin.COPIED }} anchor=${origins.values.count { it == LikeOrigin.ANCHOR }} " +
+                "own=${origins.values.count { it == LikeOrigin.OWN }} unknown=${dates.keys.count { (origins[it] ?: LikeOrigin.UNKNOWN) == LikeOrigin.UNKNOWN }} " +
+                "cameIn=${if (cameAt > 0) "known" else "not known"} spotifyInUse=$inUse"
+        if (shape != loggedShape) {
+            loggedShape = shape
+            logger(shape)
+        }
+        onLikeOrder(SpotifyLikeOrderData(dates, origins, inUse))
+    }
+
+    /**
+     * When this installation first brought a Spotify library in, 0 where no library was.
+     *
+     * It is noted in the settings when it happens, and the note can be lost while the liked tracks stay:
+     * Android brings the database back to a device that is set up again, or to an app that is installed
+     * again, and not the settings; a backup restored in the app carries the settings of another day. The
+     * liked tracks are all known then, so nothing is ever brought in for the first time again and the note
+     * would stay empty for good, and with it the order of whoever liked songs on YouTube before Meld came
+     * ([spotifyWasInUse]). The day is then worked out from when the tracks were matched, which the database
+     * holds, as it is for the installations that brought their library in before the note was kept, and
+     * noted again.
+     */
+    private suspend fun firstImportAt(liked: List<SpotifyLikedTrackEntity>): Long {
+        val noted = settings().meldSpotifyLikesFirstImportAt
+        if (noted > 0) return noted
+        // A library still on its way in is noted by the run that brings it in.
+        if (liked.any { it.pending }) return 0
+        val dated = liked.filter { it.youtubeId != null && it.addedAt != null }
+        // What the estimate last looked at: nothing new, nothing new to find.
+        if (dated.size < BULK_RUN || dated.size == firstImportSoughtIn) return 0
+        firstImportSoughtIn = dated.size
+        val matchedAt = matches.getAll(dated.map { it.spotifyId }).associate { it.spotifyId to it.createdAt }
+        val found = estimateFirstImport(dated.map { UnresolvedLike(it.youtubeId!!, it.addedAt!!, matchedAt[it.spotifyId]) }) ?: return 0
+        settings().meldSpotifyLikesFirstImportAt = found
+        logger("The day the library came in was not on record: told from the matches of ${dated.size} liked tracks")
+        return found
     }
 
     /**
