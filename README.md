@@ -24,17 +24,19 @@ Meld is built on [Metrolist](https://github.com/MetrolistGroup/Metrolist). Every
 - **YouTube Music's catalogue** — every Spotify track is matched to a YouTube Music song and played from there, rare tracks, live versions and remixes included
 - **No setup** — sign in to Spotify inside the app. No developer dashboard, no Client ID
 - **No Spotify Premium needed** — Meld reads your library from Spotify and never streams from it, so a free account is enough
-- **More than a phone app** — the same app runs on Android and Windows, with Linux, macOS and iOS on the way
+- **More than a phone app** — the same app runs on Android, iOS, Windows, macOS and Linux
 
 ## Platforms
 
 | Platform | State |
 |---|---|
 | Android | Available |
-| Windows | Available |
-| Linux | In progress (AppImage, not tested yet) |
-| macOS | In progress |
-| iOS | In progress |
+| Windows | Available (installer and portable ZIP, x64) |
+| Linux | Available (AppImage, x64 and ARM64) |
+| macOS | Available (DMG for Apple Silicon and for Intel, not signed by Apple) |
+| iOS | Available (unsigned IPA, to sign and sideload) |
+
+iOS is the youngest of the five. Your Spotify library, home feed, search, playback and likes are there; downloading Spotify lists and the files on your device are not yet.
 
 ## Features
 
@@ -86,6 +88,12 @@ The previous, Android-only version of Meld had an experimental option to play lo
 >
 > **Windows:** the same [Releases page](https://github.com/FrancescoGrazioso/Meld/releases) has the installer, which also lets the app update itself, and a portable ZIP.
 >
+> **macOS:** a DMG for Apple Silicon and one for Intel. The app is not signed by Apple, so macOS asks before opening it the first time; the [macOS guide](docs/install/macos.md) shows how.
+>
+> **Linux:** an AppImage for x64 and one for ARM64.
+>
+> **iOS:** `Meld.ipa` is unsigned and is not on the App Store: sign and install it with a sideloading tool, as the [iOS guide](docs/install/ios.md) describes.
+>
 > Step-by-step guides for every platform, with how to check a download, are in [docs/install](docs/install/README.md).
 >
 > **Coming from an older Meld?** Install the new version over it: your library, likes, playlists and the YouTube versions you chose are carried over.
@@ -105,7 +113,7 @@ Questions, bug reports, requests and the builds that are tried before a release 
 ## Setup
 
 1. In Meld, open **Integrations → Spotify** from the profile menu
-2. Sign in: a Spotify sign-in page opens inside the app. E-mail and password, Facebook and, on Android, Google all work there
+2. Sign in: a Spotify sign-in page opens inside the app. E-mail and password, Facebook and, on Android and iOS, Google all work there
 3. Your library appears in the Library and Spotify's feed on Home. Both can be switched off in the same settings page
 4. Optional, in the same page: **Only Spotify on Home**, the like options, and the rows made from your listening
 
@@ -131,6 +139,8 @@ Meld is a Kotlin Multiplatform project and needs **JDK 25**.
 ./gradlew :shared:desktopTest --tests "com.meld.*"
 ```
 
+iOS is built on a Mac with Xcode; see [development](docs/development.md#ios).
+
 Optional keys go in `local.properties`, or in the repository's secrets for GitHub Actions: `LASTFM_API_KEY` and `LASTFM_SECRET` for Last.fm, `SENTRY_DSN` for crash reports. The app builds and runs without them.
 
 Meld's own code lives in the `com.meld` packages; the rest is Metrolist's, kept as close to upstream as possible.
@@ -139,7 +149,7 @@ Meld's own code lives in the `com.meld` packages; the rest is Metrolist's, kept 
 
 ### Q: How do I download and install Meld?
 
-Go to the [latest release](https://github.com/FrancescoGrazioso/Meld/releases/latest). On Android download **Meld.apk** and open it; you may need to allow "Install from unknown sources". For Windows take the installer, or the portable ZIP, from the same page. You do **not** need the source code files. The [installation guides](docs/install/README.md) go through each platform.
+Go to the [latest release](https://github.com/FrancescoGrazioso/Meld/releases/latest). On Android download **Meld.apk** and open it; you may need to allow "Install from unknown sources". For Windows take the installer, or the portable ZIP, from the same page; the macOS, Linux and iOS packages are there too. You do **not** need the source code files. The [installation guides](docs/install/README.md) go through each platform.
 
 ### Q: I saw a Meld APK on a third-party website, is it safe?
 
@@ -151,7 +161,7 @@ No, it is a false positive. Meld is based on [Metrolist](https://github.com/Metr
 
 ### Q: Is there a Meld for PC?
 
-Yes: the Windows build is on the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases). Linux, macOS and iOS are in progress.
+Yes: the Windows, macOS and Linux builds are on the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases), next to the ones for Android and iOS.
 
 ### Q: I signed in to Spotify but I do not see my playlists
 
@@ -163,7 +173,7 @@ A backup does not carry your Spotify sign-in, on purpose: it is the key to your 
 
 ### Q: Can I sign in to Spotify with Google?
 
-On Android, yes: choose "Continue with Google" on Spotify's sign-in page and Google's own sign-in opens inside the app. On the desktop it has not been confirmed to work yet: if it does not complete there, sign in with your Spotify e-mail and password or with Facebook, setting a password for the account on Spotify's website first if it only has a Google sign-in.
+On Android and iOS, yes: choose "Continue with Google" on Spotify's sign-in page and Google's own sign-in opens inside the app. On the desktop it has not been confirmed to work yet: if it does not complete there, sign in with your Spotify e-mail and password or with Facebook, setting a password for the account on Spotify's website first if it only has a Google sign-in.
 
 ### Q: Songs are not playing, or take long to start
 
