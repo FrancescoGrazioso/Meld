@@ -225,9 +225,9 @@ private fun NewPlaylistRow(
         title = stringResource(Res.string.meld_spotify_new_playlist),
         subtitle =
             if (state.tracks.size > 1) {
-                stringResource(Res.string.meld_spotify_new_playlist_description_list, state.title)
+                stringResource(Res.string.meld_spotify_new_playlist_description_list, state.newPlaylistName)
             } else {
-                stringResource(Res.string.meld_spotify_new_playlist_description, state.track?.name.orEmpty())
+                stringResource(Res.string.meld_spotify_new_playlist_description, state.newPlaylistName)
             },
         imageUrl = null,
         icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,

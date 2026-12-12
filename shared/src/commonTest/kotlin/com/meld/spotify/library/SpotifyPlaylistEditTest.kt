@@ -706,6 +706,36 @@ class SpotifyPlaylistEditTest {
         }
 
     @Test
+    fun aNewPlaylistGetsANameEvenWhenTheListOrTheSongHasNone() =
+        test {
+            // A list without a name: Spotify takes no playlist that has none, and asking for one crashed the app.
+            picker.openAll("  ") { listOf(song(7), song(8)) }
+            release()
+            assertEquals("Track 7", picked?.newPlaylistName)
+            picker.addToNew()
+            release()
+            assertEquals("create:Track 7", server.requests.first())
+            assertNull(picked?.error)
+
+            // A song without a name is called after its artist, and after Meld when it has none either.
+            val artist = SpotifyArtist("a1", "spotify:artist:a1", "Someone")
+            val unnamed = SpotifyTrack("t9", "spotify:track:t9", "", listOf(artist), null, 1000, false)
+            server.requests.clear()
+            picker.open(unnamed)
+            release()
+            picker.addToNew()
+            release()
+            assertEquals("create:Someone", server.requests.first())
+
+            server.requests.clear()
+            picker.open(unnamed.copy(id = "t10", uri = "spotify:track:t10", artists = emptyList()))
+            release()
+            picker.addToNew()
+            release()
+            assertEquals("create:$UNNAMED_PLAYLIST", server.requests.first())
+        }
+
+    @Test
     fun aListThatCannotBeLoadedIsReportedInThePickerAndRetried() =
         test {
             var fail = true
