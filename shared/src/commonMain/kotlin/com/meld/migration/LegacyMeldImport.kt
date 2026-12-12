@@ -32,6 +32,8 @@ data class LegacyMeldImport(
     val localSongs: Int,
     val songIsrcs: Int,
     val spotifyArtists: Int,
+    /** Songs kept under a Spotify name whose YouTube version, as the old app played it, was carried over. */
+    val playedSpotifySongs: Int = 0,
 )
 
 /**
@@ -41,7 +43,10 @@ data class LegacyMeldImport(
  * tables are dropped and the version is set to upstream's legacy one.
  *
  * Automatic Spotify matches are not copied: the resolver only trusts rows made by the current matcher,
- * and stamping the old, looser matcher's choices as current would make its mistakes permanent.
+ * and stamping the old, looser matcher's choices as current would make its mistakes permanent. The one
+ * exception is the match of a song the old app stored under its Spotify name ([LEGACY_SPOTIFY_SONG_PREFIX]):
+ * it is copied marked as the old app's ([LEGACY_MATCHER_VERSION]), which no resolver reads, for
+ * [LegacySpotifySongs] to fall back on when YouTube has no match for that song any more.
  * `song.localPath`, `song.isrc` and `artist.spotifyId` have no home yet and are left for the importer to skip.
  *
  * Returns null, leaving [legacy] untouched, when it is not an old Meld database or is one this cannot
@@ -102,6 +107,30 @@ suspend fun importLegacyMeldDatabase(
                 )
             }
         }
+    // What the old app played for the songs it kept under a Spotify name.
+    val played =
+        legacy.rows(
+            "SELECT m.spotifyId, m.youtubeId, m.title, m.artist, m.matchScore, m.cachedAt FROM spotify_match m " +
+                "JOIN song s ON s.id = '$LEGACY_SPOTIFY_SONG_PREFIX' || m.spotifyId WHERE m.youtubeId != ''" +
+                if ("isManualOverride" in matchColumns) " AND m.isManualOverride = 0" else "",
+        ) {
+            SpotifyMatchEntity(
+                spotifyId = it.getText(0),
+                youtubeId = it.getText(1),
+                score = it.getDouble(4),
+                confidence = MatchConfidence.LOW,
+                isManualOverride = false,
+                matcherVersion = LEGACY_MATCHER_VERSION,
+                createdAt = it.getLong(5),
+                updatedAt = it.getLong(5),
+                title = it.getText(2),
+                artists = listOfNotNull(it.getText(3).takeIf(String::isNotBlank)),
+                album = null,
+                durationMs = null,
+                explicit = null,
+                isrc = null,
+            )
+        }
     val found =
         LegacyMeldImport(
             schemaVersion = version,
@@ -111,12 +140,14 @@ suspend fun importLegacyMeldDatabase(
             localSongs = legacy.countNotNull("song", "localPath"),
             songIsrcs = legacy.countNotNull("song", "isrc"),
             spotifyArtists = legacy.countNotNull("artist", "spotifyId"),
+            playedSpotifySongs = played.size,
         )
 
     // Before anything is dropped: if this fails, the importer fails too and the user keeps the original.
     val matches = meld.spotifyMatchDao()
     manual.forEach { if (matches.get(it.spotifyId)?.isManualOverride != true) matches.saveManualOverride(it) }
     meld.qobuzMatchDao().insertIfAbsent(qobuz)
+    played.forEach { matches.insertIfAbsent(it) }
 
     legacy.execSQL("BEGIN IMMEDIATE TRANSACTION")
     try {
@@ -133,7 +164,8 @@ suspend fun importLegacyMeldDatabase(
     checkpointBackupDatabase(legacy)
     log(
         "Old Meld database (schema $version) prepared for import: kept ${found.manualMatches} manual Spotify matches and " +
-            "${found.qobuzMatches} Qobuz matches; dropped ${found.automaticMatches} automatic Spotify matches, " +
+            "${found.qobuzMatches} Qobuz matches and what was played for ${found.playedSpotifySongs} songs kept under a Spotify name; " +
+            "dropped ${found.automaticMatches} automatic Spotify matches, " +
             "${found.localSongs} local file paths, ${found.songIsrcs} song ISRCs and ${found.spotifyArtists} Spotify artist ids",
     )
     return found
