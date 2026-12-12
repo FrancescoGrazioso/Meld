@@ -55,7 +55,7 @@ private fun codePointText(code: Int): String? =
 
 internal fun JsonObject.int(key: String): Int? = (this[key] as? JsonPrimitive)?.intOrNull
 
-private fun JsonObject.long(key: String): Long? = (this[key] as? JsonPrimitive)?.longOrNull
+internal fun JsonObject.long(key: String): Long? = (this[key] as? JsonPrimitive)?.longOrNull
 
 private fun JsonObject.bool(key: String): Boolean? = (this[key] as? JsonPrimitive)?.booleanOrNull
 

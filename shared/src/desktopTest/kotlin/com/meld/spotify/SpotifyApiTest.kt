@@ -95,7 +95,12 @@ private class FakeSpotify(
             when (request.url.host) {
                 "open.spotify.com" -> {
                     assertEquals("sp_dc=$COOKIE", request.headers[HttpHeaders.Cookie])
-                    onToken(tokenExchanges.incrementAndGet())
+                    // Spotify and the device agree on the time here: a refused code is not the clock.
+                    if (request.url.encodedPath == "/api/server-time") {
+                        respond("""{"serverTime":${clock() / 1000}}""")
+                    } else {
+                        onToken(tokenExchanges.incrementAndGet())
+                    }
                 }
 
                 "clienttoken.spotify.com" -> {
