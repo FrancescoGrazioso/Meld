@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-05T13:09:56Z",
-  "bundle_id": "web-player.f0cf2538.js",
+  "last_updated": "2026-12-12T08:07:46Z",
+  "bundle_id": "web-player.630c22ed.js",
   "operations": {
     "profileAttributes": {
       "hash": "08ffb4730af3746e04a8301396f20875dbbce10c75243803091a9274eacc8ac0",
       "previous_hash": "b197b5adb4b761690f76ad9d9fb278c14c14e7331f357c04a56e7001af7106e0",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-07-23T08:22:07Z"
     },
     "libraryV3": {
@@ -16,7 +16,7 @@
       "previous_hash": "390c78e5b951029bad359785e69b07b536a509c581cbcd0aded5e5067f187455",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-12-05T13:09:56Z"
     },
     "fetchPlaylist": {
@@ -24,7 +24,7 @@
       "previous_hash": "21ea11a6ac75a5f3e01fd365d29c18e0a4a8b7dc09f89bbb5d73910190c6acaf",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-12-05T13:09:56Z"
     },
     "fetchLibraryTracks": {
@@ -32,7 +32,7 @@
       "previous_hash": null,
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": null
     },
     "searchDesktop": {
@@ -40,7 +40,7 @@
       "previous_hash": "db61238974d27839a136c9dc02bfdbe3fab7635f21cf85976ebff9a1ee281345",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-12-01T14:01:35Z"
     },
     "queryArtistOverview": {
@@ -48,7 +48,7 @@
       "previous_hash": "9f8134ef565e78621f1e1793555bd6633c5ac144ae0f89604ed3ae3f80b3c8e6",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-11-06T13:38:22Z"
     },
     "getAlbum": {
@@ -56,7 +56,7 @@
       "previous_hash": "11c9cad9cb24c4f9e25ef9456f68621cfd6006a90f679e729c1d2f2fd70dfe16",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-10-16T10:31:54Z"
     },
     "queryWhatsNewFeed": {
@@ -64,7 +64,7 @@
       "previous_hash": "3b53dede3c6054e8b7c962dd280eb6761c5d1c82b06b039f4110d76a62b4966b",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-03-31T06:30:04Z"
     },
     "addToPlaylist": {
@@ -72,7 +72,7 @@
       "previous_hash": "47b2a1234b17748d332dd0431534f22450e9ecbb3d5ddcdacbd83368636a0990",
       "type": "mutation",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-10-08T12:40:15Z"
     },
     "removeFromPlaylist": {
@@ -80,7 +80,7 @@
       "previous_hash": "47b2a1234b17748d332dd0431534f22450e9ecbb3d5ddcdacbd83368636a0990",
       "type": "mutation",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-10-08T12:40:15Z"
     },
     "moveItemsInPlaylist": {
@@ -88,7 +88,7 @@
       "previous_hash": "47b2a1234b17748d332dd0431534f22450e9ecbb3d5ddcdacbd83368636a0990",
       "type": "mutation",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-10-08T12:40:15Z"
     },
     "addToLibrary": {
@@ -96,7 +96,7 @@
       "previous_hash": "1ad0d40b3c09660d818b9e770eb1e84745dfbe941df159a64f8772b6fa2bfc3a",
       "type": "mutation",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-10-02T11:45:38Z"
     },
     "removeFromLibrary": {
@@ -104,23 +104,23 @@
       "previous_hash": "1ad0d40b3c09660d818b9e770eb1e84745dfbe941df159a64f8772b6fa2bfc3a",
       "type": "mutation",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-10-02T11:45:38Z"
     },
     "home": {
-      "hash": "e8cedfc1aa7cc8bad7a83a3f39456164fbca7eb92dd626640a5910991ec898c0",
-      "previous_hash": "5fb7da7a03ee2776c0670856609cb85a189a3cecc36cc160b91cde79063b9cf1",
+      "hash": "b15801631eddd11480e2ffff75f2e7e68678c3f2fa4e9893829ee6b7dff1ff0b",
+      "previous_hash": "e8cedfc1aa7cc8bad7a83a3f39456164fbca7eb92dd626640a5910991ec898c0",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
-      "last_changed": "2026-12-01T14:01:35Z"
+      "last_verified": "2026-12-12T08:07:46Z",
+      "last_changed": "2026-12-12T08:07:46Z"
     },
     "editablePlaylists": {
       "hash": "d5c4b8096437dcc2ac9528c91dfcd299e35b747cda2f8f75d28f41f49c5092ba",
       "previous_hash": null,
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": null
     },
     "browsePage": {
@@ -128,7 +128,7 @@
       "previous_hash": "f5c4e6d668f5716464a231c1cc8b22c1cbf6ad68b09929fd7de813a30581298b",
       "type": "query",
       "status": "verified",
-      "last_verified": "2026-12-05T13:09:56Z",
+      "last_verified": "2026-12-12T08:07:46Z",
       "last_changed": "2026-12-05T13:09:56Z"
     }
   }
