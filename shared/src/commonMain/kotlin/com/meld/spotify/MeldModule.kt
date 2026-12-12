@@ -57,6 +57,8 @@ import com.meld.spotify.playback.SpotifyTrackResolver
 import com.meld.spotify.playback.SpotifyVersionPicker
 import com.meld.spotify.ui.SpotifySignInWindow
 import com.metrolist.shared.model.SearchFilter
+import com.meld.migration.LegacySpotifySongs
+import com.meld.migration.SongLikeStateLegacyLikes
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.network.createHttpClient
 import com.metrolist.shared.settings.Settings
@@ -143,6 +145,19 @@ fun meldModule(
                 scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
                 now = { Clock.System.now().toEpochMilliseconds() },
                 onManualChange = backup::changed,
+            )
+        }
+        // The songs the pre-KMP app left under a Spotify name; each platform starts it once the library is open.
+        single {
+            val resolver = get<SpotifyTrackResolver>()
+            LegacySpotifySongs(
+                resolve = resolver::resolve,
+                matches = get(),
+                songsById = { GlobalYouTubeRepository.instance.getSongsMetadata(it) },
+                likes = SongLikeStateLegacyLikes,
+                scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+                now = { Clock.System.now().toEpochMilliseconds() },
+                log = { YtLogger.d("MeldMigration", it) },
             )
         }
         single<SpotifyLibrary> { SessionSpotifyLibrary(get()) }

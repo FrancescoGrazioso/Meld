@@ -61,6 +61,18 @@ object HeldLikes {
         return out
     }
 
+    /**
+     * Holds a like Meld itself put in the list, as made at [at]: the one that takes the place of a song the
+     * old app left under a Spotify name. A like already held keeps its date.
+     */
+    internal fun hold(
+        songId: String,
+        at: Long,
+    ) {
+        val before = current()
+        if (songId !in before) store(before + (songId to at))
+    }
+
     /** YouTube lists [remoteIds] as liked: those are its own now. */
     fun confirmedByYouTube(remoteIds: Set<String>) {
         val before = current()
