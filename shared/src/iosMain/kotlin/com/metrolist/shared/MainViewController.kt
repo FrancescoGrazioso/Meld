@@ -43,6 +43,7 @@ import coil3.SingletonImageLoader
 import coil3.annotation.ExperimentalCoilApi
 import coil3.network.DeDupeConcurrentRequestStrategy
 import coil3.network.ktor3.KtorNetworkFetcherFactory
+import com.meld.migration.repairLegacySpotifySongs
 import com.metrolist.shared.backup.BackupArchiveLimits
 import com.metrolist.shared.backup.IosBackupRestoreManager
 import com.metrolist.shared.backup.defaultBackupFilename
@@ -209,6 +210,8 @@ fun MetrolistIOSApp() {
     val appScope = remember(appJob) { CoroutineScope(scope.coroutineContext + appJob) }
     LaunchedEffect(database, appScope) {
         SongLikeState.recoverDatabaseLikes(database)
+        // Meld: the songs the pre-KMP app left under a Spotify name become YouTube songs.
+        repairLegacySpotifySongs(database)
         SongMetadataState.bind(database, appScope)
         PendingPlaylistAdds.bind(database, appScope)
     }

@@ -176,6 +176,32 @@ class LegacyMeldImportTest {
         }
 
     @Test
+    fun whatTheOldAppPlayedForASongKeptUnderItsSpotifyNameIsCarriedOver() =
+        withFiles { directory ->
+            val track = "3eYaxbCWJ9gj4OqGVekwgm"
+            val legacy = directory.legacy("meld-41")
+            legacy.sql { db ->
+                // Liked from the menu of a Spotify search result, then played: the old app matched it to s2.
+                db.insert("song", "id" to "spotify:$track", "title" to "From Spotify", "liked" to 1)
+                db.insert("spotify_match", "spotifyId" to track, "youtubeId" to "s2", "title" to "From Spotify", "artist" to "Artist", "matchScore" to 0.7, "cachedAt" to 333)
+            }
+
+            assertEquals(1, directory.prepare(legacy)?.playedSpotifySongs)
+            directory.meld { meld ->
+                val kept = meld.spotifyMatchDao().get(track)
+                assertEquals("s2", kept?.youtubeId)
+                // Marked as the old app's: no resolver takes it for a match of its own.
+                assertEquals(LEGACY_MATCHER_VERSION, kept?.matcherVersion)
+                assertEquals(false, kept?.isManualOverride)
+                assertEquals(333, kept?.createdAt)
+                // The match of a track that is no song of the library is dropped as before.
+                assertNull(meld.spotifyMatchDao().get("auto"))
+            }
+            // The song comes over under its Spotify name, for the repair to turn into the YouTube song.
+            assertEquals("From Spotify", directory.convert(legacy).sql { it.text("SELECT title FROM song WHERE id = 'spotify:$track'") })
+        }
+
+    @Test
     fun upstreamRejectsAnOldMeldDatabaseThatWasNotPrepared() =
         withFiles { directory ->
             for (version in listOf(39, 40, 41)) {

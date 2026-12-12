@@ -88,6 +88,7 @@ import com.metrolist.desktop.backup.DesktopAutomaticBackupScheduler
 import com.meld.branding.MeldWindowIcon
 import com.meld.branding.meldWindowIconPainter
 import com.meld.desktop.meldModule
+import com.meld.migration.repairLegacySpotifySongs
 import com.metrolist.desktop.backup.DesktopBackupRestoreManager
 import com.metrolist.desktop.crash.DesktopCrashRecovery
 import com.metrolist.desktop.deviceconnect.DesktopDeviceConnect
@@ -1162,6 +1163,8 @@ private fun runDesktopApp(args: Array<String>) {
                 }
             startup.trace("database")
             SongLikeState.recoverDatabaseLikes(database)
+            // Meld: the songs the pre-KMP app left under a Spotify name become YouTube songs.
+            repairLegacySpotifySongs(database)
             SongMetadataState.bind(database, applicationScope)
             PendingPlaylistAdds.bind(database, applicationScope)
             applicationScope.launch(Dispatchers.IO) {
