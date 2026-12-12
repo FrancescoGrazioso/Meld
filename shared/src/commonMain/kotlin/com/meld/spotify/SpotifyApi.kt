@@ -202,7 +202,7 @@ class SpotifyApi(
     ): SpotifySearchResult {
         val variables =
             buildJsonObject {
-                put("searchTerm", query)
+                put("searchTerm", searchTerm(query))
                 put("offset", offset)
                 put("limit", limit)
                 put("numberOfTopResults", 5)
@@ -553,7 +553,14 @@ class SpotifyApi(
     private fun unexpectedShape(
         operation: String,
         result: GqlResult,
-    ) = SpotifyError.Changed("$operation: unexpected response shape ${result.errors.joinToString("; ")}".trim())
+    ): SpotifyError =
+        serviceFailure(result.errors)
+            ?: SpotifyError.Changed("$operation: unexpected response shape ${result.errors.joinToString("; ")}".trim())
+
+    // The gateway answers 200 and says in the error which of Spotify's services failed behind it, and how:
+    // "Failed call to collection-view with status '503'". That passes by itself, it is not Spotify having changed.
+    private fun serviceFailure(errors: List<String>): SpotifyError.Unavailable? =
+        errors.firstNotNullOfOrNull(SERVICE_FAILURE::find)?.let { SpotifyError.Unavailable(it.groupValues[1].toInt()) }
 
     private suspend fun gql(
         operation: String,
@@ -615,7 +622,9 @@ class SpotifyApi(
         if (errors.any { it.contains("PersistedQueryNotFound", ignoreCase = true) }) return null
         val data = root.obj("data") ?: JsonObject(emptyMap())
         if (errors.isNotEmpty()) {
-            if (mutation || data.values.all { it is JsonNull }) throw SpotifyError.Changed("$operation: ${errors.joinToString("; ")}")
+            if (mutation || data.values.all { it is JsonNull }) {
+                throw serviceFailure(errors) ?: SpotifyError.Changed("$operation: ${errors.joinToString("; ")}")
+            }
             logger("$operation: ${errors.size} partial GraphQL errors, first: ${errors.first()}")
         }
         return GqlResult(data, errors)
@@ -814,6 +823,14 @@ class SpotifyApi(
         const val MAX_RATE_LIMIT_WAIT_MS = 5_000L
         const val MAX_COOLDOWN_MS = 60_000L
         const val DEFAULT_RETRY_AFTER_MS = 2_000L
+
+        // Spotify refuses a longer search term outright ("cannot be longer than 250").
+        const val MAX_SEARCH_TERM = 250
+        val SERVICE_FAILURE = Regex("""with status '(5\d\d)'""")
+
+        // The start of [query] that Spotify takes, never ending in half of a two-unit character.
+        fun searchTerm(query: String): String =
+            query.take(MAX_SEARCH_TERM).let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }
         const val RATE_LIMIT_JITTER_MS = 250L
         const val TRANSIENT_RETRY_DELAY_MS = 500L
     }

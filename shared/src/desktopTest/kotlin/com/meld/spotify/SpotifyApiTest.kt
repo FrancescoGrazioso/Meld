@@ -513,6 +513,32 @@ class SpotifyApiTest {
         }
 
     @Test
+    fun aServiceOfSpotifyThatFailsIsNotSpotifyHavingChanged() =
+        runBlocking<Unit> {
+            val spotify = FakeSpotify().signedIn(accessToken = "access")
+            // As the gateway said it on the day of 1.0.0: the answer is 200 and the failure is in the error.
+            val failure = "Exception while fetching data (/_entities[0]/library/tracks) : Failed call to collection-view with status '503' and reason 'Service Unavailable'"
+            for (data in listOf("""{"me":null}""", """{"me":{"library":null}}""")) {
+                spotify.onQuery = { respond("""{"data":$data,"errors":[{"message":"$failure"}]}""") }
+                assertEquals(503, assertFailsWith<SpotifyError.Unavailable> { spotify.api().likedSongs() }.status)
+            }
+        }
+
+    @Test
+    fun aSearchTermLongerThanSpotifyTakesIsCut() =
+        runBlocking<Unit> {
+            val spotify = FakeSpotify().signedIn(accessToken = "access")
+            spotify.onQuery = { respond("""{"data":{"searchV2":{}}}""") }
+            // 249 letters and a character of two units: cutting at 250 would leave half of it.
+            runCatching { spotify.api().search("a".repeat(249) + "\uD83C\uDFB5" + "b".repeat(300)) }
+            assertEquals("a".repeat(249), spotify.queries.single().variables.str("searchTerm"))
+
+            spotify.queries.clear()
+            runCatching { spotify.api().search("a short one") }
+            assertEquals("a short one", spotify.queries.single().variables.str("searchTerm"))
+        }
+
+    @Test
     fun errorsWithoutDataAndFailedMutationsAreThrown() =
         runBlocking<Unit> {
             val spotify = FakeSpotify().signedIn(accessToken = "access")
