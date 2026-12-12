@@ -21,7 +21,7 @@ on:
         type: choice
         options: [all, android, windows, linux, macos, ios]
   push:
-    branches: [feat/kmp-migration]
+    branches: [next]
 
 permissions:
   contents: read
