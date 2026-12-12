@@ -40,10 +40,25 @@ data class SpotifyPickerState(
 ) {
     val shown: List<SpotifyPlaylist>
         get() = playlists.filter { it.name.contains(query.trim(), ignoreCase = true) }
+
+    /**
+     * What a playlist made from this dialog is called: the list's name for a list, the song's for a song.
+     * A list or a song can come without a name and Spotify takes no playlist that has none, so the first
+     * name there is stands in.
+     */
+    val newPlaylistName: String
+        get() =
+            sequenceOf(if (tracks.size > 1) title else track?.name, track?.name, title, track?.artists?.firstOrNull()?.name)
+                .firstOrNull { !it.isNullOrBlank() }
+                ?.trim()
+                ?: UNNAMED_PLAYLIST
 }
 
 /** What [SpotifyPickerState.adding] holds while the playlist is still being made. */
 internal const val NEW_PLAYLIST = ""
+
+/** The name of a new playlist when neither the list, the song nor its artist has one. */
+internal const val UNNAMED_PLAYLIST = "Meld"
 
 /**
  * The one "Add to Spotify playlist" dialog of the app: any menu opens it, the host draws it once.
@@ -142,7 +157,7 @@ class SpotifyPlaylistPicker(
             var created: SpotifyPlaylist? = null
             val error =
                 try {
-                    val name = if (current.tracks.size > 1) current.title else track.name
+                    val name = current.newPlaylistName
                     val id = remote.create(name)
                     val owner = (connection.state.value as? SpotifyConnectionState.Connected)?.id
                     created = SpotifyPlaylist(id, "spotify:playlist:$id", name, ownerId = owner, trackCount = 0)
