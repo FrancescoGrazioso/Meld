@@ -27,6 +27,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import meow.nyx.spotlib.SpotifyAuthException
 import meow.nyx.spotlib.SpotifySessionExpiredException
+import kotlin.math.abs
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -37,6 +38,10 @@ private const val USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/
 private const val WEB_CLIENT_ID = "d8a5ed958d274c2e8ee717e6a4b0971d"
 private const val OPEN_HOST = "open.spotify.com"
 private const val TOKEN_URL = "https://$OPEN_HOST/api/token"
+private const val SERVER_TIME_URL = "https://$OPEN_HOST/api/server-time"
+
+// Spotify accepts a one-time code up to about a minute off: a smaller correction would not change its answer.
+private const val CLOCK_TOLERANCE_MS = 30_000L
 private const val CLIENT_TOKEN_URL = "https://clienttoken.spotify.com/v1/clienttoken"
 private const val DEFAULT_MAX_BYTES = 256 * 1024
 private val COOKIE_EXEMPT_HOSTS = setOf("api-partner.spotify.com", "clienttoken.spotify.com", "spclient.wg.spotify.com")
@@ -77,6 +82,10 @@ internal class SpotifyWebClient(
         }
     private val cookies = MutableStateFlow(emptyList<StoredCookie>())
 
+    // How far Spotify's clock is from this device's. Learnt only after Spotify refuses a code: a device whose
+    // clock is right never asks for it.
+    private var clockOffsetMs = 0L
+
     fun close() = http.close()
 
     fun storeCookie(
@@ -105,27 +114,60 @@ internal class SpotifyWebClient(
     ): TextResponse = send(http.preparePost(url) { withCookies(url, block) }, maxBytes)
 
     suspend fun fetchAccessToken(): SpotifyAccessToken {
-        val code = SpotifyTotp.code(clock())
-        val url = "$TOKEN_URL?reason=init&productType=web-player&totp=$code&totpServer=$code&totpVer=${SpotifyTotp.VERSION}"
-        val response =
-            get(url) {
-                header(HttpHeaders.Accept, "*/*")
-                header(HttpHeaders.Referrer, "https://$OPEN_HOST/")
-            }
+        var response = requestAccessToken()
+        // 400 is what a one-time code computed from a clock more than a minute off gets, and such clocks are
+        // common. The web player sends a second code on Spotify's own time, and one good code is enough.
+        if (response.status.value == 400 && learnSpotifyTime()) response = requestAccessToken()
         val status = response.status.value
-        if (status >= 400) {
+        // A session cookie Spotify no longer accepts is answered with a redirect to the same address marked as
+        // failed, which then says 401. Any other answer that is not the token is a request Spotify has changed.
+        if (status in 300..399 && response.headers[HttpHeaders.Location]?.contains("_authfailed=1") == true) {
+            throw SpotifySessionExpiredException("/api/token refused the session: HTTP $status", httpFailureLogged = true)
+        }
+        if (status >= 300) {
             val message = "/api/token failed: HTTP $status"
             if (status == 401 || status == 403) throw SpotifySessionExpiredException(message, httpFailureLogged = true)
             throw SpotifyTokenStatusException(status, message)
         }
         val body = response.body ?: throw SpotifyAuthException("token response too large")
-        val token = json.decodeFromString(SpotifyAccessToken.serializer(), body)
+        // The body is left out of the error: it can repeat the request, one-time code included.
+        val token =
+            runCatching { json.decodeFromString(SpotifyAccessToken.serializer(), body) }
+                .getOrElse { throw SpotifyAuthException("/api/token did not return a token") }
         if (token.isAnonymous) {
             throw SpotifySessionExpiredException("Spotify reports the session is anonymous. Sign in to Spotify and try again.")
         }
         if (token.accessToken == null) throw SpotifyAuthException("/api/token returned no access token")
         log("Access token exchange succeeded")
         return token
+    }
+
+    private suspend fun requestAccessToken(): TextResponse {
+        val now = clock()
+        val code = SpotifyTotp.code(now)
+        val serverCode = SpotifyTotp.code(now + clockOffsetMs)
+        val url = "$TOKEN_URL?reason=init&productType=web-player&totp=$code&totpServer=$serverCode&totpVer=${SpotifyTotp.VERSION}"
+        return get(url) {
+            header(HttpHeaders.Accept, "*/*")
+            header(HttpHeaders.Referrer, "https://$OPEN_HOST/")
+        }
+    }
+
+    /** Asks Spotify the time. True when it moves the correction enough for a new code to be worth sending. */
+    private suspend fun learnSpotifyTime(): Boolean {
+        val response = get(SERVER_TIME_URL) { header(HttpHeaders.Referrer, "https://$OPEN_HOST/") }
+        val seconds =
+            response.body
+                ?.takeIf { response.status.value == 200 }
+                ?.let { runCatching { (json.parseToJsonElement(it) as? JsonObject)?.long("serverTime") }.getOrNull() }
+                ?: return false
+        val offset = seconds * 1000 - clock()
+        val moved = abs(offset - clockOffsetMs) >= CLOCK_TOLERANCE_MS
+        if (moved) {
+            clockOffsetMs = offset
+            log("The device clock is ${abs(offset) / 1000}s ${if (offset > 0) "behind" else "ahead of"} Spotify's: codes follow Spotify's time")
+        }
+        return moved
     }
 
     @OptIn(ExperimentalUuidApi::class)
@@ -159,7 +201,7 @@ internal class SpotifyWebClient(
         }
         val body = response.body ?: throw SpotifyAuthException("token response too large")
         val token =
-            (json.parseToJsonElement(body) as? JsonObject)?.obj("granted_token")?.str("token")
+            runCatching { json.parseToJsonElement(body) as? JsonObject }.getOrNull()?.obj("granted_token")?.str("token")
                 ?: throw SpotifyAuthException("clienttoken returned no token")
         log("Client token exchange succeeded")
         return token
