@@ -106,6 +106,28 @@ class SpotifyTokenExchangeTest {
         }
 
     @Test
+    fun aDeviceWhoseClockIsAnHourAheadDoesNotAskForATokenAtEveryRequest() =
+        runTest {
+            // The token lasts an hour on Spotify's clock, and Spotify hands the same one out while it lasts. On a
+            // device ninety minutes ahead it looked expired at once, and every request began with a token exchange.
+            val deviceNow = spotifyNow + 90 * 60_000
+            var stored = SpotifyImportManager.sessionJsonForTest(SpotifySession(cookies = mapOf("sp_dc" to "login")))
+            val engine =
+                MockEngine { request ->
+                    when (request.url.host) {
+                        "open.spotify.com" -> spotify(request)
+                        "clienttoken.spotify.com" -> respond("""{"granted_token":{"token":"granted"}}""")
+                        else -> respond("""{"data":{"me":{"profile":{"uri":"spotify:user:u1","name":"Tester","avatar":{"sources":[]}}}}}""")
+                    }
+                }
+            SpotifyApi(HttpClient(engine), { stored }, { stored = it }, hashesUrl = null, clock = { deviceNow }).use { api ->
+                repeat(4) { api.profile() }
+            }
+            // One refused, the time asked once, one accepted: and no more for the three requests that follow.
+            assertEquals(listOf("/api/token", "/api/server-time", "/api/token"), paths)
+        }
+
+    @Test
     fun anAnswerThatIsNotATokenIsAnErrorAndNotACrash() =
         runTest {
             for (body in listOf("<html>totp=123456</html>", "Redirecting to /somewhere.", "")) {

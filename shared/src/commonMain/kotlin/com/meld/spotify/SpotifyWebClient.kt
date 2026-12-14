@@ -86,6 +86,9 @@ internal class SpotifyWebClient(
     // clock is right never asks for it.
     private var clockOffsetMs = 0L
 
+    /** The time on Spotify's clock, as far as it is known: the device's own until a refused code made Meld ask. */
+    fun spotifyNow(): Long = clock() + clockOffsetMs
+
     fun close() = http.close()
 
     fun storeCookie(
