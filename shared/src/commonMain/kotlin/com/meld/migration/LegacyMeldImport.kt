@@ -147,7 +147,12 @@ suspend fun importLegacyMeldDatabase(
     val matches = meld.spotifyMatchDao()
     manual.forEach { if (matches.get(it.spotifyId)?.isManualOverride != true) matches.saveManualOverride(it) }
     meld.qobuzMatchDao().insertIfAbsent(qobuz)
-    played.forEach { matches.insertIfAbsent(it) }
+    played.forEach { old ->
+        // Kept unless the track has a match already: a "no match" left by an earlier search gives way to it.
+        val known = matches.get(old.spotifyId)
+        if (known != null && !known.isManualOverride && known.youtubeId == null) matches.deleteAutomatic(old.spotifyId)
+        matches.insertIfAbsent(old)
+    }
 
     legacy.execSQL("BEGIN IMMEDIATE TRANSACTION")
     try {
