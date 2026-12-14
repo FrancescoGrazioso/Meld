@@ -31,6 +31,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -338,6 +340,10 @@ class MainActivity : ComponentActivity() {
             ) {
                 val app = application as App
                 var onboardingComplete by remember { mutableStateOf(app.onboardingManager.isComplete) }
+                // Meld: whether a library of the old app is there to convert, and the times the onboarding had to
+                // start over because one turned up, see below.
+                var legacyLibraryFound by remember { mutableStateOf(app.hadLegacyInstallationAtStartup) }
+                var onboardingRun by remember { mutableIntStateOf(0) }
                 Box(Modifier.fillMaxSize().onGloballyPositioned { startupPresentation.contentLaidOut = true }) {
                     if (onboardingComplete) {
                         MetrolistApp(
@@ -356,21 +362,34 @@ class MainActivity : ComponentActivity() {
                         val tvDevice = remember { isAndroidTv() }
                         CompositionLocalProvider(LocalIsTv provides tvDevice) {
                             MetrolistTheme {
-                                OnboardingScreen(
-                                    migration = app.legacyInstallMigration,
-                                    hasLegacyInstallationOverride = app.hadLegacyInstallationAtStartup,
-                                    onComplete = { sendCrashReports, destination ->
-                                        app.completeOnboarding(sendCrashReports)
-                                        incomingIntentState.value =
-                                            when (destination) {
-                                                OnboardingDestination.HOME -> incomingIntentState.value
-                                                OnboardingDestination.LOGIN -> Intent(ACTION_LOGIN)
-                                                OnboardingDestination.BACKUP_RESTORE -> Intent(ACTION_BACKUP_RESTORE)
+                                // Meld: a new run of the onboarding forgets what the one before kept of itself.
+                                key(onboardingRun) {
+                                    OnboardingScreen(
+                                        migration = app.legacyInstallMigration,
+                                        hasLegacyInstallationOverride = legacyLibraryFound,
+                                        onComplete = { sendCrashReports, destination ->
+                                            // Meld: the old app's library can come to be there after this screen began: Android
+                                            // puts the app's saved data back after an install and restarts the app, and the screen,
+                                            // which keeps what it knew, never offers to convert it. Metrolist's own upgrade cannot
+                                            // read an old Meld library and crashed on it (Sentry MELD-V). The onboarding starts
+                                            // over instead, and this time offers the conversion.
+                                            if (app.legacyInstallMigration.hasLegacyInstallation()) {
+                                                legacyLibraryFound = true
+                                                onboardingRun++
+                                            } else {
+                                                app.completeOnboarding(sendCrashReports)
+                                                incomingIntentState.value =
+                                                    when (destination) {
+                                                        OnboardingDestination.HOME -> incomingIntentState.value
+                                                        OnboardingDestination.LOGIN -> Intent(ACTION_LOGIN)
+                                                        OnboardingDestination.BACKUP_RESTORE -> Intent(ACTION_BACKUP_RESTORE)
+                                                    }
+                                                prepareIncomingPlayback()
+                                                onboardingComplete = true
                                             }
-                                        prepareIncomingPlayback()
-                                        onboardingComplete = true
-                                    },
-                                )
+                                        },
+                                    )
+                                }
                             }
                         }
                     }
