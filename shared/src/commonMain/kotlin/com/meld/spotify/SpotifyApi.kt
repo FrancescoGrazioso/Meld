@@ -744,24 +744,28 @@ class SpotifyApi(
             var current = session ?: storedSession()?.also(::attach) ?: throw SpotifyError.NotLoggedIn()
             val now = clock()
             try {
+                // A token expires on Spotify's clock, so it is read against that one where it is known: a device
+                // whose clock is an hour ahead would otherwise take every token for expired the moment it gets it.
                 var trustedUntil = accessUsableUntil
-                var access = current.accessToken?.takeIf { now < trustedUntil }
+                var access = current.accessToken?.takeIf { api.spotifyNow() < trustedUntil }
                 if (access == null) {
                     val token = api.fetchAccessToken()
                     access = token.accessToken ?: throw SpotifyError.Changed("Spotify returned no access token")
                     current = current.copy(accessToken = access, accessTokenExpiresAtMs = token.accessTokenExpirationTimestampMs)
-                    // The floor keeps a device clock set ahead from refreshing on every request; a
-                    // token used past its real expiry is caught by the 401 handling instead.
-                    trustedUntil = usableUntil(token.accessTokenExpirationTimestampMs).coerceAtLeast(now + MIN_TOKEN_TRUST_MS)
+                    // The floor keeps a clock set ahead, where Spotify's time is not known, from refreshing on every
+                    // request; a token used past its real expiry is caught by the 401 handling instead.
+                    trustedUntil = usableUntil(token.accessTokenExpirationTimestampMs).coerceAtLeast(api.spotifyNow() + MIN_TOKEN_TRUST_MS)
                 }
                 var client = current.clientToken?.takeIf { now - (current.clientTokenFetchedAtMs ?: 0) < CLIENT_TOKEN_TTL_MS }
                 if (client == null) {
                     client = api.fetchClientToken()
                     current = current.copy(clientToken = client, clientTokenFetchedAtMs = now)
                 }
+                // Set even when nothing else changed: Spotify hands the same token out again while it lasts, and
+                // the floor above has to hold for it too.
+                accessUsableUntil = trustedUntil
                 if (current != session) {
                     session = current
-                    accessUsableUntil = trustedUntil
                     saveSession(json.encodeToString(SpotifySession.serializer(), current))
                 }
                 Tokens(access, client)
