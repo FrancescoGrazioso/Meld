@@ -522,6 +522,10 @@ class SpotifyApiTest {
                 spotify.onQuery = { respond("""{"data":$data,"errors":[{"message":"$failure"}]}""") }
                 assertEquals(503, assertFailsWith<SpotifyError.Unavailable> { spotify.api().likedSongs() }.status)
             }
+            // A service that takes too long says it by name.
+            val slow = "Exception while fetching data (/searchV2) : DEADLINE_EXCEEDED: CallOptions deadline exceeded after 4.999s."
+            spotify.onQuery = { respond("""{"data":{"searchV2":null},"errors":[{"message":"$slow"}]}""") }
+            assertEquals(504, assertFailsWith<SpotifyError.Unavailable> { spotify.api().search("anything") }.status)
         }
 
     @Test

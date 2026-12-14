@@ -36,6 +36,7 @@ import com.meld.spotify.library.SpotifyLibraryStore
 import com.meld.spotify.library.SpotifyPlaylistEditor
 import com.meld.spotify.library.SpotifyPlaylistPicker
 import com.meld.spotify.library.SpotifyPlaylistRemote
+import com.meld.spotify.likes.HeldLikes
 import com.meld.spotify.likes.SessionSpotifyLikes
 import com.meld.spotify.likes.SongLikeStateLikes
 import com.meld.spotify.likes.SpotifyLikeSync
@@ -71,6 +72,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.core.scope.Scope
@@ -273,6 +275,14 @@ fun meldModule(
                 scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
             )
         }
+        // The two Compose states the order of the liked songs is read from are made here, when the app starts and
+        // before anything is drawn. Made later, by whichever thread first needed them, they could come to exist
+        // while a screen was being composed, and that screen then crashed reading them (Sentry MELD-3T).
+        single(named("meldLikeOrderStates"), createdAtStart = true) {
+            SpotifyLikedOrder.data
+            HeldLikes.likes
+            Unit
+        }
         // The like sync runs from app start on every platform; it is built off the main thread, as it opens the session and the database.
         single(named("meldLikeSyncStart"), createdAtStart = true) {
             CoroutineScope(Dispatchers.Default).launch { get<SpotifyLikeSync>().start() }
@@ -299,7 +309,11 @@ fun meldModule(
                     logger = { YtLogger.d("MeldSpotify", it) },
                 )
             }
-            single(named("meldKeptDownloadsStart"), createdAtStart = true) { get<SpotifyKeptDownloads>().start() }
+            // Off the main thread like the like sync: it needs the session and its HTTP client, which a slow phone
+            // takes seconds to make, and the app was not answering meanwhile (Sentry MELD-3R, MELD-5A).
+            single(named("meldKeptDownloadsStart"), createdAtStart = true) {
+                CoroutineScope(Dispatchers.Default).launch { get<SpotifyKeptDownloads>().start() }
+            }
         }
         single { SpotifyVersionPicker(get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
         // The player is driven from the main thread, as from the screens.
@@ -324,7 +338,15 @@ fun meldModule(
         // A queue of a Spotify list the app was closed on is gone on with. Only then: otherwise nothing here
         // touches the player before a Spotify track list is opened.
         single(named("meldQueueResumeStart"), createdAtStart = true) {
-            if (Settings.shared.meldSpotifyQueueSource.isNotBlank()) CoroutineScope(Dispatchers.Main).launch { get<SpotifyQueuePlayback>().resume() }
+            if (Settings.shared.meldSpotifyQueueSource.isNotBlank()) {
+                CoroutineScope(Dispatchers.Default).launch {
+                    // What the feeder is made of is slow to build (the session, its HTTP client, the databases):
+                    // that part is done here, and only the feeder itself is made on the main thread, where it runs.
+                    get<SpotifyTrackResolver>()
+                    get<SpotifyLibraryStore>()
+                    withContext(Dispatchers.Main) { get<SpotifyQueuePlayback>().resume() }
+                }
+            }
         }
     }
 
