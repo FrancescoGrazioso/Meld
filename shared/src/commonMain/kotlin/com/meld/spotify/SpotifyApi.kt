@@ -559,8 +559,11 @@ class SpotifyApi(
 
     // The gateway answers 200 and says in the error which of Spotify's services failed behind it, and how:
     // "Failed call to collection-view with status '503'". That passes by itself, it is not Spotify having changed.
+    // Or, for a service the gateway reaches another way, with the name of the failure: "DEADLINE_EXCEEDED: CallOptions
+    // deadline exceeded" is that service taking too long.
     private fun serviceFailure(errors: List<String>): SpotifyError.Unavailable? =
         errors.firstNotNullOfOrNull(SERVICE_FAILURE::find)?.let { SpotifyError.Unavailable(it.groupValues[1].toInt()) }
+            ?: SERVICE_FAILURE_NAMES.firstNotNullOfOrNull { (name, status) -> status.takeIf { errors.any { name in it } } }?.let(SpotifyError::Unavailable)
 
     private suspend fun gql(
         operation: String,
@@ -827,6 +830,7 @@ class SpotifyApi(
         // Spotify refuses a longer search term outright ("cannot be longer than 250").
         const val MAX_SEARCH_TERM = 250
         val SERVICE_FAILURE = Regex("""with status '(5\d\d)'""")
+        val SERVICE_FAILURE_NAMES = mapOf("DEADLINE_EXCEEDED" to 504, "UNAVAILABLE:" to 503)
 
         // The start of [query] that Spotify takes, never ending in half of a two-unit character.
         fun searchTerm(query: String): String =
