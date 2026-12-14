@@ -20,12 +20,14 @@ import io.ktor.http.parseServerSetCookieHeader
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import meow.nyx.spotlib.SpotifyAuthException
+import meow.nyx.spotlib.SpotifyException
 import meow.nyx.spotlib.SpotifySessionExpiredException
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -113,13 +115,13 @@ internal class SpotifyWebClient(
                 header(HttpHeaders.Referrer, "https://$OPEN_HOST/")
             }
         val status = response.status.value
-        if (status >= 400) {
+        if (status !in 200..299) {
             val message = "/api/token failed: HTTP $status"
             if (status == 401 || status == 403) throw SpotifySessionExpiredException(message, httpFailureLogged = true)
             throw SpotifyTokenStatusException(status, message)
         }
         val body = response.body ?: throw SpotifyAuthException("token response too large")
-        val token = json.decodeFromString(SpotifyAccessToken.serializer(), body)
+        val token = parseTokenResponse("/api/token") { json.decodeFromString(SpotifyAccessToken.serializer(), body) }
         if (token.isAnonymous) {
             throw SpotifySessionExpiredException("Spotify reports the session is anonymous. Sign in to Spotify and try again.")
         }
@@ -154,16 +156,31 @@ internal class SpotifyWebClient(
                 contentType(ContentType.Application.Json)
                 setBody(payload.toString())
             }
-        if (response.status.value >= 400) {
+        if (response.status.value !in 200..299) {
             throw SpotifyTokenStatusException(response.status.value, "clienttoken failed: HTTP ${response.status.value}")
         }
         val body = response.body ?: throw SpotifyAuthException("token response too large")
         val token =
-            (json.parseToJsonElement(body) as? JsonObject)?.obj("granted_token")?.str("token")
-                ?: throw SpotifyAuthException("clienttoken returned no token")
+            parseTokenResponse("clienttoken") {
+                (json.parseToJsonElement(body) as? JsonObject)?.obj("granted_token")?.str("token")
+            } ?: throw SpotifyAuthException("clienttoken returned no token")
         log("Client token exchange succeeded")
         return token
     }
+
+    /**
+     * A token endpoint answering with anything but JSON is still a [SpotifyAuthException], never a serialization
+     * error: every caller of [SpotifyApi] handles only [SpotifyException].
+     */
+    private fun <T> parseTokenResponse(
+        what: String,
+        parse: () -> T,
+    ): T =
+        try {
+            parse()
+        } catch (error: SerializationException) {
+            throw SpotifyAuthException("$what returned an unreadable response", error)
+        }
 
     private fun HttpRequestBuilder.withCookies(
         url: String,
