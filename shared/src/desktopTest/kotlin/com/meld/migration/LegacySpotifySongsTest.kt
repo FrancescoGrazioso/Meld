@@ -24,6 +24,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
+import kotlin.time.Duration
 
 private const val TRACK = "3eYaxbCWJ9gj4OqGVekwgm"
 private const val OLD = "spotify:$TRACK"
@@ -74,6 +75,7 @@ class LegacySpotifySongsTest {
                 likes = likes,
                 scope = CoroutineScope(Dispatchers.Default),
                 now = { NOW },
+                retryAfter = Duration.ZERO,
             )
 
         fun songIds(): List<String> = file.read("SELECT id FROM song ORDER BY id")
@@ -205,6 +207,21 @@ class LegacySpotifySongsTest {
 
             answer = { SpotifyResolution.Matched(song(YOUTUBE, "Song"), lowConfidence = false) }
             assertEquals(1, repair.repair(music).converted)
+        }
+
+    @Test
+    fun aRequestYouTubesClientDropsDoesNotEndTheRepairInSilence() =
+        withLibrary {
+            // What upstream does when the YouTube session changes under a request, as it does when the app starts:
+            // it throws a cancellation, though nobody cancelled the repair. On the device the repair stopped there.
+            var dropped = 0
+            answer = {
+                if (dropped++ < 2) throw kotlinx.coroutines.CancellationException("YouTube session changed")
+                SpotifyResolution.Matched(song(YOUTUBE, "Song"), lowConfidence = false)
+            }
+            assertEquals(LegacySpotifyRepair(found = 1, converted = 1), repair.repair(music))
+            assertEquals(3, asked.size)
+            assertEquals(listOf("aaaaaaaaaaa", YOUTUBE, "bbbbbbbbbbb"), playlist())
         }
 
     @Test

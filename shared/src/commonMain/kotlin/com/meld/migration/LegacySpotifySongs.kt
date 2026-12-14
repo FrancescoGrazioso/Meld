@@ -9,6 +9,7 @@ import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.likes.HeldLikes
 import com.meld.spotify.playback.SpotifyResolution
+import com.meld.spotify.playback.asOwnRequest
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.Song
 import com.metrolist.shared.db.upsertHistorySong
@@ -16,12 +17,15 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.state.SongLikeState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import org.koin.mp.KoinPlatform
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * How the pre-KMP Meld named a song it only knew from Spotify: the prefix and the Spotify track id. A song
@@ -34,6 +38,8 @@ internal const val LEGACY_SPOTIFY_SONG_PREFIX = "spotify:"
 internal const val LEGACY_MATCHER_VERSION = 0
 
 private val SPOTIFY_TRACK_ID = Regex("[A-Za-z0-9]{22}")
+
+private const val RETRIES = 3
 
 // The rows whose id starts with the prefix, by the range of the key and not by a pattern, which reads every row.
 private const val LEGACY_ID_RANGE = "id >= 'spotify:' AND id < 'spotify;'"
@@ -101,6 +107,8 @@ class LegacySpotifySongs(
     private val scope: CoroutineScope,
     private val now: () -> Long,
     private val log: (String) -> Unit = {},
+    // A song YouTube could not be asked about is asked about again after this long, a few times.
+    private val retryAfter: Duration = 20.seconds,
 ) {
     private val running = Mutex()
 
@@ -119,27 +127,69 @@ class LegacySpotifySongs(
 
     suspend fun repair(database: MusicDatabase): LegacySpotifyRepair =
         running.withLock {
+            var total = pass(database)
+            // YouTube is often not ready to answer in the first seconds of the app: what failed is tried again.
+            repeat(RETRIES) {
+                if (total.failed == 0) return@withLock total
+                delay(retryAfter)
+                val again = pass(database)
+                total =
+                    again.copy(
+                        found = total.found,
+                        converted = total.converted + again.converted,
+                        lowConfidence = total.lowConfidence + again.lowConfidence,
+                        fromOldMatches = total.fromOldMatches + again.fromOldMatches,
+                    )
+            }
+            total
+        }
+
+    private suspend fun pass(database: MusicDatabase): LegacySpotifyRepair =
+        run {
             val stored = database.dao().getSongsByIds(database.legacySongIds()).associateBy { it.id }
             // A like can be all that is left of such a song.
             val likedOnly = likes.liked().filter { it.id.startsWith(LEGACY_SPOTIFY_SONG_PREFIX) && it.id !in stored }
             val tracks = stored.values.mapNotNull { it.asSpotifyTrack() } + likedOnly.mapNotNull { it.asSpotifyTrack() }
-            if (tracks.isEmpty()) return@withLock LegacySpotifyRepair()
+            log("Looking for songs the old app left under a Spotify name: ${stored.size} in the library, ${likedOnly.size} only liked, ${tracks.size} to look up")
+            if (tracks.isEmpty()) return@run LegacySpotifyRepair()
 
             var result = LegacySpotifyRepair(found = tracks.size)
             for (track in tracks) {
                 val oldId = LEGACY_SPOTIFY_SONG_PREFIX + track.id
                 // Read before the search, which writes its own answer over the row.
-                val oldMatch =
-                    matches.get(track.id)?.takeIf { !it.isManualOverride && it.matcherVersion == LEGACY_MATCHER_VERSION }?.youtubeId
-                when (val resolution = resolve(track)) {
+                val oldMatch = matches.get(track.id)?.takeIf { !it.isManualOverride && it.matcherVersion == LEGACY_MATCHER_VERSION }
+                val resolution =
+                    try {
+                        asOwnRequest { resolve(track) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        SpotifyResolution.Failed(e)
+                    }
+                log("Song ${result.converted + result.unmatched + result.failed + 1} of ${tracks.size}: ${resolution::class.simpleName}${if (oldMatch != null) ", the old app had a match" else ""}")
+                when (resolution) {
                     is SpotifyResolution.Matched -> {
                         replace(database, oldId, stored[oldId], resolution.song)
                         result = result.copy(converted = result.converted + 1, lowConfidence = result.lowConfidence + if (resolution.lowConfidence) 1 else 0)
                     }
 
                     is SpotifyResolution.NoMatch -> {
-                        val played = oldMatch?.let { id -> runCatching { songsById(listOf(id)) }.getOrNull()?.firstOrNull { it.id == id && !it.isUnavailable } }
+                        val played =
+                            oldMatch?.youtubeId?.let { id ->
+                                try {
+                                    asOwnRequest { songsById(listOf(id)) }.firstOrNull { it.id == id && !it.isUnavailable }
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (_: Exception) {
+                                    null
+                                }
+                            }
                         if (played == null) {
+                            // The search wrote "no match" over what the old app played: put back, for the next start.
+                            if (oldMatch != null) {
+                                matches.deleteAutomatic(track.id)
+                                matches.insertIfAbsent(oldMatch)
+                            }
                             result = result.copy(unmatched = result.unmatched + 1)
                         } else {
                             replace(database, oldId, stored[oldId], played)

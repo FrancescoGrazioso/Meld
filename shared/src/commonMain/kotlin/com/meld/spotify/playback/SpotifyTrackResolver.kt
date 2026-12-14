@@ -21,6 +21,8 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -114,10 +116,22 @@ class SpotifyTrackResolver(
 
     private suspend fun loadSongs(ids: List<String>): Map<String, SongItem> {
         if (ids.isEmpty()) return emptyMap()
+
+        suspend fun load() = asOwnRequest { songsById(ids.distinct()) }.filterNot { it.isUnavailable }.associateBy { it.id }
         return try {
-            songsById(ids.distinct()).filterNot { it.isUnavailable }.associateBy { it.id }
+            load()
         } catch (e: CancellationException) {
             throw e
+        } catch (_: YouTubeRequestDropped) {
+            // Once more: a stored match that cannot be read would be searched for again.
+            delay(RETRY_DELAY)
+            try {
+                load()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyMap()
+            }
         } catch (_: Exception) {
             emptyMap()
         }
@@ -264,12 +278,12 @@ class SpotifyTrackResolver(
 
     private suspend fun searchWithRetry(step: SearchStep): List<SongItem> =
         try {
-            searches.withPermit { search(step) }
+            searches.withPermit { asOwnRequest { search(step) } }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             delay(RETRY_DELAY)
-            searches.withPermit { search(step) }
+            searches.withPermit { asOwnRequest { search(step) } }
         }
 
     private companion object {
@@ -281,6 +295,25 @@ class SpotifyTrackResolver(
         const val MAX_CANDIDATES = 30
     }
 }
+
+/** A request YouTube's client ended by itself, see [asOwnRequest]. */
+internal class YouTubeRequestDropped(
+    cause: CancellationException,
+) : Exception("YouTube dropped the request: ${cause.message}", cause)
+
+/**
+ * [block], a request to YouTube, with its failures told apart from this caller being cancelled. Upstream ends
+ * a request of its own with a cancellation when the YouTube session changes under it, which happens at every
+ * start of the app; left as it is, that cancellation ends whoever was asking, without a word. Only a
+ * cancellation of the caller itself goes on as one: the other is a request that failed.
+ */
+internal suspend fun <T> asOwnRequest(block: suspend () -> T): T =
+    try {
+        block()
+    } catch (e: CancellationException) {
+        currentCoroutineContext().ensureActive()
+        throw YouTubeRequestDropped(e)
+    }
 
 /** The track as the match table remembers it: enough to list it and to search for it again; the artwork is not kept. */
 internal fun SpotifyMatchEntity.toTrack() =
