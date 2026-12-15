@@ -2014,9 +2014,12 @@ fun MobileApp(
                                 transitionSpec = { navigationMotion.transition() },
                                 label = "mobileNavigation",
                             ) { (_, entry, route) ->
+                                // Meld: its screens open their routes among this app's own.
                                 NavigationDestination(route.motionScreen, this) {
                                     val stateKey = entry?.saveableStateKey(route) ?: "tab:$route"
-                                    routeStateHolder.SaveableStateProvider(stateKey) { RenderRoute(route, entry) }
+                                    routeStateHolder.SaveableStateProvider(stateKey) {
+                                        SpotifyMobileRoutes(::open) { RenderRoute(route, entry) }
+                                    }
                                 }
                             }
                         }

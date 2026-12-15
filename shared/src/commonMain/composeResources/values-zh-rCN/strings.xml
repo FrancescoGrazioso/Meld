@@ -2059,7 +2059,7 @@
     <string name="settings_remote_api_overview">允许脚本和 AI 助手管理播放列表和播放</string>
     <string name="remote_api_enable">启用远程 API</string>
     <string name="remote_api_summary">允许脚本和 AI 助手通过 HTTP 搜索歌曲、创建和编辑播放列表以及控制播放。每个客户端都需要自己的访问令牌。</string>
-    <string name="remote_api_footer">当 Metrolist 处于打开状态时，API 才会运行。默认情况下，仅限本设备上的应用可以连接。</string>
+    <string name="remote_api_footer">当 Meld 处于打开状态时，API 才会运行。默认情况下，仅限本设备上的应用可以连接。</string>
     <string name="remote_api_failed">无法启动远程 API</string>
     <string name="remote_api_mcp">MCP 适配器</string>
     <string name="remote_api_mcp_summary">还为 AI 助手提供模型上下文协议（MCP）服务。它使用与 API 相同的客户端和权限。</string>
@@ -2079,7 +2079,7 @@
     <string name="remote_api_new_token_done">完成</string>
     <string name="remote_api_client_last_used">上次使用 %1$s</string>
     <string name="remote_api_client_never_used">从未使用</string>
-    <string name="remote_api_local_network_denied">如果没有本地网络权限，其他设备将无法访问 Metrolist。请在系统设置中允许此权限以开启此功能。</string>
+    <string name="remote_api_local_network_denied">如果没有本地网络权限，其他设备将无法访问 Meld。请在系统设置中允许此权限以开启此功能。</string>
     <string name="remote_api_revoke">撤销</string>
     <string name="remote_api_revoke_message">%1$s 已断开连接且无法再次连接。此操作无法撤销。</string>
 </resources>

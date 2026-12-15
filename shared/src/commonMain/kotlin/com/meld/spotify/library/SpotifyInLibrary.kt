@@ -38,13 +38,14 @@ data class SpotifyInLibraryState(
             LibraryFilter.PLAYLISTS -> listOf(playlists)
             LibraryFilter.ALBUMS -> listOf(albums)
             LibraryFilter.ARTISTS -> listOf(artists)
-            LibraryFilter.TRACKS, LibraryFilter.PODCASTS -> emptyList()
+            // Downloaded and Liked are upstream's filters of its own library: Spotify has no list of its own for them.
+            LibraryFilter.TRACKS, LibraryFilter.PODCASTS, LibraryFilter.DOWNLOADED, LibraryFilter.LIKED -> emptyList()
         }
 
     /**
      * The Spotify rows under [filter], in Spotify's order: the liked songs, then playlists and folders,
      * albums and artists. The liked songs sit where the app's own liked songs do (everything and
-     * playlists); under tracks they are shown only when [spotifyOnly], as there is nothing else to show.
+     * playlists); under tracks and under liked they are shown only when [spotifyOnly], as there is nothing else to show.
      */
     fun entries(
         filter: LibraryFilter?,
@@ -53,7 +54,9 @@ data class SpotifyInLibraryState(
         likedTitle: String,
     ): List<SpotifyLibraryEntry> {
         if (!connected) return emptyList()
-        val showsLiked = filter == null || filter == LibraryFilter.PLAYLISTS || (spotifyOnly && filter == LibraryFilter.TRACKS)
+        val showsLiked =
+            filter == null || filter == LibraryFilter.PLAYLISTS ||
+                (spotifyOnly && (filter == LibraryFilter.TRACKS || filter == LibraryFilter.LIKED))
         val liked = listOfNotNull(SpotifyLibraryEntry(SpotifyLibraryEntryKind.LIKED, "", likedTitle).takeIf { showsLiked })
         val all = liked + lists(filter).flatMap { it.items }
         val term = query.trim()

@@ -100,4 +100,14 @@ When `docs/changelog.md` has a `---vX.Y.Z` entry for the version, `.github/scrip
 
 Keep each store note in plain text, at most 500 characters, and derive it from the corresponding release entry. The first multiplatform release links to the published tag's commit history because the standalone v13.7.0 tag is not in this repository's history.
 
-Android store metadata lives in `fastlane/metadata/android/`, with per-version notes under `changelogs/<versionCode>.txt`. The English listing describes the current app. Translated listings come from the original Android app. Keep source provenance. Before store distribution, provide current phone screenshots and `featureGraphic.png` in the English metadata tree. This does not authorize Google Play publication.
+## Spotify hashes
+
+[`spotify-hash-check.yml`](../.github/workflows/spotify-hash-check.yml) is not part of a release, and a release does not depend on it: once a day it reads the persisted-query hashes of Spotify's web player and publishes them on GitHub Pages as `spotify-gql-hashes-v2.json`, where the app looks when Spotify refuses a hash it was built with. A schedule runs only on the default branch.
+
+## Nightly prereleases
+
+Meld has none. The app's nightly update channel, which is upstream's, finds no `nightly` release in this repository and stays on stable releases.
+
+## Reuse verification
+
+Upstream's releases reuse the verification of an earlier CI run through a gate. Meld's do not: `ci.yml` runs Meld's own tests on every push, and the packaging jobs of a release run with `run-verification: false`, except the Windows installer, which is always tried against the packaged ZIP.

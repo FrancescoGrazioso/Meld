@@ -58,7 +58,7 @@ on:
 jobs:
   package:
     name: ${{ matrix.arch }} ZIP
-    runs-on: ${{ matrix.arch == 'arm64' && (inputs.test-signing-version && 'windows-11-arm' || vars.WINDOWS_ARM64_RUNNER || 'windows-11-arm') || (inputs.test-signing-version && 'windows-2022' || 'windows-2022') }}
+    runs-on: ${{ matrix.arch == 'arm64' && (inputs.test-signing-version && 'windows-11-arm' || vars.WINDOWS_ARM64_RUNNER || 'windows-11-arm') || (inputs.test-signing-version && 'windows-2025' || 'windows-2022') }}
     timeout-minutes: ${{ matrix.arch == 'arm64' && 60 || 30 }}
     strategy:
       fail-fast: false
@@ -232,22 +232,22 @@ jobs:
         run: |
           npm ci --prefix scripts/build_windows_launcher --ignore-scripts --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { throw 'Failed to install Windows resource tools' }
-          $launcher = "$env:RUNNER_TEMP/Metrolist.exe"
+          $launcher = "$env:RUNNER_TEMP/Meld.exe"
           Write-Host "Opening $env:PACKAGE_ZIP"
           $archive = [IO.Compression.ZipFile]::Open((Resolve-Path $env:PACKAGE_ZIP).Path, 'Update')
           try {
-            $entry = $archive.GetEntry('Metrolist.exe')
-            if (!$entry) { throw 'Portable ZIP is missing Metrolist.exe' }
+            $entry = $archive.GetEntry('Meld.exe')
+            if (!$entry) { throw 'Portable ZIP is missing Meld.exe' }
             [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $launcher, $true)
             node scripts/build_windows_launcher/version.mjs $launcher
             if ($LASTEXITCODE -ne 0) { throw 'Failed to prepare ARM64 launcher version' }
             $info = (Get-Item -LiteralPath $launcher).VersionInfo
-            if ($info.ProductName -cne 'Metrolist' -or $info.ProductVersion -cne $env:SIGNING_VERSION) {
+            if ($info.ProductName -cne 'Meld' -or $info.ProductVersion -cne $env:SIGNING_VERSION) {
               throw "Unexpected ARM64 product: $($info.ProductName) $($info.ProductVersion)"
             }
             Write-Host "Repacking $($info.ProductName) $($info.ProductVersion)"
             $entry.Delete()
-            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $launcher, 'Metrolist.exe') | Out-Null
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $launcher, 'Meld.exe') | Out-Null
           } finally {
             $archive.Dispose()
           }

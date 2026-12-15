@@ -289,7 +289,7 @@ fun LibraryContent(
     downloadedItems: List<SongItem> = emptyList(),
     downloadedAlbums: List<AlbumItem> = emptyList(),
     downloadedCollectionSongIds: Map<String, List<String>> = emptyMap(),
-    leadingItem: (@Composable () -> Unit)? = null,
+    extras: LibraryExtras = spotifyLibraryExtras(selectedFilter, onFilterChange),
 ) {
     val items = if (extras.spotifyOnly) emptyList() else items
     val autoPlaylists = if (extras.spotifyOnly) emptyList() else autoPlaylists
@@ -329,7 +329,8 @@ fun LibraryContent(
                 val likedSongs by SongLikeState.likedSongsFlow.collectAsStateWithLifecycle()
                 remember(items, likedSongs, downloadedItems) {
                     val storedSongs = (items.filterIsInstance<SongItem>() + downloadedItems).associateBy(SongItem::id)
-                    likedSongs.map { storedSongs[it.id] ?: it }
+                    val place = likedOrder.withIndex().associate { (index, id) -> id to index }
+                    likedSongs.sortedBy { place[it.id] ?: Int.MAX_VALUE }.map { storedSongs[it.id] ?: it }
                 }
             }
 

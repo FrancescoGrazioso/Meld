@@ -2821,7 +2821,7 @@
     <string name="settings_remote_api_overview">Deja que los scripts y los asistentes de IA se encarguen de las listas de reproducción y la reproducción</string>
     <string name="remote_api_enable">Habilitar la API remota</string>
     <string name="remote_api_summary">Permite que los scripts y los asistentes de IA busquen canciones, creen y editen listas de reproducción y controlen la reproducción a través de HTTP. Cada cliente necesita su propio token de acceso.</string>
-    <string name="remote_api_footer">La API funciona mientras Metrolist está abierto. Por defecto, solo las aplicaciones de este dispositivo pueden conectarse.</string>
+    <string name="remote_api_footer">La API funciona mientras Meld está abierto. Por defecto, solo las aplicaciones de este dispositivo pueden conectarse.</string>
     <string name="remote_api_failed">No se pudo iniciar la API remota</string>
     <string name="remote_api_mcp">Adaptador MCP</string>
     <string name="remote_api_mcp_summary">También sirve el Protocolo de Contexto del Modelo para asistentes de IA. Utiliza los mismos clientes y permisos que la API.</string>
@@ -2841,7 +2841,7 @@
     <string name="remote_api_new_token_done">Listo.</string>
     <string name="remote_api_client_last_used">Último uso %1$s</string>
     <string name="remote_api_client_never_used">Nunca usado</string>
-    <string name="remote_api_local_network_denied">Otros dispositivos no pueden acceder a Metrolist sin el permiso de la red local. Permítelo en la configuración del sistema para activarlo.</string>
+    <string name="remote_api_local_network_denied">Otros dispositivos no pueden acceder a Meld sin el permiso de la red local. Permítelo en la configuración del sistema para activarlo.</string>
     <string name="remote_api_revoke">Revocar</string>
     <string name="remote_api_revoke_message">%1$s está desconectado y ya no puede conectarse. Esto no se puede deshacer.</string>
 </resources>

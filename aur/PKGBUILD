@@ -16,8 +16,8 @@ if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; t
   source=('meld-music.desktop')
   sha256sums=('612d6afedbc7c3d1dd10469093ad0abc3f2d09a52f7af2476ca39f4b33052984')
 else
-  source=("metrolist::git+https://github.com/MetrolistGroup/Metrolist.git#branch=main"
-          'metrolist.desktop')
+  source=("meld::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main"
+          'meld-music.desktop')
   sha256sums=('SKIP'
               '612d6afedbc7c3d1dd10469093ad0abc3f2d09a52f7af2476ca39f4b33052984')
 fi

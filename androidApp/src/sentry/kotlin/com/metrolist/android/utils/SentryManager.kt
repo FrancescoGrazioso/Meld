@@ -25,7 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-internal fun androidSentryRelease(version: String): String = "com.metrolist.music@$version"
+internal fun androidSentryRelease(version: String): String = "com.meld.app@$version"
 
 object SentryManager {
     private val dispatcher = Dispatchers.IO.limitedParallelism(1)

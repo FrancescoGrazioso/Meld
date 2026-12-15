@@ -54,6 +54,6 @@ cmp "$test_dir/project/desktopApp/src/desktopMain/resources/logo.png" "$pkgdir/u
 rm "$test_dir/project/settings.gradle.kts"
 # shellcheck source=aur/PKGBUILD
 source "$test_dir/project/aur/PKGBUILD"
-[[ "$(_source_dir)" == "$srcdir/metrolist" ]]
-[[ "${source[0]}" == metrolist::git+https://github.com/MetrolistGroup/Metrolist.git#branch=main ]]
+[[ "$(_source_dir)" == "$srcdir/meld" ]]
+[[ "${source[0]}" == meld::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main ]]
 printf 'Arch recipe checks passed\n'
