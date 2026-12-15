@@ -30,6 +30,8 @@ val meldModule: Module =
                 toggleShuffle = PlayerState::toggleShuffle,
             )
         },
+        // The desktop's own "add to playlist" dialog, which opens for whatever songs it is given.
+        addToPlaylist = { songs -> PlayerState.showAddToPlaylistSongs = songs },
         songDownloads = {
             SongDownloads { songs ->
                 // The desktop queue does not say what it took: count what is not on disk yet.

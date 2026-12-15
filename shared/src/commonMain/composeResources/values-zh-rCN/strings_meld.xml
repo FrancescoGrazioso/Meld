@@ -148,4 +148,14 @@
     <string name="meld_local_cover_change">更换封面</string>
     <string name="meld_local_cover_change_description">为这首歌曲选择一张图片</string>
     <string name="meld_local_cover_remove">移除自定义封面</string>
+    <string name="meld_to_playlist_matching">正在 YouTube Music 上查找这些歌曲…</string>
+    <plurals name="meld_to_playlist_left_out">
+        <item quantity="other">有 %1$d 首歌曲不在 YouTube Music 上，已被略过。</item>
+    </plurals>
+    <string name="meld_to_playlist_none">这些歌曲都不在 YouTube Music 上。</string>
+    <string name="meld_home_order">Spotify 栏目的顺序</string>
+    <string name="meld_home_order_description">将首页的 Spotify 栏目拖动到你想要的顺序。Spotify 之后新增的栏目会排在最后。</string>
+    <string name="meld_home_order_empty">首页加载后，栏目会显示在这里。</string>
+    <string name="meld_auto_order">Spotify 文件夹的顺序</string>
+    <string name="meld_auto_order_description">将已点赞的歌曲和你的播放列表拖动到车机显示的顺序。新的播放列表会排在最后。</string>
 </resources>

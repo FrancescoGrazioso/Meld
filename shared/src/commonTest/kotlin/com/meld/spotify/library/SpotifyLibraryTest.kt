@@ -734,6 +734,16 @@ class SpotifyInLibraryTest {
             assertTrue(folders.all { SpotifyInAuto.isList(it.mediaId) })
             val pagesForFolders = library.calls
 
+            // In the order the user gave them: what they placed first, a playlist made since at the end.
+            var order = listOf(folders[3].mediaId, "auto:spotify:playlist:deleted", folders[0].mediaId)
+            val ordered = SpotifyInAuto(fixture.store, fixture.playback, fixture.connection) { order }
+            assertEquals(listOf("Charlie", "Liked Songs", "Delta", "alpha", "bravo", "Echo"), ordered.folders("Liked Songs").map { it.title })
+            // What the user orders is the library as it is.
+            assertEquals(folders, ordered.libraryFolders("Liked Songs"))
+            order = emptyList()
+            assertEquals(folders, ordered.folders("Liked Songs"))
+            assertEquals(pagesForFolders, library.calls)
+
             // A list is its tracks as Spotify has them: no more pages than it shows, and nothing asked of YouTube.
             val listed = auto.tracks(folders[1].mediaId).orEmpty()
             assertEquals(SpotifyInAuto.MAX_TRACKS, listed.size)

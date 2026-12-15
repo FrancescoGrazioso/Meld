@@ -54,6 +54,9 @@ import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.SpotifyTrackItem
 import com.meld.spotify.library.SpotifyCollectionType
 import com.meld.spotify.library.SpotifyPlaylistPicker
+import com.meld.spotify.library.SpotifyToPlaylist
+import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.generated.resources.add_to_playlist
 import com.meld.spotify.library.SpotifyDownloadUi
 import com.meld.spotify.library.SpotifyTrackSort
 import com.meld.spotify.library.SpotifyTracksViewModel
@@ -178,6 +181,7 @@ internal fun SpotifyTracksContent(
         val title = info?.title ?: titleHint ?: likedTitle.takeIf { type == SpotifyCollectionType.LIKED }.orEmpty()
         val listState = rememberLazyListState()
         val picker = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyPlaylistPicker>() }
+        val toPlaylist = remember { KoinPlatform.getKoinOrNull()?.takeIf { it.getOrNull<MusicDatabase>() != null }?.getOrNull<SpotifyToPlaylist>() }
         val speedDial = rememberSpotifySpeedDialToggle(type, id, state.info?.title ?: title.orEmpty(), state.info?.imageUrl)
         val keptDownloads = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyKeptDownloads>() }
         val keptKeys = keptDownloads?.keys?.collectAsState()
@@ -472,6 +476,16 @@ internal fun SpotifyTracksContent(
                                                     onClick = {
                                                         overflow = false
                                                         viewModel.queueAll(next = false)
+                                                    },
+                                                )
+                                            }
+                                            // To one of the app's own playlists, which hold YouTube songs: every track is matched first.
+                                            if (toPlaylist != null && tracks.items.any { it.playableTrack != null }) {
+                                                DropdownMenuItem(
+                                                    text = { Text(stringResource(Res.string.add_to_playlist)) },
+                                                    onClick = {
+                                                        overflow = false
+                                                        toPlaylist.open(title) { viewModel.allTracks() }
                                                     },
                                                 )
                                             }

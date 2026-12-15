@@ -27,6 +27,9 @@ import com.meld.spotify.download.SpotifyKeptDownloads
 import com.meld.spotify.library.SessionSpotifyLibrary
 import com.meld.spotify.library.SpotifyCollectionActions
 import com.meld.spotify.library.SpotifyInAuto
+import com.meld.spotify.library.SpotifyToPlaylist
+import com.meld.spotify.library.HostAddToPlaylist
+import com.meld.spotify.library.userOrderOf
 import com.meld.spotify.library.SessionSpotifyPlaylists
 import com.meld.spotify.library.SpotifyInHome
 import com.meld.spotify.library.SpotifyInLibrary
@@ -98,9 +101,11 @@ fun meldModule(
     localFiles: (Scope.() -> LocalFiles)? = null,
     localCoverFiles: (Scope.() -> LocalCoverFiles)? = null,
     signInWindow: SpotifySignInWindow? = null,
+    addToPlaylist: ((List<SongItem>) -> Unit)? = null,
 ): Module =
     module {
         if (signInWindow != null) single { signInWindow }
+        if (addToPlaylist != null) single { HostAddToPlaylist(addToPlaylist) }
         single<LocalSongDao> { get<MeldDatabase>().localSongDao() }
         single { LocalCovers(get(), localCoverFiles?.invoke(this), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
         single { SpotifyPlaylistLocalSongs(get(), get()) }
@@ -166,7 +171,7 @@ fun meldModule(
         single {
             SpotifyLibraryStore(get(), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default), mixes = { id -> get<SpotifyFromListening>().mix(id) })
         }
-        single { SpotifyInAuto(get(), getOrNull(), get<SpotifySessionOwner>()) }
+        single { SpotifyInAuto(get(), getOrNull(), get<SpotifySessionOwner>()) { userOrderOf(Settings.shared.meldSpotifyAutoOrder) } }
         single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get()) }
         single {
             val owner = get<SpotifySessionOwner>()
@@ -232,6 +237,7 @@ fun meldModule(
                 categories = { owner.call { musicCategories() } },
                 browse = { uri -> owner.call { browsePage(uri) } },
                 fromListening = { if (Settings.shared.meldHomeFromListening) get<SpotifyFromListening>().shelves() else emptyList() },
+                order = snapshotFlow { userOrderOf(Settings.shared.meldSpotifyHomeOrder) },
             )
         }
         single {
@@ -316,6 +322,7 @@ fun meldModule(
             }
         }
         single { SpotifyVersionPicker(get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+        single { SpotifyToPlaylist(get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
         // The player is driven from the main thread, as from the screens.
         single { SpotifyCollectionActions(get(), getOrNull(), getOrNull(), CoroutineScope(SupervisorJob() + Dispatchers.Main)) }
         single {

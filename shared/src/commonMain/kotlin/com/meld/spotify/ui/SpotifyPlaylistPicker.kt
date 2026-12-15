@@ -103,6 +103,8 @@ fun spotifyPlaylistMenuActions(
 fun SpotifyPlaylistPickerHost() {
     SpotifyNoticeHost()
     SpotifyVersionDialog()
+    SpotifyToPlaylistHost()
+    SpotifyOrderHost()
     val picker = remember { KoinPlatform.getKoinOrNull()?.getOrNull<SpotifyPlaylistPicker>() } ?: return
     val state = picker.state.collectAsState().value ?: return
     Dialog(onDismissRequest = picker::close) {

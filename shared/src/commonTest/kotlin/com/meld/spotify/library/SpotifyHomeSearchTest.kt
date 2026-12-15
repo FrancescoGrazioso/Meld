@@ -73,6 +73,7 @@ private class Home(
     var chips: () -> List<SpotifyBrowseCategory> = { emptyList() }
     var pages = mapOf<String, SpotifyHomeFeed>()
     val browsed = mutableListOf<String>()
+    val order = MutableStateFlow(emptyList<String>())
     val home =
         SpotifyInHome(
             scope = scope,
@@ -91,6 +92,7 @@ private class Home(
                 pages.getValue(uri)
             },
             fromListening = { fromListening() },
+            order = order,
         )
     val state get() = home.state.value
     val titles get() = state.shelves.map { it.title }
@@ -107,6 +109,61 @@ class SpotifyInHomeTest {
         fixture.body()
         fixture.scope.cancel()
     }
+
+    @Test
+    fun theRowsOfTheHomeFeedAreShownInTheOrderTheUserGaveThem() =
+        test(enabled = false) {
+            val pop = SpotifyBrowseCategory("spotify:page:pop", "Pop")
+            chips = { listOf(pop) }
+            pages =
+                mapOf(
+                    pop.uri to
+                        SpotifyHomeFeed(
+                            "Pop",
+                            listOf(section("Mixes", playlistItem("h1"), playlistItem("h2")), section("Pop hits", playlistItem("h3"), playlistItem("h4"))),
+                        ),
+                )
+            feed =
+                SpotifyHomeFeed(
+                    "Good afternoon",
+                    listOf(
+                        section("Shortcuts", playlistItem("p1"), playlistItem("p0")),
+                        section("Mixes", playlistItem("p2"), playlistItem("p3")),
+                        section("Radio", playlistItem("p4"), playlistItem("p5")),
+                    ),
+                )
+            releases = { listOf(album("a1")) }
+            enabled.value = true
+            val natural = listOf<String?>("Shortcuts", null, "Mixes", "Radio")
+            assertEquals(natural, titles)
+            // A row is known by its section, or by its key when Meld makes it: not by where it stands or what it is called.
+            assertEquals(
+                listOf("spotify:section:Shortcuts", SpotifyHomeShelf.NEW_RELEASES, "spotify:section:Mixes", "spotify:section:Radio"),
+                state.shelves.map { it.orderName },
+            )
+
+            // The order applies at once, without asking Spotify again, and the first row is a row like the others.
+            order.value = listOf("spotify:section:Radio", SpotifyHomeShelf.NEW_RELEASES, "spotify:section:Shortcuts")
+            assertEquals(listOf<String?>("Radio", null, "Shortcuts", "Mixes"), titles)
+            assertEquals(1, asked)
+            assertEquals(listOf(false, false, true, false), state.shelves.map { it.compact })
+            // What the user orders is the feed as it came.
+            assertEquals(natural, home.feedRows.value.map { it.title })
+
+            // The page of a category has rows of its own, in Spotify's order, whatever they are called.
+            order.value = listOf("spotify:section:Radio", "spotify:section:Pop hits", "spotify:section:Mixes")
+            home.select(pop)
+            assertEquals(listOf<String?>("Mixes", "Pop hits"), titles)
+            assertEquals(natural, home.feedRows.value.map { it.title })
+            home.select(null)
+            assertEquals(listOf<String?>("Radio", "Mixes", "Shortcuts", null), titles)
+
+            // Reset: Spotify's own order again. Another account starts with nothing to order.
+            order.value = emptyList()
+            assertEquals(natural, titles)
+            session.state.value = Disconnected
+            assertEquals(emptyList(), home.feedRows.value)
+        }
 
     @Test
     fun theRowsMadeFromListeningComeAfterTheNewReleasesAndDoNotRepeatThem() =
