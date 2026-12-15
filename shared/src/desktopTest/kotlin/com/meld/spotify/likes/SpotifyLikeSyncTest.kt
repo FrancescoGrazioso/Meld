@@ -836,7 +836,8 @@ class SpotifyLikeSyncTest {
                 // To Spotify only.
                 app.settings.meldSpotifyLikesPull = false
                 spotify.like(20)
-                sync.syncNow()
+                // Waited for: a "sync now" asked while another is running is dropped, and the one below must not be.
+                sync.sync()
                 SongLikeState.toggleLike(ytSong("yt8", "Song 8"))
                 awaitUntil { spotify.added == listOf(uri(7), uri(8)) }
                 assertFalse(SongLikeState.isLiked("yt20"))
