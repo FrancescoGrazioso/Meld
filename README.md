@@ -1,42 +1,18 @@
-<div align="center">
-<img src="fastlane/metadata/android/en-US/images/icon.png" width="160" height="160" style="display: block; margin: 0 auto"/>
-<h1>Meld</h1>
-<p>A music client that fuses Spotify and YouTube Music into one seamless experience</p>
+# Lucid
 
-[![Latest release](https://img.shields.io/github/v/release/FrancescoGrazioso/Meld?style=for-the-badge)](https://github.com/FrancescoGrazioso/Meld/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/FrancescoGrazioso/Meld?style=for-the-badge)](https://github.com/FrancescoGrazioso/Meld/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/FrancescoGrazioso/Meld/total?style=for-the-badge)](https://github.com/FrancescoGrazioso/Meld/releases)
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/bmjByBU6c8)
+Lucid brings Spotify playlists, YouTube Music playback and local audio into one library. It builds on [Meld](https://github.com/FrancescoGrazioso/Meld) and [Metrolist](https://github.com/MetrolistGroup/Metrolist).
 
-</div>
+[Releases](https://github.com/sumitsah03690-bit/Lucid/releases) · [Installation](docs/install/README.md) · [Contributing](docs/README.md) · [GPL v3](LICENSE)
 
-## What is Meld?
+## Get Lucid
 
-**Meld** brings your Spotify account and YouTube Music together in one player. Your Spotify library, home feed and search are in the app; the audio comes from YouTube Music.
+Open [Lucid Releases](https://github.com/sumitsah03690-bit/Lucid/releases) and look under **Assets** for your platform. If the page is empty, you can build Lucid from source using the commands below. GitHub’s source archives contain code and cannot be installed as apps.
 
-The name says what it does: it **melds** two music platforms into a single place to listen.
+## Listen across services
 
-Meld is built on [Metrolist](https://github.com/MetrolistGroup/Metrolist). Everything that is not about Spotify is Metrolist's work, and Meld follows it release by release.
-
-### Why Meld?
-
-- **Your Spotify, as you left it** — playlists, folders, liked songs, saved albums and followed artists, with Spotify's own home feed and search
-- **YouTube Music's catalogue** — every Spotify track is matched to a YouTube Music song and played from there, rare tracks, live versions and remixes included
-- **No setup** — sign in to Spotify inside the app. No developer dashboard, no Client ID
-- **No Spotify Premium needed** — Meld reads your library from Spotify and never streams from it, so a free account is enough
-- **More than a phone app** — the same app runs on Android, iOS, Windows, macOS and Linux
-
-## Platforms
-
-| Platform | State |
-|---|---|
-| Android | Available |
-| Windows | Available (installer and portable ZIP, x64) |
-| Linux | Available (AppImage, x64 and ARM64) |
-| macOS | Available (DMG for Apple Silicon and for Intel, not signed by Apple) |
-| iOS | Available (unsigned IPA, to sign and sideload) |
-
-iOS is the youngest of the five. Your Spotify library, home feed, search, playback and likes are there; downloading Spotify lists and the files on your device are not yet.
+1. Open **Integrations → Spotify** from the profile menu and sign in to load your playlists.
+2. Pick a track. Lucid uses Spotify for library information and searches YouTube Music for the audio. If a cover or live recording plays instead, choose another match.
+3. Adjust the Spotify rows on Home in **Integrations → Spotify**. You can keep both services visible or show Spotify alone.
 
 ## Features
 
@@ -50,7 +26,7 @@ iOS is the youngest of the five. Your Spotify library, home feed, search, playba
 ### Home and search
 - **Spotify's home feed** on the Home screen, with the new releases of the artists you follow and the full list one tap away
 - **Only Spotify on Home** — an option that replaces YouTube Music's recommendations with the Spotify feed and its categories, and keeps the rows made of your own listening
-- **Rows that follow what you play** — Spotify's own feed follows what is played on Spotify, and stands still for someone who listens in Meld. Meld adds rows made from your listening history, which stays on your device: mixes for you, artists like the ones you play most, their new releases, and albums you have only heard part of
+- **Rows that follow what you play** — Spotify's own feed follows what is played on Spotify, and stands still for someone who listens in Lucid. Lucid adds rows made from your listening history, which stays on your device: mixes for you, artists like the ones you play most, their new releases, and albums you have only heard part of
 - **Search Spotify** from the search screen, with the complete song menu on every result
 
 ### Playback
@@ -62,106 +38,32 @@ iOS is the youngest of the five. Your Spotify library, home feed, search, playba
 - **Android Auto** — a Spotify folder with your liked songs and playlists
 
 ### Likes
-- **Like on Spotify too** — a song you like in Meld is saved to your Spotify Liked Songs
-- **Bring in Spotify likes** — the songs you liked on Spotify are liked in Meld, in the order you liked them
-- **Send likes to YouTube Music** — on by default; turn it off to keep those likes in Meld only
+- **Like on Spotify too** — a song you like in Lucid is saved to your Spotify Liked Songs
+- **Bring in Spotify likes** — the songs you liked on Spotify are liked in Lucid, in the order you liked them
+- **Send likes to YouTube Music** — on by default; turn it off to keep those likes in Lucid only
 
 ### Files on your device
 - **Local files** in the Library, on Android and on the desktop (your music folder), as songs or by album and artist
-- They are queued, liked and put in playlists like any song. In a Spotify playlist a file is kept by Meld alone: nothing is sent to Spotify, and it plays after the playlist's tracks
+- They are queued, liked and put in playlists like any song. In a Spotify playlist a file is kept by Lucid alone: nothing is sent to Spotify, and it plays after the playlist's tracks
 - On Android, a cover of your choice for any file
 
-### Everything Metrolist does
-Background playback, synced lyrics, Listen Together, a YouTube Music account with library sync, downloads and offline playback, audio normalization, tempo and pitch, sleep timer, widgets, Discord Rich Presence, Last.fm and ListenBrainz scrobbling, casting, themes, your year in music each December, and the rest of what [Metrolist](https://github.com/MetrolistGroup/Metrolist) offers. Meld adds one thing of its own there: SponsorBlock can also skip the non-music parts of songs.
+### Playback tools
 
-### Not here yet: Qobuz lossless
-
-The previous, Android-only version of Meld had an experimental option to play lossless audio from Qobuz. It is **not in this version**. During 2026 Qobuz changed how clients sign in and get their streams, and the community-run services the old option depended on were never reliable enough to build on. It is being redone properly and will come in a later update.
-
-## Download
-
-<div align="center">
-<a href="https://github.com/FrancescoGrazioso/Meld/releases/latest/download/Meld.apk"><img src="https://github.com/machiav3lli/oandbackupx/blob/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" alt="Get it on GitHub" height="82"></a>
-</div>
-
-> **Android:** tap the badge above, or download **Meld.apk** from the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases) and open it on your device. You may need to allow installation from unknown sources in your phone's settings.
->
-> **Windows:** the same [Releases page](https://github.com/FrancescoGrazioso/Meld/releases) has the installer, which also lets the app update itself, and a portable ZIP.
->
-> **macOS:** a DMG for Apple Silicon and one for Intel. The app is not signed by Apple, so macOS asks before opening it the first time; the [macOS guide](docs/install/macos.md) shows how.
->
-> **Linux:** an AppImage for x64 and one for ARM64.
->
-> **iOS:** `Meld.ipa` is unsigned and is not on the App Store: sign and install it with a sideloading tool, as the [iOS guide](docs/install/ios.md) describes.
->
-> Step-by-step guides for every platform, with how to check a download, are in [docs/install](docs/install/README.md).
->
-> **Coming from an older Meld?** Install the new version over it: your library, likes, playlists and the YouTube versions you chose are carried over.
-
-## Community
-
-Questions, bug reports, requests and the builds that are tried before a release are on [Meld's Discord server](https://discord.gg/bmjByBU6c8). It is the quickest way to reach the developer and the other people who use the app.
-
-<div align="center">
-
-**Enjoying Meld?** Consider supporting the project
-
-<a href="https://buymeacoffee.com/francescogm"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
-
-</div>
-
-## Setup
-
-1. In Meld, open **Integrations → Spotify** from the profile menu
-2. Sign in: a Spotify sign-in page opens inside the app. E-mail and password, Facebook and, on Android and iOS, Google all work there
-3. Your library appears in the Library and Spotify's feed on Home. Both can be switched off in the same settings page
-4. Optional, in the same page: **Only Spotify on Home**, the like options, and the rows made from your listening
-
-> **Note:** no developer account, Client ID or external setup is needed. A free Spotify account works.
-
-> **Android:** for reliable playback, disable battery optimization for Meld (**Settings → Apps → Meld → Battery → Unrestricted**). Without this Android may throttle the app and songs can take long to start.
-
-## How the Spotify integration works
-
-1. **Sign-in** — you sign in on Spotify's own page, inside the app. Meld keeps the session of that sign-in on your device and uses it to talk to Spotify as Spotify's web player does. It never sees or stores your password.
-2. **Data** — your library, the home feed, search and the playlist edits go through the same requests Spotify's web player makes. Spotify changes these from time to time; Meld follows a list of them that is updated without a new release, and tells you when Spotify has changed something it cannot follow yet.
-3. **Playback** — nothing is played from Spotify. A track about to play is looked up on YouTube Music and the best match is played; a match that is not sure enough is still played, and never liked or saved in your name.
-4. **Your listening stays with you** — the rows on Home that follow what you play are worked out on your device from the app's own history. Spotify is asked only about the artists involved.
-5. **Crash reports are opt-in** — nothing is sent unless you turn on crash reports in the privacy settings.
+Follow synced lyrics, download tracks for offline listening, set a sleep timer or start a Listen Together room. Platform support varies.
 
 ## Building from source
 
-Meld is a Kotlin Multiplatform project and needs **JDK 25**.
+Use JDK 25 and follow the [development guide](docs/development.md) for platform prerequisites. The source still uses the inherited `com.meld` namespace.
 
-```
-./gradlew :androidApp:assembleDebug          # Android, debug
-./gradlew :desktopApp:createDistributable    # Windows, macOS or Linux, for the system you build on
+```sh
+git clone https://github.com/sumitsah03690-bit/Lucid.git
+cd Lucid
+./gradlew :androidApp:assembleDebug
+./gradlew :desktopApp:createDistributable
 ./gradlew :shared:desktopTest --tests "com.meld.*"
 ```
 
-iOS is built on a Mac with Xcode; see [development](docs/development.md#ios).
-
-Optional keys go in `local.properties`, or in the repository's secrets for GitHub Actions: `LASTFM_API_KEY` and `LASTFM_SECRET` for Last.fm, `SENTRY_DSN` for crash reports. The app builds and runs without them.
-
-Meld's own code lives in the `com.meld` packages; the rest is Metrolist's, kept as close to upstream as possible.
-
 ## FAQ
-
-### Q: How do I download and install Meld?
-
-Go to the [latest release](https://github.com/FrancescoGrazioso/Meld/releases/latest). On Android download **Meld.apk** and open it; you may need to allow "Install from unknown sources". For Windows take the installer, or the portable ZIP, from the same page; the macOS, Linux and iOS packages are there too. You do **not** need the source code files. The [installation guides](docs/install/README.md) go through each platform.
-
-### Q: I saw a Meld APK on a third-party website, is it safe?
-
-No. GitHub is the only official place for Meld releases. Anything else is not official and can be dangerous.
-
-### Q: Meld is flagged by Malwarebytes or another antivirus, is it infected?
-
-No, it is a false positive. Meld is based on [Metrolist](https://github.com/MetrolistGroup/Metrolist), which is sometimes flagged the same way. Both are open source under the GPL-3.0 license, with all the source code on GitHub.
-
-### Q: Is there a Meld for PC?
-
-Yes: the Windows, macOS and Linux builds are on the [Releases page](https://github.com/FrancescoGrazioso/Meld/releases), next to the ones for Android and iOS.
 
 ### Q: I signed in to Spotify but I do not see my playlists
 
@@ -177,7 +79,7 @@ On Android and iOS, yes: choose "Continue with Google" on Spotify's sign-in page
 
 ### Q: Songs are not playing, or take long to start
 
-1. **Android: disable battery optimization for Meld** — **Settings → Apps → Meld → Battery → Unrestricted**. This is the most common fix.
+1. **Android: disable battery optimization for Lucid** — **Settings → Apps → Lucid → Battery → Unrestricted**. This is the most common fix.
 2. Check your internet connection.
 3. Force stop the app and open it again.
 4. The first time a Spotify track plays it has to be found on YouTube Music, which takes a moment. After that the match is remembered.
@@ -193,52 +95,13 @@ On Android and iOS, yes: choose "Continue with Google" on Spotify's sign-in page
 
 Not everything on Spotify exists on YouTube Music, and some titles are written too differently to be matched with confidence, most often titles in non-Latin scripts. Such tracks are marked in the list. You can choose a version by hand as described above.
 
-### Q: Why does Home not follow what I listen to in Meld?
+### Q: Why does Home not follow what I listen to in Lucid?
 
-Spotify's own rows follow what you play on Spotify, and Meld's plays do not reach it. That is why Meld adds rows of its own, made on your device from what you play here. They appear after some listening; the mix of your Spotify likes is there from the start.
-
-### Q: Does Meld work with Bluetooth headphones and in the car?
-
-Yes, with any audio output. For Android Auto:
-
-1. In Android Auto's settings tap the version several times to enable the developer settings
-2. In the three-dot menu open "Developer settings"
-3. Enable "Unknown sources"
-
-### Q: Do I need Spotify Premium?
-
-No. Meld uses Spotify for your library, home and search, not for audio. Audio comes from YouTube Music. A free Spotify account works.
-
-### Q: Some songs will not play: playback error, age or country restriction
-
-That is a YouTube Music limitation. Some tracks are age-restricted or region-locked and need a signed-in YouTube account:
-
-1. Sign in with your YouTube / Google account from the profile menu
-2. Try the song again
-
-If it still does not play, it may be restricted in your country or no longer available.
-
-### Q: What happened to Qobuz lossless?
-
-It is not in this version; see [Not here yet: Qobuz lossless](#not-here-yet-qobuz-lossless). It will come back in a later update, done in a way that does not depend on other people's services.
-
-### Q: Can my Spotify or YouTube account get banned?
-
-**Spotify:** Meld reads your library, home and search from Spotify, and changes your account only when you ask it to: a like, a playlist edit, following an artist or saving an album. It does not stream audio from Spotify or generate plays. Using an unofficial client is outside Spotify's Terms of Service; the risk of action against an account is considered low, but **you use Meld at your own risk**. Use a secondary Spotify account if you are concerned.
-
-**YouTube/Google:** audio is played from YouTube Music through an unofficial client. Google has been stricter with those. To keep the risk low:
-- Do not sign in to your Google account in Meld unless you need it, for age-restricted content or to sync your YouTube Music library
-- Without a Google sign-in the risk to your Google account is minimal
-
-**Bottom line:** no bans have been reported by Meld users so far. As with any third-party client, nobody can promise the platforms will not change their policies.
-
-### Q: I have a request the dev has not fulfilled
-
-The app is maintained by one developer in his spare time. Please keep questions and requests in their channel on [the Discord server](https://discord.gg/bmjByBU6c8) rather than in DMs or e-mail. Anything that is not about the Spotify side of the app belongs to [Metrolist](https://github.com/MetrolistGroup/Metrolist), and is best asked there.
+Spotify's own rows follow what you play on Spotify, and Lucid's plays do not reach it. That is why Lucid adds rows of its own, made on your device from what you play here. They appear after some listening; the mix of your Spotify likes is there from the start.
 
 ## Credits
 
-Meld is a fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist), originally created by [Mo Agamy](https://github.com/mostafaalagamy).
+Lucid is a fork of [Meld](https://github.com/FrancescoGrazioso/Meld) by Francesco Grazioso. Meld is a fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist), originally created by [Mo Agamy](https://github.com/mostafaalagamy).
 
 ### Upstream Projects
 
