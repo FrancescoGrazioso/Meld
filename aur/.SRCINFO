@@ -23,8 +23,8 @@ pkgbase = meld-music-git
 	conflicts = meld-music
 	options = !strip
 	options = !debug
-	source = metrolist::git+https://github.com/MetrolistGroup/Metrolist.git#branch=main
-	source = metrolist.desktop
+	source = meld::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main
+	source = meld-music.desktop
 	sha256sums = SKIP
 	sha256sums = 8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe
 

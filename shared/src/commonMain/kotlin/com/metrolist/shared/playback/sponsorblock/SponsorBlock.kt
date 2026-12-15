@@ -128,12 +128,12 @@ class SponsorBlockClient internal constructor(
                         httpClient
                             .prepareGet("https://sponsor.ajay.app/api/skipSegments/$prefix") {
                                 attributes.put(ExpectedHttpFailureStatusCodes, setOf(HttpStatusCode.NotFound.value))
-                                sponsorBlockCategories.forEach { parameter("category", it) }
+                                categories.forEach { parameter("category", it) }
                                 parameter("actionType", "skip")
                                 timeout { requestTimeoutMillis = 5_000 }
                             }.readTextLimited(MAX_RESPONSE_BYTES)
                     if (response.status == HttpStatusCode.OK) {
-                        response.body?.let { parseSponsorBlockSegments(it, videoId) }.orEmpty()
+                        response.body?.let { parseSponsorBlockSegments(it, videoId, categories) }.orEmpty()
                     } else {
                         emptyList()
                     }

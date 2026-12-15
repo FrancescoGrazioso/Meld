@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       flex-scheduling:
-        description: Queue nightly builds on spare Blacksmith capacity
+        description: Queue nightly builds on spare runner capacity (upstream's runners; Meld does not set it)
         required: false
         default: false
         type: boolean
@@ -144,8 +144,6 @@ jobs:
           if [[ "$BUILD_VARIANT" == "release" ]]; then
             test -n "$LASTFM_API_KEY" || { echo "LASTFM_API_KEY is required for release builds" >&2; exit 1; }
             test -n "$LASTFM_SECRET" || { echo "LASTFM_SECRET is required for release builds" >&2; exit 1; }
-            test -n "$LYPRIO_BASE_URL" || { echo "LYPRIO_BASE_URL is required for release builds" >&2; exit 1; }
-            test -n "$LYPRIO_HMAC_KEY" || { echo "LYPRIO_HMAC_KEY is required for release builds" >&2; exit 1; }
           fi
 
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -273,7 +271,7 @@ jobs:
           python3 scripts/collect_android_apks.py \
             "androidApp/build/outputs/apk/$APK_SUBDIR" dist "$APP_VERSION" "$BUILD_VARIANT"
           if [[ "$BUILD_VARIANT" == release ]]; then
-            cp "androidApp/build/outputs/mapping/$GRADLE_VARIANT/mapping.txt" dist/Metrolist-mapping.txt
+            cp "androidApp/build/outputs/mapping/$GRADLE_VARIANT/mapping.txt" dist/Meld-mapping.txt
           fi
 
       - name: Compress and sign the universal APK
@@ -288,7 +286,7 @@ jobs:
           set -euo pipefail
           aligners=("$ANDROID_HOME"/build-tools/*/zipalign)
           tools=$(dirname "${aligners[-1]}")
-          apk=dist/Metrolist.apk
+          apk=dist/Meld.apk
           "$tools/zipalign" -z 4 "$apk" "$RUNNER_TEMP/aligned.apk"
           mv "$RUNNER_TEMP/aligned.apk" "$apk"
           if [[ -n "$KEYSTORE_PATH" ]]; then

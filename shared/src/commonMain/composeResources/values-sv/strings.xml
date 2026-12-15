@@ -1172,7 +1172,7 @@
     <string name="onboarding_finish_description">Installationen är klar. Börja lyssna, eller ta med ditt konto och dina data först.</string>
     <string name="finish">Slutför</string>
     <string name="onboarding_restore_backup">Återställ från säkerhetskopiering</string>
-    <string name="onboarding_settings_hint">Ändra Metrolists inställningar i menyn uppe till höger.</string>
+    <string name="onboarding_settings_hint">Ändra Melds inställningar i menyn uppe till höger.</string>
     <string name="onboarding_no_saved_accounts">Inga länkade konton hittades.</string>
     <string name="onboarding_account_picture">%1$s profilbild</string>
     <string name="migrated">Flyttad</string>
@@ -1374,7 +1374,7 @@
         <item quantity="other">%1$d sånger</item>
     </plurals>
     <string name="app_data">Appdata</string>
-    <string name="create_backup_dialog_title">Skapa Metrolistsäkerhetskopia</string>
+    <string name="create_backup_dialog_title">Skapa Meldsäkerhetskopia</string>
     <string name="backup_created">Säkerhetskopia skapad</string>
     <string name="backup_failed">Säkerhetskopiering misslyckades: %1$s</string>
     <string name="could_not_open_file_picker">Kunde inte öppna filväljare: %1$s</string>

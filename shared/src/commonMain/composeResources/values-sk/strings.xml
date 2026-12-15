@@ -301,7 +301,6 @@
     <string name="material_you_description">Použite vygenerovanú farebnú schému Material You</string>
     <string name="song_artwork_colors">Farby z grafiky skladby</string>
     <string name="song_artwork_colors_description">Nahradiť farby aplikácie grafikou aktuálnej skladby, ak je k dispozícii</string>
-    <string name="app_icon_original">Originál</string>
     <string name="app_font_system">Predvolené systémom</string>
     <string name="app_font_invalid">Toto písmo sa nepodarilo použiť. Vyberte platný súbor TTF alebo OTF menší ako 20 MB.</string>
     <string name="app_font_downloads">Rýchle sťahovanie písiem</string>
@@ -915,7 +914,7 @@
     <string name="recognition_history_earlier">Skôr</string>
     <string name="no_recognized_songs_hint">Skladby, ktoré rozpoznáte, sa zobrazia tu.</string>
     <string name="recognition_listening_hint">Podržte telefón blízko hudby</string>
-    <string name="play_on_app">Hrať na Metroliste</string>
+    <string name="play_on_app">Hrať na Melde</string>
     <string name="try_again">Skúste to znova</string>
     <string name="playlist_order_original">Poradie playlistu</string>
     <string name="lyrics_share_content_scale">Mierka obsahu: %1$d\u0025</string>

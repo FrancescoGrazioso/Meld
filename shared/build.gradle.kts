@@ -689,6 +689,15 @@ val generateBuildConfig =
                 .orElse(committedLastFmSecret)
                 .get()
                 .trim()
+        val sentryDsn =
+            providers
+                .gradleProperty("SENTRY_DSN")
+                .filter { it.isNotEmpty() }
+                .orElse(providers.environmentVariable("SENTRY_DSN").filter { it.isNotEmpty() })
+                .orElse(providers.provider { localProperties.getProperty("SENTRY_DSN").orEmpty() }.filter { it.isNotEmpty() })
+                .orElse(providers.provider { "" })
+                .get()
+                .trim()
         val isReleaseTask =
             gradle.startParameter.taskNames.any { name ->
                 name.contains("Foss", ignoreCase = true) ||

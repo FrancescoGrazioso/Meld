@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import com.meld.local.LocalFiles
 import com.meld.local.LocalTrack
 import com.meld.local.localTrackId
-import com.metrolist.android.playback.CACHED_AUDIO_PROFILE_ID
+import com.metrolist.shared.playback.CACHED_AUDIO_PROFILE_ID
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.Dispatchers

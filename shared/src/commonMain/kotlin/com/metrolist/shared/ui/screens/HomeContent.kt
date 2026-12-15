@@ -233,6 +233,7 @@ fun HomeContent(
             derivedStateOf { currentSongId.value.takeUnless { Settings.shared.uiEnhancements } }
         }
     val localShelfCache = remember { HomeShelfCache() }
+    val onLoadMore = extras.loadMore(onLoadMore)
     val scrollConnection = rememberHomePagination(uiState, listState, onLoadMore)
     val motionScheme = MaterialTheme.motionScheme
     val itemFadeInSpec = remember(motionScheme) { motionScheme.defaultEffectsSpec<Float>() }

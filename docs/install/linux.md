@@ -59,7 +59,7 @@ Back up, quit, then replace the AppImage with a verified download of the same ar
 
 ## Common problems
 
-For silent playback, check that PipeWire is running and the correct output device is selected. If Metrolist fell back to Java Sound, check [ALSA routing](../desktop.md#linux-audio-setup). For blank login, check WebKitGTK and XWayland. For forgotten sign-in, check the unlocked Secret Service collection and [credential recovery](../desktop.md#credentials-and-settings-files). Use the [application log](../desktop.md#logs-and-profiling) to report remaining failures.
+For silent playback, check that PipeWire is running and the correct output device is selected. If Meld fell back to Java Sound, check [ALSA routing](../desktop.md#linux-audio-setup). For blank login, check WebKitGTK and XWayland. For forgotten sign-in, check the unlocked Secret Service collection and [credential recovery](../desktop.md#credentials-and-settings-files). Use the [application log](../desktop.md#logs-and-profiling) to report remaining failures.
 
 ### Storage paths
 

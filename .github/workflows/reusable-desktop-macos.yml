@@ -9,7 +9,7 @@ on:
         default: '["arm64", "x64"]'
         type: string
       flex-scheduling:
-        description: Queue nightly builds on spare Blacksmith capacity
+        description: Queue nightly builds on spare runner capacity (upstream's runners; Meld does not set it)
         required: false
         default: false
         type: boolean

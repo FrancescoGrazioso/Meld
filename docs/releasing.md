@@ -57,7 +57,7 @@ Apps on the nightly update channel, the default for nightly builds and a switch 
 
 Raise `versionCode` in `androidApp/build.gradle.kts` above the previous stable release before each tag. Legacy 13.7.0 used 153. Legacy v13 apps update from `MetrolistGroup/Metrolist` `releases/latest`: they read the release title as a dotted version and download `Metrolist.apk`. Keep the title as the bare version and that asset name. Releases no longer publish `Metrolist-with-Google-Cast.apk`, so legacy v13 Google Cast builds stop receiving in-app updates.
 
-The Android workflow runs `zipalign -z 4` on the unsigned standard APK before signing it with `apksigner`. Gradle signs the FOSS APK directly. FOSS and local builds skip the extra compression step.
+The Windows installer is bound to the release it is built in; see [distribution](distribution.md#windows-installer). The desktop app updates itself through it only from a published, stable release.
 
 The `foss` product flavor is the free build: no Sentry, no in-app updater, no install permission and no Lyprio credentials. F-Droid builds it with `gradle: [foss]`, and stable releases publish it as `Metrolist-foss.apk`, built with `:androidApp:assembleFossRelease`. Its Last.fm API key and shared secret come only from the committed `lastfm.properties`; FOSS builds never use CI, environment or `local.properties` overrides, so F-Droid can reproduce the same APK. Standard release and desktop builds may still use Last.fm overrides, but keep them identical to the committed values. Gradle generates one shared `BuildConfig` per invocation. When the task graph includes FOSS compilation, every target in that invocation uses the committed Last.fm values and omits Lyprio. Build the standard release separately to keep its overrides.
 
@@ -96,4 +96,14 @@ When `docs/changelog.md` has a `---vX.Y.Z` entry for the version, `.github/scrip
 
 Keep each store note in plain text, at most 500 characters, and derive it from the corresponding release entry. The first multiplatform release links to the published tag's commit history because the standalone v13.7.0 tag is not in this repository's history.
 
-Android store metadata lives in `fastlane/metadata/android/`, with per-version notes under `changelogs/<versionCode>.txt`. The English listing describes the current app. Translated listings come from the original Android app. Keep source provenance. Before store distribution, provide current phone screenshots and `featureGraphic.png` in the English metadata tree. This does not authorize Google Play publication.
+## Spotify hashes
+
+[`spotify-hash-check.yml`](../.github/workflows/spotify-hash-check.yml) is not part of a release, and a release does not depend on it: once a day it reads the persisted-query hashes of Spotify's web player and publishes them on GitHub Pages as `spotify-gql-hashes-v2.json`, where the app looks when Spotify refuses a hash it was built with. A schedule runs only on the default branch.
+
+## Nightly prereleases
+
+Meld has none. The app's nightly update channel, which is upstream's, finds no `nightly` release in this repository and stays on stable releases.
+
+## Reuse verification
+
+Upstream's releases reuse the verification of an earlier CI run through a gate. Meld's do not: `ci.yml` runs Meld's own tests on every push, and the packaging jobs of a release run with `run-verification: false`, except the Windows installer, which is always tried against the packaged ZIP.

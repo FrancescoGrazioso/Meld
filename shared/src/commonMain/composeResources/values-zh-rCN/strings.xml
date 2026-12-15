@@ -1618,8 +1618,8 @@
     <string name="create_playlist_dialog_title">创建播放列表</string>
     <string name="tray_hide_window">隐藏窗口</string>
     <string name="desktop_minimize_to_tray">最小化到托盘</string>
-    <string name="desktop_minimize_to_tray_desc">关闭窗口会将 Metrolist 最小化到托盘</string>
-    <string name="desktop_tray_toggle_on_click_desc">左键单击托盘图标将打开或关闭 Metrolist 窗口</string>
+    <string name="desktop_minimize_to_tray_desc">关闭窗口会将 Meld 最小化到托盘</string>
+    <string name="desktop_tray_toggle_on_click_desc">左键单击托盘图标将打开或关闭 Meld 窗口</string>
     <string name="liked_songs_subtitle">您最喜欢的歌曲</string>
     <string name="tray_pause">暂停</string>
     <string name="playlist_create_action">创建</string>
@@ -1628,8 +1628,8 @@
     <string name="tray_play">播放</string>
     <string name="upload_action">上传</string>
     <string name="menu">菜单</string>
-    <string name="tray_quit_metrolist">退出 Metrolist</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">右键单击托盘图标将打开或关闭 Metrolist 窗口</string>
+    <string name="tray_quit_metrolist">退出 Meld</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">右键单击托盘图标将打开或关闭 Meld 窗口</string>
     <string name="cached_songs_empty_hint">播放过程中缓存的歌曲将显示在此处。</string>
     <string name="uploaded_songs_empty">没有上传的歌曲</string>
     <string name="uploaded_songs_title">已上传的歌曲</string>
@@ -1676,7 +1676,7 @@
     <string name="error_with_message">错误：%1$s</string>
     <string name="import_default_imported_playlist_title">已导入播放列表</string>
     <string name="signin_cleanup_failed">登录会话清理失败。</string>
-    <string name="discord_continue_in_browser">请在浏览器中继续登录 Discord。完成后返回 Metrolist。</string>
+    <string name="discord_continue_in_browser">请在浏览器中继续登录 Discord。完成后返回 Meld。</string>
     <string name="pinned">置顶</string>
     <string name="clearing_signin_session">正在清除未完成的登录会话…</string>
     <string name="link_copied_to_clipboard">链接已复制到剪贴板</string>
@@ -1891,8 +1891,8 @@
     <string name="listen_together_insecure_server_message">能够监控或更改此网络流量的人可以冒用您的身份加入房间并更改播放内容。请仅在您信任的网络上使用此服务器。</string>
     <string name="discord_logout_message">您将退出登录 Discord，Rich Presence 将停止更新。</string>
     <string name="account_logout_message">您将在此设备上退出登录您的 YouTube Music 账号。下载的内容和本地内容将仍然可用。</string>
-    <string name="account_keyring_required">Metrolist 需要访问您的系统密钥环才能恢复您的账号。请解锁密钥环。Metrolist 将自动重试。</string>
-    <string name="account_linux_keyring_required">Metrolist 需要系统密钥环才能恢复您的账号。请安装 libsecret-tools 或提供 secret-tool 的发行版软件包，并确保您的密钥环正在运行且已解锁。Metrolist 将自动重试。</string>
+    <string name="account_keyring_required">Meld 需要访问您的系统密钥环才能恢复您的账号。请解锁密钥环。Meld 将自动重试。</string>
+    <string name="account_linux_keyring_required">Meld 需要系统密钥环才能恢复您的账号。请安装 libsecret-tools 或提供 secret-tool 的发行版软件包，并确保您的密钥环正在运行且已解锁。Meld 将自动重试。</string>
     <string name="account_login_with_token">使用令牌登录</string>
     <string name="account_retry_cleanup">重试清理</string>
     <string name="account_login_with_token_hint">点击即可查看或编辑令牌</string>
@@ -1988,14 +1988,14 @@
     <string name="backup_share_desc">创建备份并将其直接发送到另一个应用</string>
     <string name="backup_share_title">分享备份</string>
     <string name="play_alongside_other_apps">与其他应用一起播放</string>
-    <string name="play_alongside_other_apps_description">当其他应用播放音频或使用麦克风时，继续播放音乐。Metrolist 不会请求音频焦点。</string>
+    <string name="play_alongside_other_apps_description">当其他应用播放音频或使用麦克风时，继续播放音乐。Meld 不会请求音频焦点。</string>
     <string name="podcast_skip_next_episode">跳到下一集</string>
     <string name="podcast_skip_previous_episode">跳到上一集</string>
     <string name="remote_api_title">远程 API</string>
     <string name="settings_remote_api_overview">允许脚本和 AI 助手管理播放列表和播放</string>
     <string name="remote_api_enable">启用远程 API</string>
     <string name="remote_api_summary">允许脚本和 AI 助手通过 HTTP 搜索歌曲、创建和编辑播放列表以及控制播放。每个客户端都需要自己的访问令牌。</string>
-    <string name="remote_api_footer">当 Metrolist 处于打开状态时，API 才会运行。默认情况下，仅限本设备上的应用可以连接。</string>
+    <string name="remote_api_footer">当 Meld 处于打开状态时，API 才会运行。默认情况下，仅限本设备上的应用可以连接。</string>
     <string name="remote_api_failed">无法启动远程 API</string>
     <string name="remote_api_mcp">MCP 适配器</string>
     <string name="remote_api_mcp_summary">还为 AI 助手提供模型上下文协议（MCP）服务。它使用与 API 相同的客户端和权限。</string>
@@ -2015,7 +2015,7 @@
     <string name="remote_api_new_token_done">完成</string>
     <string name="remote_api_client_last_used">上次使用 %1$s</string>
     <string name="remote_api_client_never_used">从未使用</string>
-    <string name="remote_api_local_network_denied">如果没有本地网络权限，其他设备将无法访问 Metrolist。请在系统设置中允许此权限以开启此功能。</string>
+    <string name="remote_api_local_network_denied">如果没有本地网络权限，其他设备将无法访问 Meld。请在系统设置中允许此权限以开启此功能。</string>
     <string name="remote_api_revoke">撤销</string>
     <string name="remote_api_revoke_message">%1$s 已断开连接且无法再次连接。此操作无法撤销。</string>
 </resources>

@@ -4329,6 +4329,14 @@ class MusicService :
                 ) {
                     throw CancellationException()
                 }
+                // Meld: a track of a Spotify list is played as the app's own list plays it, by Meld's playback: the
+                // queue starts with it and is matched to YouTube as it is fed. Nothing is handed to the session.
+                if (!AndroidListenTogetherManager.isGuestPlaybackLocked) {
+                    val picked = mediaItems.singleOrNull()?.mediaId?.let(AutomotiveMediaIds::browseSong)
+                    if (picked != null && SpotifyInAuto.instance()?.play(picked.parentId, picked.songId) == true) {
+                        throw CancellationException()
+                    }
+                }
                 if (!canReplaceQueue) {
                     automotivePlaybackRequestGate.start(
                         AndroidListenTogetherManager.isGuestPlaybackLocked,
