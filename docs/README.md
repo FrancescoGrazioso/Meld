@@ -1,6 +1,6 @@
-# Contributing to Meld
+# Contributing to Lucid
 
-To install the app, use the [installation guides](install/README.md): [Android](install/android.md), [iOS](install/ios.md), [Windows](install/windows.md), [macOS](install/macos.md) and [Linux](install/linux.md).
+See the [Lucid installation guide](install/README.md) for downloads and verification. Some technical guides retain upstream package names and build paths.
 
 Start with [development.md](development.md) to build the app and find the code for your change. Then run the relevant [checks](checks.md). Read [strings.md](strings.md) when adding UI text or changing translations.
 
@@ -37,4 +37,4 @@ Read these when working on the corresponding feature. They are not prerequisites
 - [Romanization and language detection](romanization.md) covers glyphmind, dictionary downloads and local translation decisions.
 - [Translation attribution](translation-attribution.md) records imported translation credits and revisions.
 
-Stable release history is in [changelog.md](changelog.md).
+See [Lucid Releases](https://github.com/sumitsah03690-bit/Lucid/releases) for published builds and [changelog.md](changelog.md) for inherited project history.
