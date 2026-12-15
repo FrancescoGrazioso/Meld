@@ -743,7 +743,11 @@ class SpotifyLikeSync(
         try {
             block()
         } catch (cancellation: CancellationException) {
-            throw cancellation
+            // Only this sync being cancelled ends it. Upstream ends a request of its own with a cancellation
+            // too (when the YouTube session changes, at every start), and taken for the sync's own that ended
+            // the loops above for the whole run without a word: the library never finished coming in.
+            currentCoroutineContext().ensureActive()
+            logger("Like sync failed: a request was dropped under it (${cancellation.message})")
         } catch (error: Exception) {
             logger("Like sync failed: $error")
         }

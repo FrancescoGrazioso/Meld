@@ -105,8 +105,18 @@ internal class FakeYouTube {
     var maxActive = 0
     var metadataRequests = 0
 
+    /**
+     * How many of the next searches upstream ends as it does when the YouTube session changes under a request:
+     * with a cancellation, though nobody cancelled the caller.
+     */
+    var dropped = 0
+
     suspend fun search(step: SearchStep): List<SongItem> {
         calls += step
+        if (dropped > 0) {
+            dropped--
+            throw kotlinx.coroutines.CancellationException("YouTube session changed")
+        }
         val title = step.text.removePrefix("Artist ")
         active++
         maxActive = maxOf(maxActive, active)

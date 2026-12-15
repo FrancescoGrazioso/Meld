@@ -652,6 +652,19 @@ class SpotifyLikeSyncTest {
         }
 
     @Test
+    fun aRequestYouTubesClientDropsDoesNotEndTheImport() =
+        withApp { sync ->
+            // In the first seconds of every start upstream changes its YouTube session and ends the requests under
+            // way with a cancellation. That used to end the import, and with it the sync, until the app was started
+            // again, when the same happened: a library that never finished coming in, and its order never worked out.
+            spotify.like(1..4)
+            youtube.dropped = 3
+            assertTrue(sync.pull(), "the import goes on")
+            assertEquals(setOf("yt1", "yt2", "yt3", "yt4"), songs.keys)
+            assertEquals(0, likes.pendingLikedTrackCount())
+        }
+
+    @Test
     fun cachedLikedSongsFollowALikeAndUnlikeWithoutBeingReadAgain() =
         withApp { sync ->
             val local = local as FakeLocal
