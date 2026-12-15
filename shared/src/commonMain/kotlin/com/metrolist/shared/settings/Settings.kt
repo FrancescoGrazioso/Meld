@@ -415,6 +415,12 @@ class Settings(
     // The home screen also has rows Meld makes from the listening history, next to Spotify's own.
     var meldHomeFromListening by preference(true)
 
+    // The order the user gave the Spotify rows of the home screen, one row's name a line; empty for Spotify's own.
+    var meldSpotifyHomeOrder by preference("")
+
+    // The order the user gave the lists of the car's Spotify folder, one list a line; empty for the library's own.
+    var meldSpotifyAutoOrder by preference("")
+
     // SponsorBlock also on songs, not only on podcast episodes; needs upstream's SponsorBlock switch on.
     var meldSponsorBlockMusic by preference(false)
     var meldSpotifyLikesPush by preference(MeldSpotifyLikesPushKey, true)

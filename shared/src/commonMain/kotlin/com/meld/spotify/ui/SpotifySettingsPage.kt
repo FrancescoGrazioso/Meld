@@ -32,6 +32,12 @@ import com.meld.spotify.likes.SpotifyLikeSyncResult
 import com.meld.spotify.likes.SpotifyLikeSyncStatus
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.account
+import com.metrolist.shared.generated.resources.android_auto_title
+import com.metrolist.shared.generated.resources.meld_auto_order
+import com.metrolist.shared.generated.resources.meld_auto_order_description
+import com.metrolist.shared.generated.resources.meld_home_order
+import com.metrolist.shared.generated.resources.meld_home_order_description
+import com.metrolist.shared.discord.platformOs
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.import_provider_spotify
 import com.metrolist.shared.generated.resources.meld_spotify_connect
@@ -186,6 +192,22 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
                     checked = settings.meldSpotifyOnHome && settings.meldHomeSpotifyOnly,
                     enabled = settings.meldSpotifyOnHome,
                 ) { settings.meldHomeSpotifyOnly = it }
+                action(
+                    id = "spotifyHomeOrder",
+                    title = stringResource(Res.string.meld_home_order),
+                    description = stringResource(Res.string.meld_home_order_description),
+                    enabled = settings.meldSpotifyOnHome,
+                ) { SpotifyOrderEditor.editing = SpotifyOrderKind.HOME }
+            }
+            // The car's media browser is Android's alone.
+            if (platformOs == "Android") {
+                group("spotifyAuto", stringResource(Res.string.android_auto_title)) {
+                    action(
+                        id = "spotifyAutoOrder",
+                        title = stringResource(Res.string.meld_auto_order),
+                        description = stringResource(Res.string.meld_auto_order_description),
+                    ) { SpotifyOrderEditor.editing = SpotifyOrderKind.AUTO }
+                }
             }
         }
         if (likeSync != null && likeStatus != null && state is SpotifyConnectionState.Connected) {

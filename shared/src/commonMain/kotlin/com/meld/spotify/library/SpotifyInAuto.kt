@@ -36,18 +36,27 @@ class SpotifyInAuto(
     private val store: SpotifyLibraryStore,
     private val playback: SpotifyPlayback?,
     private val connection: SpotifyConnection,
+    /** The order the user gave the lists of the folder, see [inUserOrder]; empty for the library's own. */
+    private val order: () -> List<String> = { emptyList() },
 ) {
     /** Whether there is a Spotify folder to show at all. */
     val available: Boolean get() = playback != null && connection.state.value is SpotifyConnectionState.Connected
 
-    /** The Liked Songs, then the playlists in the library's order, those inside folders included. Empty when they cannot be read. */
+    /**
+     * The Liked Songs, then the playlists in the library's order, those inside folders included; in the order
+     * the user gave them where they gave one. Empty when they cannot be read.
+     */
     suspend fun folders(likedSongsTitle: String): List<SpotifyAutoFolder> =
         try {
-            listOf(SpotifyAutoFolder(LIKED, likedSongsTitle, null)) +
-                playlists(null).distinctBy { it.id }.map { SpotifyAutoFolder(PLAYLIST + it.id, it.name, it.images.url(IMAGE_SIZE)) }
+            libraryFolders(likedSongsTitle).inUserOrder(order(), SpotifyAutoFolder::mediaId)
         } catch (error: SpotifyError) {
             emptyList()
         }
+
+    /** The same lists as the library has them, for the user to order them; throws a [SpotifyError] when they cannot be read. */
+    suspend fun libraryFolders(likedSongsTitle: String): List<SpotifyAutoFolder> =
+        listOf(SpotifyAutoFolder(LIKED, likedSongsTitle, null)) +
+            playlists(null).distinctBy { it.id }.map { SpotifyAutoFolder(PLAYLIST + it.id, it.name, it.images.url(IMAGE_SIZE)) }
 
     /**
      * The first [MAX_TRACKS] tracks of the list [mediaId] as the car lists them, or null when it is not one

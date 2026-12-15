@@ -172,4 +172,23 @@
     <string name="meld_local_cover_change_description">Pick a picture for this song</string>
     <!-- Translators: Menu action that removes the picture the user picked as the cover of a song file. -->
     <string name="meld_local_cover_remove">Remove custom cover</string>
+    <!-- Translators: Shown while the tracks of a Spotify list are being matched to songs on YouTube Music, before the list is added to a playlist. -->
+    <string name="meld_to_playlist_matching">Finding these songs on YouTube Music…</string>
+    <!-- Translators: Shown before a Spotify list is added to a playlist, when some of its tracks have no song on YouTube Music. %1$d is how many. -->
+    <plurals name="meld_to_playlist_left_out">
+        <item quantity="one">%1$d song is not on YouTube Music and is left out.</item>
+        <item quantity="other">%1$d songs are not on YouTube Music and are left out.</item>
+    </plurals>
+    <!-- Translators: Shown when no track of a Spotify list has a song on YouTube Music, so nothing can be added to a playlist. -->
+    <string name="meld_to_playlist_none">None of these songs is on YouTube Music.</string>
+    <!-- Translators: Spotify setting that opens a list where the user orders the Spotify rows of the home screen. -->
+    <string name="meld_home_order">Order of the Spotify rows</string>
+    <!-- Translators: Description of the setting, and of the list, where the user orders the Spotify rows of the home screen. -->
+    <string name="meld_home_order_description">Drag the Spotify rows of Home into the order you want. Rows Spotify adds later go to the bottom.</string>
+    <!-- Translators: Shown in place of the list of Spotify rows to order while the home screen has not loaded them yet. -->
+    <string name="meld_home_order_empty">The rows are listed here once Home has loaded them.</string>
+    <!-- Translators: Spotify setting that opens a list where the user orders the lists of the Spotify folder shown in Android Auto. -->
+    <string name="meld_auto_order">Order of the Spotify folder</string>
+    <!-- Translators: Description of the setting, and of the list, where the user orders the lists of the Spotify folder shown in Android Auto. -->
+    <string name="meld_auto_order_description">Drag Liked Songs and your playlists into the order the car shows them in. New playlists go to the bottom.</string>
 </resources>

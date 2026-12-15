@@ -203,6 +203,19 @@ fun spotifyHomeExtras(onOpen: ((Screen) -> Unit)? = null): HomeExtras {
     }
 }
 
+/** The title a row is shown under: Spotify's, or Meld's own for the rows it makes and for a row Spotify leaves unnamed. */
+@Composable
+internal fun SpotifyHomeShelf.shownTitle(): String =
+    title ?: when (key) {
+        SpotifyHomeShelf.NEW_RELEASES -> stringResource(Res.string.new_releases)
+        SpotifyHomeShelf.MORE -> stringResource(Res.string.meld_spotify_more_for_you)
+        SpotifyHomeShelf.LIKE_LISTENED -> stringResource(Res.string.meld_home_more_like, subject.orEmpty())
+        SpotifyHomeShelf.NEW_FROM_LISTENED -> stringResource(Res.string.meld_home_new_from_listened)
+        SpotifyHomeShelf.MIXES -> stringResource(Res.string.meld_home_mixes)
+        SpotifyHomeShelf.FINISH_ALBUMS -> stringResource(Res.string.meld_home_finish_albums)
+        else -> stringResource(Res.string.import_provider_spotify)
+    }
+
 /** Centres a home row the way the app's own shelves are, with their side margin when [inset]. */
 @Composable
 private fun HomeFrame(
@@ -224,16 +237,7 @@ private fun SpotifyShelf(
 ) {
     val margin = if (isWide) 24.dp else 16.dp
     Column(Modifier.fillMaxWidth()) {
-        val title =
-            shelf.title ?: when (shelf.key) {
-                SpotifyHomeShelf.NEW_RELEASES -> stringResource(Res.string.new_releases)
-                SpotifyHomeShelf.MORE -> stringResource(Res.string.meld_spotify_more_for_you)
-                SpotifyHomeShelf.LIKE_LISTENED -> stringResource(Res.string.meld_home_more_like, shelf.subject.orEmpty())
-                SpotifyHomeShelf.NEW_FROM_LISTENED -> stringResource(Res.string.meld_home_new_from_listened)
-                SpotifyHomeShelf.MIXES -> stringResource(Res.string.meld_home_mixes)
-                SpotifyHomeShelf.FINISH_ALBUMS -> stringResource(Res.string.meld_home_finish_albums)
-                else -> stringResource(Res.string.import_provider_spotify)
-            }
+        val title = shelf.shownTitle()
         SectionTitle(
             title = title,
             modifier = Modifier.padding(horizontal = margin),
@@ -274,7 +278,7 @@ private fun SpotifyShortcuts(
     val columns = if (isWide) 4 else 2
     Column(Modifier.fillMaxWidth()) {
         SectionTitle(
-            title = shelf.title ?: stringResource(Res.string.import_provider_spotify),
+            title = shelf.shownTitle(),
             modifier = Modifier.padding(horizontal = margin),
             isWide = isWide,
         )

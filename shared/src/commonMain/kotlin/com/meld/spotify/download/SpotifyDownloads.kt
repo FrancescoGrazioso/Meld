@@ -2,13 +2,11 @@ package com.meld.spotify.download
 
 import com.meld.spotify.SpotifyNotice
 import com.meld.spotify.SpotifyTrack
-import com.meld.spotify.playback.SpotifyResolution
 import com.meld.spotify.playback.SpotifyTrackResolver
+import com.meld.spotify.playback.resolveList
 import com.metrolist.shared.model.SongItem
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.ensureActive
 
 /**
  * The app's own song downloads, as each platform runs them. Returns how many of [songs] it took into
@@ -54,30 +52,8 @@ class SpotifyDownloads(
         tracks: List<SpotifyTrack>,
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ): SpotifyDownloadResult {
-        val wanted = tracks.distinctBy { it.id }
-        val songs = LinkedHashMap<String, SongItem>()
-        var notFound = 0
-        var unreachable = 0
-        var done = 0
-        onProgress(0, wanted.size)
-        for (batch in wanted.chunked(BATCH)) {
-            currentCoroutineContext().ensureActive()
-            resolver.resolveAll(batch).forEach { resolution ->
-                when (resolution) {
-                    // The song that would play for the track, also when the match is not a confident one.
-                    is SpotifyResolution.Matched -> songs.getOrPut(resolution.song.id) { resolution.song }
-                    SpotifyResolution.NoMatch -> notFound++
-                    is SpotifyResolution.Failed -> unreachable++
-                }
-            }
-            done += batch.size
-            onProgress(done, wanted.size)
-        }
-        val queued = if (songs.isEmpty()) 0 else downloads.queue(songs.values.toList())
-        return SpotifyDownloadResult(queued = queued, found = songs.size, notFound = notFound, unreachable = unreachable)
-    }
-
-    private companion object {
-        const val BATCH = 10
+        val found = resolver.resolveList(tracks, onProgress)
+        val queued = if (found.songs.isEmpty()) 0 else downloads.queue(found.songs)
+        return SpotifyDownloadResult(queued = queued, found = found.songs.size, notFound = found.notFound, unreachable = found.unreachable)
     }
 }

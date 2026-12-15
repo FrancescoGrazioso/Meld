@@ -40,6 +40,12 @@ data class SpotifyHomeShelf(
     val compact: Boolean = false,
     /** Whom a row made by Meld is about, for its title: the artist of [LIKE_LISTENED]. */
     val subject: String? = null,
+    /**
+     * What the row is known by in the order the user gives the rows, see [inUserOrder]. A row of Spotify's is
+     * known by its section, which is the same at every visit while its place and its title are not ("Good
+     * morning", "More like X"); a row Meld makes by its [key].
+     */
+    val orderName: String = key,
 ) {
     companion object {
         const val NEW_RELEASES = "new-releases"
@@ -122,6 +128,8 @@ class SpotifyInHome(
     private val browse: suspend (uri: String) -> SpotifyHomeFeed = { throw SpotifyError.Changed("No browse pages here") },
     /** Rows made from what the user plays here; they are extras, and a feed without them is still the feed. */
     private val fromListening: suspend () -> List<SpotifyHomeShelf> = { emptyList() },
+    /** The order the user gave the rows of the home feed, see [inUserOrder]; empty for the feed's own. */
+    order: Flow<List<String>> = flowOf(emptyList()),
 ) {
     private data class Content(
         val shelves: List<SpotifyHomeShelf> = emptyList(),
@@ -135,14 +143,24 @@ class SpotifyInHome(
 
     private val content = MutableStateFlow(Content())
     private val requests = MutableStateFlow(0)
+    private val feed = MutableStateFlow<List<SpotifyHomeShelf>>(emptyList())
+
+    /**
+     * The rows of the home feed as they last came, in the feed's own order, for the user to order them: also
+     * while the home screen shows the page of a category, whose rows are not these. Empty until the feed
+     * has loaded for this account.
+     */
+    val feedRows: StateFlow<List<SpotifyHomeShelf>> = feed
 
     val state: StateFlow<SpotifyInHomeState> =
-        combine(connection.state, enabled, content) { session, isEnabled, loaded ->
+        combine(connection.state, enabled, content, order) { session, isEnabled, loaded, placed ->
             val shown = isEnabled && session is SpotifyConnectionState.Connected
+            // The order is of the home feed: the page of a category has rows of its own, in Spotify's order.
+            val rows = if (loaded.selected == null) loaded.shelves.inUserOrder(placed, SpotifyHomeShelf::orderName) else loaded.shelves
             SpotifyInHomeState(
                 session,
                 isEnabled,
-                if (shown) loaded.shelves else emptyList(),
+                if (shown) rows else emptyList(),
                 loaded.error.takeIf { shown },
                 loaded.loaded,
                 if (shown) loaded.categories else emptyList(),
@@ -163,6 +181,7 @@ class SpotifyInHome(
                     account = isConnected
                     loaded = null
                     content.value = Content()
+                    feed.value = emptyList()
                     selection.value = null
                 }
                 if (!isConnected || !isEnabled || loaded == request) return@collectLatest
@@ -175,6 +194,7 @@ class SpotifyInHome(
                     if (picked != null && shelves.isEmpty()) throw SpotifyError.Changed("Empty page for ${picked.uri}")
                     val chips = content.value.categories.ifEmpty { readCategories() }
                     content.value = Content(shelves, loaded = true, categories = chips, selected = picked)
+                    if (picked == null) feed.value = shelves
                     loaded = request
                 } catch (cancellation: CancellationException) {
                     throw cancellation
@@ -243,7 +263,15 @@ internal fun SpotifyHomeFeed.shelves(): List<SpotifyHomeShelf> {
     sections.forEachIndexed { index, section ->
         val title = section.title ?: greeting
         // Spotify can repeat an item within a section, and a card is keyed by what it opens.
-        val shelf = SpotifyHomeShelf("$index:${section.uri}", title, section.items.map { it.toEntry() }.distinctBy { it.key }, compact = index == 0)
+        val shelf =
+            SpotifyHomeShelf(
+                key = "$index:${section.uri}",
+                title = title,
+                entries = section.items.map { it.toEntry() }.distinctBy { it.key },
+                compact = index == 0,
+                // A section Spotify sends without a name of its own is known by its title, which is all there is.
+                orderName = section.uri.ifBlank { title.orEmpty().trim().lowercase() }.ifBlank { "$index" }.asOrderName(),
+            )
         val slot = title?.trim()?.lowercase()?.takeIf { it.isNotEmpty() && !shelf.compact } ?: shelf.key
         byTitle[slot] = byTitle[slot]?.let { first -> first.copy(entries = (first.entries + shelf.entries).distinctBy { it.key }) } ?: shelf
     }

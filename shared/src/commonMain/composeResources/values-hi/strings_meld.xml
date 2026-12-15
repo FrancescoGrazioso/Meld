@@ -153,4 +153,15 @@
     <string name="meld_local_cover_change">कवर बदलें</string>
     <string name="meld_local_cover_change_description">इस गाने के लिए एक तस्वीर चुनें</string>
     <string name="meld_local_cover_remove">कस्टम कवर हटाएं</string>
+    <string name="meld_to_playlist_matching">ये गाने YouTube Music पर खोजे जा रहे हैं…</string>
+    <plurals name="meld_to_playlist_left_out">
+        <item quantity="one">%1$d गाना YouTube Music पर नहीं है और छोड़ दिया गया है।</item>
+        <item quantity="other">%1$d गाने YouTube Music पर नहीं हैं और छोड़ दिए गए हैं।</item>
+    </plurals>
+    <string name="meld_to_playlist_none">इनमें से कोई भी गाना YouTube Music पर नहीं है।</string>
+    <string name="meld_home_order">Spotify की पंक्तियों का क्रम</string>
+    <string name="meld_home_order_description">मुख्य पेज की Spotify पंक्तियों को खींचकर अपनी पसंद के क्रम में रखें। Spotify बाद में जो पंक्तियां जोड़ता है वे सबसे नीचे जाती हैं।</string>
+    <string name="meld_home_order_empty">मुख्य पेज के लोड होने के बाद पंक्तियां यहां दिखती हैं।</string>
+    <string name="meld_auto_order">Spotify फ़ोल्डर का क्रम</string>
+    <string name="meld_auto_order_description">पसंद किए गए गाने और अपनी प्लेलिस्ट को खींचकर उस क्रम में रखें जिसमें कार उन्हें दिखाए। नई प्लेलिस्ट सबसे नीचे जाती हैं।</string>
 </resources>
