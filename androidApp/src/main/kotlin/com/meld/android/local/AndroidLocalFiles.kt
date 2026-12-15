@@ -114,3 +114,14 @@ internal fun localFileResource(song: SongItem): PlaybackResource? {
         allowPlaybackTrackingFallback = false,
     )
 }
+
+/**
+ * Whether the player was handed a file Meld listed ([localFileResource]).
+ *
+ * Such a file goes by the profile of a downloaded song so that it is not copied into the audio cache, and that
+ * profile also has the app check that a download plays as long as its header says, to find one that was cut
+ * short. A file of the device is not a download: an MP3 of variable bitrate with no length in its header is
+ * given a length worked out from its first frame, often several times the real one, and would end in a
+ * playback error where it simply ends.
+ */
+internal fun PlaybackResource.isLocalFile(): Boolean = localTrackId(videoId) != null

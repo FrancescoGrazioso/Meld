@@ -17,6 +17,7 @@ import androidx.media3.extractor.PositionHolder
 import androidx.media3.extractor.SeekMap
 import androidx.media3.extractor.SniffFailure
 import androidx.media3.extractor.TrackOutput
+import com.meld.android.local.isLocalFile
 import com.metrolist.shared.playback.CACHED_AUDIO_PROFILE_ID
 import com.metrolist.shared.playback.IncompleteCachedAudioException
 import com.metrolist.shared.playback.cachedAudioEndedEarly
@@ -24,7 +25,8 @@ import com.metrolist.shared.youtube.playback.PlaybackResource
 
 @OptIn(UnstableApi::class)
 internal fun PlaybackResource.audioExtractorsFactory(): ExtractorsFactory =
-    if (profileId == CACHED_AUDIO_PROFILE_ID) CachedAudioExtractorsFactory() else DefaultExtractorsFactory()
+    // Meld: a file of the device is whole whatever its header says of its length; the check is for the app's own downloads.
+    if (profileId == CACHED_AUDIO_PROFILE_ID && !isLocalFile()) CachedAudioExtractorsFactory() else DefaultExtractorsFactory()
 
 /**
  * Fails cached files whose samples stop well before the container duration. Media3 otherwise plays silence or skips
