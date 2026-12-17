@@ -184,11 +184,15 @@
     <!-- Translators: Spotify setting that opens a list where the user orders the Spotify rows of the home screen. -->
     <string name="meld_home_order">Order of the Spotify rows</string>
     <!-- Translators: Description of the setting, and of the list, where the user orders the Spotify rows of the home screen. -->
-    <string name="meld_home_order_description">Drag the Spotify rows of Home into the order you want. Rows Spotify adds later go to the bottom.</string>
+    <string name="meld_home_order_description">Drag the Spotify rows of Home into the order you want, and turn off the ones you do not want to see. Rows Spotify adds later go to the bottom.</string>
     <!-- Translators: Shown in place of the list of Spotify rows to order while the home screen has not loaded them yet. -->
     <string name="meld_home_order_empty">The rows are listed here once Home has loaded them.</string>
     <!-- Translators: Spotify setting that opens a list where the user orders the lists of the Spotify folder shown in Android Auto. -->
     <string name="meld_auto_order">Order of the Spotify folder</string>
     <!-- Translators: Description of the setting, and of the list, where the user orders the lists of the Spotify folder shown in Android Auto. -->
     <string name="meld_auto_order_description">Drag Liked Songs and your playlists into the order the car shows them in. New playlists go to the bottom.</string>
+    <!-- Translators: Spotify setting that copies a text to the clipboard, for a bug report on the order of the liked songs. -->
+    <string name="meld_liked_order_report">Copy a report of the liked songs order</string>
+    <!-- Translators: Description of the setting that copies a report of the liked songs order. -->
+    <string name="meld_liked_order_report_description">For a bug report on the order of your liked songs. It holds positions and dates only: no song, artist or account.</string>
 </resources>

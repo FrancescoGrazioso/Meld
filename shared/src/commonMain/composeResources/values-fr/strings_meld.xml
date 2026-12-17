@@ -166,8 +166,10 @@
     </plurals>
     <string name="meld_to_playlist_none">Aucun de ces titres n'est sur YouTube Music.</string>
     <string name="meld_home_order">Ordre des rangées Spotify</string>
-    <string name="meld_home_order_description">Faites glisser les rangées Spotify de l'Accueil dans l'ordre souhaité. Les rangées que Spotify ajoute par la suite vont à la fin.</string>
+    <string name="meld_home_order_description">Faites glisser les rangées Spotify de l'Accueil dans l'ordre souhaité et désactivez celles que vous ne voulez pas voir. Les rangées que Spotify ajoute par la suite vont à la fin.</string>
     <string name="meld_home_order_empty">Les rangées apparaissent ici une fois que l'Accueil les a chargées.</string>
     <string name="meld_auto_order">Ordre du dossier Spotify</string>
     <string name="meld_auto_order_description">Faites glisser Titres likés et vos playlists dans l'ordre où la voiture doit les afficher. Les nouvelles playlists vont à la fin.</string>
+    <string name="meld_liked_order_report">Copier un rapport sur l'ordre des titres likés</string>
+    <string name="meld_liked_order_report_description">Pour signaler un problème dans l'ordre de vos titres likés. Il ne contient que des positions et des dates : aucun titre, artiste ou compte.</string>
 </resources>

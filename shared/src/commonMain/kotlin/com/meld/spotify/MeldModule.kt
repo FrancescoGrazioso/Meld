@@ -29,6 +29,7 @@ import com.meld.spotify.library.SpotifyCollectionActions
 import com.meld.spotify.library.SpotifyInAuto
 import com.meld.spotify.library.SpotifyToPlaylist
 import com.meld.spotify.library.HostAddToPlaylist
+import com.meld.spotify.library.turnedOffIn
 import com.meld.spotify.library.userOrderOf
 import com.meld.spotify.library.SessionSpotifyPlaylists
 import com.meld.spotify.library.SpotifyInHome
@@ -238,6 +239,7 @@ fun meldModule(
                 browse = { uri -> owner.call { browsePage(uri) } },
                 fromListening = { if (Settings.shared.meldHomeFromListening) get<SpotifyFromListening>().shelves() else emptyList() },
                 order = snapshotFlow { userOrderOf(Settings.shared.meldSpotifyHomeOrder) },
+                off = snapshotFlow { turnedOffIn(Settings.shared.meldSpotifyHomeOrder) },
             )
         }
         single {

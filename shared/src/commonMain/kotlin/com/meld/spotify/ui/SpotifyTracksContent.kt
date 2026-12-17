@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -58,12 +59,13 @@ import com.meld.spotify.library.SpotifyToPlaylist
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.meld.spotify.library.SpotifyDownloadUi
+import com.meld.spotify.library.SpotifyTrackOrder
 import com.meld.spotify.library.SpotifyTrackSort
 import com.meld.spotify.library.SpotifyTracksViewModel
 import com.meld.spotify.library.arranged
 import com.meld.spotify.library.isSpotifyArrangement
-import com.meld.spotify.library.spotifySortOf
-import com.meld.spotify.library.withSpotifySort
+import com.meld.spotify.library.spotifyOrderOf
+import com.meld.spotify.library.withSpotifyOrder
 import com.meld.spotify.library.playableTrack
 import com.meld.spotify.library.toEntry
 import com.meld.spotify.library.toLibraryEntry
@@ -94,6 +96,8 @@ import com.metrolist.shared.generated.resources.menu_copy_link
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.pin_to_speed_dial
 import com.metrolist.shared.generated.resources.play_next
+import com.metrolist.shared.generated.resources.playlist_direction_ascending
+import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.generated.resources.playlist_order_original
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.unpin_from_speed_dial
@@ -210,7 +214,8 @@ internal fun SpotifyTracksContent(
         var query by rememberSaveable { mutableStateOf("") }
         var searching by rememberSaveable { mutableStateOf(false) }
         val sortKey = "$type:$id"
-        var sort by rememberSaveable { mutableStateOf(spotifySortOf(Settings.shared.meldSpotifySorts, sortKey)) }
+        val storedOrders = Settings.shared.meldSpotifySorts
+        val trackOrder = remember(storedOrders, sortKey) { spotifyOrderOf(storedOrders, sortKey) }
         var overflow by remember { mutableStateOf(false) }
         val clipboard = LocalClipboard.current
         val uiScope = rememberCoroutineScope()
@@ -226,7 +231,7 @@ internal fun SpotifyTracksContent(
             }.let { }
         }
         var sortMenu by remember { mutableStateOf(false) }
-        val plain = isSpotifyArrangement(query, sort)
+        val plain = isSpotifyArrangement(query, trackOrder)
         // A search or another order is over the whole list, so the rest of it is loaded; reordering needs Spotify's order.
         LaunchedEffect(plain, tracks.complete, tracks.error) {
             if (!plain) {
@@ -234,7 +239,7 @@ internal fun SpotifyTracksContent(
                 if (!tracks.complete && tracks.error == null) viewModel.loadAll()
             }
         }
-        val items = remember(dragged, tracks.items, query, sort) { (dragged ?: tracks.items).arranged(query, sort) }
+        val items = remember(dragged, tracks.items, query, trackOrder) { (dragged ?: tracks.items).arranged(query, trackOrder) }
         val keys = remember(items) { items.rowKeys() }
 
         fun moveBefore(
@@ -316,7 +321,7 @@ internal fun SpotifyTracksContent(
                                 if (canPlay && tracks.items.any { it.playableTrack != null }) {
                                     {
                                         HeaderPlaybackButtons(
-                                            onPlayAll = { viewModel.play(title = title) },
+                                            onPlayAll = { if (trackOrder.isSpotifys) viewModel.play(title = title) else viewModel.playInOrder(trackOrder, title) },
                                             onShuffle = { viewModel.shuffle(title) },
                                             playLabel = stringResource(Res.string.play),
                                             shuffleLabel = stringResource(Res.string.shuffle),
@@ -389,26 +394,15 @@ internal fun SpotifyTracksContent(
                                             Icon(MetrolistIcons.Outlined.Search, contentDescription = stringResource(Res.string.search))
                                         }
                                         Box {
-                                            IconToggleButton(checked = sort != SpotifyTrackSort.SPOTIFY, onCheckedChange = { sortMenu = true }) {
+                                            IconToggleButton(checked = !trackOrder.isSpotifys, onCheckedChange = { sortMenu = true }) {
                                                 Icon(
                                                     MetrolistIcons.Outlined.Tune,
                                                     contentDescription = stringResource(Res.string.meld_spotify_sort),
                                                 )
                                             }
-                                            DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
-                                                SpotifyTrackSort.entries.forEach { option ->
-                                                    DropdownMenuItem(
-                                                        text = { Text(stringResource(option.label())) },
-                                                        leadingIcon = {
-                                                            if (option == sort) Icon(MetrolistIcons.Filled.Check, contentDescription = null)
-                                                        },
-                                                        onClick = {
-                                                            sort = option
-                                                            sortMenu = false
-                                                            Settings.shared.meldSpotifySorts = withSpotifySort(Settings.shared.meldSpotifySorts, sortKey, option)
-                                                        },
-                                                    )
-                                                }
+                                            SortMenu(expanded = sortMenu, order = trackOrder, onDismiss = { sortMenu = false }) {
+                                                sortMenu = false
+                                                Settings.shared.meldSpotifySorts = withSpotifyOrder(Settings.shared.meldSpotifySorts, sortKey, it)
                                             }
                                         }
                                     }
@@ -825,6 +819,32 @@ private fun spotifyLink(
         SpotifyCollectionType.ARTIST -> "https://open.spotify.com/artist/$id"
         else -> null
     }
+
+/** What to order the list by, and under it which way. Another thing to order by starts the way that is usual for it. */
+@Composable
+private fun SortMenu(
+    expanded: Boolean,
+    order: SpotifyTrackOrder,
+    onDismiss: () -> Unit,
+    onOrder: (SpotifyTrackOrder) -> Unit,
+) {
+    @Composable
+    fun choice(
+        label: String,
+        chosen: Boolean,
+        choose: SpotifyTrackOrder,
+    ) = DropdownMenuItem(
+        text = { Text(label) },
+        leadingIcon = { if (chosen) Icon(MetrolistIcons.Filled.Check, contentDescription = null) },
+        onClick = { onOrder(if (chosen) order else choose) },
+    )
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+        SpotifyTrackSort.entries.forEach { choice(stringResource(it.label()), it == order.sort, SpotifyTrackOrder(it)) }
+        HorizontalDivider()
+        choice(stringResource(Res.string.playlist_direction_ascending), !order.descending, order.copy(descending = false))
+        choice(stringResource(Res.string.playlist_direction_descending), order.descending, order.copy(descending = true))
+    }
+}
 
 /** The name of a way to order the list. */
 private fun SpotifyTrackSort.label() =

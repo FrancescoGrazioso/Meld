@@ -16,6 +16,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,6 +29,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.meld.spotify.SpotifyError
@@ -35,6 +38,7 @@ import com.meld.spotify.library.SpotifyInAuto
 import com.meld.spotify.library.SpotifyInHome
 import com.meld.spotify.library.asUserOrderText
 import com.meld.spotify.library.inUserOrder
+import com.meld.spotify.library.turnedOffIn
 import com.meld.spotify.library.userOrderAfterMove
 import com.meld.spotify.library.userOrderOf
 import com.meld.spotify.library.userOrderShowing
@@ -47,6 +51,7 @@ import com.metrolist.shared.generated.resources.meld_home_order_description
 import com.metrolist.shared.generated.resources.meld_home_order_empty
 import com.metrolist.shared.generated.resources.meld_spotify_liked_songs
 import com.metrolist.shared.generated.resources.reset
+import com.metrolist.shared.generated.resources.show_on_home
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.Dialog
@@ -76,6 +81,13 @@ private data class OrderRow(
     val title: String,
 )
 
+/** For a list whose rows can also be turned off: [off] are the names of those that are, [label] what a switch says it does. */
+private class RowSwitches(
+    val label: String,
+    val off: Set<String>,
+    val onChange: (off: Set<String>) -> Unit,
+)
+
 /** The dialog [SpotifyOrderEditor] asks for, if any. Each host draws it once, with Meld's other dialogs. */
 @Composable
 internal fun SpotifyOrderHost() {
@@ -86,13 +98,20 @@ internal fun SpotifyOrderHost() {
             val shelves = home?.feedRows?.collectAsState()?.value.orEmpty()
             // Rows that share a name move as one, and are listed as one: by the first of them.
             val rows = shelves.map { OrderRow(it.orderName, it.shownTitle()) }.distinctBy { it.name }
+            val off = turnedOffIn(settings.meldSpotifyHomeOrder)
             OrderDialog(
                 title = stringResource(Res.string.meld_home_order),
                 description = stringResource(Res.string.meld_home_order_description),
                 rows = rows,
                 empty = stringResource(Res.string.meld_home_order_empty),
                 order = userOrderOf(settings.meldSpotifyHomeOrder),
-                onOrder = { settings.meldSpotifyHomeOrder = it.asUserOrderText() },
+                onOrder = { settings.meldSpotifyHomeOrder = it.asUserOrderText(off) },
+                switches =
+                    RowSwitches(
+                        label = stringResource(Res.string.show_on_home),
+                        off = off,
+                        onChange = { settings.meldSpotifyHomeOrder = userOrderOf(settings.meldSpotifyHomeOrder).asUserOrderText(it) },
+                    ),
             )
         }
 
@@ -128,6 +147,7 @@ internal fun SpotifyOrderHost() {
 /**
  * A list to drag into order. [rows] come as their source has them and are shown as [order] places them;
  * null while they load. Every move is kept at once through [onOrder]; an empty order is the source's own again.
+ * With [switches] each row can be turned off as well: it stays in the list, to be turned on again.
  */
 @Composable
 private fun OrderDialog(
@@ -137,6 +157,7 @@ private fun OrderDialog(
     empty: String,
     order: List<String>,
     onOrder: (List<String>) -> Unit,
+    switches: RowSwitches? = null,
 ) {
     val close = { SpotifyOrderEditor.editing = null }
     // What is on screen: what the order says, until a drag moves a row, and again once the drag is kept.
@@ -200,7 +221,22 @@ private fun OrderDialog(
                                         modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
-                                        Text(row.title, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        val on = switches == null || row.name !in switches.off
+                                        Text(
+                                            text = row.title,
+                                            color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                            modifier = Modifier.weight(1f),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        if (switches != null) {
+                                            val label = "${switches.label}: ${row.title}"
+                                            Switch(
+                                                checked = on,
+                                                onCheckedChange = { switches.onChange(if (it) switches.off - row.name else switches.off + row.name) },
+                                                modifier = Modifier.padding(start = 8.dp).semantics { contentDescription = label },
+                                            )
+                                        }
                                         val up = index > 0
                                         val down = index < shown.lastIndex
                                         ReorderMenu(
@@ -221,8 +257,9 @@ private fun OrderDialog(
                         onClick = {
                             stay(top = true)
                             onOrder(emptyList())
+                            switches?.onChange(emptySet())
                         },
-                        enabled = order.isNotEmpty(),
+                        enabled = order.isNotEmpty() || !switches?.off.isNullOrEmpty(),
                         shapes = ButtonDefaults.shapes(),
                     ) {
                         Text(stringResource(Res.string.reset))

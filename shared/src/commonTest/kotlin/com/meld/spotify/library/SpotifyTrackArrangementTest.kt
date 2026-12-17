@@ -44,40 +44,74 @@ class SpotifyTrackArrangementTest {
 
     @Test
     fun thePlainViewIsTheListItself() {
-        assertSame(list, list.arranged("", SpotifyTrackSort.SPOTIFY))
-        assertSame(list, list.arranged("   ", SpotifyTrackSort.SPOTIFY))
+        assertSame(list, list.arranged("", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY)))
+        assertSame(list, list.arranged("   ", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY)))
     }
 
     @Test
     fun searchLooksAtTitleArtistAndAlbumAndWantsEveryWord() {
-        assertEquals(listOf("a", "b"), ids(list.arranged("linkin", SpotifyTrackSort.SPOTIFY)))
-        assertEquals(listOf("c"), ids(list.arranged("demon good", SpotifyTrackSort.SPOTIFY)))
-        assertEquals(listOf("b"), ids(list.arranged("METEORA faint", SpotifyTrackSort.SPOTIFY)))
-        assertEquals(emptyList(), ids(list.arranged("linkin demon", SpotifyTrackSort.SPOTIFY)))
+        assertEquals(listOf("a", "b"), ids(list.arranged("linkin", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY))))
+        assertEquals(listOf("c"), ids(list.arranged("demon good", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY))))
+        assertEquals(listOf("b"), ids(list.arranged("METEORA faint", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY))))
+        assertEquals(emptyList(), ids(list.arranged("linkin demon", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY))))
     }
 
     @Test
     fun eachOrderSortsTheTracksAndLeavesOutWhatHasNone() {
-        assertEquals(listOf("b", "c", "a"), ids(list.arranged("", SpotifyTrackSort.TITLE)))
-        assertEquals(listOf("c", "a", "b"), ids(list.arranged("", SpotifyTrackSort.ARTIST)))
-        assertEquals(listOf("c", "a", "b"), ids(list.arranged("", SpotifyTrackSort.ALBUM)))
-        assertEquals(listOf("b", "a", "c"), ids(list.arranged("", SpotifyTrackSort.DURATION)))
+        assertEquals(listOf("b", "c", "a"), ids(list.arranged("", SpotifyTrackOrder(SpotifyTrackSort.TITLE))))
+        assertEquals(listOf("c", "a", "b"), ids(list.arranged("", SpotifyTrackOrder(SpotifyTrackSort.ARTIST))))
+        assertEquals(listOf("c", "a", "b"), ids(list.arranged("", SpotifyTrackOrder(SpotifyTrackSort.ALBUM))))
+        assertEquals(listOf("b", "a", "c"), ids(list.arranged("", SpotifyTrackOrder(SpotifyTrackSort.DURATION))))
         // Newest first; the one Spotify gives no date for comes last.
-        assertEquals(listOf("b", "a", "c"), ids(list.arranged("", SpotifyTrackSort.DATE_ADDED)))
+        assertEquals(listOf("b", "a", "c"), ids(list.arranged("", SpotifyTrackOrder(SpotifyTrackSort.DATE_ADDED))))
+    }
+
+    @Test
+    fun eachOrderCanGoTheOtherWay() {
+        fun SpotifyTrackSort.turned() = ids(list.arranged("", SpotifyTrackOrder(this, descending = !startsDescending)))
+        assertEquals(listOf("a", "c", "b"), SpotifyTrackSort.TITLE.turned())
+        // Tracks that are equal stay as Spotify has them, whichever way the list goes.
+        assertEquals(listOf("a", "b", "c"), SpotifyTrackSort.ARTIST.turned())
+        assertEquals(listOf("a", "b", "c"), SpotifyTrackSort.ALBUM.turned())
+        assertEquals(listOf("c", "a", "b"), SpotifyTrackSort.DURATION.turned())
+        // Oldest first, and the one without a date is still last.
+        assertEquals(listOf("a", "b", "c"), SpotifyTrackSort.DATE_ADDED.turned())
+        // Added together, all with one date: the other way still shows the list from its other end.
+        val together = list.take(3).map { it.copy(addedAt = "2026-01-03T10:00:00Z") }
+        assertEquals(listOf("a", "b", "c"), ids(together.arranged("", SpotifyTrackOrder(SpotifyTrackSort.DATE_ADDED))))
+        assertEquals(listOf("c", "b", "a"), ids(together.arranged("", SpotifyTrackOrder(SpotifyTrackSort.DATE_ADDED, descending = false))))
+        // Spotify's own order from its end: no plain view any more, so nothing can be moved in it.
+        assertEquals(listOf("c", "b", "a"), SpotifyTrackSort.SPOTIFY.turned())
+        assertEquals(false, isSpotifyArrangement("", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY, descending = true)))
+        assertEquals(listOf("b", "a"), ids(list.arranged("linkin", SpotifyTrackOrder(SpotifyTrackSort.SPOTIFY, descending = true))))
     }
 
     @Test
     fun theOrderOfEachListIsRememberedAndSpotifysOwnIsNotKept() {
         var stored = ""
-        assertEquals(SpotifyTrackSort.SPOTIFY, spotifySortOf(stored, "PLAYLIST:a"))
-        stored = withSpotifySort(stored, "PLAYLIST:a", SpotifyTrackSort.TITLE)
-        stored = withSpotifySort(stored, "ALBUM:b", SpotifyTrackSort.DURATION)
-        stored = withSpotifySort(stored, "PLAYLIST:a", SpotifyTrackSort.ARTIST)
-        assertEquals(SpotifyTrackSort.ARTIST, spotifySortOf(stored, "PLAYLIST:a"))
-        assertEquals(SpotifyTrackSort.DURATION, spotifySortOf(stored, "ALBUM:b"))
-        stored = withSpotifySort(stored, "PLAYLIST:a", SpotifyTrackSort.SPOTIFY)
+        assertEquals(SpotifyTrackOrder(), spotifyOrderOf(stored, "PLAYLIST:a"))
+        stored = withSpotifyOrder(stored, "PLAYLIST:a", SpotifyTrackOrder(SpotifyTrackSort.TITLE))
+        stored = withSpotifyOrder(stored, "ALBUM:b", SpotifyTrackOrder(SpotifyTrackSort.DURATION))
+        stored = withSpotifyOrder(stored, "PLAYLIST:a", SpotifyTrackOrder(SpotifyTrackSort.ARTIST))
+        assertEquals(SpotifyTrackOrder(SpotifyTrackSort.ARTIST), spotifyOrderOf(stored, "PLAYLIST:a"))
+        assertEquals(SpotifyTrackOrder(SpotifyTrackSort.DURATION), spotifyOrderOf(stored, "ALBUM:b"))
+        stored = withSpotifyOrder(stored, "PLAYLIST:a", SpotifyTrackOrder())
         assertEquals("ALBUM:b=DURATION", stored)
         // Only the newest lists are kept.
-        assertEquals("c=TITLE", withSpotifySort(stored, "c", SpotifyTrackSort.TITLE, limit = 1))
+        assertEquals("c=TITLE", withSpotifyOrder(stored, "c", SpotifyTrackOrder(SpotifyTrackSort.TITLE), limit = 1))
+    }
+
+    @Test
+    fun theWayAnOrderGoesIsRememberedAndWhatWasKeptBeforeThereWasOneStillCounts() {
+        SpotifyTrackSort.entries.forEach { sort ->
+            listOf(true, false).forEach { descending ->
+                val order = SpotifyTrackOrder(sort, descending)
+                assertEquals(order, spotifyOrderOf(withSpotifyOrder("", "PLAYLIST:a", order), "PLAYLIST:a"))
+            }
+        }
+        assertEquals(SpotifyTrackOrder(SpotifyTrackSort.DATE_ADDED, descending = true), spotifyOrderOf("PLAYLIST:a=DATE_ADDED", "PLAYLIST:a"))
+        assertEquals(SpotifyTrackOrder(SpotifyTrackSort.TITLE, descending = false), spotifyOrderOf("PLAYLIST:a=TITLE", "PLAYLIST:a"))
+        assertEquals("PLAYLIST:a=TITLE:DESC", withSpotifyOrder("", "PLAYLIST:a", SpotifyTrackOrder(SpotifyTrackSort.TITLE, descending = true)))
+        assertEquals(SpotifyTrackOrder(), spotifyOrderOf("PLAYLIST:a=NONSENSE:DESC", "PLAYLIST:a"))
     }
 }

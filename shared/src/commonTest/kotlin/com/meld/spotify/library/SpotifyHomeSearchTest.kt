@@ -74,6 +74,7 @@ private class Home(
     var pages = mapOf<String, SpotifyHomeFeed>()
     val browsed = mutableListOf<String>()
     val order = MutableStateFlow(emptyList<String>())
+    val off = MutableStateFlow(emptySet<String>())
     val home =
         SpotifyInHome(
             scope = scope,
@@ -93,6 +94,7 @@ private class Home(
             },
             fromListening = { fromListening() },
             order = order,
+            off = off,
         )
     val state get() = home.state.value
     val titles get() = state.shelves.map { it.title }
@@ -158,9 +160,25 @@ class SpotifyInHomeTest {
             home.select(null)
             assertEquals(listOf<String?>("Radio", "Mixes", "Shortcuts", null), titles)
 
-            // Reset: Spotify's own order again. Another account starts with nothing to order.
+            // Reset: Spotify's own order again.
             order.value = emptyList()
             assertEquals(natural, titles)
+
+            // A row that is turned off is not shown, and still listed to be turned on again; a category's page has all of its rows.
+            off.value = setOf("spotify:section:Mixes", SpotifyHomeShelf.NEW_RELEASES)
+            assertEquals(listOf<String?>("Shortcuts", "Radio"), titles)
+            assertEquals(natural, home.feedRows.value.map { it.title })
+            home.select(pop)
+            assertEquals(listOf<String?>("Mixes", "Pop hits"), titles)
+            home.select(null)
+            // With every row off there is nothing of Spotify's to stand in for the usual home screen.
+            off.value = home.feedRows.value.mapTo(hashSetOf()) { it.orderName }
+            assertEquals(emptyList(), titles)
+            assertFalse(state.replacesHome(wanted = true))
+            off.value = emptySet()
+            assertEquals(natural, titles)
+
+            // Another account starts with nothing to order.
             session.state.value = Disconnected
             assertEquals(emptyList(), home.feedRows.value)
         }

@@ -184,8 +184,10 @@
     </plurals>
     <string name="meld_to_playlist_none">لا توجد أي من هذه الأغاني على YouTube Music.</string>
     <string name="meld_home_order">ترتيب صفوف Spotify</string>
-    <string name="meld_home_order_description">اسحب صفوف Spotify في الرئيسية إلى الترتيب الذي تريده. الصفوف التي يضيفها Spotify لاحقًا توضع في الأسفل.</string>
+    <string name="meld_home_order_description">اسحب صفوف Spotify في الرئيسية إلى الترتيب الذي تريده، وأوقف الصفوف التي لا تريد رؤيتها. الصفوف التي يضيفها Spotify لاحقًا توضع في الأسفل.</string>
     <string name="meld_home_order_empty">تظهر الصفوف هنا بعد أن تحمّلها الرئيسية.</string>
     <string name="meld_auto_order">ترتيب مجلد Spotify</string>
     <string name="meld_auto_order_description">اسحب الأغاني المفضلة وقوائم التشغيل إلى الترتيب الذي تعرضها به السيارة. قوائم التشغيل الجديدة توضع في الأسفل.</string>
+    <string name="meld_liked_order_report">نسخ تقرير عن ترتيب الأغاني المفضلة</string>
+    <string name="meld_liked_order_report_description">للإبلاغ عن خطأ في ترتيب أغانيك المفضلة. يحتوي على المواضع والتواريخ فقط: لا أغنية ولا فنان ولا حساب.</string>
 </resources>

@@ -160,8 +160,10 @@
     </plurals>
     <string name="meld_to_playlist_none">इनमें से कोई भी गाना YouTube Music पर नहीं है।</string>
     <string name="meld_home_order">Spotify की पंक्तियों का क्रम</string>
-    <string name="meld_home_order_description">मुख्य पेज की Spotify पंक्तियों को खींचकर अपनी पसंद के क्रम में रखें। Spotify बाद में जो पंक्तियां जोड़ता है वे सबसे नीचे जाती हैं।</string>
+    <string name="meld_home_order_description">मुख्य पेज की Spotify पंक्तियों को खींचकर अपनी पसंद के क्रम में रखें, और जिन्हें नहीं देखना चाहते उन्हें बंद करें। Spotify बाद में जो पंक्तियां जोड़ता है वे सबसे नीचे जाती हैं।</string>
     <string name="meld_home_order_empty">मुख्य पेज के लोड होने के बाद पंक्तियां यहां दिखती हैं।</string>
     <string name="meld_auto_order">Spotify फ़ोल्डर का क्रम</string>
     <string name="meld_auto_order_description">पसंद किए गए गाने और अपनी प्लेलिस्ट को खींचकर उस क्रम में रखें जिसमें कार उन्हें दिखाए। नई प्लेलिस्ट सबसे नीचे जाती हैं।</string>
+    <string name="meld_liked_order_report">पसंद किए गए गानों के क्रम की रिपोर्ट कॉपी करें</string>
+    <string name="meld_liked_order_report_description">पसंद किए गए गानों के क्रम में गड़बड़ी की रिपोर्ट के लिए। इसमें केवल स्थान और तारीखें होती हैं: कोई गाना, कलाकार या खाता नहीं।</string>
 </resources>

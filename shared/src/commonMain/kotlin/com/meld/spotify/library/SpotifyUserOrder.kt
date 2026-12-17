@@ -5,14 +5,26 @@ package com.meld.spotify.library
  * of the car's Spotify folder. It is a list of names, the first one first, and holds every name the user has
  * ever placed, also those the list does not have just now, so that a row that comes back finds its place.
  *
- * Kept in the settings as text, one name a line.
+ * Kept in the settings as text, one name a line. The names of what the user turned off are in the same text,
+ * see [turnedOffIn]: they say nothing of the order.
  */
-internal fun userOrderOf(text: String): List<String> = text.lineSequence().filter { it.isNotEmpty() }.toList()
+internal fun userOrderOf(text: String): List<String> = text.lineSequence().filter { it.isNotEmpty() && it[0] != OFF }.toList()
 
-internal fun List<String>.asUserOrderText(): String = joinToString("\n")
+/**
+ * The names of the rows the user turned off. They are only not shown: a row that is off keeps its place, is
+ * still listed where the rows are ordered, and is turned on again there.
+ */
+internal fun turnedOffIn(text: String): Set<String> = text.lineSequence().filter { it.length > 1 && it[0] == OFF }.mapTo(linkedSetOf()) { it.drop(1) }
+
+/** The text the settings keep for the order and for the names that are [off]. */
+internal fun List<String>.asUserOrderText(off: Set<String> = emptySet()): String =
+    (this + off.toList().takeLast(MAX_PLACED).map { "$OFF$it" }).joinToString("\n")
+
+/** What the line of a name that is turned off starts with; no name has it, see [asOrderName]. */
+private const val OFF = '\t'
 
 /** A name as an order keeps it: on one line. */
-internal fun String.asOrderName(): String = replace('\n', ' ').replace('\r', ' ')
+internal fun String.asOrderName(): String = replace('\n', ' ').replace('\r', ' ').replace(OFF, ' ')
 
 /**
  * The list as the user ordered it. What the [order] names comes first, as it says; what it has never heard of
