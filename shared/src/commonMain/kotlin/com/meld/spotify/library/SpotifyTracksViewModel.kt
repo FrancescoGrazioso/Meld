@@ -351,6 +351,29 @@ class SpotifyTracksViewModel(
         playback?.play(tracks, tracks.indexOf(start).coerceAtLeast(0), title)
     }
 
+    /**
+     * Plays the whole list in the [order] it is shown in, from its first track: which one that is only the whole
+     * list tells, so the remaining pages are loaded first. A failure shows in the list.
+     */
+    fun playInOrder(
+        order: SpotifyTrackOrder,
+        title: String? = null,
+    ) {
+        val playback = playback ?: return
+        scope.launch {
+            try {
+                val tracks =
+                    collection.tracks
+                        .loadAll()
+                        .arranged("", order)
+                        .mapNotNull { it.playableTrack }
+                if (tracks.isNotEmpty()) playback.play(tracks, 0, title, then = localSongs?.invoke().orEmpty())
+            } catch (error: SpotifyError) {
+                // Already in the pager's state, where the list shows it with a retry.
+            }
+        }
+    }
+
     /** Shuffling needs the whole list, so the remaining pages are loaded first; a failure shows in the list. */
     fun shuffle(title: String? = null) {
         if (playback == null || preparingShuffle.value) return

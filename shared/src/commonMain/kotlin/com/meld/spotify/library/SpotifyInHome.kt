@@ -130,6 +130,8 @@ class SpotifyInHome(
     private val fromListening: suspend () -> List<SpotifyHomeShelf> = { emptyList() },
     /** The order the user gave the rows of the home feed, see [inUserOrder]; empty for the feed's own. */
     order: Flow<List<String>> = flowOf(emptyList()),
+    /** The rows of the home feed the user turned off, by [SpotifyHomeShelf.orderName]: left out of [state], not of [feedRows]. */
+    off: Flow<Set<String>> = flowOf(emptySet()),
 ) {
     private data class Content(
         val shelves: List<SpotifyHomeShelf> = emptyList(),
@@ -148,15 +150,20 @@ class SpotifyInHome(
     /**
      * The rows of the home feed as they last came, in the feed's own order, for the user to order them: also
      * while the home screen shows the page of a category, whose rows are not these. Empty until the feed
-     * has loaded for this account.
+     * has loaded for this account. The rows that are turned off are among them, to be turned on again.
      */
     val feedRows: StateFlow<List<SpotifyHomeShelf>> = feed
 
     val state: StateFlow<SpotifyInHomeState> =
-        combine(connection.state, enabled, content, order) { session, isEnabled, loaded, placed ->
+        combine(connection.state, enabled, content, order, off) { session, isEnabled, loaded, placed, hidden ->
             val shown = isEnabled && session is SpotifyConnectionState.Connected
-            // The order is of the home feed: the page of a category has rows of its own, in Spotify's order.
-            val rows = if (loaded.selected == null) loaded.shelves.inUserOrder(placed, SpotifyHomeShelf::orderName) else loaded.shelves
+            // The order is of the home feed: the page of a category has rows of its own, all of them and in Spotify's order.
+            val rows =
+                if (loaded.selected == null) {
+                    loaded.shelves.filterNot { it.orderName in hidden }.inUserOrder(placed, SpotifyHomeShelf::orderName)
+                } else {
+                    loaded.shelves
+                }
             SpotifyInHomeState(
                 session,
                 isEnabled,

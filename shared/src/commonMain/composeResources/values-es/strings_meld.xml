@@ -166,8 +166,10 @@
     </plurals>
     <string name="meld_to_playlist_none">Ninguna de estas canciones está en YouTube Music.</string>
     <string name="meld_home_order">Orden de las filas de Spotify</string>
-    <string name="meld_home_order_description">Arrastra las filas de Spotify de Inicio al orden que prefieras. Las filas que Spotify añada más adelante van al final.</string>
+    <string name="meld_home_order_description">Arrastra las filas de Spotify de Inicio al orden que prefieras y desactiva las que no quieras ver. Las filas que Spotify añada más adelante van al final.</string>
     <string name="meld_home_order_empty">Las filas aparecen aquí cuando Inicio las ha cargado.</string>
     <string name="meld_auto_order">Orden de la carpeta de Spotify</string>
     <string name="meld_auto_order_description">Arrastra Canciones que te gustan y tus playlists al orden en que el coche debe mostrarlas. Las playlists nuevas van al final.</string>
+    <string name="meld_liked_order_report">Copiar un informe del orden de las canciones que te gustan</string>
+    <string name="meld_liked_order_report_description">Para informar de un error en el orden de las canciones que te gustan. Solo contiene posiciones y fechas: ninguna canción, artista ni cuenta.</string>
 </resources>

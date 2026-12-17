@@ -962,6 +962,49 @@ class SpotifyLikeSyncTest {
         }
 
     @Test
+    fun aTrackThatCannotBeLookedUpDoesNotHoldUpTheOrderOfTheOthers() =
+        withFile { file ->
+            val day = 24L * 60 * 60 * 1000
+            val local = FakeLocal()
+            // Liked on YouTube Music before Meld came, nobody knows when; number 3 is liked on Spotify too.
+            listOf(3, 90, 91).forEach(local::like)
+            val onSpotify: List<SpotifyTrackItem>
+            val first = App(file, this, local = local)
+            try {
+                first.sync.adopt(first.connection.state.value)
+                first.spotify.like(1..14)
+                first.spotify.likeAt(380 * day, 15)
+                // The lookup of one track fails, every time.
+                first.youtube.failing += "Song 7"
+                first.sync.pull(force = true)
+                assertEquals(1, first.likes.pendingLikedTrackCount())
+                assertEquals(LikeOrigin.OWN, first.likeOrder.origins["yt3"], "told without waiting for the track that is left")
+                assertTrue(first.likeOrder.spotifyInUse)
+                onSpotify = first.spotify.liked.toList()
+            } finally {
+                first.close()
+            }
+
+            // The note of the day the library came in is lost, and the track still cannot be looked up.
+            val again = App(file, this, stored = MapSettings(), local = local)
+            try {
+                again.spotify.liked += onSpotify
+                again.youtube.failing += "Song 7"
+                again.sync.adopt(again.connection.state.value)
+                again.sync.pull(force = true)
+                assertEquals(1, again.likes.pendingLikedTrackCount())
+                assertTrue(again.settings.meldSpotifyLikesFirstImportAt > 0)
+                assertTrue(again.likeOrder.spotifyInUse)
+                // The library by Spotify's dates, then what was liked on YouTube before it and has no date.
+                val shown = orderLikes(local.order(), again.likeOrder)
+                assertEquals((15 downTo 1).filter { it != 7 }.map { "yt$it" } + listOf("yt91", "yt90"), shown)
+                assertTrue("waiting=1" in again.sync.orderReport("test"))
+            } finally {
+                again.close()
+            }
+        }
+
+    @Test
     fun theOriginOfEachLikeIsKeptWithItAndGivesTheOrderOfTheLikedSongs() =
         withApp { sync ->
             val local = local as FakeLocal

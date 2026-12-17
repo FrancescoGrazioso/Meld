@@ -24,6 +24,21 @@ class SpotifyUserOrderTest {
     }
 
     @Test
+    fun whatIsTurnedOffIsKeptNextToTheOrderAndChangesNothingOfIt() {
+        val text = listOf("b", "a").asUserOrderText(off = setOf("a", "c"))
+        assertEquals(listOf("b", "a"), userOrderOf(text))
+        assertEquals(setOf("a", "c"), turnedOffIn(text))
+        // Turned on again: what is left is the order alone, as it was kept before anything could be turned off.
+        assertEquals("b\na", userOrderOf(text).asUserOrderText(turnedOffIn(text) - "a" - "c"))
+        assertEquals(emptySet(), turnedOffIn("b\na"))
+        // A row can be off without any order given, and Reset leaves nothing.
+        assertEquals(emptyList(), userOrderOf(emptyList<String>().asUserOrderText(setOf("x"))))
+        assertEquals("", emptyList<String>().asUserOrderText())
+        // No name can pass for one that is off.
+        assertEquals(" name", "\tname".asOrderName())
+    }
+
+    @Test
     fun itemsOfOneNameMoveTogetherAndKeepTheirOrder() {
         val rows = listOf("more:1", "mixes:1", "more:2")
         assertEquals(listOf("more:1", "more:2", "mixes:1"), rows.inUserOrder(listOf("more", "mixes")) { it.substringBefore(':') })

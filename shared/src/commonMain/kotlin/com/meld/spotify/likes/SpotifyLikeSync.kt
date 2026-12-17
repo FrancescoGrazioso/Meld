@@ -120,6 +120,14 @@ class SpotifyLikeSync(
     @Volatile
     private var sent = 0
 
+    // While [importPending] is at work.
+    @Volatile
+    private var importing = false
+
+    // What [onLikeOrder] was last told, for [orderReport].
+    @Volatile
+    private var published = SpotifyLikeOrderData()
+
     val status: StateFlow<SpotifyLikeSyncStatus> = mutableStatus.asStateFlow()
 
     /** The Spotify ids of the tracks known to be in the Liked Songs. */
@@ -446,7 +454,15 @@ class SpotifyLikeSync(
                 dao.setLikedTrackDates(remembered.mapNotNull { row -> dates[row.spotifyId]?.takeIf { it != row.addedAt }?.let { row.spotifyId to it } }.toMap())
                 if (whole) unlikeRemoved(remembered.filter { it.spotifyId !in tracks })
                 publish()
-                val imported = importPending(tracks, dates)
+                importing = true
+                val imported =
+                    try {
+                        importPending(tracks, dates)
+                    } finally {
+                        importing = false
+                    }
+                // The tracks that are left may stay for long, or for good: the order is worked out without them.
+                if (!imported) publishLiked()
                 if (whole && imported) prefs.meldSpotifyLikesFingerprint = fingerprint
             }
             prefs.meldSpotifyLikesSyncedAt = now()
@@ -549,7 +565,7 @@ class SpotifyLikeSync(
     private suspend fun publishLiked() {
         var liked = dao.likedTracks()
         mutableLikedIds.value = liked.mapTo(hashSetOf()) { it.spotifyId }
-        if (settings().meldSpotifyLikeOriginsVersion < ORIGINS_VERSION && liked.none { it.pending }) {
+        if (settings().meldSpotifyLikeOriginsVersion < ORIGINS_VERSION && !isComingIn(liked)) {
             // Told by older rules, which took a device that learns of likes late for one that copied them.
             dao.forgetLikedTrackOrigins()
             settings().meldSpotifyLikeOriginsVersion = ORIGINS_VERSION
@@ -581,12 +597,48 @@ class SpotifyLikeSync(
             "Liked order: liked=${local.order().size} dated=${dates.size} unsure=${unsure.size} " +
                 "copied=${origins.values.count { it == LikeOrigin.COPIED }} anchor=${origins.values.count { it == LikeOrigin.ANCHOR }} " +
                 "own=${origins.values.count { it == LikeOrigin.OWN }} unknown=${dates.keys.count { (origins[it] ?: LikeOrigin.UNKNOWN) == LikeOrigin.UNKNOWN }} " +
-                "cameIn=${if (cameAt > 0) "known" else "not known"} spotifyInUse=$inUse"
+                "waiting=${liked.count { it.pending }} cameIn=${if (cameAt > 0) "known" else "not known"} spotifyInUse=$inUse"
         if (shape != loggedShape) {
             loggedShape = shape
             logger(shape)
         }
-        onLikeOrder(SpotifyLikeOrderData(dates, origins, inUse))
+        published = SpotifyLikeOrderData(dates, origins, inUse)
+        onLikeOrder(published)
+    }
+
+    /**
+     * Whether a library is still on its way in, so that upstream's list has not taken its shape yet. Not for the
+     * sake of a few tracks: one whose lookup fails every time waits for good, and the order of all the others
+     * would wait with it. Fewer than [BULK_RUN] are no library, once nothing is being looked up.
+     */
+    private fun isComingIn(liked: List<SpotifyLikedTrackEntity>): Boolean {
+        val waiting = liked.count { it.pending }
+        return waiting >= BULK_RUN || (waiting > 0 && importing)
+    }
+
+    /** The shape of the liked songs' order as it is now, for a bug report, see [likedOrderReport]. */
+    suspend fun orderReport(appVersion: String): String {
+        val liked = dao.likedTracks()
+        val prefs = settings()
+        return likedOrderReport(
+            recency = local.order(),
+            data = published,
+            held = HeldLikes.likes,
+            now = now(),
+            firstImportAt = prefs.meldSpotifyLikesFirstImportAt,
+            appVersion = appVersion,
+            state =
+                LikedOrderState(
+                    tracks = liked.size,
+                    waiting = liked.count { it.pending },
+                    withoutSong = liked.count { !it.pending && it.youtubeId == null },
+                    withoutDate = liked.count { it.addedAt == null },
+                    syncedAt = prefs.meldSpotifyLikesSyncedAt,
+                    push = prefs.meldSpotifyLikesPush,
+                    pull = prefs.meldSpotifyLikesPull,
+                    toYouTube = prefs.meldLikesToYouTube,
+                ),
+        )
     }
 
     /**
@@ -604,8 +656,8 @@ class SpotifyLikeSync(
     private suspend fun firstImportAt(liked: List<SpotifyLikedTrackEntity>): Long {
         val noted = settings().meldSpotifyLikesFirstImportAt
         if (noted > 0) return noted
-        // A library still on its way in is noted by the run that brings it in.
-        if (liked.any { it.pending }) return 0
+        // Tracks that still wait to be looked up are no reason to wait: a first library is noted by the run that
+        // brings it in, before its first track, and the tracks that are in tell the day without the others.
         val dated = liked.filter { it.youtubeId != null && it.addedAt != null }
         // What the estimate last looked at: nothing new, nothing new to find.
         if (dated.size < BULK_RUN || dated.size == firstImportSoughtIn) return 0
@@ -645,7 +697,7 @@ class SpotifyLikeSync(
         unsure: Map<String, Long> = emptyMap(),
     ): Boolean {
         val unknown = liked.filter { it.origin == LikeOrigin.UNKNOWN && it.youtubeId != null && it.addedAt != null }
-        if (unknown.isEmpty() || liked.any { it.pending }) return false
+        if (unknown.isEmpty() || isComingIn(liked)) return false
         val dated = liked.filter { it.youtubeId != null && it.addedAt != null }
         val matchedAt = matches.getAll(dated.map { it.spotifyId }).associate { it.spotifyId to it.createdAt }
 
