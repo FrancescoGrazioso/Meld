@@ -282,7 +282,7 @@ android {
         applicationId = "com.meld.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 157
+        versionCode = 40
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

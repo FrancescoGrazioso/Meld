@@ -1625,21 +1625,8 @@ private fun runDesktopApp(args: Array<String>) {
                 return@DesktopWindow
             }
             val appPlaybackController = playbackController ?: return@DesktopWindow
-            LaunchedEffect(awtFrame) {
-                val frame = awtFrame ?: return@LaunchedEffect
-                val _ =
-                    runCatching {
-                        val icon =
-                            withContext(Dispatchers.IO) {
-                                Thread
-                                    .currentThread()
-                                    .contextClassLoader
-                                    .getResourceAsStream("logo.png")
-                                    ?.use(ImageIO::read)
-                            }
-                        if (icon != null) (frame as? Frame)?.iconImage = icon
-                    }
-            }
+            // Meld: the window carries Meld's icon, in the shape the user picked.
+            asComposeFrameWindowScope()?.apply { MeldWindowIcon() }
 
             if (OsUtil.isMac) {
                 asComposeFrameWindowScope()?.apply {

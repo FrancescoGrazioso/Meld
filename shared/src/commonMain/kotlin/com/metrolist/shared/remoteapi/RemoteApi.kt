@@ -140,7 +140,7 @@ class RemoteApi(
                 ),
                 ApiOperation(
                     name = "list_playlists",
-                    description = "List the playlists in the Metrolist library with their IDs and song counts.",
+                    description = "List the playlists in the Meld library with their IDs and song counts.",
                     inputSchema = objectSchema {},
                     handler = { listPlaylists() },
                 ),

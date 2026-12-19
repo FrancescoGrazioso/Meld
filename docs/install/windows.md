@@ -2,7 +2,7 @@
 
 ## Requirements and download
 
-Use Windows 10 or later on x64 or ARM64. Choose the stable installer for your architecture when available, or the portable ZIP, through [the download channels](README.md#get-the-package). The x64 package is a native executable that needs no Java; the ARM64 package includes Java. Login requires Microsoft Edge WebView2 Runtime.
+Use Windows 10 or later on x64. Take the installer, `meld-installer-windows-x64-VERSION.exe`, or the portable `Meld-Desktop-Windows.zip`, from [Meld's releases](README.md#get-the-package). Both carry everything the app runs on; no Java installation is needed. Login requires Microsoft Edge WebView2 Runtime, which Windows 11 and updated Windows 10 already have.
 
 Choose the installer unless you want a copy that lives in one folder: only an installed copy updates itself from the app's settings.
 
@@ -30,7 +30,7 @@ A portable ZIP does not register an installed application or a Start Menu entry.
 
 ## Update and uninstall
 
-Back up first. Registered installations can use the stable installer update in settings. On the nightly update channel, x64 installations update to each nightly the same way; the [nightly prerelease](https://github.com/MetrolistGroup/Metrolist/releases/tag/nightly) ships `Metrolist-Installer-windows-x64.exe`, which also installs the nightly directly. It downloads the installer for the architecture already installed. Portable installations replace their extracted directory after quitting. In portable mode, copy `portable.txt` and the `.metrolist` folder into the new directory before launching it; otherwise the new copy uses the user profile instead. See [desktop updates](../desktop.md#updates-and-restore).
+Back up first.
 
 - **Installed copy:** Settings > Updates installs a stable release in place and restarts Meld; it downloads the new installer, checks it against the release's digest and hands over to it. Running a newer installer by hand does the same. Settings, the library and sign-ins are kept.
 - **Portable copy:** the app tells you when a release is out and opens its page. Quit, extract the new ZIP and replace the directory. In portable mode, copy `portable.txt` and the `.meld` folder into the new directory before launching it; otherwise the new copy uses the user profile instead. See [desktop updates](../desktop.md#updates-and-restore).

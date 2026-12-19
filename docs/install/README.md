@@ -12,7 +12,7 @@ The [release workflow](../../.github/workflows/release.yml) defines these packag
 | --- | --- |
 | Android | `Meld.apk` |
 | iOS | `Meld.ipa` |
-| Windows x64 | `meld-installer-windows-x64-VERSION.exe`, `Meld-Desktop-Windows.zip`, `metrolist-installer-windows-arm64-VERSION.exe` |
+| Windows x64 | `meld-installer-windows-x64-VERSION.exe`, `Meld-Desktop-Windows.zip` |
 | macOS | `meld-desktop-macos-arm64-VERSION.dmg`, `meld-desktop-macos-x64-VERSION.dmg` |
 | Linux | `meld-desktop-linux-x64-VERSION.AppImage`, `meld-desktop-linux-arm64-VERSION.AppImage` |
 

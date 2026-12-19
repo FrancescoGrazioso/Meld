@@ -2988,7 +2988,7 @@
     <string name="settings_remote_api_overview">Позволяет скриптам и ИИ-ассистентам управлять плейлистами и воспроизведением</string>
     <string name="remote_api_enable">Включить удалённый API</string>
     <string name="remote_api_summary">Позволяет скриптам и ИИ-ассистентам искать треки, создавать и редактировать плейлисты, а также управлять воспроизведением по HTTP. Каждому клиенту нужен собственный токен доступа.</string>
-    <string name="remote_api_footer">API работает, пока открыт Metrolist. По умолчанию подключаться могут только приложения на этом устройстве.</string>
+    <string name="remote_api_footer">API работает, пока открыт Meld. По умолчанию подключаться могут только приложения на этом устройстве.</string>
     <string name="remote_api_failed">Не удалось запустить удалённый API</string>
     <string name="remote_api_mcp">MCP-адаптер</string>
     <string name="remote_api_mcp_summary">Также обслуживает запросы Model Context Protocol для ИИ-ассистентов. Используются те же клиенты и разрешения, что и для API.</string>
@@ -3008,7 +3008,7 @@
     <string name="remote_api_new_token_done">Готово</string>
     <string name="remote_api_client_last_used">Последнее использование: %1$s</string>
     <string name="remote_api_client_never_used">Не использовался</string>
-    <string name="remote_api_local_network_denied">Другие устройства не смогут подключиться к Metrolist без разрешения на доступ к локальной сети. Предоставьте его в системных настройках, чтобы включить этот параметр.</string>
+    <string name="remote_api_local_network_denied">Другие устройства не смогут подключиться к Meld без разрешения на доступ к локальной сети. Предоставьте его в системных настройках, чтобы включить этот параметр.</string>
     <string name="remote_api_revoke">Отозвать</string>
     <string name="remote_api_revoke_message">Клиент %1$s будет отключён и больше не сможет подключаться. Это действие нельзя отменить.</string>
     <string name="auto_download_playlist_additions">Обновлять скачанные плейлисты</string>

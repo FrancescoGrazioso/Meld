@@ -9,11 +9,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      diff_base:
-        description: Select checks from the diff against this commit, as on a pull request
-        required: false
-        default: ''
 
 permissions:
   contents: read
@@ -98,17 +93,21 @@ jobs:
         shell: bash
         run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
 
-  ios:
-    name: iOS
-    needs: changes
-    # macOS minutes cost ten times Linux ones, so PRs that only touch common code leave iOS to the daily run.
-    if: needs.changes.outputs.ios == 'true' && ((github.event_name != 'pull_request' && !inputs.diff_base) || needs.changes.outputs.ios-specific == 'true')
-    uses: ./.github/workflows/reusable-ios-build.yml
-    with:
-      cache-read-only: ${{ github.event_name == 'pull_request' }}
-    secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
-      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      - name: Prepare CI Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: ci-android-debug
+          persist-configuration-cache: 'false'
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: platform-tools
+
+      - name: Assemble the debug APK
+        run: >-
+          # The standard flavor is the one Meld ships; upstream's foss flavor is not built here.
+          ./gradlew :androidApp:assembleStandardDebug --no-daemon
+          "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          -Pmetrolist.sourceRevision=

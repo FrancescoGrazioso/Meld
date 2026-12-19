@@ -248,7 +248,8 @@ fun SpeedDialGrid(
                 motion = motion,
                 onRoll = {
                     if (currentRootActive && pendingRoll == null) {
-                        enabledItems.pickForRoll(recentRollKeys)?.let { item ->
+                        // Meld: a pinned Spotify list has no YouTube playlist to draw a song from.
+                        enabledItems.filterNot(::isSpotifySpeedDial).pickForRoll(recentRollKeys)?.let { item ->
                             haptics.perform(HapticEvent.DICE_ROLL)
                             pendingRoll = SpeedDialRollSelection(item)
                         }

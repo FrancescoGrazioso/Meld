@@ -84,6 +84,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.Artwork
 import com.metrolist.shared.ui.components.CollectionSongsLoadingPlaceholder
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
+import com.metrolist.shared.ui.components.ExplicitBadge
 import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.components.ListItemTitle
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -308,41 +309,44 @@ internal fun SpotifyTrackRow(
             Column(Modifier.weight(1f)) {
                 ListItemTitle(
                     text = track?.name ?: stringResource(Res.string.meld_spotify_item_unavailable),
-                    isExplicit = track?.explicit == true,
                     // The track the player is on stands out, as upstream's own lists do it.
                     color = if (playing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     // The setting of upstream's own song rows: a long title wraps instead of being cut.
                     maxLines = if (Settings.shared.multilineSongTitles) 3 else 1,
                 )
-                Text(
-                    text =
-                        when {
-                            track == null -> {
-                                stringResource(Res.string.meld_spotify_item_unavailable_description)
-                            }
+                // The explicit mark sits before the artists, where upstream's own song rows have it.
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (track?.explicit == true) ExplicitBadge(Modifier.padding(end = 3.dp))
+                    Text(
+                        text =
+                            when {
+                                track == null -> {
+                                    stringResource(Res.string.meld_spotify_item_unavailable_description)
+                                }
 
-                            playable == null -> {
-                                stringResource(Res.string.meld_spotify_track_unavailable)
-                            }
+                                playable == null -> {
+                                    stringResource(Res.string.meld_spotify_track_unavailable)
+                                }
 
-                            // Looked up and not there: playing it would skip it.
-                            notOnYouTube -> {
-                                listOf(stringResource(Res.string.meld_spotify_not_on_youtube), track.artists.joinToString { it.name })
-                                    .filter(String::isNotEmpty)
-                                    .joinToString(" • ")
-                            }
+                                // Looked up and not there: playing it would skip it.
+                                notOnYouTube -> {
+                                    listOf(stringResource(Res.string.meld_spotify_not_on_youtube), track.artists.joinToString { it.name })
+                                        .filter(String::isNotEmpty)
+                                        .joinToString(" • ")
+                                }
 
-                            else -> {
-                                listOf(track.artists.joinToString { it.name }, track.durationMs.asDuration())
-                                    .filter(String::isNotEmpty)
-                                    .joinToString(" • ")
-                            }
-                        },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                                else -> {
+                                    listOf(track.artists.joinToString { it.name }, track.durationMs.asDuration())
+                                        .filter(String::isNotEmpty)
+                                        .joinToString(" • ")
+                                }
+                            },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             if (downloaded) {
                 Icon(

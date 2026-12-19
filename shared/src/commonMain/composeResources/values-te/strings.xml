@@ -312,12 +312,10 @@
     <string name="theme_palette_fruit_salad">పండ్ల సలాడ్</string>
     <string name="theme_palette_monochrome">ఏకవర్ణ</string>
     <string name="theme_palette_neutral">తటస్థం</string>
-    <string name="app_icon_original">మొదలైన</string>
     <string name="app_icon_neural_aero">న్యూరల్ ఏరో</string>
     <string name="app_icon_neural_synth">న్యూరల్ సింత్</string>
     <string name="app_icon_rainbow_aurora">ఇంద్రధనస్సు అరోరా</string>
     <string name="app_icon_rainbow_spectrum">ఇంద్రధనస్సు రంగులు</string>
-    <string name="app_icon_static">స్థిర (Static)</string>
     <string name="app_icon_palestine">పాలస్తీనా</string>
     <string name="app_icon_plus">ప్లస్</string>
     <string name="app_font_choose">ఫాంట్ ఫైలను ఎంచుకోండి</string>

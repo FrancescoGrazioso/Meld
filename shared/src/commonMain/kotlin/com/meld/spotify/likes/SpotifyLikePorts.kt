@@ -61,7 +61,9 @@ internal object SongLikeStateLikes : LocalLikes {
     override fun isDisliked(id: String) = SongLikeState.isDisliked(id)
 
     override fun add(songs: List<SongItem>) {
-        if (songs.isNotEmpty()) SongLikeState.appendLikes(songs)
+        // Upstream hands its import path out per library: the importer is taken and used at once, so the
+        // songs go to the library that is current now.
+        if (songs.isNotEmpty()) SongLikeState.captureLikeImporter()(songs)
     }
 
     override fun order() = SongLikeState.upstreamLikedSongRecency

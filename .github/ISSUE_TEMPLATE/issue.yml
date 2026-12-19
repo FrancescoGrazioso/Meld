@@ -40,9 +40,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: Metrolist app version
-      description: Enter the full version shown in Metrolist under Settings > About.
-      placeholder: "14.1.0"
+      label: Meld app version
+      description: Enter the full version shown in Meld under Settings > About.
+      placeholder: "1.0.0"
     validations:
       required: true
   - type: input

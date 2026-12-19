@@ -254,12 +254,12 @@
     <string name="credits_license_desc">Meld on litsentsitud GPL-3.0 all</string>
     <string name="devmode_already_active" translatable="true">Arendajarežiim on juba aktiivne</string>
     <string name="discord_enable_rich_presence">Luba Discord'i Rich Presence</string>
-    <string name="discord_listen_to_metrolist">Kuula Metrolist\u0027i</string>
+    <string name="discord_listen_to_metrolist">Kuula Meld\u0027i</string>
     <string name="discord_login_description">Ühenda oma Discord\u0027i konto</string>
     <string name="discord_rich_presence">Rich presence</string>
     <string name="discord_state">Staatus</string>
     <string name="discord_button1_text_default">Kuula Youtube Music\u0027us</string>
-    <string name="discord_button2_text_default">Külasta Metrolist\u0027i</string>
+    <string name="discord_button2_text_default">Külasta Meld\u0027i</string>
     <string name="discord_status_authorizing">Autoriseerimine…</string>
     <string name="discord_status_not_initialized">Pole lähtestatud</string>
     <string name="discord_status_authorized">Autoriseeritud</string>
