@@ -42,11 +42,9 @@ The release workflow does not run it: it is a manual step, for when a recipe is 
 
 ## WinGet
 
-`packaging/winget/` defines version, locale and installer manifests under `manifests/f/FrancescoGrazioso/Meld/VERSION/`. WinGet uses the release-bound MetrolistManager executables for x64 and ARM64, not the portable ZIPs. Their silent options and per-user uninstall identity must match that pinned manager. The generator drops the ARM64 entry for older releases that have no ARM64 installer.
+`packaging/winget/` defines version, locale and installer manifests under `manifests/f/FrancescoGrazioso/Meld/VERSION/`. WinGet would use the installer above, not the portable ZIP; its silent options and per-user uninstall identity must match the manager.
 
-Run `winget validate --manifest PATH` on Windows, then test clean install, upgrade and uninstall before submission. Do not request elevation or purge user data.
-
-After each stable release, the `winget` job in `release.yml` runs [winget-releaser](https://github.com/vedantmgoyal9/winget-releaser), which copies the previous version's manifests from `microsoft/winget-pkgs`, points them at the new x64 and ARM64 installers and opens the upstream PR from the `MetrolistGroup/winget-pkgs` fork. It needs the `WINGET_TOKEN` secret, a classic token with `public_repo` and `workflow` scopes, and skips without it. `fork-user: MetrolistGroup` points it at the org fork. Keep these templates in step with the published manifests, because the generator still renders them for review.
+Nothing is submitted to `microsoft/winget-pkgs`. Before a first submission, run `winget validate --manifest PATH` on Windows, then test a clean install, an upgrade and an uninstall. Do not request elevation or purge user data.
 
 ## Homebrew
 

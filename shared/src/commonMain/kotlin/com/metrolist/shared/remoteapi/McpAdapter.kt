@@ -168,7 +168,7 @@ class McpAdapter(
         }
 
     companion object {
-        const val SERVER_NAME = "metrolist"
+        const val SERVER_NAME = "meld"
 
         // Newest first; an unknown requested version gets the newest one.
         val SUPPORTED_PROTOCOL_VERSIONS = listOf("2025-06-18", "2025-03-26", "2024-11-05")

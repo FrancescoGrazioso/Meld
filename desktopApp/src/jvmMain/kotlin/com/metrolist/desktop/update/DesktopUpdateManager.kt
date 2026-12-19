@@ -412,7 +412,7 @@ internal fun desktopUpdateCheckIsDue(
 private const val NIGHTLY_WINDOWS_INSTALLER = "Metrolist-Installer-windows-x64.exe"
 
 // Each manager installs only its own architecture's portable ZIP, so updates keep the installed architecture.
-private fun windowsInstallerName(version: String): String = "metrolist-installer-windows-${desktopArchitecture()}-$version.exe"
+private fun windowsInstallerName(version: String): String = "meld-installer-windows-${desktopArchitecture()}-$version.exe"
 
 private fun desktopArchitecture(): String =
     when (System.getProperty("os.arch").lowercase()) {

@@ -41,7 +41,7 @@ class HeldLikesTest {
 
             settings.meldLikesToYouTube = false
             SongLikeState.toggleLike(song(2))
-            SongLikeState.appendLikes(listOf(song(3)))
+            SongLikeState.captureLikeImporter()(listOf(song(3)))
             assertEquals(setOf("yt2", "yt3"), HeldLikes.likes.keys)
             assertFalse("yt2" in settings.pendingSongVotesJson)
             assertFalse("yt3" in settings.pendingSongVotesJson)

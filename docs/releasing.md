@@ -57,7 +57,11 @@ Apps on the nightly update channel, the default for nightly builds and a switch 
 
 `release.yml` runs on a `vMAJOR.MINOR.PATCH` tag, which must equal `appVersion`. It builds every package and gathers them in a **draft** release. It never publishes: publishing is what makes the installed apps offer the update, and it is done by hand after the draft has been looked at.
 
-Raise `versionCode` in `androidApp/build.gradle.kts` above the previous stable release before each tag. Legacy 13.7.0 used 153. Legacy v13 apps update from `MetrolistGroup/Metrolist` `releases/latest`: they read the release title as a dotted version and download `Metrolist.apk`. Keep the title as the bare version and that asset name. Releases no longer publish `Metrolist-with-Google-Cast.apk`, so legacy v13 Google Cast builds stop receiving in-app updates.
+1. Run the [checks](checks.md) that apply and try the build on real devices before tagging.
+2. The Android job signs with the repository's keystore secrets and checks the APK with `apksigner`. `Meld-with-Google-Cast.apk` is a copy of `Meld.apk` under the name Meld 0.8 and earlier update from.
+3. Android and the Windows ZIP must succeed. The Windows installer, Linux, macOS and iOS are attached when their job succeeds, and one of them failing does not hold the release back; the draft's summary says which are there.
+4. `SHA256SUMS` covers every attached file.
+5. A rerun refreshes a draft and refuses to touch a release that is already published.
 
 The Android workflow runs `zipalign -z 4` on the unsigned standard APK before signing it with `apksigner`. For FOSS, CI builds the unsigned APK on the runner, then `scripts/fdroid_rebuild.sh` builds the same commit again with `fdroid build` in F-Droid's current buildserver image. The second build uses Debian's JDK and F-Droid's Gradle launcher, SDK manager, source scanner and APK scanner. CI prints both SHA-256 hashes and requires a byte match before signing with `apksigner`. After signing, `scripts/verify_fdroid_signature.sh` copies the signature onto F-Droid's rebuild with fdroidserver's own code and verifies it. `apksigner` needs `--alignment-preserved true`: from build-tools 35 it otherwise realigns entries and that verification fails even when the unsigned APKs match. FOSS skips recompression.
 
@@ -88,7 +92,7 @@ The standard Android release build uploads its R8 mapping to Sentry to restore s
 - **iOS.** The optimizing link of the release Kotlin framework runs out of memory there, so the IPA is built with `unoptimized-framework: true`: the workflow sets the Gradle property `meld.ios.unoptimizedRelease`, and the release framework is linked without the optimization passes. It is the same app, slower in its Kotlin code. Asking for the debug framework instead does not work: the Gradle run that Xcode starts picks debug or release by the name of Xcode's configuration alone, and an archive is always Release. An IPA with the optimized framework has to be built on a Mac, with `scripts/build_ios.sh --ipa`.
 - **macOS.** Both architectures package on Apple Silicon; the x64 runtime tools run under Rosetta. The packages are unsigned and unnotarized. See [manual package verification](desktop.md#macos-package-verification).
 
-The IPA is unsigned as well; testers sign it with their own sideloading tool.
+The IPA is signed ad hoc with the entitlements of the app and of its widget, so that a sideloading tool, which re-signs with the entitlements the binaries declare, keeps the app group the two share; testers sign it with their own tool.
 
 ## Release notes
 
@@ -98,7 +102,7 @@ When `docs/changelog.md` has a `---vX.Y.Z` entry for the version, `.github/scrip
 
 ## Crash reports and symbols
 
-Keep each store note in plain text, at most 500 characters, and derive it from the corresponding release entry. The first multiplatform release links to the published tag's commit history because the standalone v13.7.0 tag is not in this repository's history.
+Builds carry the Sentry DSN from the repository's secrets; without it the app sends nothing. Debug files go to the organisation and project named by the repository variables `SENTRY_ORG` and `SENTRY_PROJECT`, and only when a packaging workflow is called with `upload-sentry: true`, which neither workflow does today. Android release builds keep class and method names and optimize line numbers: restore them with the `Meld-mapping.txt` of the same build.
 
 ## Spotify hashes
 

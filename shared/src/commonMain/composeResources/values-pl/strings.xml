@@ -3149,7 +3149,7 @@
     <string name="settings_remote_api_overview">Pozwala skryptom i asystentom AI zarządzać playlistami oraz odtwarzaniem</string>
     <string name="remote_api_enable">Włącz zdalne API</string>
     <string name="remote_api_summary">Pozwala skryptom i asystentom AI wyszukiwać utwory, tworzyć i edytować playlisty oraz sterować odtwarzaniem przez HTTP. Każdy klient wymaga własnego tokena dostępu.</string>
-    <string name="remote_api_footer">API działa, gdy aplikacja Metrolist jest otwarta. Domyślnie mogą się łączyć tylko aplikacje na tym urządzeniu.</string>
+    <string name="remote_api_footer">API działa, gdy aplikacja Meld jest otwarta. Domyślnie mogą się łączyć tylko aplikacje na tym urządzeniu.</string>
     <string name="remote_api_failed">Nie udało się uruchomić zdalnego API</string>
     <string name="remote_api_mcp">Adapter MCP</string>
     <string name="remote_api_mcp_summary">Udostępnia również Model Context Protocol dla asystentów AI. Korzysta z tych samych klientów i uprawnień co API.</string>
@@ -3169,7 +3169,7 @@
     <string name="remote_api_new_token_done">Gotowe</string>
     <string name="remote_api_client_last_used">Ostatnio użyto: %1$s</string>
     <string name="remote_api_client_never_used">Nigdy nie użyto</string>
-    <string name="remote_api_local_network_denied">Inne urządzenia nie mogą połączyć się z aplikacją Metrolist bez uprawnienia dostępu do sieci lokalnej. Zezwól na nie w ustawieniach systemowych, aby włączyć tę opcję.</string>
+    <string name="remote_api_local_network_denied">Inne urządzenia nie mogą połączyć się z aplikacją Meld bez uprawnienia dostępu do sieci lokalnej. Zezwól na nie w ustawieniach systemowych, aby włączyć tę opcję.</string>
     <string name="remote_api_revoke">Unieważnij</string>
     <string name="remote_api_revoke_message">Klient %1$s zostanie rozłączony i nie będzie mógł się już połączyć. Tej operacji nie można cofnąć.</string>
 </resources>

@@ -1588,7 +1588,7 @@
     <string name="settings_floating_search">Leijuva haku</string>
     <string name="settings_floating_search_description">Avaa haun korostetussa ponnahdusikkunassa</string>
     <string name="settings_system_window_frame">Järjestelmän kehykset</string>
-    <string name="settings_system_window_frame_description">Käyttää järjestelmän ikkunaa Metrolistin muokkausten sijaan. Vaatii uudelleenkäynnistyksen.</string>
+    <string name="settings_system_window_frame_description">Käyttää järjestelmän ikkunaa Meldin muokkausten sijaan. Vaatii uudelleenkäynnistyksen.</string>
     <string name="settings_disable_wayland_fix">Poista Waylandin skaalauksen korjaus käytöstä</string>
     <string name="settings_disable_wayland_fix_description">Poista skaalauksen automaattinen tunnistaminen käytöstä Waylandissa. Vaatii uudelleenkäynnistyksen.</string>
     <string name="settings_crop_album_art">Rajaa kansikuvat</string>
@@ -2352,7 +2352,7 @@
     <string name="settings_mini_player_progress_summary">Näytä toiston eteneminen minisoittimen kansikuvan ympärillä</string>
     <string name="settings_normalization_summary">Tasaa kappaleiden äänenvoimakkuutta suurten erojen välttämiseksi</string>
     <string name="settings_loudness_target_summary">Aseta tavoitevoimakkuus, kun äänen normalisointi on käytössä</string>
-    <string name="settings_stop_on_close_summary">Pysäytä toisto, kun Metrolist poistetaan viimeksi käytetyistä sovelluksista</string>
+    <string name="settings_stop_on_close_summary">Pysäytä toisto, kun Meld poistetaan viimeksi käytetyistä sovelluksista</string>
     <string name="settings_screen_awake_summary">Valitse, pitääkö soitin tai sanoitus näytön päällä</string>
     <string name="settings_translation_mode_summary">Käännä sanat tai kirjoita niiden ääntämys kohdekirjoitusjärjestelmällä</string>
     <string name="settings_translation_provider_summary">Valitse sanoitukset kääntävä palvelu</string>

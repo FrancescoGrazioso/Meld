@@ -161,7 +161,7 @@ private fun LocalFilesHost(navigator: Navigator) {
             onPlayNext = { connection.addToQueue(listOf(song), playNext = true) },
             onAddToQueue = { connection.addToQueue(listOf(song)) },
             onLike = { SongLikeState.toggleLike(song) },
-            trailingPrimaryActions =
+            additionalActions =
                 listOfNotNull(
                     PlayerMenuAction(
                         MetrolistIcons.Outlined.Image,
