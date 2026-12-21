@@ -2929,17 +2929,17 @@
     <string name="ai_translation_failed_invalid">KI-Übersetzung fehlgeschlagen: ungültige Antwort</string>
     <string name="ai_translation_failed_incomplete">KI-Übersetzung fehlgeschlagen: unvollständige Antwort</string>
     <string name="ai_setup_summary">Lies Lyrics in deiner Sprache. Kostenlos, kein Konto erforderlich.</string>
-    <string name="ai_setup_intro">Metrolist kann eine Übersetzung unter jeder Zeile eines Songs anzeigen. KI schreibt sie während du hörst.</string>
+    <string name="ai_setup_intro">Meld kann eine Übersetzung unter jeder Zeile eines Songs anzeigen. KI schreibt sie während du hörst.</string>
     <string name="ai_setup_language">Übersetzen in </string>
-    <string name="ai_setup_free_facts">Es ist kostenlos und du benötigst kein Konto. Metrolist sendet die Wörter eines Songs an %1$s, ein online KI-Dienst, der sie möglicherweise behält.</string>
-    <string name="ai_setup_openrouter_facts">Du bist bei OpenRouter angemeldet. Ein kostenloses Konto kann ungefähr %1$d Anfragen pro Tag senden und ein langer Song kann mehr als eine nutzen. Metrolist sendet die Wörter des Songs an OpenRouter, das sie an ein KI-Unternehmen weiterleitet, welches sie möglicherweise behält.</string>
+    <string name="ai_setup_free_facts">Es ist kostenlos und du benötigst kein Konto. Meld sendet die Wörter eines Songs an %1$s, ein online KI-Dienst, der sie möglicherweise behält.</string>
+    <string name="ai_setup_openrouter_facts">Du bist bei OpenRouter angemeldet. Ein kostenloses Konto kann ungefähr %1$d Anfragen pro Tag senden und ein langer Song kann mehr als eine nutzen. Meld sendet die Wörter des Songs an OpenRouter, das sie an ein KI-Unternehmen weiterleitet, welches sie möglicherweise behält.</string>
     <string name="ai_setup_turn_on">Übersetzung einschalten</string>
     <string name="ai_setup_checking">Überprüft, ob es funktioniert…</string>
     <string name="ai_setup_use_openrouter">Nutze stattdessen ein OpenRouter-Konto</string>
     <string name="ai_setup_use_free">Den kostenlosen Dienst ohne Konto nutzen</string>
-    <string name="ai_setup_openrouter_intro">OpenRouter ist eine Website, die Apps Zugriff auf KI gibt. Um sie mit Metrolist zu verbinden:</string>
+    <string name="ai_setup_openrouter_intro">OpenRouter ist eine Website, die Apps Zugriff auf KI gibt. Um sie mit Meld zu verbinden:</string>
     <string name="ai_setup_openrouter_step_open">1. Öffne OpenRouter in deinem Browser und melde dich an oder erstelle ein kostenloses Konto.</string>
-    <string name="ai_setup_openrouter_step_copy">2. Erlaube Zugriff für Metrolist. OpenRouter zeigt dir dann einen Code. Kopiere ihn.</string>
+    <string name="ai_setup_openrouter_step_copy">2. Erlaube Zugriff für Meld. OpenRouter zeigt dir dann einen Code. Kopiere ihn.</string>
     <string name="ai_setup_openrouter_step_paste">3. Komm hier zurück und füge den Code ein.</string>
     <string name="ai_setup_openrouter_open">OpenRouter öffnen</string>
     <string name="ai_setup_openrouter_open_again">OpenRouter erneut öffnen</string>
@@ -2967,7 +2967,7 @@
     <string name="discord_time_left">%1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Meld Wrapped</string>
     <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Du hast auf „Play“ gedrückt.</string>
     <string name="wrapped_time_heading">Gut investierte Zeit</string>
@@ -3006,8 +3006,8 @@
     <string name="car_lights_enable">Autolichter einschalten</string>
     <string name="car_lights_enable_description">Themenfarben über Bluetooth an die Beleuchtung Ihres Autos senden</string>
     <string name="car_lights_auto_connect">Automatische Verbindung</string>
-    <string name="car_lights_auto_connect_description">Verbindung zu gespeicherten Leuchten in Reichweite herstellen, während Metrolist läuft</string>
-    <string name="car_lights_auto_connect_description_legacy">Stellen Sie die Verbindung her, während Metrolist geöffnet ist oder läuft. Android 10 und 11 schränken Hintergrund-Scans ein.</string>
+    <string name="car_lights_auto_connect_description">Verbindung zu gespeicherten Leuchten in Reichweite herstellen, während Meld läuft</string>
+    <string name="car_lights_auto_connect_description_legacy">Stellen Sie die Verbindung her, während Meld geöffnet ist oder läuft. Android 10 und 11 schränken Hintergrund-Scans ein.</string>
     <string name="car_lights_zone_all">Helle Farbe</string>
     <string name="car_lights_status">Status</string>
     <string name="car_lights_status_off">Nicht verbunden</string>
@@ -3041,13 +3041,13 @@
     <string name="car_lights_send_now">Farben jetzt senden</string>
     <string name="car_lights_send_now_description">Die aktuellen Design-Farben erneut senden</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist nutzt PipeWire für Audio auf Linux. PipeWire ist nicht verfügbar, also nutzt die Wiedergabe die Legacy-Audioausgabe. PulseAudio nutzer können weiter hören oder zu PipeWire wechseln.</string>
+    <string name="linux_audio_legacy_fallback">Meld nutzt PipeWire für Audio auf Linux. PipeWire ist nicht verfügbar, also nutzt die Wiedergabe die Legacy-Audioausgabe. PulseAudio nutzer können weiter hören oder zu PipeWire wechseln.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
     <string name="remote_api_title">Remote-API</string>
     <string name="settings_remote_api_overview">Lass Skripte und KI-Assistenten Playlists und Wiedergabe verwalten</string>
     <string name="remote_api_enable">Remote-API aktivieren</string>
     <string name="remote_api_summary">Lässt Skripte und KI-Assistenten Songs suchen, Playlists erstellen und bearbeiten und Wiedergabe über HTTP kontrollieren. Jeder Client benötigt seinen eigenen Zugriffstoken.</string>
-    <string name="remote_api_footer">Die API läuft während Metrolist offen ist. Standardmäßig können nur Apps auf diesem Gerät eine Verbindung herstellen.</string>
+    <string name="remote_api_footer">Die API läuft während Meld offen ist. Standardmäßig können nur Apps auf diesem Gerät eine Verbindung herstellen.</string>
     <string name="remote_api_failed">Die Remote-API konnte nicht starten</string>
     <string name="remote_api_mcp">MCP-Adapter</string>
     <string name="remote_api_mcp_summary">Stellt zudem das Model Context Protocol für KI-Assistenten bereit. Es nutzt den gleichen Client und Berechtigungen wie die API.</string>
@@ -3067,7 +3067,7 @@
     <string name="remote_api_new_token_done">Fertig</string>
     <string name="remote_api_client_last_used">Zuletzt verwendet: %1$s</string>
     <string name="remote_api_client_never_used">Nie benutzt</string>
-    <string name="remote_api_local_network_denied">Andere Geräte können ohne die Berechtigung für das lokale Netzwerk nicht auf Metrolist zugreifen. Erlauben Sie dies in den Systemeinstellungen, um diese Funktion zu aktivieren.</string>
+    <string name="remote_api_local_network_denied">Andere Geräte können ohne die Berechtigung für das lokale Netzwerk nicht auf Meld zugreifen. Erlauben Sie dies in den Systemeinstellungen, um diese Funktion zu aktivieren.</string>
     <string name="remote_api_revoke">Widerrufen</string>
     <string name="remote_api_revoke_message">%1$s ist getrennt und kann keine Verbindung mehr herstellen. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
 </resources>

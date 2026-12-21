@@ -818,7 +818,7 @@
     <string name="minimum_song_duration">Durata minimă a melodiilor</string>
     <string name="minimum_song_duration_desc">Ascunde melodiile mai scurte de %1$d  (de) secunde</string>
     <string name="skip_soundproof_artists">Omite muzica AI cu SoundProof</string>
-    <string name="skip_soundproof_artists_desc">Descarcă zilnic lista SoundProof de pe GitHub. Metrolist verifică numele artiștilor pe acest dispozitiv și poate omite artiști cu același nume. Date de la NuclearBlox (ODbL 1.0) și Soul0verAI de xoundbyte (CC BY 4.0).</string>
+    <string name="skip_soundproof_artists_desc">Descarcă zilnic lista SoundProof de pe GitHub. Meld verifică numele artiștilor pe acest dispozitiv și poate omite artiști cu același nume. Date de la NuclearBlox (ODbL 1.0) și Soul0verAI de xoundbyte (CC BY 4.0).</string>
     <string name="block_ai_slop_artists">Blochează artiștii generați de AI cunoscuți</string>
     <string name="block_ai_slop_artists_desc">Ascunde canalele incluse în lista Override92/AiSList. Lista, publicată sub licența CC BY-NC 4.0, se actualizează zilnic și rămâne disponibilă și offline.</string>
     <!-- Settings: Listen Together -->

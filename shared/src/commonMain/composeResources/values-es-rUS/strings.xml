@@ -2918,8 +2918,8 @@
     <string name="car_lights_enable">Activar las luces del vehículo</string>
     <string name="car_lights_enable_description">Envía los colores del tema a las luces de tu vehículo por Bluetooth</string>
     <string name="car_lights_auto_connect">Conexión automática</string>
-    <string name="car_lights_auto_connect_description">Conectarse a las luces cercanas guardadas mientras Metrolist esté abierto</string>
-    <string name="car_lights_auto_connect_description_legacy">Conectar mientras Metrolist esté abierto o reproduciendo. Android 10 y 11 restringen las búsquedas en segundo plano.</string>
+    <string name="car_lights_auto_connect_description">Conectarse a las luces cercanas guardadas mientras Meld esté abierto</string>
+    <string name="car_lights_auto_connect_description_legacy">Conectar mientras Meld esté abierto o reproduciendo. Android 10 y 11 restringen las búsquedas en segundo plano.</string>
     <string name="car_lights_zone_all">Color de la luz</string>
     <string name="car_lights_status">Estado</string>
     <string name="car_lights_status_off">No conectado</string>
@@ -2954,6 +2954,6 @@
     <string name="car_lights_send_now">Enviar colores ahora</string>
     <string name="car_lights_send_now_description">Enviar los colores del tema actual de nuevo</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist utiliza PipeWire para el audio en Linux. PipeWire no está disponible, por lo que la reproducción se realiza a través de la salida de audio tradicional. Los usuarios de PulseAudio pueden seguir escuchando o cambiar a PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld utiliza PipeWire para el audio en Linux. PipeWire no está disponible, por lo que la reproducción se realiza a través de la salida de audio tradicional. Los usuarios de PulseAudio pueden seguir escuchando o cambiar a PipeWire.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
 </resources>

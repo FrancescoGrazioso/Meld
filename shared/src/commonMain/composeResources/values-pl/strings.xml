@@ -3143,7 +3143,7 @@
     <string name="car_lights_send_now">Wyślij kolory teraz</string>
     <string name="car_lights_send_now_description">Wyślij ponownie bieżące kolory motywu</string>
     <!-- Support diagnostics stay in English so reports are readable across locales. -->
-    <string name="linux_audio_legacy_fallback">Metrolist używa systemu PipeWire do odtwarzania dźwięku w Linuksie. PipeWire jest niedostępny, więc odtwarzanie korzysta ze starszego wyjścia audio. Użytkownicy PulseAudio mogą dalej słuchać lub przejść na PipeWire.</string>
+    <string name="linux_audio_legacy_fallback">Meld używa systemu PipeWire do odtwarzania dźwięku w Linuksie. PipeWire jest niedostępny, więc odtwarzanie korzysta ze starszego wyjścia audio. Użytkownicy PulseAudio mogą dalej słuchać lub przejść na PipeWire.</string>
     <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
     <string name="remote_api_title">Zdalne API</string>
     <string name="settings_remote_api_overview">Pozwala skryptom i asystentom AI zarządzać playlistami oraz odtwarzaniem</string>
