@@ -7,6 +7,7 @@ package com.metrolist.desktop.utils
 
 import com.metrolist.desktop.crash.DesktopCrashRecovery
 import com.meld.sendMeldReportsToSentry
+import com.meld.sendOnlyMeldToSentry
 import com.meld.stopMeldReports
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.playback.PlaybackClientStats
@@ -140,4 +141,6 @@ internal fun configureDesktopSentry(
             if (DesktopCrashRecovery.isHandlingCrash) return@BeforeSendCallback null
             event.takeUnless { it.getTag("playback.recovered") == "true" }?.let(::sanitizeSentryEvent)
         }
+    // Meld: last, so that it wraps the filter above. Only Meld's own events are sent.
+    sendOnlyMeldToSentry(options)
 }

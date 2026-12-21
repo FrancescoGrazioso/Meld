@@ -6,6 +6,7 @@
 package com.metrolist.android.utils
 
 import com.meld.sendMeldReportsToSentry
+import com.meld.sendOnlyMeldToSentry
 import com.meld.stopMeldReports
 import android.app.Application
 import com.metrolist.shared.BuildConfig
@@ -100,6 +101,8 @@ object SentryManager {
                 SentryOptions.BeforeSendCallback { event, _ ->
                     event.takeUnless { !consented || it.getTag("playback.recovered") == "true" }?.let(::sanitizeSentryEvent)
                 }
+            // Meld: last, so that it wraps the filter above. Only Meld's own events are sent.
+            sendOnlyMeldToSentry(options)
         }
         sendMeldReportsToSentry()
     }

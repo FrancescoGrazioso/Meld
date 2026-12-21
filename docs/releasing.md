@@ -102,7 +102,7 @@ When `docs/changelog.md` has a `---vX.Y.Z` entry for the version, `.github/scrip
 
 ## Crash reports and symbols
 
-Builds carry the Sentry DSN from the repository's secrets; without it the app sends nothing. Debug files go to the organisation and project named by the repository variables `SENTRY_ORG` and `SENTRY_PROJECT`, and only when a packaging workflow is called with `upload-sentry: true`, which neither workflow does today. Android release builds keep class and method names and optimize line numbers: restore them with the `Meld-mapping.txt` of the same build.
+Builds carry the Sentry DSN from the repository's secrets; without it the app sends nothing. On Android and desktop only Meld's own events are sent (`sendOnlyMeldToSentry`): a problem Meld handled and reported, a crash or a hang with `com.meld` on the stack, a playback error on a song still filed under a Spotify id. Upstream's own crashes, hangs, playback errors and playback logs are dropped on the device, because they are for upstream's developers and they use up the month's allowance; sessions still go, so the crash-free rate of a release stays visible. iOS cannot tell the two apart on the device and still sends everything. Debug files go to the organisation and project named by the repository variables `SENTRY_ORG` and `SENTRY_PROJECT`, and only when a packaging workflow is called with `upload-sentry: true`, which neither workflow does today. Android release builds keep class and method names and optimize line numbers: restore them with the `Meld-mapping.txt` of the same build.
 
 ## Spotify hashes
 

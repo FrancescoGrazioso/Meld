@@ -53,3 +53,26 @@ fun scrubReportText(text: String): String =
         .replace(JSON_EXCERPT, "JSON input: <removed>")
         .replace(SPOTIFY_URI, "spotify:$1:<id>")
         .take(MAX_REPORT_TEXT)
+
+/**
+ * Whether a crash report is Meld's to look at, from its tags and the frames of its stack (class, method):
+ * a problem Meld handled and reported itself, a crash or a hang with Meld's code on the stack, or a
+ * playback error on a song still filed under a Spotify id. Everything else is the app under Meld's.
+ */
+fun isMeldsToReport(
+    tag: (String) -> String?,
+    frames: Sequence<Pair<String?, String?>>,
+): Boolean =
+    tag("meld.handled") == "true" ||
+        tag("playback.video_id")?.startsWith("spotify:") == true ||
+        frames.any { (module, function) -> isMeldFrame(module, function) }
+
+/**
+ * A frame of Meld's code. The release build of Android merges small classes: a lambda of Meld's can sit in
+ * a class named after another one, and then only its method name still carries where it came from, with
+ * dollars for dots.
+ */
+fun isMeldFrame(
+    module: String?,
+    function: String?,
+): Boolean = module?.startsWith("com.meld.") == true || function?.contains("com\$meld\$") == true
