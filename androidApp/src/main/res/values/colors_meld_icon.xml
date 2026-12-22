@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="meld_dynamic_icon_bg">#FF19122B</color>
+    <color name="meld_dynamic_icon_stripe">#FF2C204D</color>
+    <color name="meld_dynamic_icon_stripe_bright">#FF3C2D66</color>
+    <color name="meld_dynamic_m_left_start">#FFB89DFF</color>
+    <color name="meld_dynamic_m_left_end">#FF7E57FF</color>
+    <color name="meld_dynamic_m_bridge">#FFD6C6FF</color>
+    <color name="meld_dynamic_m_right_start">#FFEADDFF</color>
+    <color name="meld_dynamic_m_right_end">#FFF8F3FF</color>
+</resources>

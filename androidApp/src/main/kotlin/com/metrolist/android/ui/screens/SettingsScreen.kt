@@ -37,7 +37,9 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
 import coil3.imageLoader
+import com.meld.branding.CUSTOM_APP_ICON_ID
 import com.meld.branding.meldAppIconChoices
+import com.meld.branding.rememberCustomAppIconController
 import com.metrolist.android.BuildConfig
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.R
@@ -175,7 +177,13 @@ fun SettingsScreen(
         remember(contentLanguageChoices, deviceLanguageLabel) {
             listOf(SettingsChoice("device", deviceLanguageLabel)) + contentLanguageChoices.drop(1)
         }
-    val appIconChoices = meldAppIconChoices()
+    val customIconController =
+        rememberCustomAppIconController(
+            onApplied = {
+                SharedPreferences.shared.appIcon = CUSTOM_APP_ICON_ID
+            },
+        )
+    val appIconChoices = meldAppIconChoices() + customIconController.choice
     val customFontFile = SharedPreferences.shared.androidCustomFontFile
     val hasCustomFont = AppFontManager.hasImportedFont(context, customFontFile)
     var downloadingFontId by remember { mutableStateOf<String?>(null) }
@@ -456,8 +464,13 @@ fun SettingsScreen(
                             }
 
                             SettingsHostChoice.APP_ICON -> {
-                                SharedPreferences.shared.appIcon = selected
-                                IconUtils.syncWithPreference(context)
+                                if (selected == CUSTOM_APP_ICON_ID) {
+                                    customIconController.launchPicker()
+                                } else {
+                                    customIconController.clearCustomIcon()
+                                    SharedPreferences.shared.appIcon = selected
+                                    IconUtils.syncWithPreference(context)
+                                }
                             }
 
                             SettingsHostChoice.ARTIST_ICON_SOURCE,

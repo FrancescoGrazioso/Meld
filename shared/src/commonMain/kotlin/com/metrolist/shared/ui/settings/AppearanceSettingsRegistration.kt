@@ -17,6 +17,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.meld.branding.CUSTOM_APP_ICON_ID
 import com.meld.branding.meldAppIcon
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AndroidRefreshRateMode
@@ -101,9 +102,15 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             }
             val appIconChoices = host.hostChoices[SettingsHostChoice.APP_ICON].orEmpty()
             if (appIconChoices.isNotEmpty()) {
+                val selectedIconId =
+                    if (settings.appIcon == CUSTOM_APP_ICON_ID && appIconChoices.any { it.id == CUSTOM_APP_ICON_ID }) {
+                        CUSTOM_APP_ICON_ID
+                    } else {
+                        settings.meldAppIcon.name
+                    }
                 val selectedIconLabel =
                     host.hostChoiceLabels[SettingsHostChoice.APP_ICON]
-                        ?: appIconChoices.firstOrNull { it.id == settings.meldAppIcon.name }?.label
+                        ?: appIconChoices.firstOrNull { it.id == selectedIconId }?.label
                 val onAppIconClick = host.onAppIconClick
                 if (onAppIconClick != null) {
                     action(
@@ -120,7 +127,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         description = stringResource(Res.string.meld_app_icon_description),
                         valueLabel = selectedIconLabel,
                         choices = appIconChoices,
-                        selectedChoiceId = settings.meldAppIcon.name,
+                        selectedChoiceId = selectedIconId,
                     ) { host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, it) }
                 }
             }

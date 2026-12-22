@@ -78,8 +78,16 @@
     <string name="meld_app_icon_monochrome">Monochrome</string>
     <string name="meld_app_icon_rainbows">Rainbows</string>
     <string name="meld_app_icon_violet">Violet</string>
+    <string name="meld_app_icon_dynamic">Dynamic</string>
     <string name="meld_app_icon_legacy">Legacy</string>
     <string name="meld_app_icon_easter_egg">Easter Egg</string>
+    <string name="meld_app_icon_custom">Custom</string>
+    <string name="meld_custom_icon_crop_title">Crop icon</string>
+    <string name="meld_custom_icon_crop_hint">Drag to reposition and pinch or slide to zoom</string>
+    <string name="meld_custom_icon_apply">Apply</string>
+    <string name="meld_custom_icon_saved">Custom icon applied</string>
+    <string name="meld_custom_icon_pinned">Custom icon shortcut ready</string>
+    <string name="meld_custom_icon_failed">Could not load the selected image</string>
     <string name="meld_easter_egg_title">You found the secret!</string>
     <string name="meld_easter_egg_message">Congratulations! The Easter Egg icon is now waiting for you in the app icon picker.</string>
     <!-- Meld: editing Spotify playlists -->
