@@ -87,6 +87,8 @@ internal fun MobileHistoryScreen(
         sortDirection,
         database,
         refreshKey,
+        Settings.shared.deviceConnectEnabled,
+        Settings.shared.deviceConnectHistorySyncEnabled,
         Settings.shared.innerTubeCookie,
         Settings.shared.dataSyncId,
         Settings.shared.innerTubeAuthUser,
@@ -301,5 +303,5 @@ private fun StoredHistoryRow.toHistoryEntry() =
         playTimeMs,
         remoteDateLabel,
         remoteOrder,
-        hasEstimatedDate = source == "YOUTUBE" && playTimeMs == null,
+        hasEstimatedDate = source in setOf("YOUTUBE", "DEVICE_CONNECT_YOUTUBE") && playTimeMs == null,
     )

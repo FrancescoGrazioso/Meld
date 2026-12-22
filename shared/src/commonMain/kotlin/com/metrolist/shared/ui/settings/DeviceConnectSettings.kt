@@ -78,6 +78,12 @@ internal fun SettingsUiRegistryBuilder.deviceConnectPage(host: DeviceConnectSett
             )
         }
         group("deviceConnectSettings", stringResource(Res.string.settings), enabled = enabled) {
+            switch(
+                id = "deviceConnectHistorySyncEnabled",
+                title = stringResource(Res.string.device_connect_history_sync),
+                description = stringResource(Res.string.device_connect_history_sync_desc),
+                checked = Settings.shared.deviceConnectHistorySyncEnabled,
+            ) { Settings.shared.deviceConnectHistorySyncEnabled = it }
             text(
                 id = "deviceConnectName",
                 title = stringResource(Res.string.device_connect_name_label),
@@ -110,6 +116,13 @@ internal fun SettingsUiRegistryBuilder.deviceConnectPage(host: DeviceConnectSett
                     description = deviceConnectDeviceMetadata(state.localDeviceType),
                     enabled = false,
                 ) {}
+            }
+            if (state.serverRunning) {
+                custom("deviceConnectDirect", stringResource(Res.string.device_connect_direct_title)) {
+                    Column(Modifier.padding(16.dp)) {
+                        DeviceConnectDirectConnection(state, host.onConnectDirect)
+                    }
+                }
             }
             if (host.permissionRequired) {
                 action(
@@ -203,17 +216,6 @@ internal fun SettingsUiRegistryBuilder.deviceConnectPage(host: DeviceConnectSett
             }
         }
         group("deviceConnectAdvanced", stringResource(Res.string.advanced), enabled = enabled) {
-            custom("deviceConnectDirect", stringResource(Res.string.device_connect_direct_title), enabled = state.serverRunning) {
-                if (enabled) {
-                    Column(Modifier.padding(16.dp)) {
-                        if (state.serverRunning) {
-                            DeviceConnectDirectConnection(state, host.onConnectDirect)
-                        } else {
-                            Text(stringResource(Res.string.device_connect_direct_title))
-                        }
-                    }
-                }
-            }
             action(
                 id = "deviceConnectInfo",
                 title = stringResource(Res.string.device_connect_beta),
