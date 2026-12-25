@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FF19122B"
+        android:pathData="M 0,0 H 96 V 96 H 0 Z" />
+    <path
+        android:fillAlpha="0.32"
+        android:fillColor="#FF2C204D"
+        android:pathData="M 0,0 L 68,0 C 62,10 54,20 46,28 C 36,44 28,68 22,96 L 0,96 Z" />
+    <path
+        android:fillAlpha="0.52"
+        android:fillColor="#FF2C204D"
+        android:pathData="M 96,51.5 C 76,51.5 58,58 46.5,72 C 38.5,81.5 34.5,89 33,96 L 96,96 Z" />
+    <path
+        android:fillAlpha="0.95"
+        android:fillColor="#FF2C204D"
+        android:pathData="M 0,0 L 42.8,0 C 43.2,14 39.5,28 29.5,36.8 C 20.5,44.6 9.5,46.8 0,45.6 Z" />
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#FF3C2D66"
+        android:pathData="M 0,0 L 23.2,0 C 19.5,9.5 10.5,17.5 0,19.8 Z" />
+    <path
+        android:fillAlpha="0.95"
+        android:fillColor="#FF2C204D"
+        android:pathData="M 96,63.5 C 79,63.2 63.5,67.5 55.8,78.5 C 51.5,84.6 50.2,90.5 49.8,96 L 96,96 Z" />
+    <group>
+        <clip-path
+            android:pathData="M 20.87 51.48 L 34.04 34.69 A 9.6 9.6 0 0 1 48.6 33.9 L 52.3 38.7 L 55.2 34.5 Q 57.1 31.75 60.5 31.22 A 9.5 9.5 0 0 1 70.28 35.95 L 76.4 47.1 C 78.8 51.4 79.2 57 74 60.63 C 70 63.6 64 63.4 60 60.88 L 50.6 53.83 Q 47.85 51.77 45.3 54.16 L 39 60.1 Q 34.5 64.6 28.5 65.65 A 8.8 8.8 0 0 1 20.87 51.48 Z" />
+        <path
+            android:fillColor="#FFD6C6FF"
+            android:pathData="M 0,0 H 96 V 96 H 0 Z" />
+        <path
+            android:fillColor="#FF9B7BFF"
+            android:pathData="M 52.3 38.7 L 34.3 62.3 Q 32.6 64.6 29.5 65.6 L 20 80 L 0 96 L 0 0 L 52.3 0 Z" />
+        <path
+            android:fillColor="#FFF3EEFF"
+            android:pathData="M 52.3 38.7 L 62.6 55.8 Q 66.3 62 70 62.0 L 72 61.9 L 76 66 L 96 96 L 96 0 L 52.3 0 Z" />
+    </group>
+</vector>

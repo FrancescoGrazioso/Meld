@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.75"
+        android:scaleY="0.75"
+        android:translateX="18"
+        android:translateY="18">
+        <path
+            android:fillColor="@color/meld_dynamic_icon_bg"
+            android:pathData="M -24,-24 H 120 V 120 H -24 Z" />
+        <path
+            android:fillAlpha="0.32"
+            android:fillColor="@color/meld_dynamic_icon_stripe"
+            android:pathData="M -24,-24 L 72,-24 C 66,-6 56,12 46,28 C 36,44 26,68 18,120 L -24,120 Z" />
+        <path
+            android:fillAlpha="0.52"
+            android:fillColor="@color/meld_dynamic_icon_stripe"
+            android:pathData="M 120,51.5 L 96,51.5 C 76,51.5 58,58 46.5,72 C 38.5,81.5 34.5,89 33,96 L 33,120 L 120,120 Z" />
+        <path
+            android:fillAlpha="0.95"
+            android:fillColor="@color/meld_dynamic_icon_stripe"
+            android:pathData="M -24,-24 L 44,-24 L 42.8,0 C 43.2,14 39.5,28 29.5,36.8 C 20.5,44.6 9.5,46.8 0,45.6 L -24,45.6 Z" />
+        <path
+            android:fillAlpha="0.55"
+            android:fillColor="@color/meld_dynamic_icon_stripe_bright"
+            android:pathData="M -24,-24 L 25,-24 L 23.2,0 C 19.5,9.5 10.5,17.5 0,19.8 L -24,19.8 Z" />
+        <path
+            android:fillAlpha="0.95"
+            android:fillColor="@color/meld_dynamic_icon_stripe"
+            android:pathData="M 120,63.5 L 96,63.5 C 79,63.2 63.5,67.5 55.8,78.5 C 51.5,84.6 50.2,90.5 49.8,96 L 49.8,120 L 120,120 Z" />
+    </group>
+</vector>

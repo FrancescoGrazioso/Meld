@@ -11,7 +11,7 @@ class MeldAppIconTest {
     @Test
     fun pickerOffersTheMeldSetInOrder() {
         assertEquals(
-            listOf("DEFAULT", "AMBER", "CRIMSON", "MONOCHROME", "RAINBOWS", "VIOLET", "LEGACY"),
+            listOf("DEFAULT", "AMBER", "CRIMSON", "MONOCHROME", "RAINBOWS", "VIOLET", "DYNAMIC", "LEGACY"),
             MeldAppIcon.available(easterEggUnlocked = false).map { it.name },
         )
     }

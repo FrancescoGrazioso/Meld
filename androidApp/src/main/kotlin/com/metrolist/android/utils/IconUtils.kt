@@ -8,6 +8,8 @@ package com.metrolist.android.utils
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import com.meld.branding.CUSTOM_APP_ICON_ID
+import com.meld.branding.CustomAppIconManager
 import com.meld.branding.MeldAppIcon
 import com.meld.branding.meldAppIcon
 import com.metrolist.shared.settings.Settings
@@ -41,6 +43,7 @@ internal val MeldAppIcon.aliasName: String
             MeldAppIcon.MONOCHROME -> "MainActivityMonochrome"
             MeldAppIcon.RAINBOWS -> "MainActivityRainbows"
             MeldAppIcon.VIOLET -> "MainActivityViolet"
+            MeldAppIcon.DYNAMIC -> "MainActivityMaterialYou"
             MeldAppIcon.LEGACY -> "MainActivityLegacy"
             MeldAppIcon.EASTER_EGG -> "MainActivityEasterEgg"
         }
@@ -50,7 +53,15 @@ private val MeldAppIcon.enabledByDefault: Boolean
 
 object IconUtils {
     @Synchronized
-    fun syncWithPreference(context: Context) = setIcon(context, Settings.shared.meldAppIcon)
+    fun syncWithPreference(context: Context) {
+        if (Settings.shared.appIcon == CUSTOM_APP_ICON_ID) {
+            if (CustomAppIconManager.hasSavedIcon(context)) {
+                return
+            }
+            Settings.shared.appIcon = MeldAppIcon.DEFAULT.name
+        }
+        setIcon(context, Settings.shared.meldAppIcon)
+    }
 
     @Synchronized
     fun setIcon(
