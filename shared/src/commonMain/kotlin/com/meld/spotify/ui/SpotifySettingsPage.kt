@@ -81,6 +81,12 @@ import com.metrolist.shared.generated.resources.meld_spotify_on_home
 import com.metrolist.shared.generated.resources.meld_spotify_on_home_description
 import com.metrolist.shared.generated.resources.meld_spotify_overview
 import com.metrolist.shared.generated.resources.meld_spotify_status_expired
+import com.metrolist.shared.generated.resources.meld_spotify_status_paused
+import com.metrolist.shared.generated.resources.meld_spotify_use
+import com.metrolist.shared.generated.resources.meld_spotify_use_description
+import com.metrolist.shared.generated.resources.meld_spotify_in_library
+import com.metrolist.shared.generated.resources.meld_spotify_in_library_description
+import com.metrolist.shared.generated.resources.filter_library
 import com.metrolist.shared.generated.resources.meld_spotify_status_not_connected
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.spotify_sign_in_again
@@ -119,6 +125,7 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
         when (val current = state) {
             is SpotifyConnectionState.Connected -> current.name ?: stringResource(Res.string.meld_spotify_connected)
             is SpotifyConnectionState.Expired -> stringResource(Res.string.meld_spotify_status_expired)
+            is SpotifyConnectionState.Paused -> stringResource(Res.string.meld_spotify_status_paused)
             SpotifyConnectionState.Connecting -> stringResource(Res.string.meld_spotify_connecting)
             else -> stringResource(Res.string.meld_spotify_status_not_connected)
         }
@@ -148,17 +155,25 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
                     ) {}
                 }
 
-                is SpotifyConnectionState.Connected -> {
+                // Switched off, the account is as connected as before: the same row, and the switch under it.
+                is SpotifyConnectionState.Connected, is SpotifyConnectionState.Paused -> {
+                    val name = (current as? SpotifyConnectionState.Connected)?.name ?: (current as? SpotifyConnectionState.Paused)?.name
                     action(
                         id = "spotifyDisconnect",
                         title =
-                            current.name?.let { stringResource(Res.string.meld_spotify_connected_as, it) }
+                            name?.let { stringResource(Res.string.meld_spotify_connected_as, it) }
                                 ?: stringResource(Res.string.meld_spotify_connected),
                         description = stringResource(Res.string.meld_spotify_disconnect_description),
                         valueLabel = stringResource(Res.string.meld_spotify_disconnect),
                         confirmationMessage = stringResource(Res.string.meld_spotify_disconnect_confirm),
                         onClick = connection::logout,
                     )
+                    switch(
+                        id = "spotifyUse",
+                        title = stringResource(Res.string.meld_spotify_use),
+                        description = stringResource(Res.string.meld_spotify_use_description),
+                        checked = current is SpotifyConnectionState.Connected,
+                    ) { connection.pause(!it) }
                 }
 
                 is SpotifyConnectionState.Expired -> {
@@ -209,6 +224,14 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
                     description = stringResource(Res.string.meld_home_order_description),
                     enabled = settings.meldSpotifyOnHome,
                 ) { SpotifyOrderEditor.editing = SpotifyOrderKind.HOME }
+            }
+            group("spotifyLibrary", stringResource(Res.string.filter_library)) {
+                switch(
+                    id = "spotifyInLibrary",
+                    title = stringResource(Res.string.meld_spotify_in_library),
+                    description = stringResource(Res.string.meld_spotify_in_library_description),
+                    checked = settings.meldSpotifyInLibrary,
+                ) { settings.meldSpotifyInLibrary = it }
             }
             // The car's media browser is Android's alone.
             if (platformOs == "Android") {

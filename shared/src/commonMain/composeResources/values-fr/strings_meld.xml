@@ -172,4 +172,10 @@
     <string name="meld_auto_order_description">Faites glisser Titres likés et vos playlists dans l'ordre où la voiture doit les afficher. Les nouvelles playlists vont à la fin.</string>
     <string name="meld_liked_order_report">Copier un rapport sur l'ordre des titres likés</string>
     <string name="meld_liked_order_report_description">Pour signaler un problème dans l'ordre de vos titres likés. Il ne contient que des positions et des dates : aucun titre, artiste ou compte.</string>
+    <string name="meld_spotify_status_paused">Désactivé</string>
+    <string name="meld_spotify_use">Utiliser Spotify dans Meld</string>
+    <string name="meld_spotify_use_description">Si désactivé, Meld reste connecté à Spotify mais ne l'utilise pas : rien sur l'Accueil, dans la Bibliothèque, dans la recherche ni en voiture, et aucune synchronisation des titres likés. Vous pouvez le réactiver à tout moment.</string>
+    <string name="meld_spotify_paused_notice">Spotify est désactivé dans Meld. Réactivez-le dans les réglages Spotify pour ouvrir ceci.</string>
+    <string name="meld_spotify_in_library">Spotify dans la liste de la Bibliothèque</string>
+    <string name="meld_spotify_in_library_description">Si désactivé, vos playlists, albums et artistes Spotify ne sont pas mélangés à la Bibliothèque : ils ne s'affichent qu'avec le filtre Spotify.</string>
 </resources>

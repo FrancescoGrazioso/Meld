@@ -172,4 +172,10 @@
     <string name="meld_auto_order_description">Arrastra Canciones que te gustan y tus playlists al orden en que el coche debe mostrarlas. Las playlists nuevas van al final.</string>
     <string name="meld_liked_order_report">Copiar un informe del orden de las canciones que te gustan</string>
     <string name="meld_liked_order_report_description">Para informar de un error en el orden de las canciones que te gustan. Solo contiene posiciones y fechas: ninguna canción, artista ni cuenta.</string>
+    <string name="meld_spotify_status_paused">Desactivado</string>
+    <string name="meld_spotify_use">Usar Spotify en Meld</string>
+    <string name="meld_spotify_use_description">Si está desactivado, Meld mantiene la sesión de Spotify pero no lo usa: nada en Inicio, en la Biblioteca, en la búsqueda ni en el coche, y sin sincronizar los Me gusta. Puedes volver a activarlo cuando quieras.</string>
+    <string name="meld_spotify_paused_notice">Spotify está desactivado en Meld. Vuelve a activarlo en los ajustes de Spotify para abrir esto.</string>
+    <string name="meld_spotify_in_library">Spotify en la lista de la Biblioteca</string>
+    <string name="meld_spotify_in_library_description">Si está desactivado, tus playlists, álbumes y artistas de Spotify no se mezclan en la Biblioteca: solo se muestran con el filtro Spotify.</string>
 </resources>

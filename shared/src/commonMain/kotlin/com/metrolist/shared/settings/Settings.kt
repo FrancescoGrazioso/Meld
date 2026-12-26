@@ -409,6 +409,10 @@ class Settings(
     var meldSearchSpotify by preference(false)
     var meldSpotifyOnHome by preference(MeldSpotifyOnHomeKey, true)
 
+    // Meld: Spotify switched off without signing out, and whether its items are mixed into the Library's own list.
+    var meldSpotifyPaused by preference(false)
+    var meldSpotifyInLibrary by preference(true)
+
     // The home screen shows Spotify in place of YouTube Music's recommendations; the user's own rows stay.
     var meldHomeSpotifyOnly by preference(false)
 

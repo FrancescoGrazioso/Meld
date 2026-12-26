@@ -46,14 +46,16 @@ data class SpotifyInLibraryState(
      * The Spotify rows under [filter], in Spotify's order: the liked songs, then playlists and folders,
      * albums and artists. The liked songs sit where the app's own liked songs do (everything and
      * playlists); under tracks and under liked they are shown only when [spotifyOnly], as there is nothing else to show.
+     * With [mixedIn] off they are shown only when [spotifyOnly]: the Library's own list is left to the app's items.
      */
     fun entries(
         filter: LibraryFilter?,
         spotifyOnly: Boolean,
         query: String,
         likedTitle: String,
+        mixedIn: Boolean = true,
     ): List<SpotifyLibraryEntry> {
-        if (!connected) return emptyList()
+        if (!connected || !(mixedIn || spotifyOnly)) return emptyList()
         val showsLiked =
             filter == null || filter == LibraryFilter.PLAYLISTS ||
                 (spotifyOnly && (filter == LibraryFilter.TRACKS || filter == LibraryFilter.LIKED))

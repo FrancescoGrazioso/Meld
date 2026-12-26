@@ -69,6 +69,7 @@ import com.metrolist.shared.generated.resources.meld_spotify_liked
 import com.metrolist.shared.generated.resources.meld_spotify_loaded_of_total
 import com.metrolist.shared.generated.resources.meld_spotify_not_connected
 import com.metrolist.shared.generated.resources.meld_spotify_open_settings
+import com.metrolist.shared.generated.resources.meld_spotify_paused_notice
 import com.metrolist.shared.generated.resources.meld_spotify_track_unavailable
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.play_next
@@ -141,6 +142,17 @@ internal fun SpotifySessionGate(
 
         SpotifyConnectionState.Connecting -> {
             Box(Modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.Center) { ContainedLoadingIndicator() }
+        }
+
+        // A Spotify page reached while Spotify is switched off: from a pinned list, or left open.
+        is SpotifyConnectionState.Paused -> {
+            Box(Modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.Center) {
+                SpotifyNotice(
+                    message = stringResource(Res.string.meld_spotify_paused_notice),
+                    action = stringResource(Res.string.meld_spotify_open_settings),
+                    onAction = openSettings,
+                )
+            }
         }
 
         else -> {

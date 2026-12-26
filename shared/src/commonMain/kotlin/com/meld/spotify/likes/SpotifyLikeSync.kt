@@ -240,7 +240,8 @@ class SpotifyLikeSync(
 
     /**
      * Notes that [youtubeId] should be liked, or not, on Spotify. Recorded while the session is expired
-     * too, as the same account may sign in again; not without an account.
+     * too, as the same account may sign in again; not without an account, and not while the listener has
+     * Spotify switched off in Meld: what they like then is meant to stay in Meld.
      */
     internal suspend fun record(
         youtubeId: String,
@@ -248,6 +249,7 @@ class SpotifyLikeSync(
     ) {
         val prefs = settings()
         if (!prefs.meldSpotifyLikesPush || prefs.meldSpotifyLikesAccount.isBlank()) return
+        if (connection.state.value is SpotifyConnectionState.Paused) return
         outboxLock.withLock {
             val existing = dao.outboxEntry(youtubeId)
             if (existing?.liked == true && !liked && likedTargets(youtubeId).isEmpty()) {

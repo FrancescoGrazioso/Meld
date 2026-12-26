@@ -135,7 +135,9 @@ fun spotifyLibraryExtras(
     // Read here and not as the parameter's default: a host without Meld's module has no way to open a route, and stops above.
     val currentOnOpen by rememberUpdatedState(onOpen ?: spotifyRouteOpener())
     val likedTitle = stringResource(Res.string.meld_spotify_liked_songs)
-    return remember(library, state, filter, spotifyOnly, likedTitle) {
+    // Off, the Library's own list is left to the app's items: Spotify's show only under the Spotify chip.
+    val mixedIn = Settings.shared.meldSpotifyInLibrary
+    return remember(library, state, filter, spotifyOnly, likedTitle, mixedIn) {
         val session = state.session
         val error = state.error(filter)
         val openSettings = { currentOnOpen(SpotifySettingsScreen) }
@@ -149,6 +151,11 @@ fun spotifyLibraryExtras(
             },
             status =
                 when {
+                    // Nothing of Spotify's is in the list, so neither is how its lists are doing.
+                    !mixedIn && !spotifyOnly -> {
+                        null
+                    }
+
                     session is SpotifyConnectionState.Expired && spotifyOnly -> {
                         { SpotifySessionGate(session, PaddingValues(), openSettings) {} }
                     }
@@ -169,7 +176,7 @@ fun spotifyLibraryExtras(
                         null
                     }
                 },
-            entries = { query -> state.entries(filter, spotifyOnly, query, likedTitle) },
+            entries = { query -> state.entries(filter, spotifyOnly, query, likedTitle, mixedIn) },
             onOpen = { currentOnOpen(it) },
         )
     }

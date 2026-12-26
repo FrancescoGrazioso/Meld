@@ -126,6 +126,8 @@ fun meldModule(
                 saveHashes = { settings.meldSpotifyHashes = it },
                 onLogout = onLogout,
                 logger = { YtLogger.d("MeldSpotify", it) },
+                loadPaused = { settings.meldSpotifyPaused },
+                savePaused = { settings.meldSpotifyPaused = it },
             )
         } bind SpotifyConnection::class
         single {

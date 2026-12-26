@@ -166,4 +166,10 @@
     <string name="meld_auto_order_description">पसंद किए गए गाने और अपनी प्लेलिस्ट को खींचकर उस क्रम में रखें जिसमें कार उन्हें दिखाए। नई प्लेलिस्ट सबसे नीचे जाती हैं।</string>
     <string name="meld_liked_order_report">पसंद किए गए गानों के क्रम की रिपोर्ट कॉपी करें</string>
     <string name="meld_liked_order_report_description">पसंद किए गए गानों के क्रम में गड़बड़ी की रिपोर्ट के लिए। इसमें केवल स्थान और तारीखें होती हैं: कोई गाना, कलाकार या खाता नहीं।</string>
+    <string name="meld_spotify_status_paused">बंद है</string>
+    <string name="meld_spotify_use">Meld में Spotify का उपयोग करें</string>
+    <string name="meld_spotify_use_description">बंद होने पर Meld Spotify में साइन इन रहता है लेकिन उसका उपयोग नहीं करता: होम, लाइब्रेरी, खोज या कार में Spotify का कुछ नहीं दिखता और लाइक सिंक नहीं होते। आप इसे कभी भी फिर से चालू कर सकते हैं।</string>
+    <string name="meld_spotify_paused_notice">Meld में Spotify बंद है। इसे खोलने के लिए Spotify सेटिंग्स में इसे फिर से चालू करें।</string>
+    <string name="meld_spotify_in_library">लाइब्रेरी सूची में Spotify</string>
+    <string name="meld_spotify_in_library_description">बंद होने पर आपकी Spotify प्लेलिस्ट, एल्बम और कलाकार लाइब्रेरी में नहीं मिलाए जाते: वे केवल Spotify फ़िल्टर में दिखते हैं।</string>
 </resources>

@@ -33,6 +33,9 @@ class SpotifySessionOwner(
     saveHashes: (String) -> Unit = {},
     private val onLogout: () -> Unit = {},
     private val logger: (String) -> Unit = {},
+    /** Whether the listener has switched Spotify off in Meld while staying signed in, kept with the settings. */
+    private val loadPaused: () -> Boolean = { false },
+    private val savePaused: (Boolean) -> Unit = {},
 ) : SpotifyConnection {
     @Serializable
     private data class Account(
@@ -43,12 +46,28 @@ class SpotifySessionOwner(
     )
 
     private val mutex = Mutex()
-    private val mutableState = MutableStateFlow(stored())
+    private val shown = MutableStateFlow(stored().shownAs(loadPaused()))
+
+    // The session as it is. [state] is how it is shown: switched off, a session that is there shows as [Paused],
+    // and since nothing but [Connected] lets a screen or a sync ask Spotify for anything, nothing does.
+    private var session: SpotifyConnectionState = stored()
+        set(value) {
+            field = value
+            shown.value = value.shownAs(loadPaused())
+        }
 
     /** Use [call] instead when the caller cannot handle an expired session itself. */
     val api = SpotifyApi(http, loadSession, saveSession, loadHashes, saveHashes, logger = logger)
 
-    override val state: StateFlow<SpotifyConnectionState> = mutableState.asStateFlow()
+    override val state: StateFlow<SpotifyConnectionState> = shown.asStateFlow()
+
+    override fun pause(off: Boolean) {
+        savePaused(off)
+        shown.value = session.shownAs(off)
+    }
+
+    private fun SpotifyConnectionState.shownAs(off: Boolean): SpotifyConnectionState =
+        if (off && this is Connected) SpotifyConnectionState.Paused(name) else this
 
     override fun login(spDc: String) {
         scope.launch { connect(spDc) }
@@ -73,13 +92,13 @@ class SpotifySessionOwner(
 
     suspend fun connect(spDc: String) =
         mutex.withLock {
-            mutableState.value = Connecting
+            session = Connecting
             try {
                 api.login(spDc)
             } catch (error: SpotifyError) {
                 logger("Sign-in failed: ${error.message}")
                 // A failed sign-in changes nothing that is stored, so a session that was there still counts.
-                mutableState.value = stored().takeIf { it is Connected } ?: Failed(error)
+                session = stored().takeIf { it is Connected } ?: Failed(error)
                 return@withLock
             }
             // Drops the expired flag and the profile of whoever was signed in before.
@@ -100,7 +119,7 @@ class SpotifySessionOwner(
                 api.login(spDc)
             } catch (error: SpotifyError.SessionExpired) {
                 saveAccount(json.encodeToString(Account.serializer(), Account(expired = true)))
-                mutableState.value = stored()
+                session = stored()
                 return@withLock true
             } catch (error: SpotifyError) {
                 logger("Carrying the old session over failed: ${error.message}")
@@ -122,7 +141,7 @@ class SpotifySessionOwner(
             onLogout()
             api.logout()
             saveAccount("")
-            mutableState.value = Disconnected
+            session = Disconnected
         }
 
     /**
@@ -144,7 +163,7 @@ class SpotifySessionOwner(
 
             else -> {
                 // Before the session changes hands: whatever is kept per account must not act on the new one as the old.
-                mutableState.value = Connecting
+                session = Connecting
                 saveSession(value)
                 saveAccount("")
                 login(cookie)
@@ -163,7 +182,7 @@ class SpotifySessionOwner(
             // Not a verdict on the session: it stays, and the profile is loaded by the next refresh.
             logger("Profile unavailable: ${error.message}")
         }
-        mutableState.value = stored()
+        session = stored()
     }
 
     // The dead cookie is removed so that upstream's Canvas falls back to anonymous lookups; the account name stays.
@@ -171,7 +190,7 @@ class SpotifySessionOwner(
         val account = account()
         api.logout()
         saveAccount(json.encodeToString(Account.serializer(), account.copy(expired = true)))
-        mutableState.value = stored()
+        session = stored()
     }
 
     private fun stored(): SpotifyConnectionState {

@@ -543,6 +543,31 @@ class SpotifyInLibraryTest {
     /** Every cell in order: the name of a Spotify row, or the title of one of [own]. */
     private fun LibraryCells.names() = List(size) { entry(it)?.name ?: own[index(it)].title }
 
+    /** Issue 385: with the listener's switch off, the Library's own list has nothing of Spotify's; the Spotify filter does. */
+    @Test
+    fun withSpotifyKeptOutOfTheLibraryListItsItemsShowOnlyUnderTheSpotifyFilter() =
+        test {
+            val state = inLibrary().state.value
+            assertTrue(state.entries(null, spotifyOnly = false, query = "", likedTitle = liked).isNotEmpty())
+            LibraryFilter.entries.plus(null).forEach { filter ->
+                assertEquals(emptyList(), state.entries(filter, spotifyOnly = false, query = "", likedTitle = liked, mixedIn = false), "$filter")
+            }
+            assertEquals(
+                state.entries(null, spotifyOnly = true, query = "", likedTitle = liked),
+                state.entries(null, spotifyOnly = true, query = "", likedTitle = liked, mixedIn = false),
+            )
+        }
+
+    /** Issue 386: switched off, an account that is still signed in gives the Library nothing and no Spotify filter. */
+    @Test
+    fun spotifySwitchedOffLeavesTheLibraryWithoutSpotify() =
+        test {
+            val paused = inLibrary().state.value.copy(session = SpotifyConnectionState.Paused("Tester"))
+            assertEquals(false, paused.available)
+            assertEquals(emptyList(), paused.entries(null, spotifyOnly = true, query = "", likedTitle = liked))
+            assertEquals(false, paused.loading(null))
+        }
+
     @Test
     fun everyListIsReadToTheEndAndTheSpotifyFilterShowsOnlySpotifyItems() =
         test {

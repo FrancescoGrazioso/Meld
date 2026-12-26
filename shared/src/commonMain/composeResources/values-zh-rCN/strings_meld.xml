@@ -160,4 +160,10 @@
     <string name="meld_auto_order_description">将已点赞的歌曲和你的播放列表拖动到车机显示的顺序。新的播放列表会排在最后。</string>
     <string name="meld_liked_order_report">复制已点赞歌曲顺序的报告</string>
     <string name="meld_liked_order_report_description">用于反馈已点赞歌曲顺序的问题。报告只包含位置和日期：不含歌曲、艺人或账号。</string>
+    <string name="meld_spotify_status_paused">已停用</string>
+    <string name="meld_spotify_use">在 Meld 中使用 Spotify</string>
+    <string name="meld_spotify_use_description">关闭后，Meld 保持 Spotify 登录状态但不再使用它：主页、媒体库、搜索和车载界面中都不会显示 Spotify 内容，也不会同步“喜欢”。你可以随时重新开启。</string>
+    <string name="meld_spotify_paused_notice">Spotify 已在 Meld 中停用。请在 Spotify 设置中重新开启后再打开此页面。</string>
+    <string name="meld_spotify_in_library">在媒体库列表中显示 Spotify</string>
+    <string name="meld_spotify_in_library_description">关闭后，Spotify 的歌单、专辑和艺人不会混入媒体库，只会在 Spotify 筛选下显示。</string>
 </resources>

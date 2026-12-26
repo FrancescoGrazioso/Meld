@@ -378,6 +378,41 @@ class SpotifyLikeSyncTest {
             assertEquals(0, sync.status.value.pending)
         }
 
+    /**
+     * Issue 386: Spotify switched off in Meld is not a sign-out. What the sync knows of the account stays, nothing
+     * is sent or asked while it is off, and it goes on from where it was when Spotify is switched back on.
+     */
+    @Test
+    fun spotifySwitchedOffKeepsWhatTheSyncKnowsAndSendsNothing() =
+        withApp { sync ->
+            val local = local as FakeLocal
+            spotify.like(5)
+            assertTrue(sync.pull())
+            assertEquals(USER, settings.meldSpotifyLikesAccount)
+            val known = likes.likedTracks()
+            assertTrue(known.isNotEmpty())
+            val requests = spotify.pageRequests
+
+            connection.state.value = SpotifyConnectionState.Paused("Tester")
+            sync.adopt(connection.state.value)
+            assertEquals(USER, settings.meldSpotifyLikesAccount, "the account is not forgotten")
+            assertEquals(known, likes.likedTracks(), "what was brought in is not forgotten")
+            // A like made while Spotify is off stays in Meld: it is neither sent nor kept to be sent.
+            local.like(1)
+            sync.record("yt1", liked = true)
+            assertNull(sync.flush())
+            assertFalse(sync.pull())
+            assertEquals(emptyList(), spotify.added)
+            assertEquals(emptyList(), likes.outboxIds())
+            assertEquals(requests, spotify.pageRequests, "Spotify was not asked for anything")
+
+            connection.state.value = Connected("Tester", null, USER)
+            sync.adopt(connection.state.value)
+            assertEquals(USER, settings.meldSpotifyLikesAccount)
+            assertTrue(sync.pull())
+            assertEquals(setOf("yt5", "yt1"), songs.keys)
+        }
+
     @Test
     fun anotherAccountNeverReceivesWhatWasMeantForTheFirst() =
         withApp { sync ->

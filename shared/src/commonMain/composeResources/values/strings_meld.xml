@@ -195,4 +195,11 @@
     <string name="meld_liked_order_report">Copy a report of the liked songs order</string>
     <!-- Translators: Description of the setting that copies a report of the liked songs order. -->
     <string name="meld_liked_order_report_description">For a bug report on the order of your liked songs. It holds positions and dates only: no song, artist or account.</string>
+    <!-- Spotify switched off without signing out, and the Library without Spotify mixed in. -->
+    <string name="meld_spotify_status_paused">Switched off</string>
+    <string name="meld_spotify_use">Use Spotify in Meld</string>
+    <string name="meld_spotify_use_description">When off, Meld stays signed in to Spotify and leaves it alone: nothing of it on Home, in the Library, in search or in the car, and no like sync. Switch it back on whenever you want.</string>
+    <string name="meld_spotify_paused_notice">Spotify is switched off in Meld. Switch it back on in the Spotify settings to open this.</string>
+    <string name="meld_spotify_in_library">Spotify in the Library list</string>
+    <string name="meld_spotify_in_library_description">When off, your Spotify playlists, albums and artists are not mixed into the Library: they are shown only under the Spotify filter.</string>
 </resources>

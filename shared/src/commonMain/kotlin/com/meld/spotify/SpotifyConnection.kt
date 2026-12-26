@@ -19,6 +19,14 @@ sealed interface SpotifyConnectionState {
         val name: String?,
     ) : SpotifyConnectionState
 
+    /**
+     * Signed in, and the listener has switched Spotify off in Meld: nothing of it is shown, asked for or synced
+     * until they switch it back on. Unlike [Disconnected], the session and all that is kept for the account stay.
+     */
+    data class Paused(
+        val name: String?,
+    ) : SpotifyConnectionState
+
     /** A sign-in that did not go through; nothing that was stored has changed. */
     data class Failed(
         val error: SpotifyError,
@@ -36,4 +44,10 @@ interface SpotifyConnection {
 
     /** Checks the stored session against Spotify and reloads the profile. */
     fun refresh()
+
+    /**
+     * Switches Spotify off in Meld, or back on, without touching the session: a connected account shows as
+     * [SpotifyConnectionState.Paused] for as long as it is [off].
+     */
+    fun pause(off: Boolean) {}
 }

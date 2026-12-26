@@ -21,6 +21,7 @@ import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 internal const val FIRST = "first-cookie"
 internal const val SECOND = "second-cookie"
@@ -36,6 +37,7 @@ internal class SpotifyBackend {
     var session = ""
     var account = ""
     var guestLogouts = 0
+    var paused = false
 
     private val engine =
         MockEngine { request ->
@@ -58,6 +60,8 @@ internal class SpotifyBackend {
             loadAccount = { account },
             saveAccount = { account = it },
             onLogout = { guestLogouts++ },
+            loadPaused = { paused },
+            savePaused = { paused = it },
         )
 }
 
@@ -81,6 +85,48 @@ class SpotifySessionOwnerTest {
             assertEquals(TESTER, owner.state.value)
             assertContains(backend.session, FIRST)
             assertEquals(TESTER, backend.owner(this).state.value)
+        }
+
+    /** Issue 386: Spotify switched off in Meld, with the account left signed in. */
+    @Test
+    fun switchedOffTheAccountStaysSignedInAndShowsAsPaused() =
+        runBlocking<Unit> {
+            val backend = SpotifyBackend()
+            val owner = backend.owner(this)
+            owner.connect(FIRST)
+            assertEquals(TESTER, owner.state.value)
+            val session = backend.session
+            val account = backend.account
+
+            owner.pause(true)
+            assertEquals(SpotifyConnectionState.Paused("Tester"), owner.state.value)
+            // Nothing was cleared or signed out: the session and the profile are as they were.
+            assertEquals(session, backend.session)
+            assertEquals(account, backend.account)
+            assertEquals(0, backend.guestLogouts)
+            // The switch is kept: a restart starts switched off, and is not shown as connected for a moment.
+            assertTrue(backend.paused)
+            assertEquals(SpotifyConnectionState.Paused("Tester"), backend.owner(this).state.value)
+            // Checking the session with Spotify, as the settings page does when it opens, does not switch it back on.
+            owner.verify()
+            assertEquals(SpotifyConnectionState.Paused("Tester"), owner.state.value)
+
+            owner.pause(false)
+            assertEquals(TESTER, owner.state.value)
+            assertEquals(TESTER, backend.owner(this).state.value)
+        }
+
+    @Test
+    fun signingOutWhileSwitchedOffStillSignsOut() =
+        runBlocking<Unit> {
+            val backend = SpotifyBackend()
+            val owner = backend.owner(this)
+            owner.connect(FIRST)
+            owner.pause(true)
+
+            owner.disconnect()
+            assertEquals(Disconnected, owner.state.value)
+            assertEquals("", backend.session)
         }
 
     @Test

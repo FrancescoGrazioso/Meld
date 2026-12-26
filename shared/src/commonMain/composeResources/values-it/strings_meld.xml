@@ -172,4 +172,10 @@
     <string name="meld_auto_order_description">Trascina Brani che ti piacciono e le tue playlist nell'ordine in cui l'auto deve mostrarli. Le playlist nuove vanno in fondo.</string>
     <string name="meld_liked_order_report">Copia un rapporto sull'ordine dei brani che ti piacciono</string>
     <string name="meld_liked_order_report_description">Per segnalare un errore nell'ordine dei brani che ti piacciono. Contiene solo posizioni e date: nessun brano, artista o account.</string>
+    <string name="meld_spotify_status_paused">Disattivato</string>
+    <string name="meld_spotify_use">Usa Spotify in Meld</string>
+    <string name="meld_spotify_use_description">Se disattivato, Meld resta collegato a Spotify ma non lo usa: niente in Home, nella Libreria, nella ricerca o in auto, e nessuna sincronizzazione dei Mi piace. Puoi riattivarlo quando vuoi.</string>
+    <string name="meld_spotify_paused_notice">Spotify è disattivato in Meld. Riattivalo nelle impostazioni di Spotify per aprire questa pagina.</string>
+    <string name="meld_spotify_in_library">Spotify nell'elenco della Libreria</string>
+    <string name="meld_spotify_in_library_description">Se disattivato, playlist, album e artisti di Spotify non vengono mescolati alla Libreria: si vedono solo con il filtro Spotify.</string>
 </resources>

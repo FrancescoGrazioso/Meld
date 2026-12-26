@@ -190,4 +190,10 @@
     <string name="meld_auto_order_description">اسحب الأغاني المفضلة وقوائم التشغيل إلى الترتيب الذي تعرضها به السيارة. قوائم التشغيل الجديدة توضع في الأسفل.</string>
     <string name="meld_liked_order_report">نسخ تقرير عن ترتيب الأغاني المفضلة</string>
     <string name="meld_liked_order_report_description">للإبلاغ عن خطأ في ترتيب أغانيك المفضلة. يحتوي على المواضع والتواريخ فقط: لا أغنية ولا فنان ولا حساب.</string>
+    <string name="meld_spotify_status_paused">متوقف</string>
+    <string name="meld_spotify_use">استخدام Spotify في Meld</string>
+    <string name="meld_spotify_use_description">عند الإيقاف يبقى Meld مسجّلاً الدخول إلى Spotify لكنه لا يستخدمه: لا شيء منه في الصفحة الرئيسية أو المكتبة أو البحث أو السيارة، ولا مزامنة للإعجابات. يمكنك تشغيله مجدداً متى شئت.</string>
+    <string name="meld_spotify_paused_notice">Spotify متوقف في Meld. أعد تشغيله من إعدادات Spotify لفتح هذه الصفحة.</string>
+    <string name="meld_spotify_in_library">Spotify في قائمة المكتبة</string>
+    <string name="meld_spotify_in_library_description">عند الإيقاف لا تُدمج قوائم التشغيل والألبومات والفنانون من Spotify في المكتبة: تظهر فقط ضمن فلتر Spotify.</string>
 </resources>
