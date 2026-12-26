@@ -303,6 +303,54 @@ class SpotifyQueuePlaybackTest {
             assertNotEquals(yt(16..39), player.ids.drop(16))
         }
 
+    /**
+     * Issue 399: a long list is playing in order from one of its first tracks, and the listener switches shuffle
+     * on in the player. The tracks drawn from the rest of the list must not all wait behind the neighbours of the
+     * tapped track, which were queued before.
+     */
+    @Test
+    fun shuffleSwitchedOnInTheQueueMixesTheRestWithTheTracksAlreadyQueued() =
+        runTest {
+            playback().play(tracks(0..199), startIndex = 5)
+            runCurrent()
+            assertEquals(yt(0..15), player.ids)
+            val neighbours = yt(0..15).toSet()
+
+            player.toggleShuffle()
+            runCurrent()
+            assertEquals(200, player.ids.size)
+            assertEquals(yt(0..199).toSet(), player.ids.toSet())
+            // The player's shuffle brings the track that is playing to the front: all the others are still to play.
+            assertEquals("yt5", player.queue.currentItem()?.id)
+            val upcoming = player.ids.drop(player.queue.currentIndex.value + 1)
+            assertEquals(199, upcoming.size)
+            val nearInTheNextTwenty = upcoming.take(20).count { it in neighbours }
+            assertTrue(nearInTheNextTwenty <= 8, "$nearInTheNextTwenty of the next twenty tracks are the tapped track's neighbours: ${upcoming.take(20)}")
+            // The neighbours are spread over the whole queue, not kept in front of it.
+            assertTrue(upcoming.drop(100).any { it in neighbours }, "no neighbour in the second half of the queue")
+        }
+
+    /** A list shuffled from its start is queued at once in the order it will play: nothing is moved afterwards. */
+    @Test
+    fun aListShuffledFromTheStartIsNeverReordered() =
+        runTest {
+            var reorders = 0
+            val counting = FakePlayer()
+            val resolver = SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, backgroundScope, { 0 })
+            val target = counting.target(backgroundScope)
+            val watched =
+                object : SpotifyQueueTarget by target {
+                    override fun reorder(entryKeys: List<Long>): Boolean {
+                        reorders++
+                        return target.reorder(entryKeys)
+                    }
+                }
+            SpotifyQueuePlayback(resolver, watched, backgroundScope, Random(7)).play(tracks(0..99), startIndex = 3, shuffle = true)
+            runCurrent()
+            assertEquals(100, counting.ids.size)
+            assertEquals(0, reorders)
+        }
+
     @Test
     fun pagesJoinTheShuffledSource() =
         runTest {
@@ -406,8 +454,41 @@ class SpotifyQueuePlaybackTest {
             playback.addToQueue(tracks(20..22))
             playback.playNext(tracks(30..31))
             runCurrent()
-            assertEquals(listOf("yt0", "yt30", "yt31", "yt1", "yt20", "yt22"), player.ids)
+            // What the listener adds is the player's to place: by default before the rest of the queue, behind
+            // what they asked to play next.
+            assertEquals(listOf("yt0", "yt30", "yt31", "yt20", "yt22", "yt1"), player.ids)
             val summary = playback.summary.value
             assertEquals(listOf("sp21"), summary.unavailable.ids())
+        }
+
+    @Test
+    fun whatTheListenerAddsGoesBehindTheQueueWhenTheySetItSo() =
+        runTest {
+            player.addsBeforeUpcoming = false
+            val playback = playback()
+            playback.play(tracks(0..1))
+            runCurrent()
+
+            playback.addToQueue(tracks(20..21))
+            runCurrent()
+            assertEquals(listOf("yt0", "yt1", "yt20", "yt21"), player.ids)
+        }
+
+    /** The setting is for what the listener adds: a source keeps feeding its queue in order with it on. */
+    @Test
+    fun aSourceFeedsItsQueueInOrderWhateverTheListenersSettingForAddedSongs() =
+        listOf(true, false).forEach { before ->
+            runTest {
+                val player = FakePlayer().apply { addsBeforeUpcoming = before }
+                val resolver = SpotifyTrackResolver(FakeMatchDao(), youtube::search, youtube::songsById, backgroundScope, { 0 })
+                val playback = SpotifyQueuePlayback(resolver, player.target(backgroundScope), backgroundScope, Random(7))
+                playback.play(tracks(0..29))
+                runCurrent()
+                assertEquals(yt(0..10), player.ids, "before=$before")
+                repeat(8) { player.queue.next() }
+                runCurrent()
+                assertEquals(yt(0..20), player.ids, "before=$before")
+                assertTrue(player.queue.items.value.all { it.queueSourceTitle.isSpotifyQueueSource() }, "every song keeps the source's tag")
+            }
         }
 }

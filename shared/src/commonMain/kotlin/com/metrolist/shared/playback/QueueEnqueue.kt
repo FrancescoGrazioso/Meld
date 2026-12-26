@@ -1,5 +1,6 @@
 package com.metrolist.shared.playback
 
+import com.meld.spotify.playback.isSpotifyQueueSource
 import com.metrolist.shared.model.SongItem
 
 fun enqueueOrStartQueue(
@@ -32,10 +33,13 @@ fun enqueueSongs(
     val additions = if (preventDuplicates) playable.asReversed().distinctBy { it.id }.asReversed() else playable
     val (recommended, selected) = additions.partition { it.queueSourceTitle.isRecommendationGeneratedQueueSource() }
     if (preventDuplicates) queue.removeSongs(additions.mapTo(mutableSetOf()) { it.id }, keepCurrent = true)
+    // Meld: a Spotify source feeds its queue in the source's order, so its songs go behind the queued ones
+    // whatever the listener chose for the songs they add themselves.
+    val sourced = selected.any { it.queueSourceTitle.isSpotifyQueueSource() }
     queue.addToQueue(
         selected.map(SongItem::asManuallyAddedQueueItem),
         preventDuplicates,
-        queue.state.value.addToQueueIndex(beforeUpcoming),
+        queue.state.value.addToQueueIndex(beforeUpcoming && !sourced),
     )
     queue.addToQueue(recommended, preventDuplicates)
 }

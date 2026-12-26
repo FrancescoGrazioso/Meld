@@ -13,6 +13,8 @@ import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.playback.MusicQueue
 import com.metrolist.shared.playback.QUEUE_SOURCE_AUTO_MIX
+import com.metrolist.shared.playback.asManuallyAddedQueueItem
+import com.metrolist.shared.playback.enqueueSongs
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.flow
@@ -151,6 +153,9 @@ internal class FakePlayer {
     /** Desktop: queued songs go to the very end. Android: in front of the first upcoming recommendation. */
     var appendsAtEnd = false
 
+    /** The player's "add to queue before the upcoming songs" setting, on by default. */
+    var addsBeforeUpcoming = true
+
     /** Desktop: the user's drags are refused, the feeder's own reorder is not. */
     var queueLocked = false
 
@@ -176,12 +181,27 @@ internal class FakePlayer {
                 titles += title
                 queue.setQueue(songs)
             },
+            // The platforms' own "add to queue", as Android, desktop and iOS all call it since upstream's
+            // 26 December change: the songs are marked as added by hand, then go through enqueueSongs with
+            // the listener's "before the upcoming queue" setting. A stand-in for it would hide a change there.
             enqueue = { songs ->
-                val items = queue.items.value
-                val firstRecommendation = items.indices.firstOrNull { it > queue.currentIndex.value && items[it].isRecommendation }
-                queue.addToQueue(songs, insertIndex = firstRecommendation.takeUnless { appendsAtEnd })
+                enqueueSongs(
+                    queue,
+                    songs.map(SongItem::asManuallyAddedQueueItem),
+                    playNext = false,
+                    preventDuplicates = false,
+                    beforeUpcoming = addsBeforeUpcoming,
+                )
             },
-            enqueueNext = { queue.playNext(it) },
+            enqueueNext = { songs ->
+                enqueueSongs(
+                    queue,
+                    songs.map(SongItem::asManuallyAddedQueueItem),
+                    playNext = true,
+                    preventDuplicates = false,
+                    beforeUpcoming = addsBeforeUpcoming,
+                )
+            },
             reorder = { reorderQueue(queue.state.value.indicesOf(it), ignoreLock = true) },
             toggleShuffle = ::toggleShuffle,
         )

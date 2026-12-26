@@ -1,5 +1,6 @@
 package com.metrolist.shared.playback
 
+import com.meld.spotify.playback.isSpotifyQueueSource
 import com.metrolist.shared.model.SongItem
 
 const val QUEUE_SOURCE_ADDED_MANUALLY = "metrolist:queue-source:added-manually"
@@ -12,7 +13,10 @@ fun String?.isAutoMixQueueSource(): Boolean = this == QUEUE_SOURCE_AUTO_MIX
 
 fun String?.isRecommendationGeneratedQueueSource(): Boolean = isRecommendedQueueSource() || isAutoMixQueueSource()
 
-fun SongItem.asManuallyAddedQueueItem(): SongItem = copy(queueSourceTitle = QUEUE_SOURCE_ADDED_MANUALLY)
+// Meld: a song a Spotify source queues is not one the listener added by hand. It keeps the source's tag,
+// which is how the feeder knows its own queue and goes on feeding it.
+fun SongItem.asManuallyAddedQueueItem(): SongItem =
+    if (queueSourceTitle.isSpotifyQueueSource()) this else copy(queueSourceTitle = QUEUE_SOURCE_ADDED_MANUALLY)
 
 /** The index after the songs the user queued right behind the current one. */
 internal fun List<SongItem>.queuedSongsEnd(currentIndex: Int): Int {

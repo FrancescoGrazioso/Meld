@@ -89,6 +89,15 @@ data class SpotifyPlaybackSummary(
     val error: Throwable? = null,
 )
 
+/** What every queue entry of a Spotify source is tagged with, followed by a number of its own for each source. */
+const val QUEUE_SOURCE_PREFIX = "meld:queue-source:spotify:"
+
+/**
+ * Whether a queue entry's source is a Spotify list being fed to the player. Upstream's "add to queue" asks,
+ * to leave such an entry its tag and its place behind the queued songs: see [SpotifyQueuePlayback].
+ */
+fun String?.isSpotifyQueueSource(): Boolean = this?.startsWith(QUEUE_SOURCE_PREFIX) == true
+
 /**
  * Feeds the player queue with YouTube songs matched to Spotify tracks: the tapped track first, then
  * a few ahead of the listener and every track before the tapped one. While the player shuffles,
@@ -234,8 +243,17 @@ class SpotifyQueuePlayback(
     ) {
         var nextPage = more
         var started = start == null
+        // For the log under [QUEUE_TAG]: where each track sits in the source, as far as the source is known.
+        val positions = HashMap<String, Int>()
+        (before + after).forEachIndexed { index, track -> positions[track.uri] = index }
+        // The same for the songs queued, by YouTube id: where in the source each of them comes from.
+        val places = HashMap<String, Int>()
+        trace { "source of ${positions.size} tracks, ${before.size} before the first, more pages ${more != null}, shuffle asked ${start?.shuffle}" }
         // The track the listener asked for, until it is found or passed over.
         var asked = start != null
+        // Whether the last round found shuffle on, and the tracks that were queued in order before it went on.
+        var wasShuffled = start?.shuffle ?: target.shuffleEnabled.value
+        var queuedInOrder = emptySet<Long>()
         try {
             while (before.isNotEmpty() || after.isNotEmpty() || nextPage != null) {
                 var low = true
@@ -250,6 +268,10 @@ class SpotifyQueuePlayback(
                     if (!state.has(tag)) return forget(tag)
                     low = state.upcoming(tag) < LOW_WATER
                     shuffled = shuffleOn
+                    // Shuffle went on over a queue fed in order: the tracks ahead are the neighbours of the one
+                    // playing. What is drawn from the rest of the source is mixed in among them, see below.
+                    if (shuffled && !wasShuffled) queuedInOrder = state.upcomingKeys(tag)
+                    wasShuffled = shuffled
                 }
                 val current = {
                     val queue = target.queueState.value
@@ -259,7 +281,13 @@ class SpotifyQueuePlayback(
                 do {
                     val page = nextPage?.takeIf { shuffled || (low && after.isEmpty()) } ?: break
                     val loaded = asked(current, page)
-                    if (loaded == null) nextPage = null else after += loaded
+                    if (loaded == null) {
+                        nextPage = null
+                    } else {
+                        after += loaded
+                        loaded.forEach { positions.getOrPut(it.uri) { positions.size } }
+                        trace { "page of ${loaded.size} joined: ${positions.size} known" }
+                    }
                 } while (shuffled && current())
                 if (!started && after.isEmpty()) return
                 val earlier = started && !shuffled && !(low && after.isNotEmpty())
@@ -286,12 +314,23 @@ class SpotifyQueuePlayback(
                             List(minOf(WINDOW, after.size)) { after.removeFirst() }
                         }
                     }
-                val resolved = resolveCounted(batch)
+                trace {
+                    val kind =
+                        when {
+                            !started -> "first"
+                            shuffled -> "shuffled"
+                            earlier -> "earlier"
+                            else -> "ahead"
+                        }
+                    "batch $kind at ${batch.map { positions[it.uri] }} of ${positions.size}, ${before.size + after.size} left, shuffle ${target.shuffleEnabled.value}"
+                }
+                val resolved = resolvePaired(batch)
                 if (resolved == null) {
                     YtLogger.w(TAG, "Feeding stopped: YouTube Music answered for none of ${batch.size} tracks")
                     return
                 }
-                val songs = resolved.map { it.copy(queueSourceTitle = tag) }
+                val songs = resolved.map { it.second.copy(queueSourceTitle = tag) }
+                resolved.forEach { (track, song) -> positions[track.uri]?.let { places[song.id] = it } }
                 // Without a word, the next track starting in its place looks like the wrong song playing.
                 if (asked && songs.isEmpty()) SpotifyNotices.show(SpotifyNotice.NO_MATCH)
                 asked = false
@@ -315,6 +354,16 @@ class SpotifyQueuePlayback(
                     target.addToQueue(songs)
                     // Without this the next round would read the queue from before the append and feed again.
                     val grown = withTimeoutOrNull(APPEND_TIMEOUT) { target.queueState.first { it.tagged(tag) != known } } ?: return
+                    if (shuffled) {
+                        // Appended, the tracks drawn at random would all wait behind the ones queued in order, and the
+                        // listener would hear the tapped track's neighbours first. Each takes a place of its own
+                        // among the tracks still to play, for as long as one of those neighbours is among them.
+                        val order = grown.withMixedIn(tag, grown.tagged(tag) - known.toSet(), queuedInOrder, random)
+                        if (order != null && target.reorder(order)) {
+                            withTimeoutOrNull(APPEND_TIMEOUT) { target.queueState.first { state -> state.entries.map { it.key } == order } }
+                        }
+                        trace { "next up at ${target.queueState.value.nextUp(tag, places)}${if (order != null) ", mixed in" else ""}" }
+                    }
                     if (earlier && !target.shuffleEnabled.value) {
                         val order = grown.withInFront(tag, grown.tagged(tag) - known.toSet())
                         if (target.reorder(order)) {
@@ -333,6 +382,13 @@ class SpotifyQueuePlayback(
             if (feeding == tag) feeding = null
         }
     }
+
+    /**
+     * What the feeder does with a source, by position in it and never by name: which tracks it queues, in which
+     * mode, and what it knows of the source at that moment. Under its own tag, for reports on the order a
+     * list plays in: `adb logcat -s MeldSpotifyQueue`.
+     */
+    private inline fun trace(message: () -> String) = YtLogger.d(QUEUE_TAG, message())
 
     /** The source this feeder was on is finished or is no longer the queue: there is nothing to go on with. */
     private fun forget(tag: String) {
@@ -364,7 +420,10 @@ class SpotifyQueuePlayback(
     }
 
     /** The matched songs in order, or null when YouTube answered for none of [batch] and it is pointless to go on. */
-    private suspend fun resolveCounted(batch: List<SpotifyTrack>): List<SongItem>? {
+    private suspend fun resolveCounted(batch: List<SpotifyTrack>): List<SongItem>? = resolvePaired(batch)?.map { it.second }
+
+    /** [resolveCounted] with the track each song was matched to. */
+    private suspend fun resolvePaired(batch: List<SpotifyTrack>): List<Pair<SpotifyTrack, SongItem>>? {
         if (batch.isEmpty()) return emptyList()
         val results = batch.zip(resolver.resolveAll(batch))
 
@@ -377,7 +436,7 @@ class SpotifyQueuePlayback(
             )
         }
         if (results.all { it.second is SpotifyResolution.Failed }) return null
-        return results.mapNotNull { (it.second as? SpotifyResolution.Matched)?.song }
+        return results.mapNotNull { (track, resolution) -> (resolution as? SpotifyResolution.Matched)?.let { track to it.song } }
     }
 
     private suspend fun guarded(block: suspend () -> Unit) {
@@ -393,7 +452,7 @@ class SpotifyQueuePlayback(
 
     private companion object {
         const val TAG = "MeldSpotifyPlayback"
-        const val QUEUE_SOURCE_PREFIX = "meld:queue-source:spotify:"
+        const val QUEUE_TAG = "MeldSpotifyQueue"
         const val WINDOW = 10
         const val LOW_WATER = 4
         val START_TIMEOUT = 30.seconds
@@ -442,6 +501,48 @@ internal fun remainderOf(
     val has = there.toSet()
     return SourceRemainder(emptyList(), tracks.filterIndexed { index, _ -> index !in has })
 }
+
+/** The entries of [tag] still to play. */
+private fun MusicQueueState.upcomingKeys(tag: String): Set<Long> =
+    entries.drop(currentIndex + 1).filter { it.song.queueSourceTitle == tag }.mapTo(hashSetOf()) { it.key }
+
+/**
+ * The entry keys with [added], the entries just appended, each moved to a place of its own among the entries of
+ * [tag] still to play. Null when none of [queuedInOrder] is still to play: there is nothing left to mix with, and
+ * the entries stay where they were appended.
+ */
+private fun MusicQueueState.withMixedIn(
+    tag: String,
+    added: List<Long>,
+    queuedInOrder: Set<Long>,
+    random: Random,
+): List<Long>? {
+    if (added.isEmpty()) return null
+    val new = added.toSet()
+    val order = entries.map { it.key }.filterNot { it in new }.toMutableList()
+    val source = entries.filter { it.song.queueSourceTitle == tag && it.key !in new }.mapTo(hashSetOf()) { it.key }
+    val from = order.indexOf(entries.getOrNull(currentIndex)?.key) + 1
+    val ahead = (from until order.size).filter { order[it] in source }
+    if (ahead.none { order[it] in queuedInOrder }) return null
+    val first = ahead.first()
+    var end = ahead.last() + 1
+    added.forEach { key ->
+        order.add(random.nextInt(first, end + 1), key)
+        end++
+    }
+    return order
+}
+
+/** For the log: where in the source the next ten songs of [tag] to play come from. */
+private fun MusicQueueState.nextUp(
+    tag: String,
+    places: Map<String, Int>,
+): List<Int?> =
+    entries
+        .drop(currentIndex + 1)
+        .filter { it.song.queueSourceTitle == tag }
+        .take(10)
+        .map { places[it.song.id] }
 
 private fun MusicQueueState.has(tag: String): Boolean = entries.any { it.song.queueSourceTitle == tag }
 
