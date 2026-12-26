@@ -41,11 +41,12 @@ iOS is the youngest of the five. Your Spotify library, home feed, search, playba
 ## Features
 
 ### Your Spotify library
-- **Playlists and folders, liked songs, saved albums, followed artists** in the Library, next to what you have on YouTube Music, with a filter to see Spotify alone
+- **Playlists and folders, liked songs, saved albums, followed artists** in the Library, next to what you have on YouTube Music, with a filter to see Spotify alone and a switch to keep it out of the Library's own list
 - **Edit your playlists** — add, remove and reorder songs, rename a playlist, change its description, create and delete playlists, follow and unfollow those of others. Changes go to your Spotify account
 - **Add to a Spotify playlist** from any song of the app, or a whole list at once; the playlists that already have the song are marked
-- **Albums and artists** — save an album, follow an artist, see an artist's albums and the artists their listeners also like
+- **Albums and artists** — save an album, follow an artist. An artist's page has what Spotify's has: popular tracks, albums, singles and EPs, the artist's playlists and the ones they are on, the albums they appear on, similar artists and the artist's own words
 - **Pin** a playlist, an album or an artist to the Speed dial
+- **Switch Spotify off** without signing out — Meld then shows nothing of Spotify's and asks it for nothing, until you switch it back on
 
 ### Home and search
 - **Spotify's home feed** on the Home screen, with the new releases of the artists you follow and the full list one tap away
@@ -70,6 +71,7 @@ iOS is the youngest of the five. Your Spotify library, home feed, search, playba
 - **Local files** in the Library, on Android and on the desktop (your music folder), as songs or by album and artist
 - They are queued, liked and put in playlists like any song. In a Spotify playlist a file is kept by Meld alone: nothing is sent to Spotify, and it plays after the playlist's tracks
 - On Android, a cover of your choice for any file
+- **Videos**, when you switch them on in the list: a music video saved on the device is a song too, played for its sound
 
 ### Everything Metrolist does
 Background playback, synced lyrics, Listen Together, a YouTube Music account with library sync, downloads and offline playback, audio normalization, tempo and pitch, sleep timer, widgets, Discord Rich Presence, Last.fm and ListenBrainz scrobbling, casting, themes, your year in music each December, and the rest of what [Metrolist](https://github.com/MetrolistGroup/Metrolist) offers. Meld adds one thing of its own there: SponsorBlock can also skip the non-music parts of songs.
