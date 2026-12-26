@@ -154,10 +154,12 @@ jobs:
             words="$(tesseract "evidence/setup-step-${step}.png" - 2>/dev/null | tr "\n" " ")"
             echo "setup step ${step}: ${words}" >> evidence/setup-steps.txt
             case "$words" in
-              *"Welcome to Meld"*|*"Begin setup"*) xdotool mousemove 1035 760 click 1 ;;
-              *" No "*" Yes"*|*"Yes"*"No"*) xdotool mousemove 960 760 click 1 ;;
-              *"Back"*) xdotool mousemove 1035 760 click 1 ;;
-              *) break ;;
+              # The app itself: the setup is over.
+              *"Library"*) break ;;
+              # The one question of the setup, on crash reports: answered no. The small buttons are not always read.
+              *"Help improve Meld"*) xdotool mousemove 960 760 click 1 ;;
+              # Any other page: the button at the right moves on.
+              *) xdotool mousemove 1035 760 click 1 ;;
             esac
             sleep 6
           done
