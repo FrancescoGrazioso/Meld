@@ -101,7 +101,7 @@ jobs:
           name: flatpak-repo-${{ matrix.arch }}
           path: flatpak-repo-${{ matrix.arch }}.tar
           if-no-files-found: error
-          retention-days: 4
+          retention-days: 14
 
   start:
     name: Install and start (x86_64)
@@ -117,7 +117,7 @@ jobs:
       - name: Install Flatpak and a virtual display
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11 xdotool
+          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11 xdotool tesseract-ocr
           # Flatpak's sandbox needs unprivileged user namespaces, which this runner image restricts.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 
@@ -147,12 +147,19 @@ jobs:
             import -display :99 -window root "evidence/after-${seconds}s.png" || true
             flatpak ps --columns=application,pid > "evidence/running-after-${seconds}s.txt" || true
           done
-          # Past the first-run setup with its defaults, to see the app itself: the button that moves on stays
-          # where "Begin setup" is.
-          for step in 1 2 3 4 5 6 7; do
-            xdotool mousemove 997 760 click 1 || true
-            sleep 6
+          # Past the first-run setup, to see the app itself. The button that moves on is the one at the right; a
+          # page that asks a yes-or-no question is answered no, so nothing is switched on that was not there.
+          for step in 1 2 3 4 5 6 7 8; do
             import -display :99 -window root "evidence/setup-step-${step}.png" || true
+            words="$(tesseract "evidence/setup-step-${step}.png" - 2>/dev/null | tr "\n" " ")"
+            echo "setup step ${step}: ${words}" >> evidence/setup-steps.txt
+            case "$words" in
+              *"Welcome to Meld"*|*"Begin setup"*) xdotool mousemove 1035 760 click 1 ;;
+              *" No "*" Yes"*|*"Yes"*"No"*) xdotool mousemove 960 760 click 1 ;;
+              *"Back"*) xdotool mousemove 1035 760 click 1 ;;
+              *) break ;;
+            esac
+            sleep 6
           done
           sleep 20
           import -display :99 -window root "evidence/after-setup.png" || true
@@ -175,4 +182,4 @@ jobs:
           name: start-evidence
           path: evidence
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 14
