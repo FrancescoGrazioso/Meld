@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Meld
-Comment=Stream and manage your YouTube Music library
+Comment=Music player that brings Spotify and YouTube Music together
 Exec=com.meld.desktop %u
 Icon=com.meld.desktop
 Terminal=false
 Categories=AudioVideo;Player;Music;
 StartupWMClass=meld-music
-Keywords=music;player;youtube;streaming;
+Keywords=music;player;spotify;youtube;streaming;
 MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;

@@ -4,20 +4,25 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Meld</name>
-  <summary>Stream and manage your YouTube Music library</summary>
+  <summary>Music player that brings Spotify and YouTube Music together</summary>
 
   <description>
     <p>
-      Meld is a YouTube Music client for Linux. Browse, search and play
-      your YouTube Music library, manage playlists and play music in the
-      background.
+      Meld is a music player that brings your Spotify account and YouTube
+      Music together: your Spotify library, home feed and search are in the
+      app, and the audio is played from YouTube Music.
     </p>
     <ul>
-      <li>Browse and search your YouTube Music library</li>
-      <li>Create and edit playlists</li>
+      <li>Your Spotify playlists, liked songs, saved albums and followed artists, with Spotify's own home feed and search</li>
+      <li>Every Spotify track is matched to a YouTube Music song and played from there</li>
+      <li>YouTube Music on its own too: browse, search and play, with or without signing in</li>
       <li>Listen in the background or offline</li>
       <li>MPRIS controls, system tray integration and desktop integration</li>
     </ul>
+    <p>
+      Meld is built on Metrolist. It is a music player, unrelated to the Meld
+      diff and merge tool.
+    </p>
   </description>
 
   <launchable type="desktop-id">com.meld.desktop.desktop</launchable>
@@ -25,8 +30,8 @@
   <url type="homepage">https://github.com/FrancescoGrazioso/Meld</url>
   <url type="bugtracker">https://github.com/FrancescoGrazioso/Meld/issues</url>
 
-  <developer id="com.meld">
-    <name>FrancescoGrazioso</name>
+  <developer id="io.github.francescograzioso">
+    <name>Francesco Grazioso</name>
   </developer>
 
   <content_rating type="oars-1.1"/>

@@ -1,0 +1,26 @@
+# Tells FlatPark that a release went live, so the Flatpak of Meld there follows within minutes instead of at
+# FlatPark's twice-daily sweep. Meld's releases are published by hand from the draft release.yml prepares, so
+# this runs on the publication itself. It needs no secret: FlatPark checks the app id, the repository and the
+# tag against its own catalog and the public release. Until Meld is listed there, FlatPark answers that it does
+# not know the app and nothing happens.
+name: Notify FlatPark
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  flatpark:
+    name: Notify FlatPark
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # A hiccup at FlatPark never marks a release as failed.
+    continue-on-error: true
+    steps:
+      - uses: flatpark/publish-action@b67fca1b80b095541bc011967e0a35292bed14d8 # v1.0.2
+        with:
+          app-id: com.meld.desktop
+          tag: ${{ github.event.release.tag_name }}

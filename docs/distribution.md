@@ -79,7 +79,9 @@ Verify login, Secret Service, audio and desktop integration on both Linux archit
 
 ## Flatpak
 
-Meld is not on Flathub or flatpark. The source manifest, [`flatpak/com.meld.desktop.yaml`](../flatpak/com.meld.desktop.yaml), is for a local build.
+Meld is not on Flathub, and not yet on [FlatPark](https://flatpark.org): a package is being proposed there. It repackages the release AppImage as `com.meld.desktop`, and FlatPark diffs its permissions against the source manifest, [`flatpak/com.meld.desktop.yaml`](../flatpak/com.meld.desktop.yaml). Keep that manifest's path, app ID and permissions current, and keep the AppImage names (`meld-desktop-linux-<arch>-<version>.AppImage`): FlatPark finds each release by them.
+
+The `flatpark.yml` workflow tells FlatPark when a release is published, so the Flatpak follows within minutes instead of at FlatPark's twice-daily sweep. Releases are published by hand from the draft, so it runs on the publication, not in `release.yml`. It needs no secret, and until Meld is listed it does nothing.
 
 It builds the committed `main` branch of the local checkout with Gradle and network access (`make flatpak-bundle`). It pins Temurin 25.0.5.1+2 for x64 and ARM64, with the vendor's SHA-256 checksums. The JDK stays unstripped because jlink rejects modified JDK libraries. It uses GNOME 51.
 
