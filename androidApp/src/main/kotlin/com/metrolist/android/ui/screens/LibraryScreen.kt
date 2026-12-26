@@ -103,6 +103,7 @@ import com.metrolist.shared.api.playlistSongs
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.isHistoryPlaylistId
+import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.refreshUploadedSongs
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_cannot_be_undone
@@ -390,11 +391,7 @@ fun LibraryScreen(
                 }
 
                 "top100" -> {
-                    database
-                        .dao()
-                        .mostPlayedSongs(0L, limit = 100)
-                        .first()
-                        .map { it.toSongItem() }
+                    database.mostPlayedHistorySongs().first()
                 }
 
                 "uploaded" -> {

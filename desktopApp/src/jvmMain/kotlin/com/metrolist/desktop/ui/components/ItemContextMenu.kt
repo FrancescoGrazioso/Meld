@@ -94,6 +94,7 @@ import com.metrolist.shared.api.playlistSongs
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.collectionPlayCounts
 import com.metrolist.shared.db.loadAndCachePlaylist
+import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.refreshHistoryPlaylist
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
@@ -1105,7 +1106,7 @@ private suspend fun loadMediaSongs(
                 }
 
                 "top100" -> {
-                    dao.mostPlayedSongs(0L, limit = 100).first().map { it.localSongItem() }
+                    database.mostPlayedHistorySongs().first()
                 }
 
                 "uploaded" -> {

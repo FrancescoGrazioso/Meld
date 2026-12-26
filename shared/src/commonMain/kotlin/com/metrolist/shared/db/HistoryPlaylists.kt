@@ -10,6 +10,7 @@ import com.metrolist.shared.model.BuiltinPlaylist
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
@@ -49,10 +50,15 @@ suspend fun emptyHistoryPlaylist(id: String): PlaylistItem? {
 }
 
 suspend fun MusicDatabase.refreshHistoryPlaylist(id: String) {
-    if (isHistoryPlaylistId(id)) withContext(Dispatchers.Default) { refreshHistoryPlaylists() }
+    if (isHistoryPlaylistId(id)) withContext(Dispatchers.Default) {
+        refreshHistoryPlaylists(forceRefresh = Settings.shared.deviceConnectEnabled && Settings.shared.deviceConnectHistorySyncEnabled)
+    }
 }
 
-internal suspend fun MusicDatabase.refreshHistoryPlaylists(nowMs: Long = Clock.System.now().toEpochMilliseconds()) {
+internal suspend fun MusicDatabase.refreshHistoryPlaylists(
+    nowMs: Long = Clock.System.now().toEpochMilliseconds(),
+    forceRefresh: Boolean = false,
+) {
     if (!Settings.shared.historyPlaylistsEnabled) {
         deleteHistoryPlaylists()
         return
@@ -66,7 +72,7 @@ internal suspend fun MusicDatabase.refreshHistoryPlaylists(nowMs: Long = Clock.S
                 ?.toInstant(TimeZone.UTC)
                 ?.toEpochMilliseconds()
                 ?.let(period::periodKey)
-        if (existing != null && existingKey == period.periodKey(nowMs)) {
+        if (!forceRefresh && existing != null && existingKey == period.periodKey(nowMs)) {
             val updated = dao().withThumbnail(existing.copy(name = name))
             if (updated != existing) dao().upsert(updated)
             return@forEach
@@ -75,6 +81,13 @@ internal suspend fun MusicDatabase.refreshHistoryPlaylists(nowMs: Long = Clock.S
         val songIds = topHistorySongIds(period, nowMs)
         if (songIds.isEmpty()) {
             existing?.let { dao().deletePlaylistById(period.playlistId) }
+            return@forEach
+        }
+        if (existing != null && existingKey == period.periodKey(nowMs) &&
+            dao().playlistSongs(existing.id).first().map { it.song.id } == songIds
+        ) {
+            val updated = dao().withThumbnail(existing.copy(name = name))
+            if (updated != existing) dao().upsert(updated)
             return@forEach
         }
         writeHistoryPlaylist(period, name, songIds, existing, nowMs)
@@ -99,7 +112,8 @@ private suspend fun MusicDatabase.topHistorySongIds(
         .sortedWith(
             compareByDescending<HistoryStatGroup> { it.playCount }
                 .thenByDescending { it.playTimeMs }
-                .thenByDescending { it.lastPlayedAt },
+                .thenByDescending { it.lastPlayedAt }
+                .thenBy { it.songId },
         ).take(HISTORY_PLAYLIST_TRACK_LIMIT)
         .map { it.songId }
 }

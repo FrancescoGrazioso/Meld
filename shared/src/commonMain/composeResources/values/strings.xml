@@ -1939,6 +1939,9 @@
     <string name="device_connect_beta">Beta</string>
     <!-- Translators: Imperative action label for device connect enable in the Device Connect. -->
     <string name="device_connect_enable">Enable</string>
+    <!-- Translators: Enables synchronizing listening history and statistics across paired devices. -->
+    <string name="device_connect_history_sync">Sync listening history</string>
+    <string name="device_connect_history_sync_desc">Combine listening history, statistics and Top 100 across paired devices. Deletions of identified plays sync too. Enable on each device.</string>
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
     <!-- Translators: Message explaining signed-out pairing in Device Connect. -->
     <string name="device_connect_signed_out_pairing">You are signed out. Compare the pairing code on both devices before approving.</string>
@@ -5593,9 +5596,14 @@
     <string name="queue_multi_select">Multi-select</string>
     <string name="queue_move_hint">Move: press OK to pick up or place a track, Up/Down to move it, and Back to finish.</string>
     <string name="queue_select_hint">Multi-select: press OK to select tracks. Press Right or hold OK to open actions.</string>
-    <string name="device_connect_direct_title">Connect by IP address</string>
-    <string name="device_connect_direct_address">IP address and port</string>
-    <string name="device_connect_direct_hint">This device listens on port %1$d. Enter the other device’s LAN or VPN IP and its listening port as IPv4:port or [IPv6]:port. Compare the pairing code on both devices.</string>
+    <string name="device_connect_direct_title">Connect by code or IP</string>
+    <string name="device_connect_direct_address">Connection code or IP address and port</string>
+    <string name="device_connect_direct_hint">This device listens on port %1$d. Enter the other device’s connection code or its LAN or VPN address (IPv4:port or [IPv6]:port). Compare the security code on both devices.</string>
+    <!-- Translators: A short connection code encodes this device’s network address and port. -->
+    <string name="device_connect_connection_code">This device’s connection code</string>
+    <string name="device_connect_copy_code">Copy code</string>
+    <string name="device_connect_copy_address">Copy address</string>
+    <string name="device_connect_invalid_address">Check the connection code or IP address and port.</string>
     <string name="device_connect_direct_failed">Could not connect or complete pairing. Check the address, listening port, VPN access and pairing approval, then try again.</string>
     <string name="device_connect_default_device">Default playback device</string>
     <string name="device_connect_default_device_description">Start playback on this paired device when it is connected. Choose None to clear the default.</string>

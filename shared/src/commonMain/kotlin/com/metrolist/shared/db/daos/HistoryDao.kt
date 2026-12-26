@@ -54,7 +54,20 @@ interface HistoryDao {
     suspend fun historyStatGroups(query: RoomRawQuery): List<HistoryStatGroup>
 
     @Query(
-        "SELECT COUNT(*) AS playCount, COALESCE(SUM(CASE WHEN playTimeKnown THEN playTime ELSE 0 END), 0) AS playTimeMs FROM event WHERE songId = :songId",
+        """
+        WITH eligible AS (
+            SELECT source, playTime, playTimeKnown,
+                CASE WHEN utcOffsetMinutes IS NOT NULL THEN strftime('%Y-%m-%d', timestamp / 1000 + utcOffsetMinutes * 60, 'unixepoch')
+                     ELSE strftime('%Y-%m-%d', timestamp / 1000, 'unixepoch', 'localtime') END AS localDay
+            FROM event WHERE songId = :songId
+        ), daily AS (
+            SELECT MAX(SUM(source NOT IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE')),
+                       SUM(source IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE'))) AS playCount,
+                   SUM(CASE WHEN playTimeKnown THEN playTime ELSE 0 END) AS playTimeMs
+            FROM eligible GROUP BY localDay
+        )
+        SELECT COALESCE(SUM(playCount), 0) AS playCount, COALESCE(SUM(playTimeMs), 0) AS playTimeMs FROM daily
+        """,
     )
     fun songListeningTotals(songId: String): Flow<HistoryTotals>
 
@@ -179,6 +192,15 @@ interface HistoryDao {
 
     @Insert
     suspend fun insert(provenance: HistoryProvenance)
+
+    @Query("SELECT * FROM history_provenance WHERE source LIKE :prefix || '%' AND legacyId = 0")
+    suspend fun peerHistoryProvenance(prefix: String): List<HistoryProvenance>
+
+    @Query("DELETE FROM history_provenance WHERE source IN (:sources) AND legacyId = 0")
+    suspend fun deletePeerHistoryProvenance(sources: List<String>)
+
+    @Query("SELECT id FROM event WHERE source IN ('DEVICE_CONNECT', 'DEVICE_CONNECT_YOUTUBE')")
+    suspend fun peerHistoryEventIds(): List<Long>
 
     @Query("SELECT * FROM history_provenance WHERE source = :source AND legacyId = :id")
     suspend fun historyProvenance(

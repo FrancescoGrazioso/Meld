@@ -1,6 +1,8 @@
 package com.metrolist.shared.db
 
 import androidx.room3.RoomRawQuery
+import com.meld.history.isDeletedEstimatedHistoryToken
+import com.meld.history.recordPeerHistoryDeletions
 import com.metrolist.shared.api.YouTubeHistoryEntry
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.db.daos.HistoryRow
@@ -10,6 +12,7 @@ import com.metrolist.shared.db.entities.HistorySnapshot
 import com.metrolist.shared.model.AlbumTiny
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
@@ -320,6 +323,7 @@ internal suspend fun MusicDatabase.applyYouTubeHistoryEntry(
     if (entry.song.id.isBlank() || date == null || date.startMs <= 0L) return false
     val rows = known ?: historySyncIndex(listOf(entry to date), accountKey)
     val token = entry.feedbackToken?.takeIf(String::isNotBlank)
+    if (token != null && isDeletedEstimatedHistoryToken(entry.song.id, token)) return false
     val existing = rows.match(token, entry.song.id, date.startMs, remoteOrder)
     if (existing != null) {
         if (existing.source != "YOUTUBE") return false
@@ -564,6 +568,9 @@ suspend fun MusicDatabase.deleteHistoryEntries(
         removeRemote(tokens)
     }
     withDatabaseTransaction {
+        if (Settings.shared.deviceConnectEnabled && Settings.shared.deviceConnectHistorySyncEnabled) {
+            recordPeerHistoryDeletions(ids, Settings.shared.deviceConnectDeviceId)
+        }
         chunks.forEach { dao().deleteHistoryIds(it) }
     }
 }

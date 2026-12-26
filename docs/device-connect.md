@@ -18,11 +18,19 @@ iOS publishes the same Bonjour service and TXT records with `NSNetService` and b
 
 The native P-256, HKDF and AES-GCM implementation and interoperability fixtures derive from [Alessio Attilio's PR #5317](https://github.com/MetrolistGroup/Metrolist/pull/5317) at `439c4f7f8b35f63f79c20b1e3b005881dc6a7346`, under the project's GPL-3.0 license. iOS AES-GCM currently calls CommonCrypto's one-shot SPI through `deviceCrypto.def`. Simulator tests and a signed-device build must verify that these symbols link and authenticate the shared wire format.
 
+## Listening history synchronization
+
+In Device Connect settings, enable **Sync listening history** on each paired device. Pair each device that should share history with every other participating device. Each pair exchanges a complete, encrypted snapshot of its original listening history when connected and after its history changes. Snapshots persist locally for offline listening. The History screen, statistics, Top 100, weekly and monthly top songs, and Wrapped use the combined Spotify and YouTube Music records. Each recorded play retains its original timestamp, listening duration when known, time-zone offset and persistent origin identifier.
+
+Explicit deletions of identified plays propagate to paired devices, including devices that reconnect later. For date-only YouTube imports, a shared hashed occurrence token or a unique same-day sequence with matching before and after songs permits a local history deletion. Ambiguous sequences are retained. The deletion is applied once per device; synchronization does not send a deletion request to YouTube Music. The normal History screen remote deletion option remains available on native YouTube entries.
+
+The feature is opt-in on both devices. Paused listening history disables exchanges, while forgetting a device removes its imported copies and disabling synchronization removes all copies. Original local records are retained unless explicitly deleted. Older snapshot-capable clients may lack duration or deletion information. Local audio files are excluded from peer history because they cannot be played on another device. Content blocking and the chosen time period remain device settings.
+
 ## Direct connections
 
 Device Connect picks a TCP port automatically by default. To keep the same port across restarts, set Fixed server port to a value between 1024 and 65535. Clear the field or enter `0` to return to automatic selection. Changing the port disconnects peers and restarts the listener. If the port is busy, choose another port or free it and tap Retry.
 
-Connect by IP address accepts `IPv4:port` or `[IPv6]:port`. It supports private IPv4, shared IPv4 space `100.64.0.0/10` and local IPv6. For a local tunnel, enter its loopback address and forwarded port. Public addresses and hostnames are blocked. Multicast discovery is unnecessary, but the firewall/VPN must permit peer traffic. Re-enter the endpoint after losing a manual connection.
+Connect by code or IP displays the current local IPv4 connection codes and addresses. Enter or paste a code on the other device, or copy its full address. The code includes a checksum to catch typing errors and updates if the address or port changes. Both devices must still confirm the pairing security code. The same field accepts `IPv4:port` or `[IPv6]:port`. It supports private IPv4, shared IPv4 space `100.64.0.0/10` and local IPv6. For a local tunnel, enter its loopback address and forwarded port. Public addresses and hostnames are blocked. Multicast discovery is unnecessary, but the firewall/VPN must permit peer traffic. Re-enter the endpoint after losing a manual connection.
 
 The same identity handshake, pairing proofs and encryption apply. A default playback device is used only when its authenticated connection is available and there is no active session. Unavailable defaults and local-file queues play locally. Cast and room ownership take precedence. Discovery alone never moves playback.
 

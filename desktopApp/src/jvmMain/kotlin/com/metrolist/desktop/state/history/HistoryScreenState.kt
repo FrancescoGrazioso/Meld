@@ -268,7 +268,7 @@ class HistoryScreenState(
                             it.playTimeMs,
                             it.remoteDateLabel,
                             it.remoteOrder,
-                            hasEstimatedDate = it.source == "YOUTUBE" && it.playTimeMs == null,
+                            hasEstimatedDate = it.source in setOf("YOUTUBE", "DEVICE_CONNECT_YOUTUBE") && it.playTimeMs == null,
                         )
                     }
                 ui

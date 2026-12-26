@@ -5,6 +5,14 @@
 
 package com.metrolist.shared.deviceconnect
 
+import com.meld.deviceconnect.encodeConnectionCode
+import com.meld.history.EstimatedHistoryDeletion
+import com.meld.history.ListeningOccurrence
+import com.meld.history.PeerListeningDeletion
+import com.meld.history.PeerListeningSnapshot
+import com.meld.history.PeerListeningTrack
+import com.metrolist.shared.listentogether.network.compressListenTogetherPayload
+import com.metrolist.shared.listentogether.network.decompressListenTogetherPayload
 import com.metrolist.shared.settings.Settings
 import com.russhwolf.settings.MapSettings
 import kotlin.test.AfterTest
@@ -15,6 +23,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class DeviceConnectCryptoTest {
@@ -26,6 +35,67 @@ class DeviceConnectCryptoTest {
     @AfterTest
     fun tearDown() {
         Settings.replaceSharedForTest(null)
+    }
+
+    @Test
+    fun connectionCodesRoundTripEndpointsAndRejectTypos() {
+        val endpoint = DeviceConnectEndpoint("192.168.50.24", 58097)
+        val code = checkNotNull(encodeConnectionCode(endpoint.host, endpoint.port))
+        assertEquals("60N0-S1HR-QH9E", code)
+        assertEquals(endpoint, parseDeviceConnectEndpoint(code))
+        assertEquals(endpoint, parseDeviceConnectEndpoint("60NO sLhr qh9e"))
+        assertEquals(endpoint, parseDeviceConnectEndpoint("192.168.50.24:58097"))
+        assertEquals(DeviceConnectEndpoint("fd00::1", 12345), parseDeviceConnectEndpoint("[fd00::1]:12345"))
+        assertNull(parseDeviceConnectEndpoint("60N1-S1HR-QH9E"))
+        assertNull(parseDeviceConnectEndpoint("60N0-S1HR-QH9F"))
+        assertNull(encodeConnectionCode("8.8.8.8", 443))
+        assertNull(encodeConnectionCode("192.168.50.24", 65536))
+        assertNull(encodeConnectionCode("fd00::1", 12345))
+        val alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+        val compact = code.replace("-", "")
+        compact.forEachIndexed { index, original ->
+            alphabet.filter { it != original }.forEach { changed ->
+                assertNull(parseDeviceConnectEndpoint(compact.replaceRange(index, index + 1, changed.toString())))
+            }
+        }
+        listOf("10.0.0.1", "172.16.0.1", "192.168.0.254", "100.64.0.1").forEach { host ->
+            for (port in listOf(1, 65535)) {
+                assertEquals(DeviceConnectEndpoint(host, port), parseDeviceConnectEndpoint(checkNotNull(encodeConnectionCode(host, port))))
+            }
+        }
+    }
+
+    @Test
+    fun listeningSnapshotWireRoundTripPreservesTimestampsAndOriginIdentifiers() {
+        if (!deviceConnectCryptoAvailable) return
+        val spotify = PeerListeningTrack(
+            "spotify-song", "Spotify song", listOf("Artist"), null, null, null, null,
+            listOf(ListeningOccurrence(100, 0, 1000, 0, "phone:123"), ListeningOccurrence(200, 0, 2000, 0, "phone:124")), emptyList(),
+        )
+        val youtube = PeerListeningTrack(
+            "youtube-song", "YouTube song", listOf("Artist"), null, null, null, null,
+            listOf(ListeningOccurrence(300, 0)), listOf(ListeningOccurrence(0, 0)),
+        )
+        val phone = PeerListeningSnapshot(
+            "phone", 1, listOf(spotify, youtube),
+            deletions = listOf(PeerListeningDeletion("phone:122", "removed", 50)),
+            estimatedDeletions = listOf(EstimatedHistoryDeletion("d".repeat(32), "b", 20, "a", "c")),
+        )
+        assertTrue(DcMessageTypes.HISTORY in DcMessageTypes.ENCRYPTED_TYPES)
+        assertFalse(isDeviceConnectMessageAllowedBeforeIdentity(DcMessageTypes.HISTORY, false))
+        val encoded = compressListenTogetherPayload(DcJson.encodeToString(phone).encodeToByteArray())
+        val assembler = DeviceConnectPlaybackAssembler()
+        var received: ByteArray? = null
+        for (chunk in chunkDeviceConnectPlayback(encoded)) {
+            val decoded = decodePayload(DcMessageTypes.HISTORY, DcJson.encodeToString(chunk)) as PlaybackChunkPayload
+            received = assembler.accept(decoded, 1)
+        }
+        val decoded = decompressListenTogetherPayload(checkNotNull(received), 64 * 1024)
+        val restored = DcJson.decodeFromString<PeerListeningSnapshot>(decoded.decodeToString())
+        assertEquals(phone, restored)
+        assertEquals("phone:123", restored.tracks.first().localPlays.first().occurrenceId)
+        assertEquals(100L, restored.tracks.first().localPlays.first().timestamp)
+        assertEquals(1000L, restored.tracks.first().localPlays.first().playTimeMs)
     }
 
     @Test
@@ -677,6 +747,8 @@ class DeviceConnectCryptoTest {
                 """{"deviceId":"old-peer","deviceName":"Old","model":"Test"}""",
             )
         assertEquals(DeviceConnectDeviceType.UNKNOWN.wireName, legacy.deviceType)
+        assertFalse(legacy.historySyncEnabled)
+        assertEquals(0, legacy.historySyncVersion)
         assertEquals(
             DeviceConnectDeviceType.DESKTOP,
             selectDeviceConnectDeviceType(

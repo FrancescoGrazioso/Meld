@@ -59,6 +59,7 @@ import com.metrolist.shared.db.collectionPlayCounts
 import com.metrolist.shared.db.entities.Song
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.entities.withStoredDownloadMetadata
+import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.refreshUploadedSongs
 import com.metrolist.shared.db.synchronizeUploadedSongs
 import com.metrolist.shared.generated.resources.Res
@@ -96,7 +97,10 @@ import com.metrolist.shared.model.CollectionMeta
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.model.SortDirection
+import com.metrolist.shared.model.TopPlaylistPeriod
 import com.metrolist.shared.model.presentCollectionWithPlayCounts
+import com.metrolist.shared.model.sortedForTopPlaylist
 import com.metrolist.shared.settings.ArtistNameAliases
 import com.metrolist.shared.settings.HiddenLibraryItem
 import com.metrolist.shared.settings.HiddenLibraryItemType
@@ -107,6 +111,8 @@ import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.components.CollectionHeaderNavigation
 import com.metrolist.shared.ui.components.LoadingScreen
 import com.metrolist.shared.ui.components.PlayerMenuAction
+import com.metrolist.shared.ui.components.TopPlaylistOrderControls
+import com.metrolist.shared.ui.components.topPlaylistOrderControlsText
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.localizedErrorMessage
 import com.metrolist.shared.ui.menu.cursorContextMenu
@@ -130,6 +136,7 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.core.context.GlobalContext
 import java.io.File
+import kotlin.time.Clock
 
 @Composable
 fun LocalPlaylistScreen(type: String) {
@@ -181,17 +188,14 @@ private fun LikedPlaylistScreen() {
 
 @Composable
 private fun TopPlaylistScreen() {
-    val stats = PlayerState.topSongs
-    val songs =
-        stats.map { stat ->
-            SongItem(
-                id = stat.songId,
-                title = stat.title,
-                artists = stat.artists.split(", ").map { ArtistTiny(id = null, name = it) },
-                thumbnail = stat.thumbnailUrl ?: "https://img.youtube.com/vi/${stat.songId}/maxresdefault.jpg",
-                album = null,
-            )
-        }
+    val database = remember { GlobalContext.get().get<MusicDatabase>() }
+    var period by remember { mutableStateOf(TopPlaylistPeriod.ALL_TIME) }
+    var direction by remember { mutableStateOf(SortDirection.DESCENDING) }
+    LaunchedEffect(period) { PlayerState.refreshHistory() }
+    val ranked by remember(database, period) {
+        database.mostPlayedHistorySongs(sinceMs = period.fromTimestamp(Clock.System.now().toEpochMilliseconds()))
+    }.collectAsState(emptyList())
+    val songs = ranked.sortedForTopPlaylist(direction)
 
     LocalPlaylistLayout(
         type = "top100",
@@ -201,10 +205,15 @@ private fun TopPlaylistScreen() {
         songs = songs,
         emptyMessage = stringResource(Res.string.top_playlist_empty),
         emptyHint = stringResource(Res.string.top_playlist_empty_hint),
-        extraInfo = { index, _ ->
-            stats.getOrNull(index)?.playCount?.let {
-                Text(it.toString(), style = MaterialTheme.typography.bodyMedium)
-            }
+        orderControls = {
+            TopPlaylistOrderControls(
+                text = topPlaylistOrderControlsText(),
+                period = period,
+                sortDirection = direction,
+                onPeriodChange = { period = it },
+                onSortDirectionChange = { direction = it },
+                modifier = Modifier.padding(vertical = 8.dp),
+            )
         },
     )
 }
@@ -408,6 +417,7 @@ private fun LocalPlaylistLayout(
     onEmptyRetry: (() -> Unit)? = null,
     onArtistClick: ((String) -> Unit)? = null,
     extraInfo: (@Composable (Int, SongItem) -> Unit)? = null,
+    orderControls: (@Composable () -> Unit)? = null,
     headerActionLabel: String? = null,
     headerActionIcon: ImageVector? = null,
     isHeaderActionLoading: Boolean = false,
@@ -547,6 +557,7 @@ private fun LocalPlaylistLayout(
             },
             onArtistClick = onArtistClick,
             extraInfo = extraInfo,
+            customOrderControls = orderControls,
             headerAction =
                 if (headerActionLabel != null && headerActionIcon != null && onHeaderAction != null) {
                     {

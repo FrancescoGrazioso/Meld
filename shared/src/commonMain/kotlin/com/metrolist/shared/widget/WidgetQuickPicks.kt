@@ -9,6 +9,7 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.daos.WidgetSong
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.historySong
+import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.recentVisibleHistory
 import com.metrolist.shared.db.refreshHistoryPlaylist
 import com.metrolist.shared.db.refreshUploadedSongs
@@ -128,7 +129,7 @@ private suspend fun MusicDatabase.widgetBuiltinSongs(
         }
 
         BuiltinPlaylist.TOP -> {
-            dao.mostPlayedSongs(0L, limit = 100).first().map { it.toSongItem() }
+            mostPlayedHistorySongs().first()
         }
 
         BuiltinPlaylist.CACHED -> {
@@ -241,7 +242,9 @@ fun MusicDatabase.widgetQuickPickSource(
     }.distinctUntilChanged()
         .flatMapLatest { (source, limit) ->
             if (needsTopSong(source.quickPicks(null).size, limit)) {
-                dao.topWidgetSong().map { songs -> source.copy(topSongs = songs) }
+                mostPlayedHistorySongs(limit = 1).map { songs ->
+                    source.copy(topSongs = songs.map { WidgetSong(it.id, it.thumbnail) })
+                }
             } else {
                 flowOf(source)
             }
