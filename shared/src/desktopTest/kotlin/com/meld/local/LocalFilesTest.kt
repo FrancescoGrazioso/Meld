@@ -1,5 +1,6 @@
 package com.meld.local
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -91,6 +92,36 @@ class LocalFilesTest {
 
             store.forget()
             assertEquals(LocalFilesState.Idle, store.state.value)
+        }
+
+    @Test
+    fun aRefreshAskedWhileTheCollectionIsBeingReadIsTheOneShown() =
+        runTest(UnconfinedTestDispatcher()) {
+            // As when the screen comes back from the system's permission dialog: it reads the list as it was, and
+            // while that is under way the answer arrives and the videos are asked for too.
+            val slow = CompletableDeferred<Unit>()
+            var videos = false
+            val store =
+                LocalFilesStore(
+                    files = {
+                        if (videos) {
+                            listOf(track(2), track(1))
+                        } else {
+                            slow.await()
+                            listOf(track(1))
+                        }
+                    },
+                    covers = null,
+                    scope = backgroundScope,
+                )
+            store.refresh()
+            assertEquals(LocalFilesState.Loading, store.state.value)
+
+            videos = true
+            store.refresh()
+            slow.complete(Unit)
+
+            assertEquals(listOf("local_2", "local_1"), assertIs<LocalFilesState.Loaded>(store.state.value).songs.map { it.id })
         }
 
     @Test

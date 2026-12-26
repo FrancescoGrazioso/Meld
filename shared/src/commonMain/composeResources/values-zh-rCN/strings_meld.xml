@@ -144,6 +144,8 @@
     <string name="meld_local_files_allow">允许访问</string>
     <string name="meld_local_files_empty">未在此设备上找到歌曲文件</string>
     <string name="meld_local_files_failed">无法读取此设备上的歌曲</string>
+    <string name="meld_local_videos">视频</string>
+    <string name="meld_local_videos_include">同时列出视频</string>
     <plurals name="meld_local_files_count">
         <item quantity="other">%1$d 首歌曲</item>
     </plurals>

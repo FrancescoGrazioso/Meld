@@ -33,6 +33,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Meld: the song files on the device. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- Meld: the video files too, asked only of who switches "Videos" on in the local files, to play their sound. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />

@@ -44,4 +44,26 @@ class LocalFilePlaybackTest {
     fun aSongThatIsNotAFileOfTheDeviceHasNoLocalResource() {
         assertNull(localFileResource(song("dQw4w9WgXcQ")))
     }
+
+    @Test
+    fun aVideoFileIsOpenedAsAVideoAndASongFileAsASong() {
+        assertEquals("content://media/external/audio/media/41", localFileResource(song("${LOCAL_SONG_PREFIX}41"))!!.url)
+        // The songs Meld kept before the rewrite, and before videos were listed, are still song files.
+        assertEquals("content://media/external/audio/media/41", localFileResource(song("local:41"))!!.url)
+
+        val video = localFileResource(song("${LOCAL_SONG_PREFIX}${VIDEO_NUMBER_BASE + 41}"))!!
+        assertEquals("content://media/external/video/media/41", video.url)
+        // Played like any other file of the device: for its sound, out of the audio cache, by the usual extractors.
+        assertTrue(video.isLocalFile())
+        assertEquals(CACHED_AUDIO_PROFILE_ID, video.profileId)
+        assertTrue(video.audioExtractorsFactory() is DefaultExtractorsFactory)
+    }
+
+    @Test
+    fun noFileOfADeviceIsNumberedWhereTheVideosAre() {
+        // The collection numbers its files from one, by one: a device does not reach a million million of them.
+        assertTrue(VIDEO_NUMBER_BASE > 1_000_000_000_000L)
+        assertEquals("content://media/external/audio/media/${VIDEO_NUMBER_BASE - 1}", localFileAddress(VIDEO_NUMBER_BASE - 1).toString())
+        assertEquals("content://media/external/video/media/0", localFileAddress(VIDEO_NUMBER_BASE).toString())
+    }
 }

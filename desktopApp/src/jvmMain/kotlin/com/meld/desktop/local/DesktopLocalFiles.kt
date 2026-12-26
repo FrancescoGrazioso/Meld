@@ -1,5 +1,6 @@
 package com.meld.desktop.local
 
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import com.meld.local.LocalFiles
 import com.meld.local.LocalTrack
@@ -31,6 +32,9 @@ import kotlin.io.path.nameWithoutExtension
 /** What a song file is told by: the kinds of file the desktop player opens that are music. */
 private val AUDIO_EXTENSIONS = setOf("mp3", "flac", "m4a", "aac", "ogg", "oga", "opus", "wav", "wma", "aiff", "aif", "alac")
 
+/** The kinds of video file listed too when the listener asks for them: a music video is played for its sound. */
+private val VIDEO_EXTENSIONS = setOf("mp4", "m4v", "mov", "mkv", "webm")
+
 /** A folder of music is not this deep, and a walk that is has left it: a link back up, a backup of a disk. */
 private const val MAX_DEPTH = 8
 
@@ -45,9 +49,11 @@ private const val MIN_DURATION_MS = 20_000L
  * and length from the file's own tags, the file's name where it has none. No picture is read from the files.
  *
  * A file's number is made from where it is, so it is the same at every start; a file that is moved is another
- * song, as it is for Android's collection. [folders] are the places looked in.
+ * song, as it is for Android's collection. [folders] are the places looked in; with [includeVideos] the video
+ * files in them are songs too, played for their sound.
  */
 class DesktopLocalFiles(
+    private val includeVideos: () -> Boolean = { false },
     private val folders: () -> List<Path> = ::musicFolders,
 ) : LocalFiles {
     @Volatile
@@ -55,8 +61,11 @@ class DesktopLocalFiles(
 
     override suspend fun tracks(): List<LocalTrack> =
         withContext(Dispatchers.IO) {
-            val files = songFiles()
-            byId = files.associateBy { fileNumber(it) }
+            // Every file the player may be asked for is told where it is, the videos too: one kept in the likes or in
+            // a playlist still plays after the videos were taken off the list.
+            val everything = songFiles()
+            byId = everything.associateBy { fileNumber(it) }
+            val files = if (includeVideos()) everything else everything.filter { it.extension.lowercase() in AUDIO_EXTENSIONS }
             FFmpegFrameGrabber.tryLoad()
             files
                 .mapNotNull { file ->
@@ -99,7 +108,7 @@ class DesktopLocalFiles(
             .filter(Files::isDirectory)
             .flatMap { folder ->
                 val found = mutableListOf<Path>()
-                runCatching { Files.walkFileTree(folder, emptySet(), MAX_DEPTH, SongFileCollector(found)) }
+                runCatching { Files.walkFileTree(folder, emptySet(), MAX_DEPTH, SongFileCollector(found, AUDIO_EXTENSIONS + VIDEO_EXTENSIONS)) }
                 found
             }.distinct()
             .take(MAX_FILES)
@@ -121,7 +130,7 @@ class DesktopLocalFiles(
 
     companion object {
         /** The one the app uses; the player asks it where a file is. */
-        val shared by lazy { DesktopLocalFiles() }
+        val shared by lazy { DesktopLocalFiles(includeVideos = { Settings.shared.meldLocalVideos }) }
     }
 }
 
@@ -131,12 +140,13 @@ class DesktopLocalFiles(
  */
 private class SongFileCollector(
     private val found: MutableList<Path>,
+    private val kinds: Set<String>,
 ) : SimpleFileVisitor<Path>() {
     override fun visitFile(
         file: Path,
         attrs: BasicFileAttributes,
     ): FileVisitResult {
-        if (file.isRegularFile() && file.extension.lowercase() in AUDIO_EXTENSIONS) found.add(file)
+        if (file.isRegularFile() && file.extension.lowercase() in kinds) found.add(file)
         return if (found.size < MAX_FILES) FileVisitResult.CONTINUE else FileVisitResult.TERMINATE
     }
 

@@ -84,4 +84,27 @@ class DesktopLocalFilesTest {
             Files.delete(folder.resolve("album/A Song.wav"))
             assertNull(files.resourceOf("local_${song.id}"))
         }
+
+    @Test
+    fun videoFilesAreSongsOnlyForWhoAsksForThem() =
+        inMusicFolder { folder ->
+            folder.resolve("A Song.wav").writeBytes(wav(21))
+            // H.264 video with AAC sound, 32 seconds, from the player's own test files.
+            Files.copy(Path.of("../shared/src/desktopTest/resources/ffmpeg/canvas-source.mp4"), folder.resolve("A Music Video.mp4"))
+            folder.resolve("clip.MP4").writeBytes(wav(3))
+
+            val without = DesktopLocalFiles { listOf(folder) }
+            assertEquals(listOf("A Song"), runBlocking { without.tracks() }.map { it.title })
+
+            val with = DesktopLocalFiles(includeVideos = { true }) { listOf(folder) }
+            val tracks = runBlocking { with.tracks() }
+            assertEquals(setOf("A Song", "A Music Video"), tracks.map { it.title }.toSet())
+            val video = tracks.single { it.title == "A Music Video" }
+            assertTrue(video.durationMs in 31_500..32_500, "read ${video.durationMs} ms")
+            assertEquals(folder.resolve("A Music Video.mp4").toAbsolutePath().toString(), with.resourceOf("local_${video.id}")?.url)
+
+            // A video put in the likes or in a playlist while they were listed still plays once they are not.
+            assertEquals(with.resourceOf("local_${video.id}")?.url, without.resourceOf("local_${video.id}")?.url)
+            assertEquals(with.resourceOf("local_${video.id}")?.url, DesktopLocalFiles { listOf(folder) }.resourceOf("local_${video.id}")?.url)
+        }
 }

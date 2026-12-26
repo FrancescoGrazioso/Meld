@@ -126,10 +126,14 @@ class LocalFilesStore(
             }.stateIn(scope, SharingStarted.Eagerly, LocalFilesState.Idle)
         }
 
-    /** Reads the collection again. The list on screen stays until the new one is there. */
+    /**
+     * Reads the collection again. The list on screen stays until the new one is there. A read still under way
+     * is dropped for the new one: what is asked for last follows what was last changed, a permission given or an
+     * option switched, and a read that began before it would show the list as it was.
+     */
     fun refresh() {
         val files = files ?: return
-        if (reading?.isActive == true) return
+        reading?.cancel()
         if (mutableState.value !is LocalFilesState.Loaded) mutableState.value = LocalFilesState.Loading
         reading =
             scope.launch {

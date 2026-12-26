@@ -413,6 +413,9 @@ class Settings(
     var meldSpotifyPaused by preference(false)
     var meldSpotifyInLibrary by preference(true)
 
+    // Meld: whether the list of local files holds the video files too, to play their sound.
+    var meldLocalVideos by preference(false)
+
     // The home screen shows Spotify in place of YouTube Music's recommendations; the user's own rows stay.
     var meldHomeSpotifyOnly by preference(false)
 

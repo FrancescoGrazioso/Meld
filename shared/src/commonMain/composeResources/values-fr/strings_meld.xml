@@ -152,6 +152,8 @@
     <string name="meld_local_files_allow">Autoriser l'accès</string>
     <string name="meld_local_files_empty">Aucun fichier audio trouvé sur cet appareil</string>
     <string name="meld_local_files_failed">Impossible de lire les titres de cet appareil</string>
+    <string name="meld_local_videos">Vidéos</string>
+    <string name="meld_local_videos_include">Afficher aussi les vidéos</string>
     <plurals name="meld_local_files_count">
         <item quantity="one">%1$d titre</item>
         <item quantity="many">%1$d titres</item>

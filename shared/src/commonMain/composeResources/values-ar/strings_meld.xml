@@ -164,6 +164,8 @@
     <string name="meld_local_files_allow">السماح بالوصول</string>
     <string name="meld_local_files_empty">لم يُعثر على ملفات أغانٍ على هذا الجهاز</string>
     <string name="meld_local_files_failed">تعذّرت قراءة الأغاني على هذا الجهاز</string>
+    <string name="meld_local_videos">الفيديوهات</string>
+    <string name="meld_local_videos_include">عرض الفيديوهات أيضًا</string>
     <plurals name="meld_local_files_count">
         <item quantity="zero">%1$d أغنية</item>
         <item quantity="one">%1$d أغنية</item>

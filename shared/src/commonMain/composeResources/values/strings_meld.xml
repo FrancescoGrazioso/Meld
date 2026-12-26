@@ -160,6 +160,8 @@
     <string name="meld_local_files_empty">No song files found on this device</string>
     <!-- Translators: Shown when the song files on the device could not be read. -->
     <string name="meld_local_files_failed">Couldn\u0027t read the songs on this device</string>
+    <string name="meld_local_videos">Videos</string>
+    <string name="meld_local_videos_include">Also list videos</string>
     <!-- Translators: Number of song files found on the device. %1$d is the count. -->
     <plurals name="meld_local_files_count">
         <item quantity="one">%1$d song</item>

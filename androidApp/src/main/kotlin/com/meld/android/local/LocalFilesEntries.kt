@@ -54,6 +54,7 @@ import com.metrolist.shared.generated.resources.meld_local_cover_change_descript
 import com.metrolist.shared.generated.resources.meld_local_cover_remove
 import com.metrolist.shared.generated.resources.meld_local_files
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.settings.Settings as AppSettings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.isLikedAsState
@@ -104,9 +105,29 @@ private fun LocalFilesHost(navigator: Navigator) {
             val activity = context.findActivity()
             refused = !allowed && activity != null && !ActivityCompat.shouldShowRequestPermissionRationale(activity, localFilesPermission)
         }
+    // Whether the video files are listed too, for their sound. It holds only while their own permission does: switched
+    // on, the permission is asked for first; taken away in the system settings, the videos are gone from the list.
+    var videos by remember { mutableStateOf(AppSettings.shared.meldLocalVideos && context.canReadLocalVideos()) }
+    var videosRefused by remember { mutableStateOf(false) }
+
+    fun listVideos(on: Boolean) {
+        AppSettings.shared.meldLocalVideos = on
+        videos = on
+        store.refresh()
+    }
+    val requestVideos =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+            val activity = context.findActivity()
+            if (allowed) {
+                listVideos(true)
+            } else {
+                videosRefused = activity != null && !ActivityCompat.shouldShowRequestPermissionRationale(activity, localVideosPermission)
+            }
+        }
     // Coming back from the system settings, or from another app that added a file.
     LifecycleResumeEffect(Unit) {
         granted = context.canReadLocalFiles()
+        videos = AppSettings.shared.meldLocalVideos && context.canReadLocalVideos()
         if (granted) store.refresh() else store.forget()
         onPauseOrDispose {}
     }
@@ -150,6 +171,20 @@ private fun LocalFilesHost(navigator: Navigator) {
             currentSongId = currentSong?.id,
             isPlaying = isPlaying,
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = miniPlayerInset),
+            videos = videos,
+            onToggleVideos = {
+                when {
+                    videos -> listVideos(false)
+                    context.canReadLocalVideos() -> listVideos(true)
+                    // Android no longer shows its dialog: the app's page in the system settings is where it is given.
+                    videosRefused ->
+                        context.startActivity(
+                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    else -> requestVideos.launch(localVideosPermission)
+                }
+            },
         )
     }
     // The app's own song menu: queue, like, playlists, details. A file has no radio, no download and no link to share.

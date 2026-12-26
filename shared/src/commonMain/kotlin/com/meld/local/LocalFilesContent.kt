@@ -3,12 +3,16 @@
 package com.meld.local
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.ui.text.style.TextOverflow
 import com.metrolist.shared.generated.resources.albums
 import com.metrolist.shared.generated.resources.artists
 import com.metrolist.shared.generated.resources.back
+import com.metrolist.shared.generated.resources.meld_local_videos
+import com.metrolist.shared.generated.resources.meld_local_videos_include
 import com.metrolist.shared.generated.resources.n_song
 import com.metrolist.shared.generated.resources.songs
 import com.metrolist.shared.ui.components.ListCard
@@ -74,6 +78,8 @@ import org.jetbrains.compose.resources.stringResource
  * does not, the screen explains why access is asked and [onRequestAccess] asks for it. [onPlay] takes the
  * whole list, the row to start from and whether to shuffle. [onShowMenu] opens the platform's own menu for a
  * song, the same every other list of the app opens: a file is queued, liked and put in playlists like any song.
+ * [onToggleVideos], where the platform has video files to offer, switches whether they are listed too, to play
+ * their sound; [videos] says whether they are.
  */
 @Composable
 fun LocalFilesContent(
@@ -86,6 +92,8 @@ fun LocalFilesContent(
     isPlaying: Boolean,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    videos: Boolean = false,
+    onToggleVideos: (() -> Unit)? = null,
 ) {
     val state by store.state.collectAsState()
     if (!granted) {
@@ -114,15 +122,17 @@ fun LocalFilesContent(
 
         is LocalFilesState.Loaded -> {
             if (current.songs.isEmpty()) {
+                // Someone whose music is all videos has nothing to see until they are listed: the way there is offered here.
+                val offerVideos = onToggleVideos?.takeUnless { videos }
                 return LocalFilesMessage(
                     text = stringResource(Res.string.meld_local_files_empty),
-                    action = null,
-                    onAction = {},
+                    action = offerVideos?.let { stringResource(Res.string.meld_local_videos_include) },
+                    onAction = offerVideos ?: {},
                     contentPadding = contentPadding,
                     modifier = modifier,
                 )
             }
-            LocalFilesList(current.songs, onPlay, onShowMenu, currentSongId, isPlaying, contentPadding, modifier)
+            LocalFilesList(current.songs, onPlay, onShowMenu, currentSongId, isPlaying, contentPadding, modifier, videos, onToggleVideos)
         }
     }
 }
@@ -141,6 +151,8 @@ private fun LocalFilesList(
     isPlaying: Boolean,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    videos: Boolean = false,
+    onToggleVideos: (() -> Unit)? = null,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var sort by rememberSaveable { mutableStateOf(LocalFilesSort.ADDED) }
@@ -185,13 +197,21 @@ private fun LocalFilesList(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
                 if (group == null) {
-                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Four chips do not fit a narrow phone in every language: the row slides.
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         listOf(
                             LocalFilesView.SONGS to Res.string.songs,
                             LocalFilesView.ALBUMS to Res.string.albums,
                             LocalFilesView.ARTISTS to Res.string.artists,
                         ).forEach { (option, label) ->
                             ExpressiveFilterChip(selected = view == option, onClick = { view = option }, label = { Text(stringResource(label)) })
+                        }
+                        // Not a way to look at the files but which files there are: the video files too, for their sound.
+                        onToggleVideos?.let { toggle ->
+                            ExpressiveFilterChip(selected = videos, onClick = toggle, label = { Text(stringResource(Res.string.meld_local_videos)) })
                         }
                     }
                 }

@@ -2,6 +2,7 @@
 
 package com.meld.desktop.spotify
 
+import com.metrolist.shared.settings.Settings
 import org.koin.mp.KoinPlatform
 import com.metrolist.shared.ui.navigation.LocalFilesScreen
 import com.metrolist.shared.model.SongItem
@@ -85,6 +86,8 @@ private fun LocalFilesDestination() {
     val store = remember { KoinPlatform.getKoin().get<LocalFilesStore>() }
     val title = stringResource(Res.string.meld_local_files)
     var menuSong by remember { mutableStateOf<SongItem?>(null) }
+    // Whether the video files of the folder are listed too, for their sound.
+    var videos by remember { mutableStateOf(Settings.shared.meldLocalVideos) }
     LaunchedEffect(store) { store.refresh() }
     SpotifyScreenHost(title, store::refresh) {
         LocalFilesContent(
@@ -96,6 +99,12 @@ private fun LocalFilesDestination() {
             currentSongId = PlayerState.currentTrack?.id,
             isPlaying = PlayerState.isPlaying,
             contentPadding = PaddingValues(bottom = 16.dp),
+            videos = videos,
+            onToggleVideos = {
+                videos = !videos
+                Settings.shared.meldLocalVideos = videos
+                store.refresh()
+            },
         )
     }
     menuSong?.let { song -> SongContextMenu(song = song, expanded = true, onDismiss = { menuSong = null }) }

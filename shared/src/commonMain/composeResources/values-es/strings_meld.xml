@@ -152,6 +152,8 @@
     <string name="meld_local_files_allow">Permitir acceso</string>
     <string name="meld_local_files_empty">No se han encontrado archivos de audio en este dispositivo</string>
     <string name="meld_local_files_failed">No se han podido leer las canciones de este dispositivo</string>
+    <string name="meld_local_videos">Vídeos</string>
+    <string name="meld_local_videos_include">Mostrar también los vídeos</string>
     <plurals name="meld_local_files_count">
         <item quantity="one">%1$d canción</item>
         <item quantity="many">%1$d canciones</item>

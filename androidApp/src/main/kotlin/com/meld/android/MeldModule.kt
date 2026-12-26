@@ -10,6 +10,7 @@ import com.meld.spotify.meldModule
 import com.meld.spotify.playback.PlayerQueueTarget
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.flow.map
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.spotifyimport.androidSpotifyImportManager
@@ -44,6 +45,6 @@ val meldModule: Module =
             SongDownloads { songs -> manager.downloadAll(songs) }
         },
         downloadedSongIds = { get<MusicDatabase>().dao().cachedAudioIdsByKind("DOWNLOAD").map { it.toSet() } },
-        localFiles = { AndroidLocalFiles(androidContext()) },
+        localFiles = { AndroidLocalFiles(androidContext(), includeVideos = { Settings.shared.meldLocalVideos }) },
         localCoverFiles = { AndroidLocalCoverFiles(androidContext()) },
     )

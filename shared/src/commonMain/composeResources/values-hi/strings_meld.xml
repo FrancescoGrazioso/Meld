@@ -148,6 +148,8 @@
     <string name="meld_local_files_allow">पहुंच की अनुमति दें</string>
     <string name="meld_local_files_empty">इस डिवाइस पर गानों की कोई फ़ाइल नहीं मिली</string>
     <string name="meld_local_files_failed">इस डिवाइस के गाने पढ़े नहीं जा सके</string>
+    <string name="meld_local_videos">वीडियो</string>
+    <string name="meld_local_videos_include">वीडियो भी दिखाएँ</string>
     <plurals name="meld_local_files_count">
         <item quantity="one">%1$d गाना</item>
         <item quantity="other">%1$d गाने</item>
