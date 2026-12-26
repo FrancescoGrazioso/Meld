@@ -409,7 +409,8 @@ internal fun SpotifyTracksContent(
                                     if (following != null) {
                                         IconToggleButton(checked = following, onCheckedChange = { viewModel.toggleFollow() }) {
                                             Icon(
-                                                if (following) MetrolistIcons.Outlined.LibraryAddCheck else MetrolistIcons.Outlined.LibraryAdd,
+                                                // The pair upstream's own menus use for "in the library" and "add to it".
+                                                if (following) MetrolistIcons.Outlined.LibraryMusic else MetrolistIcons.Outlined.LibraryAdd,
                                                 contentDescription =
                                                     stringResource(if (following) Res.string.remove_from_library else Res.string.add_to_library),
                                             )

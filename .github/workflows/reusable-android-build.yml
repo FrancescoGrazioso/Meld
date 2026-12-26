@@ -297,7 +297,7 @@ jobs:
           set -euo pipefail
           aligners=("$ANDROID_HOME"/build-tools/*/zipalign)
           tools=$(dirname "${aligners[-1]}")
-          apk=dist/Meld-foss.apk
+          apk=dist/Metrolist-foss.apk
           if [[ "$BUILD_VARIANT" == release ]]; then
             apk=dist/Meld.apk
             "$tools/zipalign" -z 4 "$apk" "$RUNNER_TEMP/aligned.apk"

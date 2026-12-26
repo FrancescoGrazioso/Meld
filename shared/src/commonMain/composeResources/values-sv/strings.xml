@@ -142,7 +142,7 @@
     <string name="save">Spara</string>
     <string name="edit_playlist">Redigera spellista</string>
     <string name="edit_playlist_cover">Redigera spellisteomslag</string>
-    <string name="playlist_cover_local">Endast i Metrolist</string>
+    <string name="playlist_cover_local">Endast i Meld</string>
     <string name="playlist_cover_local_description">Byt omslag på den här enheten utan att ändra YouTube Music.</string>
     <string name="playlist_cover_youtube">Synkronisera med YouTube Music</string>
     <string name="edit_playlist_cover_note">För att synkronisera ett omslag för en spellista i YouTube Music krävs ett Google-konto som har verifierats med ett telefonnummer.</string>
@@ -467,7 +467,6 @@
     <string name="theme_palette_fruit_salad">Fruktsallad</string>
     <string name="theme_palette_monochrome">Svartvit</string>
     <string name="theme_palette_neutral">Neutral</string>
-    <string name="app_icon_original">Original</string>
     <string name="app_icon_aurum_dark">Aurum Mörk</string>
     <string name="app_icon_aurum_light">Aurum Ljus</string>
     <string name="app_icon_haze_dark">Haze Mörk</string>
@@ -479,7 +478,6 @@
     <string name="app_icon_neural_synth">Neutral Synth</string>
     <string name="app_icon_rainbow_aurora">Regnbågs Aurora</string>
     <string name="app_icon_rainbow_spectrum">Rengbågs Spectrum</string>
-    <string name="app_icon_static">Statisk</string>
     <string name="app_icon_zenith_dark">Zenith Mörk</string>
     <string name="app_icon_zenith_light">Zenith Ljus</string>
     <string name="app_icon_gradient_dark">Gradient Mörk</string>
@@ -700,7 +698,7 @@
     <string name="automatic_backup_daily">Varje dag</string>
     <string name="automatic_backup_weekly">Varje vecka</string>
     <string name="automatic_backup_monthly">Varje månad</string>
-    <string name="automatic_backup_location">Säkerhetskopior stannar på den här enheten. Mobila operativsystem kan komma att skjuta upp dem. Säkerhetskopior på datorn körs medan Metrolist är öppet.</string>
+    <string name="automatic_backup_location">Säkerhetskopior stannar på den här enheten. Mobila operativsystem kan komma att skjuta upp dem. Säkerhetskopior på datorn körs medan Meld är öppet.</string>
     <string name="automatic_backup_restore">Återställ en automatisk säkerhetskopia</string>
     <string name="automatic_backup_restore_empty">Inga automatiska säkerhetskopior finns tillgängliga.</string>
     <string name="automatic_backup_restore_desc">Välj en sparad automatisk säkerhetskopia att återställa.</string>
@@ -1612,7 +1610,7 @@
     <string name="join_room">Gå med i rummet</string>
     <!-- Desktop: onboarding -->
     <string name="log_in">Logga in</string>
-    <string name="onboarding_backup_picker_title">Återställ Metrolist-säkerhetskopia</string>
+    <string name="onboarding_backup_picker_title">Återställ Meld-säkerhetskopia</string>
     <string name="onboarding_backup_picker_error">Kunde inte öppna väljaren för säkerhetskopior: %1$s</string>
     <string name="onboarding_backup_restore_failed">Återställning misslyckades: %1$s</string>
     <!-- Desktop: misc -->
@@ -1695,7 +1693,7 @@
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Förlopp för import av spellistor</string>
-    <string name="startup_error_title">Fel vid start av Metrolist</string>
+    <string name="startup_error_title">Fel vid start av Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

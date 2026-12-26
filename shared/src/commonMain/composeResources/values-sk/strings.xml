@@ -362,10 +362,8 @@
     <string name="theme_palette_fruit_salad">Ovocný šalát</string>
     <string name="theme_palette_monochrome">Monochromatická</string>
     <string name="theme_palette_neutral">Neutrálna</string>
-    <string name="app_icon_original">Originál</string>
-    <string name="app_icon_static">Statický</string>
     <string name="app_font_choose">Vybrať súbor fontu</string>
-    <string name="app_font_picker_desc">Vyberte súbor TTF alebo OTF. Aplikácia Metrolist ho skopíruje do svojho súkromného úložiska.</string>
+    <string name="app_font_picker_desc">Vyberte súbor TTF alebo OTF. Aplikácia Meld ho skopíruje do svojho súkromného úložiska.</string>
     <string name="app_font_system">Predvolené systémom</string>
     <string name="app_font_applied">Používanie %1$s</string>
     <string name="app_font_invalid">Toto písmo sa nepodarilo použiť. Vyberte platný súbor TTF alebo OTF menší ako 20 MB.</string>
@@ -481,7 +479,7 @@
     <string name="backup_restore_title">Záloha a obnova</string>
     <string name="spotify_sign_in">Prihlásiť sa do Spotify</string>
     <string name="spotify_sign_in_again">Znova sa prihláste</string>
-    <string name="spotify_choose_playlists_supporting">Vyberte si playlisty, ktoré chcete preniesť do Metrolist.</string>
+    <string name="spotify_choose_playlists_supporting">Vyberte si playlisty, ktoré chcete preniesť do Meld.</string>
     <string name="spotify_track_limit_warning">Import zo Spotify je obmedzený na prvých 5 000 skladieb v každom playliste.</string>
     <string name="spotify_login_page_failed">Nepodarilo sa načítať prihlásenie do Spotify: %1$s</string>
     <string name="import_playlist">Importovať playlist</string>
@@ -491,7 +489,7 @@
     <string name="local_playlist">lokálny</string>
     <string name="or_choose_existing_playlist">Alebo si vyberte existujúci playlist</string>
     <string name="backup_restore_export_desc">Exportujte nastavenia, databázu knižnice, playlisty, obľúbené skladby a históriu do súboru zip</string>
-    <string name="backup_restore_import_desc">Obnovte zálohu Metrolist. Po úspešnom obnovení sa aplikácia reštartuje.</string>
+    <string name="backup_restore_import_desc">Obnovte zálohu Meld. Po úspešnom obnovení sa aplikácia reštartuje.</string>
     <string name="backup_restore_busy">Pracujem…</string>
     <string name="foreign_import_title">Import z inej aplikácie</string>
     <string name="foreign_import_success">Importovaných %1$d skladieb, %2$d označení „páči sa mi“, %3$d zoznamov skladieb a %4$d prehratí</string>
@@ -499,7 +497,7 @@
     <string name="foreign_import_failed">Import zlyhal: %1$s</string>
     <string name="backup_sensitive_title">Citlivá záloha</string>
     <string name="backup_sensitive_message">Zálohy obsahujú vaše kľúče API, prihlasovacie údaje k účtu, overovacie súbory cookie, tokeny relácie a ďalšie citlivé informácie. Ktokoľvek s týmto súborom bude mať prístup k vašim účtom. Uschovajte si ho bezpečne a nikdy ho nezdieľajte.</string>
-    <string name="restore_in_progress">Obnovovanie zálohy…\nMetrolist sa automaticky reštartuje.</string>
+    <string name="restore_in_progress">Obnovovanie zálohy…\nMeld sa automaticky reštartuje.</string>
     <string name="scrobble_enable">Skrobblovanie</string>
     <string name="scrobble_connecting">Pripájanie…</string>
     <string name="scrobble_connection_failed">Pripojenie zlyhalo</string>
@@ -653,7 +651,7 @@
     <string name="device_connect_available">K dispozícii</string>
     <!-- Crash report -->
     <!-- Side Menu -->
-    <string name="side_menu_welcome">Vítaj v Metrolist</string>
+    <string name="side_menu_welcome">Vítaj v Meld</string>
     <!-- Android UI strings -->
     <string name="add">Pridaj</string>
     <string name="add_a_song">Pridaj skladbu</string>
@@ -838,10 +836,10 @@
     <string name="onboarding_welcome_description">Pred prvým počúvaním nastavte súkromie a systémové povolenia.</string>
     <string name="onboarding_welcome_privacy_description">Pred prvým počúvaním si nastavte súkromie.</string>
     <string name="onboarding_migration_title">Vaša knižnica z verzie v13 je tu</string>
-    <string name="onboarding_migration_description">Našli sme samostatnú databázu Metrolist. Preneste playlisty, históriu, obľúbené skladby a údaje knižnice na mieste. Ak prenos zlyhá, môžete obnoviť pôvodnú databázu.</string>
+    <string name="onboarding_migration_description">Našli sme samostatnú databázu Meld. Preneste playlisty, históriu, obľúbené skladby a údaje knižnice na mieste. Ak prenos zlyhá, môžete obnoviť pôvodnú databázu.</string>
     <string name="onboarding_migration_complete_title">Váš účet bol prenesený</string>
-    <string name="onboarding_migration_complete_description">Váš účet, playlisty, história, obľúbené skladby a údaje knižnice sú pripravené v tejto verzii Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Pomôžte zlepšiť Metrolist</string>
+    <string name="onboarding_migration_complete_description">Váš účet, playlisty, história, obľúbené skladby a údaje knižnice sú pripravené v tejto verzii Meld.</string>
+    <string name="onboarding_crash_reports_title">Pomôžte zlepšiť Meld</string>
     <string name="onboarding_crash_reports_description">Dobrovoľne zdieľajte diagnostické údaje cez Sentry a pomôžte nám nájsť a opraviť problémy. Túto voľbu môžete kedykoľvek zmeniť v Nastaveniach.</string>
     <string name="onboarding_notifications_title">Povoliť upozornenia</string>
     <string name="onboarding_notifications_description">Zapnite upozornenia na prehrávanie a sťahovanie.</string>
@@ -858,7 +856,7 @@
     <string name="onboarding_finish_description">Nastavenie je dokončené. Začnite počúvať alebo najprv preneste svoj účet a údaje.</string>
     <string name="finish">Dokončiť</string>
     <string name="onboarding_restore_backup">Obnoviť zo zálohy</string>
-    <string name="onboarding_settings_hint">Ak chcete prispôsobiť Metrolist, otvorte Nastavenia z ponuky vpravo hore.</string>
+    <string name="onboarding_settings_hint">Ak chcete prispôsobiť Meld, otvorte Nastavenia z ponuky vpravo hore.</string>
     <string name="onboarding_no_saved_accounts">Nenašli sa žiadne prepojené účty.</string>
     <string name="onboarding_account_picture">Profilový obrázok používateľa %1$s</string>
     <string name="migrated">Migrované</string>
@@ -901,7 +899,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Obnoviť zálohu Metrolist</string>
+    <string name="onboarding_backup_picker_title">Obnoviť zálohu Meld</string>
     <string name="onboarding_backup_picker_error">Nepodarilo sa otvoriť výber zálohy: %1$s</string>
     <string name="onboarding_backup_restore_failed">Obnovenie zlyhalo: %1$s</string>
     <!-- Desktop: misc -->
@@ -944,7 +942,7 @@
     <string name="song_type">Skladba</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Priebeh importu playlistov</string>
-    <string name="startup_error_title">Chyba pri spustení aplikácie Metrolist</string>
+    <string name="startup_error_title">Chyba pri spustení aplikácie Meld</string>
     <!-- Player control button labels -->
     <string name="subtitles">Titulky</string>
     <!-- Video stats for nerds labels -->
@@ -987,7 +985,7 @@
     <string name="artist_play_all">Prehrať všetko</string>
     <!-- Music Recognition screen -->
     <string name="try_again">Skúste to znova</string>
-    <string name="play_on_app">Hrať na Metroliste</string>
+    <string name="play_on_app">Hrať na Melde</string>
     <!-- About screen -->
     <string name="mini_player_subscribe_artist">Odoberať interpreta</string>
     <string name="mini_player_unsubscribe_artist">Zrušiť odber interpreta</string>

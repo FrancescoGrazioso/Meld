@@ -41,7 +41,7 @@ class OnlyMeldToSentryTest {
 
     private val send =
         SentryOptions()
-            .also { configureDesktopSentry(it, release = "com.meld.desktop@test", environment = "test", sourceRevision = "", dsn = "") }
+            .also { configureDesktopSentry(it, release = "com.meld.desktop@test", environment = "test", dsn = "") }
             .let { options ->
                 // The playback diagnostics of the app under Meld go as logs: none are sent.
                 assertFalse(options.logs.isEnabled)

@@ -6,7 +6,7 @@ Release AppImages target x64 and ARM64 on glibc-based distributions. The packagi
 
 Choose x64 for `uname -m` output `x86_64`, or ARM64 for `aarch64`. Get the matching package from [Meld's releases](README.md#get-the-package).
 
-Use X11 or XWayland. Login needs GTK3/WebKitGTK 4.1. Saved credentials need Secret Service, libsecret, `secret-tool` and `dbus-send`. Native audio output uses PipeWire 1.2.7 or newer and does not require the PipeWire ALSA plugin. When PipeWire is unavailable, Metrolist uses Java Sound; PulseAudio playback through that fallback needs your distribution's ALSA integration. On X11 window managers without a desktop session service, Keep screen on needs `libXss`. See [Linux setup](../desktop.md#linux-login) and [audio setup](../desktop.md#linux-audio-setup). Startup rejects Omarchy when `os-release` identifies it or its `omarchy-version` tool exists in a standard install path or under `OMARCHY_PATH`, and links to [stopomarchy.org](https://stopomarchy.org/). Configuration directories, pacman repository entries and environment paths without the tool do not trigger rejection.
+Use X11 or XWayland. Login needs GTK3/WebKitGTK 4.1. Saved credentials need Secret Service, libsecret, `secret-tool` and `dbus-send`. Native audio output uses PipeWire 1.2.7 or newer and does not require the PipeWire ALSA plugin. When PipeWire is unavailable, Metrolist uses Java Sound; PulseAudio playback through that fallback needs your distribution's ALSA integration. See [Linux setup](../desktop.md#linux-login) and [audio setup](../desktop.md#linux-audio-setup). Startup rejects Omarchy when `os-release` identifies it or its `omarchy-version` tool exists in a standard install path or under `OMARCHY_PATH`, and links to [stopomarchy.org](https://stopomarchy.org/). Configuration directories, pacman repository entries and environment paths without the tool do not trigger rejection.
 
 ### The name on Linux
 
@@ -51,36 +51,11 @@ nix run github:FrancescoGrazioso/Meld
 nix profile install github:FrancescoGrazioso/Meld
 ```
 
-Homebrew only installs from trusted taps, so `brew trust` is needed once.
-
-The cask installs the AppImage and its application menu entry. If `~/.local/share/applications/com.metrolist.desktop.desktop` already exists, run `brew install --cask --force metrolistgroup/tap/metrolist` so Homebrew can replace it. The formula unpacks the AppImage and adds a `metrolist` command, so FUSE is not needed. `brew info metrolistgroup/tap/metrolist` shows how to add the formula's desktop entry to your application menu. Update the formula with `brew upgrade metrolist`, or the cask with `brew upgrade --cask metrolist`.
-
-## Nix
-
-The repository flake wraps the release AppImage for x86_64 and aarch64 Linux. Run it once, or install it into your profile:
-
-```sh
-nix run github:MetrolistGroup/Metrolist
-nix profile install github:MetrolistGroup/Metrolist
-```
-
-To use it from a NixOS or Home Manager configuration, add `github:MetrolistGroup/Metrolist` as an input and include `inputs.metrolist.packages.${pkgs.stdenv.hostPlatform.system}.default` in your packages. The flake follows the latest stable release; run `nix flake update metrolist` or `nix profile upgrade` to update.
-
-## Flatpak
-
-[flatpark](https://flatpark.org/apps/com.metrolist.desktop/) repackages the release AppImage as the Flatpak `com.metrolist.desktop` for x86_64 and aarch64:
-
-```sh
-flatpak --user remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-flatpak --user install flatpark com.metrolist.desktop
-flatpak run com.metrolist.desktop
-```
-
-Inside the sandbox, the download folder can only be Downloads or Music. Update with `flatpak update`.
+The command is `meld-music`. To use it from a NixOS or Home Manager configuration, add `github:FrancescoGrazioso/Meld` as an input and include `inputs.meld.packages.${pkgs.stdenv.hostPlatform.system}.default` in your packages. See [distribution](../distribution.md#nix) for the state of that file.
 
 ## Update and uninstall
 
-Release and nightly AppImages carry update information, so [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) and AppImageLauncher can update them in place. Stable AppImages follow stable releases; the nightly follows nightly builds. To update by hand, back up, quit, then replace the AppImage with a verified download of the same architecture. The app tells you when a release is out and opens its page; it does not replace itself. Deleting an AppImage leaves profile data and music outside it. Sign out first to remove saved sessions, and preserve backups before clearing data.
+Back up, quit, then replace the AppImage with a verified download of the same architecture. The app tells you when a release is out and opens its page; it does not replace itself. Deleting an AppImage leaves profile data and music outside it. Sign out first to remove saved sessions, and preserve backups before clearing data.
 
 ## Common problems
 

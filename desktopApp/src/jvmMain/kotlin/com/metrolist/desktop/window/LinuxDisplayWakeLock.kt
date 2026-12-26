@@ -36,7 +36,7 @@ private class InhibitService(
 private val inhibitServices =
     listOf(
         InhibitService("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver", "org.freedesktop.ScreenSaver", "ss") { reason ->
-            arrayOf("Metrolist", reason)
+            arrayOf("Meld", reason)
         },
         InhibitService("org.gnome.SessionManager", "/org/gnome/SessionManager", "org.gnome.SessionManager", "susu") { reason ->
             arrayOf(APP_ID, UInt32(0), reason, UInt32(INHIBIT_IDLE))

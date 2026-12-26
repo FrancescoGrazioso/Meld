@@ -142,7 +142,7 @@
     <string name="save">భద్రపరుచుకోండి</string>
     <string name="edit_playlist">ప్లేలిస్ట్‌ను మార్చండి</string>
     <string name="edit_playlist_cover">ప్లేలిస్ట్ ముఖచిత్రాన్ని మార్చండి</string>
-    <string name="playlist_cover_local">Metrolist లో మాత్రమే</string>
+    <string name="playlist_cover_local">Meld లో మాత్రమే</string>
     <string name="playlist_cover_local_description">YouTube Musicలో మార్చకుండా ఈ డివైస్‌లో ముఖచిత్రాన్ని మార్చండి.</string>
     <string name="playlist_cover_youtube">యూట్యూబ్ మ్యూజిక్ తో సమకాలీకరించండి</string>
     <string name="edit_playlist_cover_note">ప్లేలిస్ట్ చిత్రాన్ని మార్చడానిుకి మీ ఖాతా మోబైల్ నంబర్‌తో లింక్ చేయబడి ఉండాలి, మరియు యుట్యుబ్ మ్యుజిక్ మిద ధృవీకరించబడి ఉండాలి</string>
@@ -465,7 +465,6 @@
     <string name="theme_palette_fruit_salad">పండ్ల సలాడ్</string>
     <string name="theme_palette_monochrome">ఏకవర్ణ</string>
     <string name="theme_palette_neutral">తటస్థం</string>
-    <string name="app_icon_original">మొదలైన</string>
     <string name="app_icon_aurum_dark">Aurum Dark</string>
     <string name="app_icon_aurum_light">Aurum Light</string>
     <string name="app_icon_haze_dark">Haze Dark</string>
@@ -477,7 +476,6 @@
     <string name="app_icon_neural_synth">Neural Synth</string>
     <string name="app_icon_rainbow_aurora">Rainbow Aurora</string>
     <string name="app_icon_rainbow_spectrum">Rainbow Spectrum</string>
-    <string name="app_icon_static">స్థిర (Static)</string>
     <string name="app_icon_zenith_dark">Zenith Dark</string>
     <string name="app_icon_zenith_light">Zenith Light</string>
     <string name="app_icon_gradient_dark">Gradient Dark</string>
@@ -661,7 +659,7 @@
     <string name="backup_restore_title">బ్యాకప్ మరియు పునరుద్ధరణ</string>
     <string name="spotify_sign_in">స్పాటిఫై లోకి ప్రవేశించండి</string>
     <string name="spotify_sign_in_again">మళ్ళి ప్రవేశించండి</string>
-    <string name="spotify_choose_playlists_supporting">Metrolist లోపలకి తేవడానికి ప్లేలిస్ట్‌లు ఎంచుకోండి.</string>
+    <string name="spotify_choose_playlists_supporting">Meld లోపలకి తేవడానికి ప్లేలిస్ట్‌లు ఎంచుకోండి.</string>
     <plurals name="spotify_selected_playlist_count">
         <item quantity="one">%1$d ప్లేలిస్ట్ ఎంచుకున్నారు</item>
         <item quantity="other">%1$d ప్లేలిస్ట్‌లు ఎంచుకున్నారు</item>
@@ -689,14 +687,14 @@
     <string name="backup_restore_export_desc">సెట్టింగ్‌లు, గ్రంథాలయం కోసం డేటాబేస్, నచ్చినవి, మరియు చరిత్రను జిప్ (zip) ఫైల్‌లోకి ఎగుమతి చేయండి</string>
     <string name="backup_share_title">బ్యాకప్‌ను పంపించండి</string>
     <string name="backup_share_desc">బ్యాకప్ చేసి చక్కగా మరొక యాప్ కు పంపించండి</string>
-    <string name="backup_restore_import_desc">Metrolist బ్యాకప్‌ను పునరుద్ధరించండి. సరిగా పునరుద్ధరిస్తే యాప్ పునఃప్రారంభమవుతుంది.</string>
+    <string name="backup_restore_import_desc">Meld బ్యాకప్‌ను పునరుద్ధరించండి. సరిగా పునరుద్ధరిస్తే యాప్ పునఃప్రారంభమవుతుంది.</string>
     <string name="backup_restore_busy">పునరుద్ధరిస్తోంది…</string>
     <string name="automatic_backup">స్వయం బ్యాకప్</string>
     <string name="automatic_backup_frequency">బ్యాకప్‌ల మధ్య సమయం</string>
     <string name="automatic_backup_daily">రోజు</string>
     <string name="automatic_backup_weekly">వారానికి</string>
     <string name="automatic_backup_monthly">నెలకి</string>
-    <string name="automatic_backup_location">బ్యాకప్‌లు ఈ పరికరంలోనే ఉంటాయి. మొబైల్ ఆపరేటింగ్ సిస్టమ్ వాటిని తొలగించవచ్చు. Metrolist తెరిచి ఉన్నప్పుడు డెస్క్‌టాప్ బ్యాకప్‌లు పనిచేస్తాయి.</string>
+    <string name="automatic_backup_location">బ్యాకప్‌లు ఈ పరికరంలోనే ఉంటాయి. మొబైల్ ఆపరేటింగ్ సిస్టమ్ వాటిని తొలగించవచ్చు. Meld తెరిచి ఉన్నప్పుడు డెస్క్‌టాప్ బ్యాకప్‌లు పనిచేస్తాయి.</string>
     <string name="automatic_backup_restore">స్వయంచాలక బ్యాకప్‌ను పునరుద్దరించండి</string>
     <string name="automatic_backup_restore_empty">స్వయంచాలక బ్యాకప్‌లు ఏమీ లేవు.</string>
     <string name="automatic_backup_restore_desc">పునరుద్దరించడానికి స్వయంచాలక బ్యాకప్‌ను ఎంచుకోండి.</string>
@@ -712,7 +710,7 @@
     <string name="foreign_import_error_generic">బ్యాకప్ దిగుమతి అవ్వలేకపోయింది</string>
     <string name="backup_sensitive_title">రహస్యమైన బ్యాకప్</string>
     <string name="backup_sensitive_message">బ్యాకప్‌లలో మీ ఎ.పి.ఐ (API) తాళాలు, ఖాతా వివరాలు, అనుమతించే కుకీలు, సెషన్ టోకేన్ లు, మరియు ఇంకా రహస్యమైన వివరాలు ఉంటాయి. ఈ ఫైల్ ఉంటే ఎవ్వరైనా మీ ఖాతాలు వాడగలరు. సురక్షితంగా దాచుకోండి. ఎవరికీ ఇవ్వవద్దు.</string>
-    <string name="restore_in_progress">మీ బ్యాకప్ పునరుద్ధరిస్తున్నాము…\nMetrolist స్వయంచాలకంగా పునఃప్రారంభిస్తుంది.</string>
+    <string name="restore_in_progress">మీ బ్యాకప్ పునరుద్ధరిస్తున్నాము…\nMeld స్వయంచాలకంగా పునఃప్రారంభిస్తుంది.</string>
     <string name="scrobble_tap_to_disconnect">జోడి తొలగించడానికి నొక్కండి</string>
     <string name="scrobble_enable">స్క్రోబ్లింగ్ (Scrobbling) మోదల పేట్టండి</string>
     <string name="scrobble_now_playing">ఇప్పుడు వింటున్న</string>
@@ -769,7 +767,7 @@
     <string name="teal_app_password">యాప్ గుప్తపదం</string>
     <string name="teal_public_notice">teal.fm మీ ఖాతా లో విన్న పాటలను అందరికి కనిపించేలా పేట్టుతుంది.</string>
     <string name="teal_invalid_credentials">మీ హ్యాండిల్ మరియు యాప్ పాస్వర్డ్ చూసుకోండి</string>
-    <string name="restore_database_incompatible">ఈ బ్యాకప్ డేటాబేస్ వెర్షన్ %1$d వాడుతుండి, గాని యాప్ వెర్షన్ %2$d వరకే పనిచేస్తుంది. Metrolist ని నవీకరించి మళ్ళి ప్రయతనించండి.</string>
+    <string name="restore_database_incompatible">ఈ బ్యాకప్ డేటాబేస్ వెర్షన్ %1$d వాడుతుండి, గాని యాప్ వెర్షన్ %2$d వరకే పనిచేస్తుంది. Meld ని నవీకరించి మళ్ళి ప్రయతనించండి.</string>
     <string name="restore_failed_detail">%1$s అవ్వుతునప్పుడు బ్యాకప్ ని పునరుద్ధరించలేకపోయాము\n\nఎందుకంటే : %2$s</string>
     <string name="restore_error_unknown">ఇంకా ఏమీ వివరాలు లేవు.</string>
     <string name="restore_stage_reading_backup">బ్యాకప్ ఫైల్ ను చదువుతున్నాము</string>
@@ -860,9 +858,9 @@
     <string name="updates_title">యాప్ నవీకరణ</string>
     <string name="updates_check">నవీకరణల కోసం వెతుకుతున్నాము</string>
     <string name="updates_checking">నవీకరణల కోసం వెతుకుతున్నాము…</string>
-    <string name="updates_no_updates">Metrolist కొత్త సంస్కరణలోనే ఉంది</string>
+    <string name="updates_no_updates">Meld కొత్త సంస్కరణలోనే ఉంది</string>
     <string name="updates_error">యాప్ నవీకరణల కోసం వెతకలేకపోయాము</string>
-    <string name="updates_status_current">Metrolist %1$sకు నవీకరణ చేయండి</string>
+    <string name="updates_status_current">Meld %1$sకు నవీకరణ చేయండి</string>
     <string name="updates_auto_check">స్వయంచాలకంగా నవీకరణలు కోసం వెతకండి</string>
     <string name="updates_notifications">నవీకరణల నోటిఫికేషన్‌లు</string>
     <string name="updates_nightly_builds">నైట్లీ సంస్కరణ</string>
@@ -876,7 +874,7 @@
     <string name="updates_installing_title">నవీకరణను స్థాపిస్తున్నాము</string>
     <string name="updates_installing_description">నవీకరణను డౌన్‌లోడ్ చేసి స్థాపిస్తున్నాము</string>
     <string name="updates_install_prompt_notification_title">నవీకరణను స్థాపించడానికి తయారు ఉన్నాము</string>
-    <string name="updates_install_failed_notification_title">Metrolist నవీకరణ అవ్వలేకపోయింది</string>
+    <string name="updates_install_failed_notification_title">Meld నవీకరణ అవ్వలేకపోయింది</string>
     <string name="updates_install_failed_notification_text">నవీకరణ వివరాలు చూడడానికి మరియు మళ్లీ ప్రయత్నించడానికి నొక్కండి</string>
     <string name="updates_size">నవీకరణ పరిమాణం</string>
     <string name="updates_date">తేదీ</string>
@@ -885,20 +883,20 @@
     <string name="updates_install">స్థాపించండి</string>
     <string name="updates_retry">మళ్లీ ప్రయినించండి</string>
     <string name="updates_force_install">ఎలాగైనా స్థాపించండి</string>
-    <string name="updates_available_title">Metrolist %1$s వచ్చింది</string>
+    <string name="updates_available_title">Meld %1$s వచ్చింది</string>
     <string name="updates_available_message">నవీకరణ డౌన్‌లోడ్ చేసి Android స్థాపనకు వెళ్ళడానికి 'నవీకరణ' నొక్కండి.</string>
     <string name="updates_changelog_preview">కొత్తవి ఏమున్నాయి</string>
     <string name="updates_pending_parenthetical">(నవీకరణ మిగిలింది)</string>
     <string name="update_pending">నవీకరణ మిగిలింది</string>
     <string name="updates_action">నవీకరణ చేయ్యండి</string>
-    <string name="updates_notification_title">Metrolist %1$s తయారు గా ఉంది</string>
+    <string name="updates_notification_title">Meld %1$s తయారు గా ఉంది</string>
     <string name="updates_notification_text">తదుపరి నవీకరణను డౌన్‌లోడ్ చేసి స్థాపించడానికి నొక్కండి</string>
     <string name="updates_channel_name">యాప్ నవీకరణలు</string>
-    <string name="updates_channel_description">కొత్త Metrolist సంస్కరణల గురించి నోటిఫికేషన్‌లు</string>
+    <string name="updates_channel_description">కొత్త Meld సంస్కరణల గురించి నోటిఫికేషన్‌లు</string>
     <string name="updates_download_failed">నవీకరణ డౌన్‌లోడ్ అవ్వలేకపోయింది.</string>
     <string name="updates_digest_failed">డౌన్‌లోడ్ చేసిన నవీకరణ GitHub చేక్సమ్ తో కలవలేదు.</string>
     <string name="updates_installer_failed">Android ప్యాకేజ్ ఇన్‌స్టాలర్ అందుబాటులో లేదు, లేదా ఈ పరికరంలో యాప్‌లను ఇన్‌స్టాల్ చేయడం నిలిపివేయబడింది.</string>
-    <string name="updates_release_notes_title">Metrolist %1$s లో కొత్తవి</string>
+    <string name="updates_release_notes_title">Meld %1$s లో కొత్తవి</string>
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <string name="device_connect_title">పరికరం జోడించడం</string>
     <string name="device_connect_beta">బీటా</string>
@@ -936,7 +934,7 @@
     <string name="device_connect_server_port_auto_active">ఆటో (%1$d)</string>
     <!-- Crash report -->
     <!-- Side Menu -->
-    <string name="side_menu_welcome">Metrolist కు స్వాగతం</string>
+    <string name="side_menu_welcome">Meld కు స్వాగతం</string>
     <!-- Android UI strings -->
     <string name="action_cannot_be_undone">ఈ కార్యన్ని వెనక్కి తీసుకోలేరు.</string>
     <string name="add">చేర్చండి</string>
@@ -1144,10 +1142,10 @@
     <string name="onboarding_welcome_description">మొదటిసారి వినడానికి ముందు గోప్యత, సిస్టమ్ అనుమతులను సెటప్ చేయండి.</string>
     <string name="onboarding_welcome_privacy_description">మొదటిసారి వినడానికి ముందు మీ గోప్యతా ప్రాధాన్యతలను సెట్ చేసుకోండి.</string>
     <string name="onboarding_migration_title">మీ v13 గ్రంథాలయం ఇక్కడ ఉంది</string>
-    <string name="onboarding_migration_description">మాకు ఒక స్వతంత్ర Metrolist డేటాబేస్ కనిపించింది. ప్లేలిస్ట్‌లు, చరిత్ర, నచ్చిన పాటలు, గ్రంథాలయ డేటాను ఉన్న చోటే బదిలీ చేయండి. బదిలీ విఫలమైతే అసలు డేటాబేస్‌ను తిరిగి పొందవచ్చు.</string>
+    <string name="onboarding_migration_description">మాకు ఒక స్వతంత్ర Meld డేటాబేస్ కనిపించింది. ప్లేలిస్ట్‌లు, చరిత్ర, నచ్చిన పాటలు, గ్రంథాలయ డేటాను ఉన్న చోటే బదిలీ చేయండి. బదిలీ విఫలమైతే అసలు డేటాబేస్‌ను తిరిగి పొందవచ్చు.</string>
     <string name="onboarding_migration_complete_title">మీ ఖాతా బదిలీ చేయబడింది</string>
-    <string name="onboarding_migration_complete_description">మీ ఖాతా, ప్లేలిస్ట్‌లు, చరిత్ర, నచ్చిన పాటలు, గ్రంథాలయ డేటా ఈ Metrolist సంస్కరణలో సిద్ధంగా ఉన్నాయి.</string>
-    <string name="onboarding_crash_reports_title">Metrolist మెరుగుదలకు సహాయపడండి</string>
+    <string name="onboarding_migration_complete_description">మీ ఖాతా, ప్లేలిస్ట్‌లు, చరిత్ర, నచ్చిన పాటలు, గ్రంథాలయ డేటా ఈ Meld సంస్కరణలో సిద్ధంగా ఉన్నాయి.</string>
+    <string name="onboarding_crash_reports_title">Meld మెరుగుదలకు సహాయపడండి</string>
     <string name="onboarding_crash_reports_description">సమస్యలను కనుగొని పరిష్కరించడంలో మాకు సహాయపడేందుకు Sentry ద్వారా నిర్ధారణ సమాచారాన్ని ఐచ్ఛికంగా పంచుకోండి. దీన్ని సెట్టింగ్‌లలో ఎప్పుడైనా మార్చవచ్చు.</string>
     <string name="onboarding_notifications_title">నోటిఫికేషన్‌లను అనుమతించండి</string>
     <string name="onboarding_notifications_description">ప్లేబ్యాక్ మరియు డౌన్‌లోడ్‌ల కోసం నోటిఫికేషన్‌లను ప్రారంభించండి.</string>
@@ -1163,7 +1161,7 @@
     <string name="onboarding_finish_title">అన్నీ సిద్ధం</string>
     <string name="onboarding_finish_description">సెటప్ పూర్తయింది. వినడం ప్రారంభించండి లేదా ముందుగా మీ ఖాతా, డేటాను తీసుకురండి.</string>
     <string name="onboarding_restore_backup">బ్యాకప్ నుండి పునరుద్ధరించండి</string>
-    <string name="onboarding_settings_hint">Metrolist‌ను మీకు నచ్చినట్లుగా మార్చుకోవడానికి ఎగువ కుడి మూలలోని మెను నుండి సెట్టింగ్‌లను తెరవండి.</string>
+    <string name="onboarding_settings_hint">Meld‌ను మీకు నచ్చినట్లుగా మార్చుకోవడానికి ఎగువ కుడి మూలలోని మెను నుండి సెట్టింగ్‌లను తెరవండి.</string>
     <string name="onboarding_no_saved_accounts">లింక్ చేసిన ఖాతాలు ఏవీ కనుగొనబడలేదు.</string>
     <string name="onboarding_account_picture">%1$s ప్రొఫైల్ చిత్రం</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -1191,7 +1189,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist బ్యాకప్‌ను పునరుద్ధరించండి</string>
+    <string name="onboarding_backup_picker_title">Meld బ్యాకప్‌ను పునరుద్ధరించండి</string>
     <string name="onboarding_backup_picker_error">బ్యాకప్ ఎంపిక విండోను తెరవలేకపోయాము: %1$s</string>
     <string name="onboarding_backup_restore_failed">పునరుద్ధరణ విఫలమైంది: %1$s</string>
     <!-- Desktop: misc -->
@@ -1227,7 +1225,7 @@
     <string name="imported_playlist">ప్లేజాబితా దిగుమతి చేయబడింది</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">ప్లేలిస్ట్ దిగుమతి పురోగతి</string>
-    <string name="startup_error_title">Metrolist ప్రారంభ లోపం</string>
+    <string name="startup_error_title">Meld ప్రారంభ లోపం</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

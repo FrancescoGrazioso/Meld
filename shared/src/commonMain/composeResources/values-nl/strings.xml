@@ -142,7 +142,7 @@
     <string name="save">Opslaan</string>
     <string name="edit_playlist">Bewerk afspeellijst</string>
     <string name="edit_playlist_cover">Bewerk afspeellijst omslag</string>
-    <string name="playlist_cover_local">Alleen in Metrolist</string>
+    <string name="playlist_cover_local">Alleen in Meld</string>
     <string name="playlist_cover_local_description">Verander de omslag op die apparaat zonder veranderingen op YouTube Music.</string>
     <string name="playlist_cover_youtube">Synchroniseer met YouTube Music</string>
     <string name="edit_playlist_cover_note">Het synchroniseren van een afspeellijst omslag met YouTube Music, verijst een Googleaccount geverifieerd met een telefoon nummer.</string>
@@ -1099,7 +1099,7 @@
     <string name="onboarding_finish_description">Het opzetten is voltooid. Begin met luisteren, of importeer eerst je account en gegevens.</string>
     <string name="finish">Voltooien</string>
     <string name="onboarding_restore_backup">Herstellen vanuit een back-up</string>
-    <string name="onboarding_settings_hint">Open Instellingen via het menu rechtsboven om Metrolist aan te passen.</string>
+    <string name="onboarding_settings_hint">Open Instellingen via het menu rechtsboven om Meld aan te passen.</string>
     <string name="onboarding_no_saved_accounts">Geen gelinkte accounts zijn gevonden.</string>
     <string name="onboarding_account_picture">%1$s profiel foto</string>
     <string name="migrated">Overgezet</string>
@@ -1187,7 +1187,7 @@
     <!-- Desktop: Listen Together -->
     <string name="join_room">Kamer bijwonen</string>
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist-reservekopie herstellen</string>
+    <string name="onboarding_backup_picker_title">Meld-reservekopie herstellen</string>
     <string name="onboarding_backup_picker_error">De reservekopiekiezer kon niet worden geopend: %1$s</string>
     <string name="onboarding_backup_restore_failed">Herstellen mislukt: %1$s</string>
     <!-- Desktop: misc -->
@@ -1222,7 +1222,7 @@
     <string name="imported_playlist">Afspeellijst geimporteerd</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Voortgang van afspeellijstimport</string>
-    <string name="startup_error_title">Opstartfout van Metrolist</string>
+    <string name="startup_error_title">Opstartfout van Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <string name="video_stats_resolution">Resolutie</string>

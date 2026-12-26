@@ -423,10 +423,10 @@
     <string name="onboarding_welcome_description">Postavite privatnost i dozvole sustava prije prvog slušanja.</string>
     <string name="onboarding_welcome_privacy_description">Postavi privatnost prije prvog slušanja.</string>
     <string name="onboarding_migration_title">Vaša zbirka iz verzije v13 je ovdje</string>
-    <string name="onboarding_migration_description">Pronašli smo samostalnu Metrolist bazu podataka. Prenesite playliste, povijest, oznake sviđanja i podatke zbirke na istom mjestu. Izvornu bazu podataka možete oporaviti ako prijenos ne uspije.</string>
+    <string name="onboarding_migration_description">Pronašli smo samostalnu Meld bazu podataka. Prenesite playliste, povijest, oznake sviđanja i podatke zbirke na istom mjestu. Izvornu bazu podataka možete oporaviti ako prijenos ne uspije.</string>
     <string name="onboarding_migration_complete_title">Vaš je račun prenesen</string>
-    <string name="onboarding_migration_complete_description">Vaš račun, playliste, povijest, oznake sviđanja i podaci zbirke spremni su u ovoj verziji aplikacije Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Pomozite poboljšati Metrolist</string>
+    <string name="onboarding_migration_complete_description">Vaš račun, playliste, povijest, oznake sviđanja i podaci zbirke spremni su u ovoj verziji aplikacije Meld.</string>
+    <string name="onboarding_crash_reports_title">Pomozite poboljšati Meld</string>
     <string name="onboarding_crash_reports_description">Po želji podijelite dijagnostičke podatke putem Sentryja kako biste nam pomogli pronaći i riješiti probleme. To možete promijeniti bilo kada u Postavkama.</string>
     <string name="onboarding_notifications_title">Dopusti obavijesti</string>
     <string name="onboarding_notifications_description">Omogućite obavijesti za reprodukciju i preuzimanja.</string>
@@ -442,7 +442,7 @@
     <string name="onboarding_finish_title">Sve je spremno</string>
     <string name="onboarding_finish_description">Postavljanje je dovršeno. Počnite slušati ili prvo prenesite svoj račun i podatke.</string>
     <string name="onboarding_restore_backup">Vrati iz sigurnosne kopije</string>
-    <string name="onboarding_settings_hint">Otvorite Postavke iz izbornika u gornjem desnom kutu kako biste prilagodili Metrolist.</string>
+    <string name="onboarding_settings_hint">Otvorite Postavke iz izbornika u gornjem desnom kutu kako biste prilagodili Meld.</string>
     <string name="onboarding_no_saved_accounts">Nisu pronađeni povezani računi.</string>
     <string name="onboarding_account_picture">Profilna slika korisnika %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -463,7 +463,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Vrati sigurnosnu kopiju Metrolista</string>
+    <string name="onboarding_backup_picker_title">Vrati sigurnosnu kopiju Melda</string>
     <string name="onboarding_backup_picker_error">Nije moguće otvoriti birač sigurnosne kopije: %1$s</string>
     <string name="onboarding_backup_restore_failed">Vraćanje nije uspjelo: %1$s</string>
     <!-- Desktop: misc -->
@@ -497,7 +497,7 @@
     <string name="imported_playlist">Uvezena playlista</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Napredak uvoza playlista</string>
-    <string name="startup_error_title">Pogreška pri pokretanju aplikacije Metrolist</string>
+    <string name="startup_error_title">Pogreška pri pokretanju aplikacije Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

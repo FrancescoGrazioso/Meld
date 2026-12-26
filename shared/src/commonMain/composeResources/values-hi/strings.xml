@@ -950,7 +950,7 @@
     <string name="onboarding_finish_title">सब तैयार है</string>
     <string name="onboarding_finish_description">सेटअप पूरा हो गया। सुनना शुरू करें, या पहले अपना खाता और डेटा ले आएँ।</string>
     <string name="onboarding_restore_backup">बैकअप से वापस लाएँ</string>
-    <string name="onboarding_settings_hint">Metrolist को अपने हिसाब से बदलने के लिए ऊपर दाईं ओर के मेन्यू से सेटिंग्स खोलें।</string>
+    <string name="onboarding_settings_hint">Meld को अपने हिसाब से बदलने के लिए ऊपर दाईं ओर के मेन्यू से सेटिंग्स खोलें।</string>
     <string name="onboarding_no_saved_accounts">कोई जुड़ा हुआ खाता नहीं मिला।</string>
     <string name="onboarding_account_picture">%1$s की प्रोफ़ाइल तस्वीर</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -1001,7 +1001,7 @@
     <string name="delete_playlist_confirm">प्लेलिस्ट हटाएं?</string>
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist का बैकअप वापस लाएँ</string>
+    <string name="onboarding_backup_picker_title">Meld का बैकअप वापस लाएँ</string>
     <string name="onboarding_backup_picker_error">बैकअप चुनने की विंडो नहीं खुल सकी: %1$s</string>
     <string name="onboarding_backup_restore_failed">बैकअप वापस नहीं लाया जा सका: %1$s</string>
     <!-- Desktop: misc -->

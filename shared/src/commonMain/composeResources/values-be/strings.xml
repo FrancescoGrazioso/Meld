@@ -267,10 +267,10 @@
     <string name="onboarding_welcome_description">Наладзьце прыватнасць і сістэмныя дазволы перад першым праслухоўваннем.</string>
     <string name="onboarding_welcome_privacy_description">Наладзьце параметры прыватнасці перад першым праслухоўваннем.</string>
     <string name="onboarding_migration_title">Ваша бібліятэка з v13 тут</string>
-    <string name="onboarding_migration_description">Мы знайшлі асобную базу даных Metrolist. Перанясіце плэй-лісты, гісторыю, упадабаныя кампазіцыі і даныя бібліятэкі на месцы. Калі перанос не ўдасца, вы зможаце аднавіць зыходную базу даных.</string>
+    <string name="onboarding_migration_description">Мы знайшлі асобную базу даных Meld. Перанясіце плэй-лісты, гісторыю, упадабаныя кампазіцыі і даныя бібліятэкі на месцы. Калі перанос не ўдасца, вы зможаце аднавіць зыходную базу даных.</string>
     <string name="onboarding_migration_complete_title">Ваш уліковы запіс перанесены</string>
-    <string name="onboarding_migration_complete_description">Ваш уліковы запіс, плэй-лісты, гісторыя, упадабаныя кампазіцыі і даныя бібліятэкі гатовыя ў гэтай версіі Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Дапамажыце палепшыць Metrolist</string>
+    <string name="onboarding_migration_complete_description">Ваш уліковы запіс, плэй-лісты, гісторыя, упадабаныя кампазіцыі і даныя бібліятэкі гатовыя ў гэтай версіі Meld.</string>
+    <string name="onboarding_crash_reports_title">Дапамажыце палепшыць Meld</string>
     <string name="onboarding_crash_reports_description">Дасылайце неабавязковыя дыягнастычныя даныя праз Sentry, каб дапамагчы нам знаходзіць і выпраўляць праблемы. Вы можаце змяніць гэта ў любы час у наладах.</string>
     <string name="onboarding_notifications_title">Дазволіць апавяшчэнні</string>
     <string name="onboarding_notifications_description">Уключыце апавяшчэнні пра прайграванне і спампоўкі.</string>
@@ -286,7 +286,7 @@
     <string name="onboarding_finish_title">Усё гатова</string>
     <string name="onboarding_finish_description">Наладжванне завершана. Пачніце слухаць або спачатку перанясіце свой уліковы запіс і даныя.</string>
     <string name="onboarding_restore_backup">Аднавіць з рэзервовай копіі</string>
-    <string name="onboarding_settings_hint">Адкрыйце налады ў меню справа ўверсе, каб наладзіць Metrolist пад сябе.</string>
+    <string name="onboarding_settings_hint">Адкрыйце налады ў меню справа ўверсе, каб наладзіць Meld пад сябе.</string>
     <string name="onboarding_no_saved_accounts">Звязаныя ўліковыя запісы не знойдзены.</string>
     <string name="onboarding_account_picture">Відарыс профілю %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -307,7 +307,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Аднавіць рэзервовую копію Metrolist</string>
+    <string name="onboarding_backup_picker_title">Аднавіць рэзервовую копію Meld</string>
     <string name="onboarding_backup_picker_error">Не ўдалося адкрыць выбар рэзервовай копіі: %1$s</string>
     <string name="onboarding_backup_restore_failed">Не ўдалося аднавіць: %1$s</string>
     <!-- Desktop: misc -->
@@ -342,7 +342,7 @@
     <string name="imported_playlist">Імпартаваны плей-ліст</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Ход імпарту плэй-лістоў</string>
-    <string name="startup_error_title">Памылка запуску Metrolist</string>
+    <string name="startup_error_title">Памылка запуску Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

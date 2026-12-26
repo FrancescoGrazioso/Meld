@@ -48,8 +48,6 @@ import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.ui.component.rememberMetroEqProfilePicker
-import com.metrolist.android.ui.components.AppIconSelectorDialog
-import com.metrolist.android.ui.components.getAvailableAppIcons
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.android.ui.player.CanvasCache
 import com.metrolist.android.ui.screens.settings.AndroidAboutScreen
@@ -150,12 +148,6 @@ fun SettingsScreen(
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
     val appUpdateState by AppUpdateManager.state.collectAsState()
     val configuration = LocalConfiguration.current
-    var availableAppIcons by remember(context, configuration) {
-        mutableStateOf(listOf(AppIcon.fromPreference(SharedPreferences.shared.appIcon)))
-    }
-    LaunchedEffect(context, configuration) {
-        availableAppIcons = withContext(Dispatchers.IO) { getAvailableAppIcons(context) }
-    }
     val systemLocale = remember(configuration) { AppLocale.systemLocale(context) }
     val systemDefaultLabel = stringResource(Res.string.app_language_system)
     val contentLanguageChoices = rememberAppLanguageChoices()
@@ -181,30 +173,7 @@ fun SettingsScreen(
         remember(contentLanguageChoices, deviceLanguageLabel) {
             listOf(SettingsChoice("device", deviceLanguageLabel)) + contentLanguageChoices.drop(1)
         }
-
-    fun applyAppIcon(icon: AppIcon) {
-        SharedPreferences.shared.appIcon = icon.name
-        IconUtils.setIcon(context, icon)
-    }
-    var showAppIconDialog by remember { mutableStateOf(false) }
-    if (showAppIconDialog) {
-        AppIconSelectorDialog(
-            availableIcons = availableAppIcons,
-            currentIcon = AppIcon.fromPreference(SharedPreferences.shared.appIcon),
-            onDismiss = { showAppIconDialog = false },
-            onApply = { icon ->
-                applyAppIcon(icon)
-                showAppIconDialog = false
-            },
-        )
-    }
-    val appIconChoices =
-        availableAppIcons.map { icon ->
-            SettingsChoice(
-                id = icon.name,
-                label = stringResource(icon.label),
-            )
-        }
+    val appIconChoices = meldAppIconChoices()
     val customFontFile = SharedPreferences.shared.androidCustomFontFile
     var hasCustomFont by remember(context, customFontFile) { mutableStateOf(!customFontFile.isNullOrBlank()) }
     LaunchedEffect(context, customFontFile) {
@@ -343,12 +312,7 @@ fun SettingsScreen(
     DisposableEffect(lifecycleOwner) {
         val observer =
             LifecycleEventObserver { _, event ->
-                if (event == Lifecycle.Event.ON_RESUME) {
-                    updateStorageStats()
-                    scope.launch {
-                        availableAppIcons = withContext(Dispatchers.IO) { getAvailableAppIcons(context) }
-                    }
-                }
+                if (event == Lifecycle.Event.ON_RESUME) updateStorageStats()
             }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -471,10 +435,6 @@ fun SettingsScreen(
                             SettingsHostChoice.LYRICS_TARGET_LANGUAGE to lyricsTargetLanguageChoices,
                             SettingsHostChoice.APP_ICON to appIconChoices,
                         ),
-                    onAppIconClick = {
-                        availableAppIcons = getAvailableAppIcons(context)
-                        showAppIconDialog = true
-                    },
                     onHostChoiceSelected = { choice, selected ->
                         when (choice) {
                             SettingsHostChoice.CONTENT_LANGUAGE -> {

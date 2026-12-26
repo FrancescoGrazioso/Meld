@@ -4,10 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import com.meld.branding.MeldAppIcon
+import com.meld.branding.meldAppIcon
+import com.meld.branding.meldAppIconChoices
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.utils.isArabRegion
-import com.metrolist.shared.utils.systemCountryCode
-import org.jetbrains.compose.resources.stringResource
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.UIKit.UIApplication
@@ -16,25 +16,15 @@ import platform.UIKit.alternateIconName
 import platform.UIKit.setAlternateIconName
 import platform.UIKit.supportsAlternateIcons
 
-/** The original icon is the primary asset, which UIKit selects with a null name. */
-private val AppIcon.assetName: String? get() = name.takeUnless { this == AppIcon.ORIGINAL }
+private val MeldAppIcon.assetName: String? get() = name.takeUnless { this == MeldAppIcon.DEFAULT }
 
 private object IosAppIconSelection {
     private var changing = false
 
-    /** The latest change requested while another one was running. */
-    private var pending: (() -> Unit)? = null
-
     fun sync() {
-        if (changing) return
-        // iOS can report no alternate icon while one is showing, so null does not replace the saved selection.
-        val actualName = UIApplication.sharedApplication.alternateIconName ?: return
-        val actualIcon = AppIcon.entries.firstOrNull { it.assetName == actualName } ?: return
-        if (actualIcon == AppIcon.CHRISTMAS && !Settings.shared.hasSavedAppIcon) {
-            // The 2026-12-25 nightly applied Christmas by itself, without saving it as a choice.
-            apply(AppIcon.ORIGINAL) {}
-        } else {
-            Settings.shared.appIcon = actualIcon.name
+        val actualName = UIApplication.sharedApplication.alternateIconName
+        MeldAppIcon.entries.firstOrNull { it.assetName == actualName }?.let {
+            Settings.shared.appIcon = it.name
         }
     }
 
@@ -42,25 +32,11 @@ private object IosAppIconSelection {
         name: String,
         onError: () -> Unit,
     ) {
-        val icon = AppIcon.entries.firstOrNull { it.name == name } ?: return
-        apply(icon) { succeeded ->
-            if (succeeded) {
-                Settings.shared.appIcon = icon.name
-            } else {
-                sync()
-                onError()
-            }
-        }
-    }
-
-    private fun apply(
-        icon: AppIcon,
-        onComplete: (succeeded: Boolean) -> Unit,
-    ) {
+        val icon = MeldAppIcon.entries.firstOrNull { it.name == name } ?: return
         val application = UIApplication.sharedApplication
-        if (!application.supportsAlternateIcons) return
-        if (changing) {
-            pending = { apply(icon, onComplete) }
+        if (changing || !application.supportsAlternateIcons) return
+        if (application.alternateIconName == icon.assetName) {
+            sync()
             return
         }
         changing = true
@@ -68,18 +44,17 @@ private object IosAppIconSelection {
             // UIKit may invoke completion away from the main thread.
             NSOperationQueue.mainQueue.addOperationWithBlock {
                 changing = false
-                onComplete(error == null)
-                val next = pending
-                pending = null
-                next?.invoke()
+                sync()
+                if (error != null) onError()
             }
         }
     }
 }
 
-/** Follows the icon iOS reports for as long as the app is open, whichever screen is showing. */
 @Composable
-internal fun IosAppIconSyncEffect() {
+actual fun rememberIosAppIconActions(onError: () -> Unit): IosAppIconActions {
+    val latestError = rememberUpdatedState(onError)
+    val supported = remember { UIApplication.sharedApplication.supportsAlternateIcons }
     DisposableEffect(Unit) {
         IosAppIconSelection.sync()
         val observer =
@@ -90,16 +65,8 @@ internal fun IosAppIconSyncEffect() {
             ) { IosAppIconSelection.sync() }
         onDispose { NSNotificationCenter.defaultCenter.removeObserver(observer) }
     }
-}
-
-@Composable
-actual fun rememberIosAppIconActions(onError: () -> Unit): IosAppIconActions {
-    val latestError = rememberUpdatedState(onError)
-    val supported = remember { UIApplication.sharedApplication.supportsAlternateIcons }
-    val selected = AppIcon.fromPreference(Settings.shared.appIcon)
-    val available =
-        if (supported) AppIcon.available(isArabRegion(systemCountryCode()), selected) else emptyList()
-    val choices = available.map { SettingsChoice(it.name, stringResource(it.label)) }
-    val selectedIconLabel = selected.takeIf { !supported || it in available }?.let { stringResource(it.label) }
+    val choices = if (supported) meldAppIconChoices() else emptyList()
+    // Meld: the label of the icon in use, read the way the settings page reads it.
+    val selectedIconLabel = choices.firstOrNull { it.id == Settings.shared.meldAppIcon.name }?.label
     return IosAppIconActions(choices, selectedIconLabel) { IosAppIconSelection.select(it) { latestError.value() } }
 }

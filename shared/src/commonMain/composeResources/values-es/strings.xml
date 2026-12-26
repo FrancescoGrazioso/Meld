@@ -146,7 +146,7 @@
     <string name="save">Guardar</string>
     <string name="edit_playlist">Editar lista de reproducción</string>
     <string name="edit_playlist_cover">Editar portada de la lista</string>
-    <string name="playlist_cover_local">Solo en Metrolist</string>
+    <string name="playlist_cover_local">Solo en Meld</string>
     <string name="playlist_cover_local_description">Cambia la portada de este dispositivo sin cambiar YouTube Music.</string>
     <string name="playlist_cover_youtube">Sincronizar con YouTube Music</string>
     <string name="edit_playlist_cover_note">Tu cuenta debe estar vinculada a un número de teléfono y verificada en YouTube Music para cambiar la portada de la lista</string>
@@ -477,7 +477,6 @@
     <string name="theme_palette_fruit_salad">Ensalada de fruta</string>
     <string name="theme_palette_monochrome">Monocroma</string>
     <string name="theme_palette_neutral">Neutral</string>
-    <string name="app_icon_original">Original</string>
     <string name="app_icon_aurum_dark">Aurum oscuro</string>
     <string name="app_icon_aurum_light">Aurum claro</string>
     <string name="app_icon_haze_dark">Haze oscuro</string>
@@ -489,7 +488,6 @@
     <string name="app_icon_neural_synth">Neural Synth</string>
     <string name="app_icon_rainbow_aurora">Rainbow Aurora</string>
     <string name="app_icon_rainbow_spectrum">Rainbow Spectrum</string>
-    <string name="app_icon_static">Estático</string>
     <string name="app_icon_zenith_dark">Zenith oscuro</string>
     <string name="app_icon_zenith_light">Zenith claro</string>
     <string name="app_icon_gradient_dark">Gradiente de negro</string>
@@ -714,7 +712,7 @@
     <string name="automatic_backup_daily">Diaria</string>
     <string name="automatic_backup_weekly">Semanal</string>
     <string name="automatic_backup_monthly">Mensual</string>
-    <string name="automatic_backup_location">Las copias de seguridad quedan en este dispositivo. Los sistemas operativos móviles pueden retrasarlas. En el ordenador, las copias de seguridad se realizan mientras Metrolist está abierto.</string>
+    <string name="automatic_backup_location">Las copias de seguridad quedan en este dispositivo. Los sistemas operativos móviles pueden retrasarlas. En el ordenador, las copias de seguridad se realizan mientras Meld está abierto.</string>
     <string name="automatic_backup_restore">Restaurar una copia de seguridad</string>
     <string name="automatic_backup_restore_empty">No hay copias de seguridad automáticas disponible.</string>
     <string name="automatic_backup_restore_desc">Elige una copia de seguridad automática guardada para restaurar.</string>
@@ -813,7 +811,7 @@
     <string name="minimum_song_duration">Duración mínima de la canción</string>
     <string name="minimum_song_duration_desc">Ocultar canciones más cortas que %1$d segundos</string>
     <string name="skip_soundproof_artists">Saltar música IA con SoundProof</string>
-    <string name="skip_soundproof_artists_desc">Descargar la lista SoundProof de GitHub diariamente. Metrolist comprueba nombres de artistas en este dispositivo y puede saltar artistas que comparten un nombre. Datos de NuclearBlox (ODbL 1.0) y Soul0verAI por xoundbyte (CC BY 4.0).</string>
+    <string name="skip_soundproof_artists_desc">Descargar la lista SoundProof de GitHub diariamente. Meld comprueba nombres de artistas en este dispositivo y puede saltar artistas que comparten un nombre. Datos de NuclearBlox (ODbL 1.0) y Soul0verAI por xoundbyte (CC BY 4.0).</string>
     <string name="block_ai_slop_artists">Bloquear artistas identificados como generados por IA</string>
     <string name="block_ai_slop_artists_desc">Ocultar canales en Override92/AiSList. La lista CC BY-NC 4.0 se actualiza diariamente y permanece disponible sin conexión.</string>
     <!-- Settings: Listen Together -->
@@ -2112,10 +2110,10 @@
     <string name="tray_hide_window">Ocultar ventana</string>
     <string name="tray_show_window">Mostrar ventana</string>
     <string name="desktop_minimize_to_tray">Minimizar a la bandeja del sistema</string>
-    <string name="desktop_minimize_to_tray_desc">Al cerrar la ventana, Metrolist se minimizará a la bandeja del sistema en lugar de cerrarse</string>
+    <string name="desktop_minimize_to_tray_desc">Al cerrar la ventana, Meld se minimizará a la bandeja del sistema en lugar de cerrarse</string>
     <string name="desktop_tray_toggle_on_click">Ocultar o mostrar al hacer clic en el icono de la bandeja</string>
-    <string name="desktop_tray_toggle_on_click_desc">Al hacer clic con el botón izquierdo en el icono de la bandeja, se mostrará u ocultará la ventana de Metrolist</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Al hacer clic con el botón derecho del ratón en el ícono de la bandeja, se abrirá o se cerrará la ventana de Metrolist</string>
+    <string name="desktop_tray_toggle_on_click_desc">Al hacer clic con el botón izquierdo en el icono de la bandeja, se mostrará u ocultará la ventana de Meld</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Al hacer clic con el botón derecho del ratón en el ícono de la bandeja, se abrirá o se cerrará la ventana de Meld</string>
     <string name="desktop_show_taskbar_progress">Mostrar progreso de reproducción en el barra de tareas</string>
     <string name="desktop_show_taskbar_progress_desc">Mostrar el progreso actual de la pista en el icono de barra de tareas</string>
     <string name="tray_show_miniplayer">Mostrar minireproductor</string>
@@ -2123,7 +2121,7 @@
     <string name="tray_quit_metrolist">Salir de Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Iniciar sesión en Discord</string>
-    <string name="discord_continue_in_browser">Continúa iniciando sesión en Discord desde el navegador. Vuelve a Metrolist cuando hayas terminado.</string>
+    <string name="discord_continue_in_browser">Continúa iniciando sesión en Discord desde el navegador. Vuelve a Meld cuando hayas terminado.</string>
     <string name="discord_open_browser_again">Volver a abrir</string>
     <string name="discord_browser_open_failed">No se ha podido abrir el navegador. Inténtalo de nuevo.</string>
     <string name="discord_sign_in_unavailable">Inicio de sesión en Discord no disponible</string>
@@ -2352,7 +2350,7 @@
     <string name="no_device_connected">Ningún dispositivo conectado</string>
     <string name="no_other_devices_nearby">No hay otros dispositivos cercanos</string>
     <string name="no_device_found">No se encontró ningún dispositivo</string>
-    <string name="no_compatible_devices">No se encontró ningún dispositivo compatible con Google Cast, FCast, DLNA o Metrolist.</string>
+    <string name="no_compatible_devices">No se encontró ningún dispositivo compatible con Google Cast, FCast, DLNA o Meld.</string>
     <string name="playlist_order_original">Orden de lista</string>
     <string name="album_order_original">Orden del álbum</string>
     <string name="show_player_cast_button">Botón de transmisión</string>
@@ -2377,7 +2375,7 @@
     <string name="no_match_found">No se encontró ninguna coincidencia</string>
     <string name="recognition_error">Error de reconocimiento</string>
     <string name="try_again">Intenta de nuevo</string>
-    <string name="play_on_app">Reproducir en Metrolist</string>
+    <string name="play_on_app">Reproducir en Meld</string>
     <string name="re_listen">Escuchar de nuevo</string>
     <!-- About screen -->
     <string name="stands_with_palestine">Este proyecto está con Palestina</string>
@@ -2440,7 +2438,7 @@
     <string name="import_error_playlist_tracks_unavailable">No se pudieron cargar las canciones de la lista de reproducción de %1$s. Exporta la lista de reproducción y pega la lista de canciones.</string>
     <string name="import_error_album_tracks_unavailable">No se pudieron cargar las canciones del álbum de %1$s. Exporta el álbum y pega la lista de canciones.</string>
     <string name="audio_boost">Preamplificador</string>
-    <string name="equalizer_usage_warning">El equipo de Metrolist no asume ninguna responsabilidad por el uso que hagas de MetroEQ.</string>
+    <string name="equalizer_usage_warning">El equipo de Meld no asume ninguna responsabilidad por el uso que hagas de MetroEQ.</string>
     <string name="playlist_cover_updated">Se ha actualizado la portada de la lista de reproducción</string>
     <string name="playlist_cover_removed">Se ha eliminado la portada personalizada</string>
     <string name="login">Iniciar sesión</string>
@@ -2762,7 +2760,7 @@
     <string name="settings_mini_player_progress_summary">Muestra el progreso de reproducción alrededor de la imagen del minirreproductor</string>
     <string name="settings_normalization_summary">Equilibra el volumen entre canciones para evitar grandes cambios</string>
     <string name="settings_loudness_target_summary">Establece la sonoridad objetivo cuando la normalización de audio esté activada</string>
-    <string name="settings_stop_on_close_summary">Detén la reproducción al quitar Metrolist de las aplicaciones recientes</string>
+    <string name="settings_stop_on_close_summary">Detén la reproducción al quitar Meld de las aplicaciones recientes</string>
     <string name="settings_screen_awake_summary">Elige si el reproductor o las letras mantienen la pantalla encendida</string>
     <string name="settings_translation_mode_summary">Traduce las palabras o transcribe su pronunciación al sistema de escritura de destino</string>
     <string name="settings_translation_provider_summary">Elige el servicio que traduce las letras</string>
@@ -2781,7 +2779,7 @@
     <string name="settings_reset_download_folder_summary">Usa la carpeta predeterminada para las canciones descargadas</string>
     <string name="settings_diagnostic_logs_summary">Lee y copia el registro de diagnóstico de la aplicación</string>
     <string name="settings_log_directory_summary">Explora los archivos de registro guardados en tu gestor de archivos</string>
-    <string name="settings_check_releases_summary">Busca en GitHub una versión más reciente de Metrolist</string>
+    <string name="settings_check_releases_summary">Busca en GitHub una versión más reciente de Meld</string>
     <string name="settings_share_apk_summary">Comparte el paquete de la aplicación instalada como archivo</string>
     <string name="settings_system_font_summary">Usa la fuente que proporciona tu sistema operativo</string>
     <string name="settings_thumbnail_shape_summary">Elige la forma de las imágenes en el reproductor expandido</string>

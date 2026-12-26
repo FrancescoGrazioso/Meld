@@ -128,7 +128,7 @@
     <string name="save">Simpan</string>
     <string name="edit_playlist">Ubah playlist</string>
     <string name="edit_playlist_cover">Edit sampul playlist</string>
-    <string name="playlist_cover_local">Hanya di Metrolist</string>
+    <string name="playlist_cover_local">Hanya di Meld</string>
     <string name="playlist_cover_local_description">Ganti sampulnya di perangkat ini tanpa mengubah di YouTube Music.</string>
     <string name="playlist_cover_youtube">Sinkronkan dengan YouTube Music</string>
     <string name="edit_playlist_cover_note">Akun Anda harus tertaut ke nomor telepon dan terverifikasi di YouTube Music untuk mengubah sampul playlist</string>
@@ -335,7 +335,7 @@
     <string name="credits_creator_section">Kreator</string>
     <string name="devmode_already_active" translatable="true">Mode pengembang sudah aktif</string>
     <!-- Discord Settings -->
-    <string name="discord_listen_to_metrolist">Dengarkan Metrolist</string>
+    <string name="discord_listen_to_metrolist">Dengarkan Meld</string>
     <string name="discord_login_description">Hubungkan akun Discord Anda</string>
     <string name="discord_state">Status</string>
     <string name="discord_button1_text_default">Dengarkan di YouTube Music</string>
@@ -1265,7 +1265,7 @@
     <string name="play_pause">Putar/jeda</string>
     <string name="next">Berikutnya</string>
     <string name="not_playing">Tidak memutar lagu</string>
-    <string name="tap_to_play">Tekan untuk membuka Metrolist</string>
+    <string name="tap_to_play">Tekan untuk membuka Meld</string>
     <string name="widget_description">Widget pemutar musik dengan kontrol pemutaran</string>
     <string name="turntable_widget_description">Widget artwork melingkar dengan kontrol pemutaran</string>
     <string name="widget_music_player">Pemutar musik</string>
@@ -1353,10 +1353,10 @@
     <string name="onboarding_welcome_description">Atur privasi dan izin sistem sebelum mendengarkan untuk pertama kali.</string>
     <string name="onboarding_welcome_privacy_description">Atur preferensi privasi Anda sebelum mulai mendengarkan.</string>
     <string name="onboarding_migration_title">Koleksi v13 Anda ada di sini</string>
-    <string name="onboarding_migration_description">Kami menemukan database Metrolist mandiri. Migrasikan playlist, riwayat mendengarkan, lagu yang disukai, dan data koleksi di tempat. Anda dapat memulihkan database asli jika migrasi gagal.</string>
+    <string name="onboarding_migration_description">Kami menemukan database Meld mandiri. Migrasikan playlist, riwayat mendengarkan, lagu yang disukai, dan data koleksi di tempat. Anda dapat memulihkan database asli jika migrasi gagal.</string>
     <string name="onboarding_migration_complete_title">Akun Anda telah dimigrasikan</string>
-    <string name="onboarding_migration_complete_description">Akun, playlist, riwayat mendengarkan, lagu yang disukai, dan data koleksi Anda sudah siap di versi Metrolist ini.</string>
-    <string name="onboarding_crash_reports_title">Bantu tingkatkan Metrolist</string>
+    <string name="onboarding_migration_complete_description">Akun, playlist, riwayat mendengarkan, lagu yang disukai, dan data koleksi Anda sudah siap di versi Meld ini.</string>
+    <string name="onboarding_crash_reports_title">Bantu tingkatkan Meld</string>
     <string name="onboarding_crash_reports_description">Bagikan diagnostik opsional melalui Sentry untuk membantu kami menemukan dan memperbaiki masalah. Anda dapat mengubahnya kapan saja di Pengaturan.</string>
     <string name="onboarding_notifications_title">Izinkan notifikasi</string>
     <string name="onboarding_notifications_description">Aktifkan notifikasi untuk pemutaran dan unduhan.</string>
@@ -1373,7 +1373,7 @@
     <string name="onboarding_finish_description">Penyiapan selesai. Mulai mendengarkan, atau bawa akun dan data Anda terlebih dahulu.</string>
     <string name="finish">Selesai</string>
     <string name="onboarding_restore_backup">Pulihkan dari cadangan</string>
-    <string name="onboarding_settings_hint">Buka Pengaturan di menu sudut kanan atas untuk menyesuaikan Metrolist.</string>
+    <string name="onboarding_settings_hint">Buka Pengaturan di menu sudut kanan atas untuk menyesuaikan Meld.</string>
     <string name="onboarding_no_saved_accounts">Tidak ada akun terhubung yang ditemukan.</string>
     <string name="onboarding_account_picture">Foto profil %1$s</string>
     <string name="migrated">Termigrasi</string>
@@ -1589,7 +1589,7 @@
     <string name="sensitive_backup">Cadangan sensitif</string>
     <string name="restore_backup_confirm">Pulihkan cadangan?</string>
     <string name="restore">Pulihkan</string>
-    <string name="restoring_backup">Memulihkan cadangan Anda…\nMetrolist akan memuat ulang sendirinya.</string>
+    <string name="restoring_backup">Memulihkan cadangan Anda…\nMeld akan memuat ulang sendirinya.</string>
     <!-- Desktop: history -->
     <!-- Desktop: library -->
     <string name="hidden_items_count">Item tersembunyi (%1$d)</string>
@@ -1601,7 +1601,7 @@
     <string name="privacy_policy">Baca kebijakan privasi kami</string>
     <string name="log_in">Masuk</string>
     <string name="restore_from_backup">Pulihkan dari cadangan</string>
-    <string name="onboarding_backup_picker_title">Pulihkan cadangan Metrolist</string>
+    <string name="onboarding_backup_picker_title">Pulihkan cadangan Meld</string>
     <string name="onboarding_backup_picker_error">Tidak dapat membuka pemilih cadangan: %1$s</string>
     <string name="onboarding_backup_restore_failed">Pemulihan gagal: %1$s</string>
     <!-- Desktop: misc -->
@@ -1707,12 +1707,12 @@
     </plurals>
     <!-- Desktop: misc additions for i18n -->
     <string name="app_data">Data aplikasi</string>
-    <string name="backup_picker_title">Pulihkan cadangan Metrolist</string>
-    <string name="create_backup_dialog_title">Buat cadangan Metrolist</string>
+    <string name="backup_picker_title">Pulihkan cadangan Meld</string>
+    <string name="create_backup_dialog_title">Buat cadangan Meld</string>
     <string name="backup_created">Cadangan dibuat</string>
     <string name="backup_failed">Gagal mencadangkan: %1$s</string>
     <string name="could_not_open_file_picker">Tidak dapat membuka pemilih file: %1$s</string>
-    <string name="restore_replaces_data">Tindakan ini akan mengganti pengaturan, kredensial, akun, dan data koleksi. Metrolist akan mulai ulang secara otomatis.</string>
+    <string name="restore_replaces_data">Tindakan ini akan mengganti pengaturan, kredensial, akun, dan data koleksi. Meld akan mulai ulang secara otomatis.</string>
     <string name="create_backup_countdown">Membuat cadangan (%1$d)</string>
     <!-- Desktop: Listen Together settings -->
     <string name="listen_together_how_it_works">Bagaimana ini bekerja</string>
@@ -1789,15 +1789,15 @@
     <string name="tray_hide_window">Sembunyikan jendela</string>
     <string name="tray_show_window">Tampilkan jendela</string>
     <string name="desktop_minimize_to_tray">Minimalkan ke tray</string>
-    <string name="desktop_minimize_to_tray_desc">Menutup jendela akan memperkecil Metrolist ke tray</string>
+    <string name="desktop_minimize_to_tray_desc">Menutup jendela akan memperkecil Meld ke tray</string>
     <string name="desktop_tray_toggle_on_click">Sembunyikan atau tampilkan saat klik di tray</string>
-    <string name="desktop_tray_toggle_on_click_desc">Klik kiri ikon tray akan membuka atau menutup jendela Metrolist</string>
+    <string name="desktop_tray_toggle_on_click_desc">Klik kiri ikon tray akan membuka atau menutup jendela Meld</string>
     <string name="tray_show_miniplayer">Tampilkan pemutar mini</string>
     <string name="tray_settings">Pengaturan</string>
-    <string name="tray_quit_metrolist">Keluar Metrolist</string>
+    <string name="tray_quit_metrolist">Keluar Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Masuk ke Discord</string>
-    <string name="discord_continue_in_browser">Lanjutkan login ke Discord di browser Anda. Kembali ke Metrolist jika Anda selesai.</string>
+    <string name="discord_continue_in_browser">Lanjutkan login ke Discord di browser Anda. Kembali ke Meld jika Anda selesai.</string>
     <string name="discord_open_browser_again">Buka lagi</string>
     <string name="discord_browser_open_failed">Browser tidak dapat dibuka. Coba buka ulang.</string>
     <string name="discord_sign_in_unavailable">Masuk ke Discord tidak tersedia</string>
@@ -1928,7 +1928,7 @@
     <string name="import_error_no_tracks_to_import">Tidak ada lagu untuk diimpor</string>
     <string name="import_error_no_library_matches">Tidak ada lagu yang cocok dengan koleksi musik</string>
     <string name="import_error_generic">Impor gagal</string>
-    <string name="startup_error_title">Kesalahan saat memulai Metrolist</string>
+    <string name="startup_error_title">Kesalahan saat memulai Meld</string>
     <!-- Player control button labels -->
     <string name="video_viewer">Pemutar video</string>
     <string name="subtitles">Subtitle</string>
@@ -2091,7 +2091,7 @@
     <string name="playback_event_log_raw_empty">Belum ada pemutaran yang tercatat. Putar lagu untuk menangkap data diagnostik.</string>
     <string name="import_error_playlist_tracks_unavailable">Tidak dapat memuat lagu dalam playlist dari %1$s. Ekspor playlist dan tempel daftar lagunya.</string>
     <string name="import_error_album_tracks_unavailable">Tidak dapat memuat lagu dalam album dari %1$s. Ekspor album dan tempel daftar lagunya.</string>
-    <string name="equalizer_usage_warning">Tim Metrolist tidak bertanggung jawab atas penggunaan MetroEQ oleh Anda.</string>
+    <string name="equalizer_usage_warning">Tim Meld tidak bertanggung jawab atas penggunaan MetroEQ oleh Anda.</string>
     <string name="playlist_cover_updated">Sampul playlist diperbarui</string>
     <string name="playlist_cover_removed">Sampul kustom dihapus</string>
     <string name="login">Masuk</string>

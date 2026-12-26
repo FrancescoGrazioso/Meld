@@ -186,7 +186,7 @@
     <string name="restore_failed">Vraćanje rezervne kopije nije uspjelo</string>
     <string name="dismiss">Odbaci</string>
     <string name="preview">Pregled</string>
-    <string name="about">O Metrolist-u</string>
+    <string name="about">O Meld-u</string>
     <!-- Discord Settings -->
     <!-- Integrations Screen -->
     <!-- Settings Screen -->
@@ -280,10 +280,10 @@
     <string name="onboarding_welcome_description">Podesite privatnost i sistemske dozvole prije prvog slušanja.</string>
     <string name="onboarding_welcome_privacy_description">Podesi privatnost prije prvog slušanja.</string>
     <string name="onboarding_migration_title">Vaša biblioteka iz verzije v13 je ovdje</string>
-    <string name="onboarding_migration_description">Pronašli smo samostalnu Metrolist bazu podataka. Prenesite spiskove za reprodukciju, historiju, oznake sviđanja i podatke biblioteke na istom mjestu. Izvornu bazu podataka možete oporaviti ako prijenos ne uspije.</string>
+    <string name="onboarding_migration_description">Pronašli smo samostalnu Meld bazu podataka. Prenesite spiskove za reprodukciju, historiju, oznake sviđanja i podatke biblioteke na istom mjestu. Izvornu bazu podataka možete oporaviti ako prijenos ne uspije.</string>
     <string name="onboarding_migration_complete_title">Vaš račun je prenesen</string>
-    <string name="onboarding_migration_complete_description">Vaš račun, spiskovi za reprodukciju, historija, oznake sviđanja i podaci biblioteke spremni su u ovoj verziji aplikacije Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Pomozite poboljšati Metrolist</string>
+    <string name="onboarding_migration_complete_description">Vaš račun, spiskovi za reprodukciju, historija, oznake sviđanja i podaci biblioteke spremni su u ovoj verziji aplikacije Meld.</string>
+    <string name="onboarding_crash_reports_title">Pomozite poboljšati Meld</string>
     <string name="onboarding_crash_reports_description">Po želji podijelite dijagnostičke podatke putem Sentryja kako biste nam pomogli pronaći i riješiti probleme. Ovo možete promijeniti bilo kada u Podešavanjima.</string>
     <string name="onboarding_notifications_title">Dozvoli obavještenja</string>
     <string name="onboarding_notifications_description">Omogućite obavještenja za reprodukciju i preuzimanja.</string>
@@ -299,7 +299,7 @@
     <string name="onboarding_finish_title">Sve je spremno</string>
     <string name="onboarding_finish_description">Podešavanje je završeno. Počnite slušati ili prvo prenesite svoj račun i podatke.</string>
     <string name="onboarding_restore_backup">Vrati iz sigurnosne kopije</string>
-    <string name="onboarding_settings_hint">Otvorite Podešavanja iz menija u gornjem desnom uglu da biste prilagodili Metrolist.</string>
+    <string name="onboarding_settings_hint">Otvorite Podešavanja iz menija u gornjem desnom uglu da biste prilagodili Meld.</string>
     <string name="onboarding_no_saved_accounts">Nisu pronađeni povezani računi.</string>
     <string name="onboarding_account_picture">Profilna slika korisnika %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -320,7 +320,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Vrati sigurnosnu kopiju Metrolista</string>
+    <string name="onboarding_backup_picker_title">Vrati sigurnosnu kopiju Melda</string>
     <string name="onboarding_backup_picker_error">Nije moguće otvoriti birač sigurnosne kopije: %1$s</string>
     <string name="onboarding_backup_restore_failed">Vraćanje nije uspjelo: %1$s</string>
     <!-- Desktop: misc -->
@@ -354,7 +354,7 @@
     <string name="imported_playlist">Spiska je uvezena</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Napredak uvoza spiskova za reprodukciju</string>
-    <string name="startup_error_title">Greška pri pokretanju aplikacije Metrolist</string>
+    <string name="startup_error_title">Greška pri pokretanju aplikacije Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

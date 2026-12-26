@@ -5,6 +5,6 @@ Comment=YouTube Music desktop client
 Exec=/usr/bin/meld-music %u
 Icon=meld-music
 Terminal=false
-StartupWMClass=com.metrolist.desktop
+StartupWMClass=meld-music
 Categories=AudioVideo;Player;
 MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;

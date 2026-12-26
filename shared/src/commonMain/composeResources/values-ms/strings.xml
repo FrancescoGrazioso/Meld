@@ -368,8 +368,6 @@
     <string name="theme_palette_rainbow">Pelangi</string>
     <string name="theme_palette_fruit_salad">Salad buah-buahan</string>
     <string name="theme_palette_monochrome">Monokrom</string>
-    <string name="app_icon_original">Asal</string>
-    <string name="app_icon_static">Statik</string>
     <string name="app_font_choose">Pilih fail fon</string>
     <string name="app_font_picker_desc">Pilih fail TTF atau OTF. Meld menyalinnya ke storan aplikasi peribadi.</string>
     <string name="app_font_system">Sistem lalai</string>
@@ -995,10 +993,10 @@
     <string name="onboarding_welcome_description">Sediakan privasi dan kebenaran sistem sebelum mendengar buat kali pertama.</string>
     <string name="onboarding_welcome_privacy_description">Tetapkan pilihan privasi anda sebelum mula mendengar.</string>
     <string name="onboarding_migration_title">Pustaka v13 anda ada di sini</string>
-    <string name="onboarding_migration_description">Kami menemui pangkalan data Metrolist kendiri. Pindahkan senarai lagu, sejarah, lagu disukai dan data pustaka di tempat yang sama. Anda boleh memulihkan pangkalan data asal jika pemindahan gagal.</string>
+    <string name="onboarding_migration_description">Kami menemui pangkalan data Meld kendiri. Pindahkan senarai lagu, sejarah, lagu disukai dan data pustaka di tempat yang sama. Anda boleh memulihkan pangkalan data asal jika pemindahan gagal.</string>
     <string name="onboarding_migration_complete_title">Akaun anda telah dipindahkan</string>
-    <string name="onboarding_migration_complete_description">Akaun, senarai lagu, sejarah, lagu disukai dan data pustaka anda sudah tersedia dalam versi Metrolist ini.</string>
-    <string name="onboarding_crash_reports_title">Bantu menambah baik Metrolist</string>
+    <string name="onboarding_migration_complete_description">Akaun, senarai lagu, sejarah, lagu disukai dan data pustaka anda sudah tersedia dalam versi Meld ini.</string>
+    <string name="onboarding_crash_reports_title">Bantu menambah baik Meld</string>
     <string name="onboarding_crash_reports_description">Kongsi diagnostik secara pilihan melalui Sentry untuk membantu kami mencari dan membaiki masalah. Anda boleh mengubahnya pada bila-bila masa dalam Tetapan.</string>
     <string name="onboarding_notifications_title">Benarkan pemberitahuan</string>
     <string name="onboarding_notifications_description">Dayakan pemberitahuan untuk main balik dan muat turun.</string>
@@ -1014,7 +1012,7 @@
     <string name="onboarding_finish_title">Semuanya sudah sedia</string>
     <string name="onboarding_finish_description">Persediaan selesai. Mula mendengar atau pindahkan akaun dan data anda dahulu.</string>
     <string name="onboarding_restore_backup">Pulihkan daripada sandaran</string>
-    <string name="onboarding_settings_hint">Buka Tetapan daripada menu di bahagian atas sebelah kanan untuk menyesuaikan Metrolist.</string>
+    <string name="onboarding_settings_hint">Buka Tetapan daripada menu di bahagian atas sebelah kanan untuk menyesuaikan Meld.</string>
     <string name="onboarding_no_saved_accounts">Tiada akaun terpaut ditemui.</string>
     <string name="onboarding_account_picture">Gambar profil %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -1035,7 +1033,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Pulihkan sandaran Metrolist</string>
+    <string name="onboarding_backup_picker_title">Pulihkan sandaran Meld</string>
     <string name="onboarding_backup_picker_error">Tidak dapat membuka pemilih sandaran: %1$s</string>
     <string name="onboarding_backup_restore_failed">Pemulihan gagal: %1$s</string>
     <!-- Desktop: misc -->
@@ -1068,7 +1066,7 @@
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Kemajuan import senarai main</string>
-    <string name="startup_error_title">Ralat permulaan Metrolist</string>
+    <string name="startup_error_title">Ralat permulaan Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

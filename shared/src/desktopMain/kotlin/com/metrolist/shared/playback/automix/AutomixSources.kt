@@ -31,7 +31,7 @@ object AutomixSources {
             }
         }
     }
-    private val root by lazy { File(XdgUtils.getXdgCacheHome(), "metrolist") }
+    private val root by lazy { File(XdgUtils.getXdgCacheHome(), "meld") }
 
     private fun File.readableAudio() = isFile && canRead() && length() >= MINIMUM_AUDIO_BYTES
 

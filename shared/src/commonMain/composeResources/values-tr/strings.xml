@@ -410,7 +410,6 @@
     <string name="appearance_theme">Tema</string>
     <string name="appearance_style">Stil</string>
     <string name="appearance_app_icon">Uygulama simgesi</string>
-    <string name="appearance_app_icon_credit">Kayé (@thy_k) ve Tenzor (@tenzor_kaelith) tarafından yapılan alternatif simgeler</string>
     <string name="material_you_description">Oluşturulan dinamik Material renk düzenini kullan</string>
     <string name="song_artwork_colors">Şarkı kapağından renkler</string>
     <string name="song_artwork_colors_description">Mevcut olduğunda uygulama renklerini çalan şarkının kapağına göre uyarla</string>
@@ -421,7 +420,6 @@
     <string name="theme_palette_fruit_salad">Meyve salatası (Fruit salad)</string>
     <string name="theme_palette_monochrome">Tek renk (Monochrome)</string>
     <string name="theme_palette_neutral">Doğal (Neutral)</string>
-    <string name="app_icon_original">Orijinal</string>
     <string name="app_font_choose">Yazı tipi dosyası seç</string>
     <string name="app_font_picker_desc">Bir TTF veya OTF dosyası seçin. Meld bunu uygulamanın özel depolamasına kopyalar.</string>
     <string name="app_font_system">Sistem varsayılanı</string>
@@ -1911,16 +1909,16 @@
     <string name="tray_hide_window">Pencereyi gizle</string>
     <string name="tray_show_window">Pencereyi göster</string>
     <string name="desktop_minimize_to_tray">Sistem tepsisine küçült</string>
-    <string name="desktop_minimize_to_tray_desc">Pencereyi kapatmak yerine Metrolist sistem tepsisine küçültülecek</string>
+    <string name="desktop_minimize_to_tray_desc">Pencereyi kapatmak yerine Meld sistem tepsisine küçültülecek</string>
     <string name="desktop_tray_toggle_on_click">Sistem tepsisi simgesine tıklandığında gizle veya göster</string>
-    <string name="desktop_tray_toggle_on_click_desc">Sistem tepsisi simgesine sol tıklandığında Metrolist penceresi açılır veya kapatılır</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Sistem tepsisi simgesine sağ tıklandığında Metrolist penceresi açılır veya kapatılır</string>
+    <string name="desktop_tray_toggle_on_click_desc">Sistem tepsisi simgesine sol tıklandığında Meld penceresi açılır veya kapatılır</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Sistem tepsisi simgesine sağ tıklandığında Meld penceresi açılır veya kapatılır</string>
     <string name="tray_show_miniplayer">Mini oynatıcıyı göster</string>
     <string name="tray_settings">Ayarlar</string>
     <string name="tray_quit_metrolist">Meld’ten çık</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Discord ile giriş yap</string>
-    <string name="discord_continue_in_browser">Tarayıcınızda Discord oturum açma işlemine devam edin. İşlem tamamlandığında Metrolist'e geri dönün.</string>
+    <string name="discord_continue_in_browser">Tarayıcınızda Discord oturum açma işlemine devam edin. İşlem tamamlandığında Meld'e geri dönün.</string>
     <string name="discord_open_browser_again">Tekrar aç</string>
     <string name="discord_browser_open_failed">Tarayıcı açılamadı. Tekrar açmayı deneyin.</string>
     <string name="discord_sign_in_unavailable">Discord girişi kullanılamıyor</string>
@@ -2147,7 +2145,7 @@
     <string name="no_device_connected">Bağlı cihaz yok</string>
     <string name="no_other_devices_nearby">Yakında başka cihaz yok</string>
     <string name="no_device_found">Cihaz bulunamadı</string>
-    <string name="no_compatible_devices">Google Cast, FCast, DLNA veya Metrolist ile uyumlu cihaz bulunamadı.</string>
+    <string name="no_compatible_devices">Google Cast, FCast, DLNA veya Meld ile uyumlu cihaz bulunamadı.</string>
     <string name="playlist_order_original">Çalma listesi sırası</string>
     <string name="album_order_original">Albüm sırası</string>
     <string name="show_player_cast_button">Yayın düğmesi</string>
@@ -2301,7 +2299,7 @@
     <string name="onboarding_continue_without_migration">Boş bir kütüphaneyle devam et</string>
     <string name="onboarding_migration_recovery_description">Yeniden deneyebilir veya boş bir kütüphaneyle devam edebilirsiniz. Orijinal veritabanınızın kurtarma kopyası bu cihazda kalacaktır. Kurulumdan sonra bir yedeği geri yükleyebilirsiniz.</string>
     <string name="onboarding_migration_failed">Kütüphaneniz hazırlanamadı. Orijinal verileriniz korundu.</string>
-    <string name="onboarding_library_migrated_description">Çalma listeleriniz, geçmişiniz, beğenileriniz ve kütüphane verileriniz Metrolist'in bu sürümünde hazır.</string>
+    <string name="onboarding_library_migrated_description">Çalma listeleriniz, geçmişiniz, beğenileriniz ve kütüphane verileriniz Meld'in bu sürümünde hazır.</string>
     <string name="onboarding_notifications_denied">Bildirimler devre dışı. Daha sonra Android uygulama ayarlarından etkinleştirebilir veya devam etmek için Hayır'ı seçebilirsiniz.</string>
     <string name="mini_player_video_prerequisite">Önce oynatma ayarlarında Müzik videolarını oynat seçeneğini etkinleştirin</string>
     <string name="download_folder_access_failed">Bu klasöre erişim izni kaydedilemedi. Okuma ve yazma erişimi olan bir klasör seçin.</string>
@@ -2327,11 +2325,11 @@
     <string name="updates_notification_settings">Android bildirim ayarları</string>
     <string name="widget_recognizer_open_result">Tanınan şarkıyı aç</string>
     <string name="statistics_load_failed">İstatistikler yenilenemedi. Yeniden deneyin.</string>
-    <string name="desktop_platform_unsupported">Bu işletim sistemi Metrolist tarafından desteklenmiyor. Windows 10 veya üzerini, macOS'i ya da Omarchy dışında bir Linux dağıtımını kullanın.</string>
-    <string name="desktop_omarchy_unsupported">Metrolist, Omarchy üzerinde çalışmaz. Başka bir Linux dağıtımı, Windows 10 veya üzeri ya da macOS kullanın.</string>
+    <string name="desktop_platform_unsupported">Bu işletim sistemi Meld tarafından desteklenmiyor. Windows 10 veya üzerini, macOS'i ya da Omarchy dışında bir Linux dağıtımını kullanın.</string>
+    <string name="desktop_omarchy_unsupported">Meld, Omarchy üzerinde çalışmaz. Başka bir Linux dağıtımı, Windows 10 veya üzeri ya da macOS kullanın.</string>
     <string name="learn_more">Daha fazla bilgi edin</string>
     <string name="shortcut_toggle_expanded">Genişletilmiş oynatıcıyı aç/kapat</string>
-    <string name="desktop_display_unavailable">Metrolist bu oturumun X ekranına bağlanamadı. DISPLAY ayarlanmış olarak masaüstü oturumunuzdan başlatın.</string>
+    <string name="desktop_display_unavailable">Meld bu oturumun X ekranına bağlanamadı. DISPLAY ayarlanmış olarak masaüstü oturumunuzdan başlatın.</string>
     <string name="webkit_install_hint">Uygulama içinden oturum açmak için WebKitGTK 4.1 (%1$s) gereklidir. Sisteminizin paket yöneticisini kullanarak yükleyin.</string>
     <string name="webkit_install_command">Şu komutla yükleyin:\n%1$s</string>
     <string name="webkit_appimage_hint">AppImage sürümleri de oturum açmak için sistemdeki WebKitGTK kütüphanelerini kullanır.</string>
@@ -2341,7 +2339,7 @@
     <string name="video_stats_dropped_frames_value">%1$d / %2$d kare atlandı (%3$s%)</string>
     <string name="video_stats_av_sync_value">%1$s ms (PTS: %2$s | Ses: %3$s)</string>
     <string name="video_stats_position_volume_value">%1$s | Ses düzeyi: %2$s</string>
-    <string name="download_folder_unavailable">Bu klasör kullanılamadı. Sisteminizin veya korumalı alanın Metrolist'in erişmesine izin verdiği, yazılabilir bir klasör seçin.</string>
+    <string name="download_folder_unavailable">Bu klasör kullanılamadı. Sisteminizin veya korumalı alanın Meld'in erişmesine izin verdiği, yazılabilir bir klasör seçin.</string>
     <string name="window_maximize">Ekranı kapla</string>
     <string name="window_restore">Pencereyi eski boyutuna getir</string>
     <string name="equalizer_stream_unavailable">Bu akış için ekolayzır ve ön yükseltici kullanılamıyor. Değişiklikler, desteklenen bir parça çalındığında uygulanır.</string>
@@ -2355,7 +2353,7 @@
     <string name="queue_youtube_history_paused_desc">Çevrimdışıyken dinleme kayıtlarını sıraya almak için dinleme geçmişini sürdürün</string>
     <string name="search_online_failed">Çevrimiçi arama yapılamadı. Bağlantınızı kontrol edip yeniden deneyin.</string>
     <string name="search_load_more_failed">Daha fazla sonuç yüklenemedi.</string>
-    <string name="discord_error_gateway_configuration">Discord bağlantı yapılandırmasını reddetti. Yeniden denemeden önce Metrolist'i güncelleyin.</string>
+    <string name="discord_error_gateway_configuration">Discord bağlantı yapılandırmasını reddetti. Yeniden denemeden önce Meld'i güncelleyin.</string>
     <string name="discord_preview_buttons_adjusted">Discord uzun düğme etiketlerini kısaltır ve bağlantıları çok uzun olan düğmeleri çıkarır. Bu önizleme, gönderilecek düğmeleri gösterir.</string>
     <string name="discord_presence_status_warning">Zengin durum bilgisi Discord'a Çevrimiçi durumunu gönderir. Oynatma durduğunda da Görünmez veya Rahatsız Etmeyin durumlarını geçersiz kılabilir.</string>
     <string name="discord_refresh_queued">Durum yenileme sıraya alındı.</string>
@@ -2390,8 +2388,8 @@
     <string name="theme_color_rose">Gül pembesi</string>
     <string name="theme_color_red">Kırmızı</string>
     <string name="theme_color_gold">Altın</string>
-    <string name="backup_unsupported_format">Bu yedek biçimi Metrolist'in bu sürümü tarafından desteklenmiyor.</string>
-    <string name="backup_unsupported_database">Bu yedekteki veritabanı sürümü Metrolist'in bu sürümü tarafından desteklenmiyor.</string>
+    <string name="backup_unsupported_format">Bu yedek biçimi Meld'in bu sürümü tarafından desteklenmiyor.</string>
+    <string name="backup_unsupported_database">Bu yedekteki veritabanı sürümü Meld'in bu sürümü tarafından desteklenmiyor.</string>
     <string name="backup_too_large">Yedek, desteklenen boyut veya kayıt sayısı sınırını aşıyor.</string>
     <string name="backup_invalid_data">Yedek okunamadı veya doğrulanamadı. Hasarlı olabilir ya da desteklenmeyen veriler içeriyor olabilir.</string>
     <string name="search_history_removal_failed">Hesabın arama geçmişi temizlenemedi. Bağlantı kurulduğunda lütfen yeniden deneyin.</string>
@@ -2539,7 +2537,7 @@
     <string name="settings_mini_player_progress_summary">Oynatma ilerlemesini mini müzik çaların kapağı çevresinde gösterin</string>
     <string name="settings_normalization_summary">Büyük farkları önlemek için şarkıların ses düzeylerini dengeleyin</string>
     <string name="settings_loudness_target_summary">Ses normalleştirme açıkken hedef ses düzeyini ayarlayın</string>
-    <string name="settings_stop_on_close_summary">Metrolist son uygulamalardan kaldırıldığında oynatmayı durdurun</string>
+    <string name="settings_stop_on_close_summary">Meld son uygulamalardan kaldırıldığında oynatmayı durdurun</string>
     <string name="settings_screen_awake_summary">Müzik çaların veya şarkı sözlerinin ekranı açık tutup tutmayacağını seçin</string>
     <string name="settings_translation_mode_summary">Sözleri çevirin veya telaffuzlarını hedef yazı sistemine aktarın</string>
     <string name="settings_translation_provider_summary">Şarkı sözlerini çeviren hizmeti seçin</string>
@@ -2558,7 +2556,7 @@
     <string name="settings_reset_download_folder_summary">İndirilen şarkılar için varsayılan klasörü kullanın</string>
     <string name="settings_diagnostic_logs_summary">Uygulamanın tanılama günlüğünü okuyun ve kopyalayın</string>
     <string name="settings_log_directory_summary">Kaydedilmiş günlük dosyalarını dosya yöneticinizde inceleyin</string>
-    <string name="settings_check_releases_summary">GitHub'da daha yeni bir Metrolist sürümü arayın</string>
+    <string name="settings_check_releases_summary">GitHub'da daha yeni bir Meld sürümü arayın</string>
     <string name="settings_share_apk_summary">Yüklü uygulamanın paketini dosya olarak paylaşın</string>
     <string name="settings_system_font_summary">İşletim sisteminizin sağladığı yazı tipini kullanın</string>
     <string name="settings_thumbnail_shape_summary">Genişletilmiş müzik çalarda kapakların şeklini seçin</string>

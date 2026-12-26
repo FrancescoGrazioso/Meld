@@ -688,10 +688,10 @@
     <string name="onboarding_welcome_description">Pehli baar sunne se pehle gopniyata aur system ki anumatiyan set karein.</string>
     <string name="onboarding_welcome_privacy_description">Pehli baar sunne se pehle apni nijta ki pasand tay karein.</string>
     <string name="onboarding_migration_title">Aapki v13 library yahan hai</string>
-    <string name="onboarding_migration_description">Hamein Metrolist ka ek alag database mila hai. Geet suchiyan, sunne ka itihas, pasand kiye gaye gaane aur library ka data yahin migrate karein. Migration fail hone par aap asli database vapas la sakte hain.</string>
+    <string name="onboarding_migration_description">Hamein Meld ka ek alag database mila hai. Geet suchiyan, sunne ka itihas, pasand kiye gaye gaane aur library ka data yahin migrate karein. Migration fail hone par aap asli database vapas la sakte hain.</string>
     <string name="onboarding_migration_complete_title">Aapka khata migrate ho gaya</string>
-    <string name="onboarding_migration_complete_description">Aapka khata, geet suchiyan, sunne ka itihas, pasand kiye gaye gaane aur library ka data Metrolist ke is version mein taiyar hain.</string>
-    <string name="onboarding_crash_reports_title">Metrolist ko behtar banane mein madad karein</string>
+    <string name="onboarding_migration_complete_description">Aapka khata, geet suchiyan, sunne ka itihas, pasand kiye gaye gaane aur library ka data Meld ke is version mein taiyar hain.</string>
+    <string name="onboarding_crash_reports_title">Meld ko behtar banane mein madad karein</string>
     <string name="onboarding_crash_reports_description">Samasyaon ko dhoondhne aur theek karne mein hamari madad ke liye Sentry se vaikalpik diagnostic jaankari saajha karein. Aap ise kabhi bhi Settings mein badal sakte hain.</string>
     <string name="onboarding_notifications_title">Suchnaon ki anumati dein</string>
     <string name="onboarding_notifications_description">Gaane chalne aur downloads ke liye suchnayein chalu karein.</string>
@@ -707,7 +707,7 @@
     <string name="onboarding_finish_title">Sab taiyar hai</string>
     <string name="onboarding_finish_description">Setup poora ho gaya. Sunna shuru karein, ya pehle apna khata aur data le aayein.</string>
     <string name="onboarding_restore_backup">Backup se vapas layein</string>
-    <string name="onboarding_settings_hint">Metrolist ko apne hisaab se badalne ke liye upar daayein menu se Settings kholein.</string>
+    <string name="onboarding_settings_hint">Meld ko apne hisaab se badalne ke liye upar daayein menu se Settings kholein.</string>
     <string name="onboarding_no_saved_accounts">Koi juda hua khata nahi mila.</string>
     <string name="onboarding_account_picture">%1$s ki profile tasveer</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -728,7 +728,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist ka backup vapas layein</string>
+    <string name="onboarding_backup_picker_title">Meld ka backup vapas layein</string>
     <string name="onboarding_backup_picker_error">Backup chunne ka vikalp khul nahi saka: %1$s</string>
     <string name="onboarding_backup_restore_failed">Backup vapas nahi laya ja saka: %1$s</string>
     <!-- Desktop: misc -->
@@ -760,7 +760,7 @@
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Geet suchi import ki pragati</string>
-    <string name="startup_error_title">Metrolist shuru karne mein gadbadi</string>
+    <string name="startup_error_title">Meld shuru karne mein gadbadi</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

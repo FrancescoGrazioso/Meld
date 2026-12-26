@@ -146,7 +146,7 @@
     <string name="save">Salvar</string>
     <string name="edit_playlist">Editar playlist</string>
     <string name="edit_playlist_cover">Editar capa da playlist</string>
-    <string name="playlist_cover_local">Somente no Metrolist</string>
+    <string name="playlist_cover_local">Somente no Meld</string>
     <string name="playlist_cover_local_description">Alterar a capa neste dispositivo sem alterar no YouTube Music.</string>
     <string name="playlist_cover_youtube">Sincronizar com o YouTube Music</string>
     <string name="edit_playlist_cover_note">Sua conta deve estar conectada a um número de telefone e verificada no YouTube Music para mudar a capa da playlist</string>
@@ -477,7 +477,6 @@
     <string name="theme_palette_fruit_salad">Salada de frutas</string>
     <string name="theme_palette_monochrome">Monocromático</string>
     <string name="theme_palette_neutral">Neutro</string>
-    <string name="app_icon_original">Original</string>
     <string name="app_icon_aurum_dark">Aurum Dark</string>
     <string name="app_icon_aurum_light">Aurum Light</string>
     <string name="app_icon_haze_dark">Haze Dark</string>
@@ -489,7 +488,6 @@
     <string name="app_icon_neural_synth">Neural Synth</string>
     <string name="app_icon_rainbow_aurora">Rainbow Aurora</string>
     <string name="app_icon_rainbow_spectrum">Rainbow Spectrum</string>
-    <string name="app_icon_static">Estático</string>
     <string name="app_icon_zenith_dark">Zenith Dark</string>
     <string name="app_icon_zenith_light">Zenith Light</string>
     <string name="app_icon_gradient_dark">Gradient Dark</string>
@@ -718,7 +716,7 @@
     <string name="automatic_backup_daily">Diário</string>
     <string name="automatic_backup_weekly">Semanal</string>
     <string name="automatic_backup_monthly">Mensal</string>
-    <string name="automatic_backup_location">Os backups ficam neste aparelho. Os sistemas operacionais móveis podem adiá-los. No computador, os backups rodam enquanto o Metrolist está aberto.</string>
+    <string name="automatic_backup_location">Os backups ficam neste aparelho. Os sistemas operacionais móveis podem adiá-los. No computador, os backups rodam enquanto o Meld está aberto.</string>
     <string name="automatic_backup_restore">Restaurar um backup automático</string>
     <string name="automatic_backup_restore_empty">Nenhum backup automático disponível.</string>
     <string name="automatic_backup_restore_desc">Escolha um backup automático salvo para restaurar.</string>
@@ -820,7 +818,7 @@
     <string name="minimum_song_duration">Duração mínima da música</string>
     <string name="minimum_song_duration_desc">Oculte músicas com menos de %1$d segundos</string>
     <string name="skip_soundproof_artists">Pular músicas de IA com SoundProof</string>
-    <string name="skip_soundproof_artists_desc">Baixa a lista SoundProof do GitHub diariamente. O Metrolist verifica os nomes dos artistas neste aparelho e pode pular artistas que compartilham um nome. Dados de NuclearBlox (ODbL 1.0) e Soul0verAI, de xoundbyte (CC BY 4.0).</string>
+    <string name="skip_soundproof_artists_desc">Baixa a lista SoundProof do GitHub diariamente. O Meld verifica os nomes dos artistas neste aparelho e pode pular artistas que compartilham um nome. Dados de NuclearBlox (ODbL 1.0) e Soul0verAI, de xoundbyte (CC BY 4.0).</string>
     <string name="block_ai_slop_artists">Bloquear artistas gerados por IA conhecidos</string>
     <string name="block_ai_slop_artists_desc">Oculte canais listados por Override92/AiSList. A lista CC BY-NC 4.0 atualiza diariamente e fica disponível offline.</string>
     <!-- Settings: Listen Together -->
@@ -1046,7 +1044,7 @@
     <string name="ai_api_key_optional">Opcional, os modelos gratuitos funcionam sem chave</string>
     <string name="ai_system_prompt_label">Prompt de sistema</string>
     <string name="ai_translation_enable">Traduzir letras</string>
-    <string name="ai_translation_enable_online_description">Exibir letras na sua língua abaixo das palavras originais. O Metrolist envia as palavras da música para um serviço online de IA.</string>
+    <string name="ai_translation_enable_online_description">Exibir letras na sua língua abaixo das palavras originais. O Meld envia as palavras da música para um serviço online de IA.</string>
     <string name="ai_translation_mode_literal">Tradução</string>
     <string name="ai_translation_mode_transcribed">Transcrição</string>
     <string name="device_language">Idioma do dispositivo</string>
@@ -1921,11 +1919,11 @@
     <string name="create_backup">Criar um backup</string>
     <string name="create_backup_desc">Exporta todas as configurações, contas, credenciais e os dados da biblioteca</string>
     <string name="restore_backup">Restaurar um backup</string>
-    <string name="restore_backup_desc">Importe um backup da versão de Android ou de outro Metrolist de computador e reinicie</string>
+    <string name="restore_backup_desc">Importe um backup da versão de Android ou de outro Meld de computador e reinicie</string>
     <string name="sensitive_backup">Backup sensível</string>
     <string name="restore_backup_confirm">Restaurar o backup?</string>
     <string name="restore">Restaurar</string>
-    <string name="restoring_backup">Restaurando seu backup...\nO Metrolist irá reiniciar automaticamente.</string>
+    <string name="restoring_backup">Restaurando seu backup...\nO Meld irá reiniciar automaticamente.</string>
     <!-- Desktop: history -->
     <!-- Desktop: library -->
     <string name="hidden_items_count">Itens escondidos (%1$d)</string>
@@ -1937,7 +1935,7 @@
     <string name="privacy_policy">Ler nossa política de privacidade</string>
     <string name="log_in">Entrar</string>
     <string name="restore_from_backup">Restaurar de um backup</string>
-    <string name="onboarding_backup_picker_title">Restaurar um backup do Metrolist</string>
+    <string name="onboarding_backup_picker_title">Restaurar um backup do Meld</string>
     <string name="onboarding_backup_picker_error">Não foi possível abrir o selecionador de backup: %1$s</string>
     <string name="onboarding_backup_restore_failed">Restauração falhou: %1$s</string>
     <!-- Desktop: misc -->
@@ -2044,7 +2042,7 @@
     <string name="backup_created">Backup criado</string>
     <string name="backup_failed">Backup falhou: %1$s</string>
     <string name="could_not_open_file_picker">Não foi possível abrir o selecionador de arquivos: %1$s</string>
-    <string name="restore_replaces_data">Isso substitui suas configurações atuais, credenciais, contas e dados da biblioteca. O Metrolist será reiniciado automaticamente.</string>
+    <string name="restore_replaces_data">Isso substitui suas configurações atuais, credenciais, contas e dados da biblioteca. O Meld será reiniciado automaticamente.</string>
     <string name="create_backup_countdown">Criando backup... (%1$d)</string>
     <!-- Desktop: Listen Together settings -->
     <string name="listen_together_how_it_works">Como funciona</string>
@@ -2250,7 +2248,7 @@
     <string name="import_error_no_tracks_to_import">Nenhuma faixa para importar</string>
     <string name="import_error_no_library_matches">Não foi possível corresponder nenhuma faixa à biblioteca de música</string>
     <string name="import_error_generic">Importação falhou</string>
-    <string name="startup_error_title">Erro ao iniciar o Metrolist</string>
+    <string name="startup_error_title">Erro ao iniciar o Meld</string>
     <!-- Player control button labels -->
     <string name="video_viewer">Visualizador de vídeo</string>
     <string name="subtitles">Legendas</string>
@@ -2341,7 +2339,7 @@
     <string name="no_device_connected">Nenhum dispositivo conectado</string>
     <string name="no_other_devices_nearby">Não há nenhum dispositivo próximo</string>
     <string name="no_device_found">Nenhum dispositivo encontrado</string>
-    <string name="no_compatible_devices">Nenhum dispositivo compatível com Google Cast, FCast, DLNA ou Metrolist foi encontrado.</string>
+    <string name="no_compatible_devices">Nenhum dispositivo compatível com Google Cast, FCast, DLNA ou Meld foi encontrado.</string>
     <string name="playlist_order_original">Ordem da playlist</string>
     <string name="show_player_cast_button">Botão de transmissão</string>
     <string name="show_player_video_button">Seletor de áudio/vídeo</string>

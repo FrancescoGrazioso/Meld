@@ -415,7 +415,6 @@
     <string name="theme_palette_fruit_salad">Salada de fruta</string>
     <string name="theme_palette_monochrome">Monocromática</string>
     <string name="theme_palette_neutral">Neutra</string>
-    <string name="app_icon_static">Estático</string>
     <string name="app_font_choose">Escolher ficheiro de tipo de letra</string>
     <string name="app_font_picker_desc">Selecione um ficheiro TTF ou OTF. O Meld copia-o para o armazenamento privado da aplicação.</string>
     <string name="app_font_system">Predefinição do sistema</string>
@@ -731,10 +730,10 @@
     <string name="onboarding_welcome_description">Configura a privacidade e as permissões do sistema antes de ouvires pela primeira vez.</string>
     <string name="onboarding_welcome_privacy_description">Configura as tuas preferências de privacidade antes de começares a ouvir.</string>
     <string name="onboarding_migration_title">A tua biblioteca da v13 está aqui</string>
-    <string name="onboarding_migration_description">Encontrámos uma base de dados autónoma do Metrolist. Migra as listas de reprodução, o histórico, os gostos e os dados da biblioteca no local. Podes recuperar a base de dados original se a migração falhar.</string>
+    <string name="onboarding_migration_description">Encontrámos uma base de dados autónoma do Meld. Migra as listas de reprodução, o histórico, os gostos e os dados da biblioteca no local. Podes recuperar a base de dados original se a migração falhar.</string>
     <string name="onboarding_migration_complete_title">A tua conta foi migrada</string>
-    <string name="onboarding_migration_complete_description">A tua conta, listas de reprodução, histórico, gostos e dados da biblioteca estão prontos nesta versão do Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Ajuda a melhorar o Metrolist</string>
+    <string name="onboarding_migration_complete_description">A tua conta, listas de reprodução, histórico, gostos e dados da biblioteca estão prontos nesta versão do Meld.</string>
+    <string name="onboarding_crash_reports_title">Ajuda a melhorar o Meld</string>
     <string name="onboarding_crash_reports_description">Partilha dados de diagnóstico opcionais através do Sentry para nos ajudar a encontrar e corrigir problemas. Podes alterar esta opção a qualquer momento nas Definições.</string>
     <string name="onboarding_notifications_title">Permitir notificações</string>
     <string name="onboarding_notifications_description">Ativa os alertas de reprodução e transferências.</string>
@@ -750,7 +749,7 @@
     <string name="onboarding_finish_title">Está tudo pronto</string>
     <string name="onboarding_finish_description">A configuração está concluída. Começa a ouvir ou transfere primeiro a tua conta e os teus dados.</string>
     <string name="onboarding_restore_backup">Restaurar a partir de uma cópia de segurança</string>
-    <string name="onboarding_settings_hint">Abre as Definições no menu do canto superior direito para personalizares o Metrolist.</string>
+    <string name="onboarding_settings_hint">Abre as Definições no menu do canto superior direito para personalizares o Meld.</string>
     <string name="onboarding_no_saved_accounts">Não foram encontradas contas associadas.</string>
     <string name="onboarding_account_picture">Fotografia de perfil de %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -771,7 +770,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Restaurar cópia de segurança do Metrolist</string>
+    <string name="onboarding_backup_picker_title">Restaurar cópia de segurança do Meld</string>
     <string name="onboarding_backup_picker_error">Não foi possível abrir o seletor de cópias de segurança: %1$s</string>
     <string name="onboarding_backup_restore_failed">O restauro falhou: %1$s</string>
     <!-- Desktop: misc -->
@@ -806,7 +805,7 @@
     <string name="imported_playlist">Lista de reprodução importada</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Progresso da importação de listas de reprodução</string>
-    <string name="startup_error_title">Erro ao iniciar o Metrolist</string>
+    <string name="startup_error_title">Erro ao iniciar o Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

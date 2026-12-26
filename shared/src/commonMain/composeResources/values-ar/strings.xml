@@ -425,10 +425,10 @@
     <string name="onboarding_welcome_description">اضبط الخصوصية وأذونات النظام قبل الاستماع للمرة الأولى.</string>
     <string name="onboarding_welcome_privacy_description">اضبط تفضيلات الخصوصية قبل الاستماع لأول مرة.</string>
     <string name="onboarding_migration_title">مكتبتك من الإصدار 13 موجودة هنا</string>
-    <string name="onboarding_migration_description">عثرنا على قاعدة بيانات مستقلة لـ Metrolist. انقل قوائم الأغاني وسجل الاستماع والأغاني المفضلة وبيانات المكتبة في مكانها. يمكنك استعادة قاعدة البيانات الأصلية إذا فشل النقل.</string>
+    <string name="onboarding_migration_description">عثرنا على قاعدة بيانات مستقلة لـ Meld. انقل قوائم الأغاني وسجل الاستماع والأغاني المفضلة وبيانات المكتبة في مكانها. يمكنك استعادة قاعدة البيانات الأصلية إذا فشل النقل.</string>
     <string name="onboarding_migration_complete_title">تم نقل حسابك</string>
-    <string name="onboarding_migration_complete_description">حسابك وقوائم الأغاني وسجل الاستماع والأغاني المفضلة وبيانات مكتبتك جاهزة في هذا الإصدار من Metrolist.</string>
-    <string name="onboarding_crash_reports_title">ساعد في تحسين Metrolist</string>
+    <string name="onboarding_migration_complete_description">حسابك وقوائم الأغاني وسجل الاستماع والأغاني المفضلة وبيانات مكتبتك جاهزة في هذا الإصدار من Meld.</string>
+    <string name="onboarding_crash_reports_title">ساعد في تحسين Meld</string>
     <string name="onboarding_crash_reports_description">شارك بيانات تشخيصية اختيارية عبر Sentry لمساعدتنا في العثور على المشكلات وإصلاحها. يمكنك تغيير ذلك في أي وقت من الإعدادات.</string>
     <string name="onboarding_notifications_title">السماح بالإشعارات</string>
     <string name="onboarding_notifications_description">فعّل التنبيهات للتشغيل والتنزيلات.</string>
@@ -444,7 +444,7 @@
     <string name="onboarding_finish_title">كل شيء جاهز</string>
     <string name="onboarding_finish_description">اكتمل الإعداد. ابدأ الاستماع، أو انقل حسابك وبياناتك أولًا.</string>
     <string name="onboarding_restore_backup">استعادة من نسخة احتياطية</string>
-    <string name="onboarding_settings_hint">افتح الإعدادات من القائمة في أعلى اليمين لتخصيص Metrolist.</string>
+    <string name="onboarding_settings_hint">افتح الإعدادات من القائمة في أعلى اليمين لتخصيص Meld.</string>
     <string name="onboarding_no_saved_accounts">لم يُعثر على حسابات مرتبطة.</string>
     <string name="onboarding_account_picture">صورة الملف الشخصي لـ %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -465,7 +465,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">استعادة نسخة Metrolist الاحتياطية</string>
+    <string name="onboarding_backup_picker_title">استعادة نسخة Meld الاحتياطية</string>
     <string name="onboarding_backup_picker_error">تعذر فتح أداة اختيار النسخة الاحتياطية: %1$s</string>
     <string name="onboarding_backup_restore_failed">فشلت الاستعادة: %1$s</string>
     <!-- Desktop: misc -->
@@ -500,7 +500,7 @@
     <string name="imported_playlist">قائمة أغاني مستوردة</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">تقدّم استيراد قوائم التشغيل</string>
-    <string name="startup_error_title">خطأ في بدء تشغيل Metrolist</string>
+    <string name="startup_error_title">خطأ في بدء تشغيل Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

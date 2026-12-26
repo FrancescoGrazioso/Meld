@@ -177,7 +177,7 @@ object SongCacheManager {
         ).also { check(it.mkdirs() || it.isDirectory) }
     }
     private val cacheSettingsFile by lazy { File(settingsDir, "cache.properties") }
-    private val cacheRoot by lazy { File(XdgUtils.getXdgCacheHome(), "metrolist") }
+    private val cacheRoot by lazy { File(XdgUtils.getXdgCacheHome(), "meld") }
     val cacheDir: File by lazy {
         File(cacheRoot, "cache").also { check(it.mkdirs() || it.isDirectory) }
     }

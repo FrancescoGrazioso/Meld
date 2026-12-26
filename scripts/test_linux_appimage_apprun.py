@@ -21,11 +21,11 @@ class AppRunTest(unittest.TestCase):
         self.image = self.root / 'Metrolist space % " $ ` \\.AppImage'
         self.image.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$TEST_LAUNCH_LOG"\n')
         self.image.chmod(0o755)
-        shutil.copyfile(self.image, self.app / 'bin/Metrolist')
-        (self.app / 'bin/Metrolist').chmod(0o755)
-        (self.app / 'com.metrolist.desktop.desktop').write_text(
-            '[Desktop Entry]\nType=Application\nName=Metrolist\nExec=Metrolist %u\n'
-            'Icon=Metrolist\nStartupWMClass=com.metrolist.desktop\nTerminal=false\n'
+        shutil.copyfile(self.image, self.app / 'bin/Meld')
+        (self.app / 'bin/Meld').chmod(0o755)
+        (self.app / 'meld-music.desktop').write_text(
+            '[Desktop Entry]\nType=Application\nName=Meld\nExec=Meld %u\n'
+            'Icon=meld-music\nStartupWMClass=meld-music\nTerminal=false\n'
             'MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;\n'
         )
         (self.app / 'meld-music.png').write_bytes(b'icon')

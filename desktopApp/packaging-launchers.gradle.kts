@@ -7,7 +7,7 @@ import java.time.ZoneOffset
 
 val appVersion = providers.gradleProperty("appVersion").get()
 val linuxAppId = extra["linuxAppId"] as String
-val linuxAppName = if (linuxAppId.endsWith(".nightly")) "Metrolist (nightly)" else "Metrolist"
+val linuxAppName = "Meld"
 
 // Metrolist Manager installs a portable ZIP only when this matches its own architecture.
 val windowsManifestArchitecture =
@@ -75,10 +75,10 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;
         metainfoFile.parentFile.mkdirs()
         metainfoFile.writeText(
             rootProject
-                .file("flatpak/com.metrolist.desktop.metainfo.xml")
+                .file("flatpak/com.meld.desktop.metainfo.xml")
                 .readText()
-                .replace("com.metrolist.desktop", linuxAppId)
-                .replace("<name>Metrolist</name>", "<name>$linuxAppName</name>")
+                .replace("com.meld.desktop", linuxAppId)
+                .replace("<name>Meld</name>", "<name>$linuxAppName</name>")
                 .replace("@VERSION@", appVersion)
                 .replace("@DATE@", LocalDate.now(ZoneOffset.UTC).toString()),
         )

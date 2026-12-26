@@ -287,10 +287,10 @@
     <string name="onboarding_welcome_description">ตั้งค่าความเป็นส่วนตัวและสิทธิ์ของระบบก่อนฟังครั้งแรก</string>
     <string name="onboarding_welcome_privacy_description">ตั้งค่าความเป็นส่วนตัวก่อนเริ่มฟังครั้งแรก</string>
     <string name="onboarding_migration_title">คลังจาก v13 ของคุณอยู่ที่นี่</string>
-    <string name="onboarding_migration_description">เราพบฐานข้อมูล Metrolist แบบแยก ย้ายเพลย์ลิสต์ ประวัติ เพลงที่ถูกใจ และข้อมูลคลังในตำแหน่งเดิมได้ คุณสามารถกู้คืนฐานข้อมูลต้นฉบับได้หากการย้ายล้มเหลว</string>
+    <string name="onboarding_migration_description">เราพบฐานข้อมูล Meld แบบแยก ย้ายเพลย์ลิสต์ ประวัติ เพลงที่ถูกใจ และข้อมูลคลังในตำแหน่งเดิมได้ คุณสามารถกู้คืนฐานข้อมูลต้นฉบับได้หากการย้ายล้มเหลว</string>
     <string name="onboarding_migration_complete_title">ย้ายบัญชีของคุณแล้ว</string>
-    <string name="onboarding_migration_complete_description">บัญชี เพลย์ลิสต์ ประวัติ เพลงที่ถูกใจ และข้อมูลคลังของคุณพร้อมใช้งานใน Metrolist เวอร์ชันนี้แล้ว</string>
-    <string name="onboarding_crash_reports_title">ช่วยปรับปรุง Metrolist</string>
+    <string name="onboarding_migration_complete_description">บัญชี เพลย์ลิสต์ ประวัติ เพลงที่ถูกใจ และข้อมูลคลังของคุณพร้อมใช้งานใน Meld เวอร์ชันนี้แล้ว</string>
+    <string name="onboarding_crash_reports_title">ช่วยปรับปรุง Meld</string>
     <string name="onboarding_crash_reports_description">เลือกแชร์ข้อมูลวินิจฉัยผ่าน Sentry เพื่อช่วยเราค้นหาและแก้ไขปัญหา คุณเปลี่ยนตัวเลือกนี้ได้ทุกเมื่อในการตั้งค่า</string>
     <string name="onboarding_notifications_title">อนุญาตการแจ้งเตือน</string>
     <string name="onboarding_notifications_description">เปิดการแจ้งเตือนสำหรับการเล่นและการดาวน์โหลด</string>
@@ -306,7 +306,7 @@
     <string name="onboarding_finish_title">พร้อมแล้ว</string>
     <string name="onboarding_finish_description">ตั้งค่าเสร็จแล้ว เริ่มฟังได้เลย หรือย้ายบัญชีและข้อมูลของคุณมาก่อน</string>
     <string name="onboarding_restore_backup">กู้คืนจากข้อมูลสำรอง</string>
-    <string name="onboarding_settings_hint">เปิดการตั้งค่าจากเมนูมุมขวาบนเพื่อปรับแต่ง Metrolist</string>
+    <string name="onboarding_settings_hint">เปิดการตั้งค่าจากเมนูมุมขวาบนเพื่อปรับแต่ง Meld</string>
     <string name="onboarding_no_saved_accounts">ไม่พบบัญชีที่เชื่อมโยง</string>
     <string name="onboarding_account_picture">รูปโปรไฟล์ของ %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -327,7 +327,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">กู้คืนข้อมูลสำรอง Metrolist</string>
+    <string name="onboarding_backup_picker_title">กู้คืนข้อมูลสำรอง Meld</string>
     <string name="onboarding_backup_picker_error">เปิดหน้าต่างเลือกข้อมูลสำรองไม่ได้: %1$s</string>
     <string name="onboarding_backup_restore_failed">กู้คืนไม่สำเร็จ: %1$s</string>
     <!-- Desktop: misc -->
@@ -362,7 +362,7 @@
     <string name="imported_playlist">เพลย์ลิสต์ที่นำเข้า</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">ความคืบหน้าการนำเข้าเพลย์ลิสต์</string>
-    <string name="startup_error_title">ข้อผิดพลาดในการเริ่มต้น Metrolist</string>
+    <string name="startup_error_title">ข้อผิดพลาดในการเริ่มต้น Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

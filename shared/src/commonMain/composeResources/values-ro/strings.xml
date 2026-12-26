@@ -146,7 +146,7 @@
     <string name="save">Salvează</string>
     <string name="edit_playlist">Editează playlistul</string>
     <string name="edit_playlist_cover">Editează coperta playlistului</string>
-    <string name="playlist_cover_local">Doar pe Metrolist</string>
+    <string name="playlist_cover_local">Doar pe Meld</string>
     <string name="playlist_cover_local_description">Modifică coperta pe acest dispozitiv fără a o modifica pe YouTube Music.</string>
     <string name="playlist_cover_youtube">Sincronizează cu YouTube Music</string>
     <string name="edit_playlist_cover_note">Sincronizarea unei coperte a unui playlist cu YouTube Music necesită un cont Google verificat cu un număr de telefon.</string>
@@ -371,7 +371,7 @@
     <string name="open_github_profile">Deschide profilul de GitHub</string>
     <string name="sponsor_developer">Sponsorizează dezvoltatorul</string>
     <string name="support_prompt_title">Îți place aplicația?</string>
-    <string name="support_prompt_message">Susține dezvoltarea Metrolist prin sprijinirea dezvoltatorilor din spatele acesteia. Atinge pe cineva pentru a deschide pagina sa de susținere.</string>
+    <string name="support_prompt_message">Susține dezvoltarea Meld și dezvoltatorii Metrolist, aplicația pe care este construit Meld. Atinge pe cineva pentru a deschide pagina sa de susținere.</string>
     <string name="support_prompt_never_show">Nu mai afișa acest mesaj</string>
     <string name="credits_license_name">Licență</string>
     <string name="credits_license_desc">Meld este licențiat sub GPL-3.0</string>
@@ -460,7 +460,6 @@
     <string name="appearance_theme">Temă</string>
     <string name="appearance_style">Stil</string>
     <string name="appearance_app_icon">Pictograma aplicației</string>
-    <string name="appearance_app_icon_credit">Pictograme alternative de Kayé (@thy_k) și Tenzor (@tenzor_kaelith)</string>
     <string name="material_you_description">Folosește o schemă de culori generată Material</string>
     <string name="song_artwork_colors">Culori din coperta de album a melodiei</string>
     <string name="song_artwork_colors_description">Înlocuiește culorile aplicației cu cele din coperta de album atunci când sunt disponibile</string>
@@ -475,7 +474,6 @@
     <string name="theme_palette_fruit_salad">Salată de fructe</string>
     <string name="theme_palette_monochrome">Monocromă</string>
     <string name="theme_palette_neutral">Neutră</string>
-    <string name="app_icon_original">Originală</string>
     <string name="app_icon_aurum_dark">Aurum întunecat</string>
     <string name="app_icon_aurum_light">Aurum luminos</string>
     <string name="app_icon_haze_dark">Ceață întunecată</string>
@@ -487,7 +485,6 @@
     <string name="app_icon_neural_synth">Sintetizator neural</string>
     <string name="app_icon_rainbow_aurora">Auroră curcubeu</string>
     <string name="app_icon_rainbow_spectrum">Spectru curcubeu</string>
-    <string name="app_icon_static">Statică</string>
     <string name="app_icon_zenith_dark">Zentih întunecat</string>
     <string name="app_icon_zenith_light">Zenith luminos</string>
     <string name="app_icon_gradient_dark">Gradient întunecat</string>
@@ -716,7 +713,7 @@
     <string name="automatic_backup_daily">Zilnic</string>
     <string name="automatic_backup_weekly">Săptămânal</string>
     <string name="automatic_backup_monthly">Lunar</string>
-    <string name="automatic_backup_location">Copiile de rezervă rămân pe acest dispozitiv. Sistemele de operare mobile le pot amâna. Copiile de rezervă pentru desktop rulează cât timp Metrolist este deschis.</string>
+    <string name="automatic_backup_location">Copiile de rezervă rămân pe acest dispozitiv. Sistemele de operare mobile le pot amâna. Copiile de rezervă pentru desktop rulează cât timp Meld este deschis.</string>
     <string name="automatic_backup_restore">Restaurează o copie de rezervă automată</string>
     <string name="automatic_backup_restore_empty">Nu sunt disponibile copii de rezervă automate.</string>
     <string name="automatic_backup_restore_desc">Alegeți o copie de rezervă automată salvată pentru restaurare.</string>
@@ -1044,7 +1041,7 @@
     <string name="ai_api_key_optional">Opțional, modelele gratuite funcționează fără o cheie</string>
     <string name="ai_system_prompt_label">Prompt de sistem</string>
     <string name="ai_translation_enable">Tradu versurile</string>
-    <string name="ai_translation_enable_online_description">Afișează versurile în limba ta sub textul original. Metrolist trimite versurile melodiei către un serviciu online bazat pe IA.</string>
+    <string name="ai_translation_enable_online_description">Afișează versurile în limba ta sub textul original. Meld trimite versurile melodiei către un serviciu online bazat pe IA.</string>
     <string name="ai_translation_mode_literal">Traducere</string>
     <string name="ai_translation_mode_transcribed">Transcriere</string>
     <string name="device_language">Limba dispozitivului</string>
@@ -1806,7 +1803,7 @@
     <string name="playback_error">Eroare de redare</string>
     <string name="spotify_login_title">Autentifică-te la Spotify</string>
     <string name="spotify_login_unavailable">Autentificarea la Spotify nu este disponibilă</string>
-    <string name="webview_runtime_unavailable">Browserul integrat nu a putut porni. Instalează sau repară Microsoft Edge WebView2 Runtime, apoi repornește Metrolist.</string>
+    <string name="webview_runtime_unavailable">Browserul integrat nu a putut porni. Instalează sau repară Microsoft Edge WebView2 Runtime, apoi repornește Meld.</string>
     <string name="spotify_session_read_failed">Nu s-a putut citi sesiunea Spotify.</string>
     <string name="spotify_session_sign_in">Autentifică-te la Spotify pentru a continua</string>
     <string name="spotify_login_sign_in">Autentificare Spotify</string>
@@ -2224,10 +2221,10 @@
     <string name="tray_hide_window">Ascunde fereastra</string>
     <string name="tray_show_window">Arată fereastra</string>
     <string name="desktop_minimize_to_tray">Minimizează în bară</string>
-    <string name="desktop_minimize_to_tray_desc">Închiderea ferestrei va minimiza aplicația Metrolist în bară în loc să o închidă</string>
+    <string name="desktop_minimize_to_tray_desc">Închiderea ferestrei va minimiza aplicația Meld în bară în loc să o închidă</string>
     <string name="desktop_tray_toggle_on_click">Ascunde sau afișează la apăsarea pictogramei din bară</string>
-    <string name="desktop_tray_toggle_on_click_desc">Atunci când vei face clic-stânga pe pictograma din bară, fereastra aplicației Metrolist va fi deschisă sau închisă</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Atunci când vei face clic-dreapta pe pictograma din bară, fereastra aplicației Metrolist va fi deschisă sau închisă</string>
+    <string name="desktop_tray_toggle_on_click_desc">Atunci când vei face clic-stânga pe pictograma din bară, fereastra aplicației Meld va fi deschisă sau închisă</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Atunci când vei face clic-dreapta pe pictograma din bară, fereastra aplicației Meld va fi deschisă sau închisă</string>
     <string name="desktop_show_taskbar_progress">Arată progresul redării pe bara de activități</string>
     <string name="desktop_show_taskbar_progress_desc">Afișează procesul piesei curente pe pictograma din bara de activități</string>
     <string name="tray_show_miniplayer">Afișează miniplayerul</string>
@@ -2236,7 +2233,7 @@
     <string name="tray_quit_metrolist">Închide Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Autentifică-te la Discord</string>
-    <string name="discord_continue_in_browser">Continuă autentificarea la Discord în browserul tău. Întoarce-te la Metrolist după ce ai terminat.</string>
+    <string name="discord_continue_in_browser">Continuă autentificarea la Discord în browserul tău. Întoarce-te la Meld după ce ai terminat.</string>
     <string name="discord_open_browser_again">Deschide din nou</string>
     <string name="discord_browser_open_failed">Browserul nu a putut fi deschis. Încearcă să-l deschizi din nou.</string>
     <string name="discord_sign_in_unavailable">Autentificarea la Discord nu este disponibilă</string>
@@ -2483,7 +2480,7 @@
     <string name="no_device_connected">Niciun dispozitiv conectat</string>
     <string name="no_other_devices_nearby">Niciun alt dispozitiv în apropiere</string>
     <string name="no_device_found">Niciun dispozitiv găsit</string>
-    <string name="no_compatible_devices">Nu a fost găsit niciun dispozitiv compatibil cu Google Cast, FCast, DLNA sau Metrolist.</string>
+    <string name="no_compatible_devices">Nu a fost găsit niciun dispozitiv compatibil cu Google Cast, FCast, DLNA sau Meld.</string>
     <string name="playlist_order_original">Ordine playlist</string>
     <string name="album_order_original">Ordinea originală a albumului</string>
     <string name="show_player_collapse_button">Afișează butonul de ascundere a playerului</string>
@@ -2533,7 +2530,7 @@
     <string name="recognition_match_found">Potrivire găsită</string>
     <string name="recognition_resolving_youtube">Se caută pe YouTube Music…</string>
     <string name="recognition_not_on_youtube">Nu s-a găsit nicio potrivire pe YouTube Music</string>
-    <string name="search_in_app">Caută în Metrolist</string>
+    <string name="search_in_app">Caută în Meld</string>
     <string name="recognition_listening_hint">Ține-ți telefonul aproape de muzică</string>
     <string name="recognition_listening_internal_hint">Ascultă audioul dispozitivului</string>
     <string name="no_recognized_songs_hint">Melodiile pe care le identifici vor apărea aici.</string>
@@ -2677,7 +2674,7 @@
     <string name="onboarding_continue_without_migration">Continuă cu o bibliotecă goală</string>
     <string name="onboarding_migration_recovery_description">Poți încerca din nou sau continua cu o bibliotecă goală. O copie de recuperare a bazei de date originale va rămâne pe acest dispozitiv. Poți restaura o copie de rezervă după configurare.</string>
     <string name="onboarding_migration_failed">Nu s-a putut pregăti biblioteca. Datele originale au fost păstrate.</string>
-    <string name="onboarding_library_migrated_description">Playlisturile, istoricul, melodiile apreciate și datele bibliotecii sunt pregătite în această versiune de Metrolist.</string>
+    <string name="onboarding_library_migrated_description">Playlisturile, istoricul, melodiile apreciate și datele bibliotecii sunt pregătite în această versiune de Meld.</string>
     <string name="onboarding_notifications_denied">Notificările sunt dezactivate. Le poți activa ulterior din setările aplicației din Android sau poți alege Nu pentru a continua.</string>
     <string name="mini_player_video_prerequisite">Activează mai întâi Redă videoclipuri muzicale în setările de redare</string>
     <string name="download_folder_access_failed">Nu s-a putut salva accesul la acest folder. Alege un folder cu acces la citire și scriere.</string>
@@ -2703,11 +2700,11 @@
     <string name="updates_notification_settings">Setări de notificări Android</string>
     <string name="widget_recognizer_open_result">Deschide melodia identificată</string>
     <string name="statistics_load_failed">Nu s-au putut reîmprospăta statisticile. Încearcă din nou.</string>
-    <string name="desktop_platform_unsupported">Acest sistem de operare nu este acceptat de Metrolist. Folosește Windows 10 sau mai recent, macOS sau o distribuție Linux în afară de Omarchy.</string>
-    <string name="desktop_omarchy_unsupported">Metrolist nu rulează pe Omarchy. Folosește o altă distribuție Linux, Windows 10 sau mai recent sau macOS.</string>
+    <string name="desktop_platform_unsupported">Acest sistem de operare nu este acceptat de Meld. Folosește Windows 10 sau mai recent, macOS sau o distribuție Linux în afară de Omarchy.</string>
+    <string name="desktop_omarchy_unsupported">Meld nu rulează pe Omarchy. Folosește o altă distribuție Linux, Windows 10 sau mai recent sau macOS.</string>
     <string name="learn_more">Află mai multe</string>
     <string name="shortcut_toggle_expanded">Comută extinderea playerului</string>
-    <string name="desktop_display_unavailable">Metrolist nu s-a putut conecta la afișajul X al acestei sesiuni. Pornește aplicația din sesiunea desktop cu variabila DISPLAY setată.</string>
+    <string name="desktop_display_unavailable">Meld nu s-a putut conecta la afișajul X al acestei sesiuni. Pornește aplicația din sesiunea desktop cu variabila DISPLAY setată.</string>
     <string name="webkit_install_hint">Autentificarea integrată necesită WebKitGTK 4.1 (%1$s). Instalează-l folosind managerul de pachete al sistemului.</string>
     <string name="webkit_install_command">Instalează-l cu:\n%1$s</string>
     <string name="webkit_appimage_hint">Versiunile AppImage folosesc și ele bibliotecile WebKitGTK ale sistemului pentru autentificare.</string>
@@ -2720,7 +2717,7 @@
     <string name="video_stats_latency_value">%1$s  ms</string>
     <string name="video_stats_media_stream_value">%1$s / %2$s MB (%3$s%)</string>
     <string name="video_stats_position_volume_value">%1$s | Volum: %2$s</string>
-    <string name="download_folder_unavailable">Nu s-a putut folosi acest folder. Alege un folder cu permisiuni de scriere la care sistemul sau sandboxul permite aplicației Metrolist să-l acceseze.</string>
+    <string name="download_folder_unavailable">Nu s-a putut folosi acest folder. Alege un folder cu permisiuni de scriere la care sistemul sau sandboxul permite aplicației Meld să-l acceseze.</string>
     <string name="window_maximize">Maximizează</string>
     <string name="window_restore">Restabilește fereastra</string>
     <string name="equalizer_stream_unavailable">Egalizatorul și preamplificatorul nu sunt disponibile pentru acest flux. Modificările se aplică la redarea unei piese acceptate.</string>
@@ -2738,7 +2735,7 @@
     <string name="youtube_request_failed_http">YouTube Music nu a putut finaliza cererea (HTTP %1$d). Încearcă din nou mai târziu.</string>
     <string name="search_load_more_failed">Nu s-au putut încărca mai multe rezultate.</string>
     <string name="discord_error_activity_rejected">Discord nu a putut citi această activitate. Modifică setările pentru Rich Presence, apoi reîmprospătează pagina.</string>
-    <string name="discord_error_gateway_configuration">Discord a respins configurația conexiunii. Actualizează Metrolist înainte de a încerca din nou.</string>
+    <string name="discord_error_gateway_configuration">Discord a respins configurația conexiunii. Actualizează Meld înainte de a încerca din nou.</string>
     <string name="discord_preview_buttons_adjusted">Discord scurtează etichetele lungi ale butoanelor și omite butoanele cu linkuri prea lungi. Această previzualizare arată butoanele care vor fi trimise.</string>
     <string name="discord_presence_status_warning">Atunci când această opțiune este activată, Rich Presence va trimite statusul Online către Discord. Poate înlocui Invizibil sau Nu deranja, inclusiv când redarea se oprește.</string>
     <string name="discord_refresh_queued">Actualizarea prezenței a fost pusă în coadă.</string>
@@ -2773,8 +2770,8 @@
     <string name="theme_color_rose">Roz</string>
     <string name="theme_color_red">Roșu</string>
     <string name="theme_color_gold">Auriu</string>
-    <string name="backup_unsupported_format">Acest format de backup nu este acceptat de această versiune de Metrolist.</string>
-    <string name="backup_unsupported_database">Versiunea bazei de date din aceast backup nu este acceptată de această versiune de Metrolist.</string>
+    <string name="backup_unsupported_format">Acest format de backup nu este acceptat de această versiune de Meld.</string>
+    <string name="backup_unsupported_database">Versiunea bazei de date din aceast backup nu este acceptată de această versiune de Meld.</string>
     <string name="backup_too_large">Backupul depășește o limită acceptată de dimensiune sau de număr de înregistrări.</string>
     <string name="backup_invalid_data">Backupul nu a putut fi citit sau validat. Poate fi deteriorat sau conține date neacceptate.</string>
     <string name="search_history_removal_failed">Nu s-a putut șterge istoricul căutărilor contului. Te rugăm să încerci din nou atunci când ești conectat.</string>
@@ -2860,7 +2857,7 @@
     <string name="keep_paused_on_song_change">Menține întreruperea în timpul schimbării melodiei</string>
     <string name="keep_paused_on_song_change_description">Rămâi pe pauză atunci când omiți sau selectezi o altă melodie pe acest dispozitiv</string>
     <string name="play_alongside_other_apps">Redă alături de alte aplicații</string>
-    <string name="play_alongside_other_apps_description">Continuă redarea muzicii când alte aplicații redau audio sau folosesc microfonul. Metrolist nu va solicita focalizarea audio.</string>
+    <string name="play_alongside_other_apps_description">Continuă redarea muzicii când alte aplicații redau audio sau folosesc microfonul. Meld nu va solicita focalizarea audio.</string>
     <string name="error_audio_output_unavailable">Ieșirea audio nu este disponibilă. Verifică-ți setările audio ale dispozitivului, apoi încearcă să redai din nou.</string>
     <string name="playlist_removed_from_youtube">Acest playlist nu mai este disponibil pe YouTube music și a fost eliminat din biblioteca ta. Melodiile descărcate sunt încă disponibile.</string>
     <string name="mini_player_cookie_artwork">Copertă în formă de biscuit</string>
@@ -2973,17 +2970,17 @@
     <string name="ai_translation_failed_invalid">Traducerea cu AI a eșuat: răspuns nevalid</string>
     <string name="ai_translation_failed_incomplete">Traducerea cu AI a eșuat: răspuns incomplet</string>
     <string name="ai_setup_summary">Citește versurile în limba ta. Gratuit, nu este necesar să-ți creezi un cont.</string>
-    <string name="ai_setup_intro">Metrolist poate afișa o traducere sub fiecare vers al unei melodii. IA o redactează în timp ce asculți.</string>
+    <string name="ai_setup_intro">Meld poate afișa o traducere sub fiecare vers al unei melodii. IA o redactează în timp ce asculți.</string>
     <string name="ai_setup_language">Traduceți în</string>
-    <string name="ai_setup_free_facts">Este gratuit și nu ai nevoie de un cont. Metrolist trimite versurile cântecului către %1$s, un serviciu online bazat pe IA, care le poate păstra.</string>
-    <string name="ai_setup_openrouter_facts">Ești conectat la OpenRouter. Un cont gratuit poate efectua aproximativ %1$d solicitări pe zi, iar o melodie lungă poate consuma mai mult de una. Metrolist trimite versurile melodiei către OpenRouter, care le transmite mai departe unei companii specializate în IA, care le poate păstra.</string>
+    <string name="ai_setup_free_facts">Este gratuit și nu ai nevoie de un cont. Meld trimite versurile cântecului către %1$s, un serviciu online bazat pe IA, care le poate păstra.</string>
+    <string name="ai_setup_openrouter_facts">Ești conectat la OpenRouter. Un cont gratuit poate efectua aproximativ %1$d solicitări pe zi, iar o melodie lungă poate consuma mai mult de una. Meld trimite versurile melodiei către OpenRouter, care le transmite mai departe unei companii specializate în IA, care le poate păstra.</string>
     <string name="ai_setup_turn_on">Activează traducerea</string>
     <string name="ai_setup_checking">Verific dacă funcționează…</string>
     <string name="ai_setup_use_openrouter">Folosește în schimb un cont OpenRouter</string>
     <string name="ai_setup_use_free">Folosiți serviciul gratuit fără a vă crea un cont</string>
-    <string name="ai_setup_openrouter_intro">OpenRouter este un site web care oferă aplicațiilor acces la IA. Pentru a-l conecta la Metrolist:</string>
+    <string name="ai_setup_openrouter_intro">OpenRouter este un site web care oferă aplicațiilor acces la IA. Pentru a-l conecta la Meld:</string>
     <string name="ai_setup_openrouter_step_open">1. Deschideți OpenRouter în browser și autentificați-vă sau creați un cont gratuit.</string>
-    <string name="ai_setup_openrouter_step_copy">2. Acordă acces aplicației Metrolist. OpenRouter îți va afișa un cod. Copiază-l.</string>
+    <string name="ai_setup_openrouter_step_copy">2. Acordă acces aplicației Meld. OpenRouter îți va afișa un cod. Copiază-l.</string>
     <string name="ai_setup_openrouter_step_paste">3. Revino aici și lipește codul.</string>
     <string name="ai_setup_openrouter_open">Deschide OpenRouter</string>
     <string name="ai_setup_openrouter_open_again">Deschideți din nou OpenRouter</string>

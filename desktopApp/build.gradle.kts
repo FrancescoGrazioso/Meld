@@ -117,7 +117,8 @@ val appVersion = providers.gradleProperty("appVersion").get()
 version = appVersion
 
 // Nightly versions carry their commit as build metadata. scripts/desktop-native-image/package.py applies the same rule.
-val linuxAppId = if (Regex("""\+[0-9a-f]{7,}$""").containsMatchIn(appVersion)) "com.metrolist.desktop.nightly" else "com.metrolist.desktop"
+// Meld: one channel and its own technical name on Linux ("meld" is GNOME's diff tool).
+val linuxAppId = "meld-music"
 extra["linuxAppId"] = linuxAppId
 
 val desktopMemoryJvmArgs =

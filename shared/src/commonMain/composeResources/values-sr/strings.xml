@@ -315,13 +315,13 @@
     <string name="open_github_profile">Otvori GitHub profil</string>
     <string name="sponsor_developer">Podrži programera</string>
     <string name="credits_license_name">Licenca</string>
-    <string name="credits_license_desc">Metrolist je licenciran pod GPL-3.0</string>
+    <string name="credits_license_desc">Meld je licenciran pod GPL-3.0</string>
     <string name="credits_collaborators_section">Saradnici</string>
     <string name="credits_leads_section">Vodiči</string>
     <string name="credits_creator_section">Autor</string>
     <string name="devmode_already_active" translatable="true">Režim za programere je već uključen</string>
     <!-- Discord Settings -->
-    <string name="discord_listen_to_metrolist">Slušaj Metrolist</string>
+    <string name="discord_listen_to_metrolist">Slušaj Meld</string>
     <string name="discord_login_description">Poveži svoj Discord nalog</string>
     <string name="discord_rich_presence">Bogata prisutnost</string>
     <string name="discord_state">Status</string>
@@ -331,7 +331,7 @@
     <string name="discord_status_not_initialized">Nije inicijalizovano</string>
     <string name="discord_status_authorized">Autorizovano</string>
     <string name="discord_error_denied">Discord je odbio autorizaciju.</string>
-    <string name="discord_error_connection_failed">Povezivanje sa Discord-om nije uspelo. Metrolist će automatski pokušati ponovo.</string>
+    <string name="discord_error_connection_failed">Povezivanje sa Discord-om nije uspelo. Meld će automatski pokušati ponovo.</string>
     <string name="discord_error_no_browser">Nema dostupne aplikacije za otvaranje Discord autorizacije.</string>
     <string name="discord_error_token_exchange_failed">Razmena tokena nije uspela. Pokušajte ponovo.</string>
     <string name="discord_error_token_refresh_failed">Osvežavanje tokena nije uspelo. Prijavite se ponovo.</string>
@@ -359,7 +359,6 @@
     <string name="theme_palette_rainbow">Dugine boje</string>
     <string name="theme_palette_monochrome">Monohromatski</string>
     <string name="theme_palette_neutral">Neutralno</string>
-    <string name="app_icon_static">Statično</string>
     <string name="app_font_system">Sistemski podrazumevano</string>
     <string name="app_font_applied">Koristi se %1$s</string>
     <string name="app_font_checking">Provera instaliranog fonta…</string>
@@ -801,10 +800,10 @@
     <string name="onboarding_welcome_description">Podesite privatnost i sistemske dozvole pre prvog slušanja.</string>
     <string name="onboarding_welcome_privacy_description">Podesi privatnost pre prvog slušanja.</string>
     <string name="onboarding_migration_title">Vaša biblioteka iz verzije v13 je ovde</string>
-    <string name="onboarding_migration_description">Pronašli smo samostalnu Metrolist bazu podataka. Prenesite plejliste, istoriju slušanja, oznake sviđanja i podatke biblioteke na istom mestu. Izvornu bazu podataka možete oporaviti ako prenos ne uspe.</string>
+    <string name="onboarding_migration_description">Pronašli smo samostalnu Meld bazu podataka. Prenesite plejliste, istoriju slušanja, oznake sviđanja i podatke biblioteke na istom mestu. Izvornu bazu podataka možete oporaviti ako prenos ne uspe.</string>
     <string name="onboarding_migration_complete_title">Vaš nalog je prenet</string>
-    <string name="onboarding_migration_complete_description">Vaš nalog, plejliste, istorija slušanja, oznake sviđanja i podaci biblioteke spremni su u ovoj verziji aplikacije Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Pomozite da poboljšamo Metrolist</string>
+    <string name="onboarding_migration_complete_description">Vaš nalog, plejliste, istorija slušanja, oznake sviđanja i podaci biblioteke spremni su u ovoj verziji aplikacije Meld.</string>
+    <string name="onboarding_crash_reports_title">Pomozite da poboljšamo Meld</string>
     <string name="onboarding_crash_reports_description">Po želji podelite dijagnostičke podatke putem Sentryja kako biste nam pomogli da pronađemo i rešimo probleme. Ovo možete promeniti bilo kada u Podešavanjima.</string>
     <string name="onboarding_notifications_title">Dozvoli obaveštenja</string>
     <string name="onboarding_notifications_description">Омогућите обавештења за репродукцију и преузимања.</string>
@@ -821,7 +820,7 @@
     <string name="onboarding_finish_description">Podešavanje je završeno. Počnite da slušate ili prvo prenesite svoj nalog i podatke.</string>
     <string name="finish">Kraj</string>
     <string name="onboarding_restore_backup">Vrati iz rezervne kopije</string>
-    <string name="onboarding_settings_hint">Otvorite Podešavanja iz menija u gornjem desnom uglu da biste prilagodili Metrolist.</string>
+    <string name="onboarding_settings_hint">Otvorite Podešavanja iz menija u gornjem desnom uglu da biste prilagodili Meld.</string>
     <string name="onboarding_no_saved_accounts">Nisu pronađeni povezani nalozi.</string>
     <string name="onboarding_account_picture">Profilna slika korisnika %1$s</string>
     <string name="migrated">Preseljeno</string>
@@ -928,7 +927,7 @@
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
     <string name="log_in">Uloguj se</string>
-    <string name="onboarding_backup_picker_title">Vrati rezervnu kopiju Metrolista</string>
+    <string name="onboarding_backup_picker_title">Vrati rezervnu kopiju Melda</string>
     <string name="onboarding_backup_picker_error">Nije moguće otvoriti birač rezervne kopije: %1$s</string>
     <string name="onboarding_backup_restore_failed">Vraćanje nije uspelo: %1$s</string>
     <!-- Desktop: misc -->
@@ -1017,7 +1016,7 @@
     <string name="import_duplicate_playlist_skip">Preskoči</string>
     <string name="import_action_choose_file">Izaberi datoteku</string>
     <string name="import_destination_favorites">Omiljeni</string>
-    <string name="startup_error_title">Грешка при покретању апликације Metrolist</string>
+    <string name="startup_error_title">Грешка при покретању апликације Meld</string>
     <!-- Player control button labels -->
     <string name="video_viewer">Pregledač videa</string>
     <string name="subtitles">Titlovi</string>

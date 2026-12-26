@@ -280,10 +280,10 @@
     <string name="onboarding_welcome_description">முதலில் கேட்பதற்கு முன் தனியுரிமையையும் கணினி அனுமதிகளையும் அமைக்கவும்.</string>
     <string name="onboarding_welcome_privacy_description">முதன்முறை கேட்கும் முன் உங்கள் தனியுரிமை விருப்பங்களை அமைக்கவும்.</string>
     <string name="onboarding_migration_title">உங்கள் v13 நூலகம் இங்கே உள்ளது</string>
-    <string name="onboarding_migration_description">தனித்த Metrolist தரவுத்தளத்தைக் கண்டறிந்தோம். பிளேலிச்ட்கள், வரலாறு, விருப்பங்கள் மற்றும் நூலகத் தரவை அதே இடத்தில் மாற்றவும். மாற்றம் தோல்வியுற்றால் அசல் தரவுத்தளத்தை மீட்டெடுக்கலாம்.</string>
+    <string name="onboarding_migration_description">தனித்த Meld தரவுத்தளத்தைக் கண்டறிந்தோம். பிளேலிச்ட்கள், வரலாறு, விருப்பங்கள் மற்றும் நூலகத் தரவை அதே இடத்தில் மாற்றவும். மாற்றம் தோல்வியுற்றால் அசல் தரவுத்தளத்தை மீட்டெடுக்கலாம்.</string>
     <string name="onboarding_migration_complete_title">உங்கள் கணக்கு மாற்றப்பட்டது</string>
-    <string name="onboarding_migration_complete_description">உங்கள் கணக்கு, பிளேலிச்ட்கள், வரலாறு, விருப்பங்கள் மற்றும் நூலகத் தரவு இந்த Metrolist பதிப்பில் தயாராக உள்ளன.</string>
-    <string name="onboarding_crash_reports_title">Metrolist-ஐ மேம்படுத்த உதவுங்கள்</string>
+    <string name="onboarding_migration_complete_description">உங்கள் கணக்கு, பிளேலிச்ட்கள், வரலாறு, விருப்பங்கள் மற்றும் நூலகத் தரவு இந்த Meld பதிப்பில் தயாராக உள்ளன.</string>
+    <string name="onboarding_crash_reports_title">Meld-ஐ மேம்படுத்த உதவுங்கள்</string>
     <string name="onboarding_crash_reports_description">சிக்கல்களைக் கண்டறிந்து சரிசெய்ய உதவ, விருப்பப்பட்டால் Sentry வழியாகக் கண்டறிதல் தரவைப் பகிரவும். இதை எந்த நேரத்திலும் அமைப்புகளில் மாற்றலாம்.</string>
     <string name="onboarding_notifications_title">அறிவிப்புகளை அனுமதி</string>
     <string name="onboarding_notifications_description">இயக்கம் மற்றும் பதிவிறக்கங்களுக்கான அறிவிப்புகளை இயக்கவும்.</string>
@@ -299,7 +299,7 @@
     <string name="onboarding_finish_title">எல்லாம் தயார்</string>
     <string name="onboarding_finish_description">அமைப்பு முடிந்தது. கேட்கத் தொடங்குங்கள் அல்லது முதலில் உங்கள் கணக்கையும் தரவையும் கொண்டு வாருங்கள்.</string>
     <string name="onboarding_restore_backup">காப்புப்பிரதியிலிருந்து மீட்டமை</string>
-    <string name="onboarding_settings_hint">Metrolist-ஐத் தனிப்பயனாக்க, மேல் வலதுபுற மெனுவிலிருந்து அமைப்புகளைத் திறக்கவும்.</string>
+    <string name="onboarding_settings_hint">Meld-ஐத் தனிப்பயனாக்க, மேல் வலதுபுற மெனுவிலிருந்து அமைப்புகளைத் திறக்கவும்.</string>
     <string name="onboarding_no_saved_accounts">இணைக்கப்பட்ட கணக்குகள் எதுவும் கிடைக்கவில்லை.</string>
     <string name="onboarding_account_picture">%1$s இன் சுயவிவரப் படம்</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -320,7 +320,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist காப்புப்பிரதியை மீட்டமை</string>
+    <string name="onboarding_backup_picker_title">Meld காப்புப்பிரதியை மீட்டமை</string>
     <string name="onboarding_backup_picker_error">காப்புப்பிரதித் தேர்வியைத் திறக்க முடியவில்லை: %1$s</string>
     <string name="onboarding_backup_restore_failed">மீட்டமைத்தல் தோல்வியுற்றது: %1$s</string>
     <!-- Desktop: misc -->
@@ -355,7 +355,7 @@
     <string name="imported_playlist">இறக்குமதி செய்யப்பட்ட பிளேலிச்ட்</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">பிளேலிச்ட் இறக்குமதி முன்னேற்றம்</string>
-    <string name="startup_error_title">Metrolist தொடக்கப் பிழை</string>
+    <string name="startup_error_title">Meld தொடக்கப் பிழை</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

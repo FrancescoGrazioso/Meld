@@ -428,7 +428,6 @@
     <string name="theme_palette_fruit_salad">Macedònia de fruites</string>
     <string name="theme_palette_monochrome">Monocrom</string>
     <string name="theme_palette_neutral">Neutre</string>
-    <string name="app_icon_static">Estàtic</string>
     <string name="app_font_choose">Selecciona el fitxer de font</string>
     <string name="app_font_picker_desc">Selecciona un fitxer TTF o OTF. Meld el copia a l’emmagatzematge privat de l’aplicació.</string>
     <string name="app_font_system">Valor per defecte del sistema</string>
@@ -1895,15 +1894,15 @@
     <string name="tray_hide_window">Amaga la finestra</string>
     <string name="tray_show_window">Mostra la finestra</string>
     <string name="desktop_minimize_to_tray">Minimitza a la safata del sistema</string>
-    <string name="desktop_minimize_to_tray_desc">En tancar la finestra, Metrolist es minimitzarà a la safata del sistema en lloc de tancar-se</string>
+    <string name="desktop_minimize_to_tray_desc">En tancar la finestra, Meld es minimitzarà a la safata del sistema en lloc de tancar-se</string>
     <string name="desktop_tray_toggle_on_click">Amaga o mostra en fer clic a la icona de la safata</string>
-    <string name="desktop_tray_toggle_on_click_desc">En fer clic amb el botó esquerre a la icona de la safata, es mostrarà o s’amagarà la finestra de Metrolist</string>
+    <string name="desktop_tray_toggle_on_click_desc">En fer clic amb el botó esquerre a la icona de la safata, es mostrarà o s’amagarà la finestra de Meld</string>
     <string name="tray_show_miniplayer">Mostra el minireproductor</string>
     <string name="tray_settings">Paràmetres</string>
     <string name="tray_quit_metrolist">Tanca Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Inicia sessió - Discord</string>
-    <string name="discord_continue_in_browser">Continua iniciant la sessió al Discord des del navegador. Torna al Metrolist quan hagis acabat.</string>
+    <string name="discord_continue_in_browser">Continua iniciant la sessió al Discord des del navegador. Torna al Meld quan hagis acabat.</string>
     <string name="discord_open_browser_again">Torna a obrir</string>
     <string name="discord_browser_open_failed">No s’ha pogut obrir el navegador. Torna-ho a provar.</string>
     <string name="discord_sign_in_unavailable">Inici de sessió de Discord no disponible</string>
@@ -2127,7 +2126,7 @@
     <string name="no_device_connected">Cap dispositiu connectat</string>
     <string name="no_other_devices_nearby">No hi ha altres dispositius a prop</string>
     <string name="no_device_found">No s’ha trobat cap dispositiu</string>
-    <string name="no_compatible_devices">No s’ha trobat cap dispositiu compatible amb Google Cast, FCast, DLNA o Metrolist.</string>
+    <string name="no_compatible_devices">No s’ha trobat cap dispositiu compatible amb Google Cast, FCast, DLNA o Meld.</string>
     <string name="playlist_order_original">Ordre de la llista</string>
     <string name="album_order_original">Ordre de l’àlbum</string>
     <string name="show_player_cast_button">Mostra el botó de transmissió</string>
@@ -2152,7 +2151,7 @@
     <string name="no_match_found">No s’ha trobat cap coincidència</string>
     <string name="recognition_error">Error de reconeixement</string>
     <string name="try_again">Torna-ho a intentar</string>
-    <string name="play_on_app">Reprodueix a Metrolist</string>
+    <string name="play_on_app">Reprodueix a Meld</string>
     <string name="re_listen">Reescolta</string>
     <!-- About screen -->
     <string name="stands_with_palestine">Aquest projecte es solidaritza amb Palestina</string>
@@ -2282,7 +2281,7 @@
     <string name="onboarding_continue_without_migration">Continua amb una biblioteca buida</string>
     <string name="onboarding_migration_recovery_description">Pots tornar-ho a intentar o continuar amb una biblioteca buida. Es conservarà una còpia de recuperació de la base de dades original en aquest dispositiu. Pots restaurar una còpia de seguretat després de la configuració.</string>
     <string name="onboarding_migration_failed">No s’ha pogut preparar la biblioteca. S’han conservat les dades originals.</string>
-    <string name="onboarding_library_migrated_description">Les llistes de reproducció, l’historial, els m’agrada i les dades de la biblioteca ja estan disponibles en aquesta versió de Metrolist.</string>
+    <string name="onboarding_library_migrated_description">Les llistes de reproducció, l’historial, els m’agrada i les dades de la biblioteca ja estan disponibles en aquesta versió de Meld.</string>
     <string name="onboarding_notifications_denied">Les notificacions estan desactivades. Les pots activar més endavant a la configuració de l’aplicació d’Android o triar No per continuar.</string>
     <string name="mini_player_video_prerequisite">Primer activa Reprodueix vídeos musicals a la configuració de reproducció</string>
     <string name="download_folder_access_failed">No s’ha pogut desar el permís d’accés a aquesta carpeta. Tria una carpeta amb accés de lectura i escriptura.</string>
@@ -2308,9 +2307,9 @@
     <string name="updates_notification_settings">Configuració de notificacions d’Android</string>
     <string name="widget_recognizer_open_result">Obre la cançó identificada</string>
     <string name="statistics_load_failed">No s’han pogut actualitzar les estadístiques. Torna-ho a intentar.</string>
-    <string name="desktop_platform_unsupported">Metrolist no és compatible amb aquest sistema operatiu. Fes servir Windows 10 o posterior, macOS o una distribució de Linux que no sigui Omarchy.</string>
+    <string name="desktop_platform_unsupported">Meld no és compatible amb aquest sistema operatiu. Fes servir Windows 10 o posterior, macOS o una distribució de Linux que no sigui Omarchy.</string>
     <string name="shortcut_toggle_expanded">Mostra o amaga el reproductor ampliat</string>
-    <string name="desktop_display_unavailable">Metrolist no s’ha pogut connectar a la pantalla X d’aquesta sessió. Inicia’l des de la sessió d’escriptori amb DISPLAY definit.</string>
+    <string name="desktop_display_unavailable">Meld no s’ha pogut connectar a la pantalla X d’aquesta sessió. Inicia’l des de la sessió d’escriptori amb DISPLAY definit.</string>
     <string name="webkit_install_hint">L’inici de sessió integrat requereix WebKitGTK 4.1 (%1$s). Instal·la’l amb el gestor de paquets del sistema.</string>
     <string name="webkit_install_command">Instal·la’l amb:\n%1$s</string>
     <string name="webkit_appimage_hint">Les versions AppImage també fan servir les biblioteques WebKitGTK del sistema per iniciar sessió.</string>
@@ -2320,7 +2319,7 @@
     <string name="video_stats_dropped_frames_value">%1$d / %2$d perduts (%3$s%)</string>
     <string name="video_stats_av_sync_value">%1$s ms (PTS: %2$s | Àudio: %3$s)</string>
     <string name="video_stats_position_volume_value">%1$s | Volum: %2$s</string>
-    <string name="download_folder_unavailable">No s’ha pogut fer servir aquesta carpeta. Tria una carpeta amb permís d’escriptura a la qual el sistema o l’entorn aïllat permeti accedir a Metrolist.</string>
+    <string name="download_folder_unavailable">No s’ha pogut fer servir aquesta carpeta. Tria una carpeta amb permís d’escriptura a la qual el sistema o l’entorn aïllat permeti accedir a Meld.</string>
     <string name="window_maximize">Maximitza</string>
     <string name="window_restore">Restaura la finestra</string>
     <string name="equalizer_stream_unavailable">L’equalitzador i el preamplificador no estan disponibles per a aquest flux. Els canvis s’aplicaran quan es reprodueixi una cançó compatible.</string>
@@ -2335,7 +2334,7 @@
     <string name="queue_youtube_history_paused_desc">Reprèn l’historial de reproducció per desar les escoltes sense connexió i sincronitzar-les més endavant</string>
     <string name="search_online_failed">No s’ha pogut cercar en línia. Comprova la connexió i torna-ho a intentar.</string>
     <string name="search_load_more_failed">No s’han pogut carregar més resultats.</string>
-    <string name="discord_error_gateway_configuration">Discord ha rebutjat la configuració de connexió. Actualitza Metrolist abans de tornar-ho a intentar.</string>
+    <string name="discord_error_gateway_configuration">Discord ha rebutjat la configuració de connexió. Actualitza Meld abans de tornar-ho a intentar.</string>
     <string name="discord_preview_buttons_adjusted">Discord escurça les etiquetes llargues dels botons i omet els botons amb enllaços massa llargs. Aquesta previsualització mostra els botons que s’enviaran.</string>
     <string name="discord_presence_status_warning">Quan està activat, Rich Presence envia l’estat «En línia» al Discord. Pot substituir els estats «Invisible» o «No molestis», fins i tot quan s’atura la reproducció.</string>
     <string name="discord_refresh_queued">S’ha posat l’actualització de presència a la cua.</string>
@@ -2369,8 +2368,8 @@
     <string name="theme_color_rose">Rosa</string>
     <string name="theme_color_red">Vermell</string>
     <string name="theme_color_gold">Daurat</string>
-    <string name="backup_unsupported_format">Aquesta versió de Metrolist no és compatible amb el format d’aquesta còpia de seguretat.</string>
-    <string name="backup_unsupported_database">Aquesta versió de Metrolist no és compatible amb la versió de la base de dades d’aquesta còpia de seguretat.</string>
+    <string name="backup_unsupported_format">Aquesta versió de Meld no és compatible amb el format d’aquesta còpia de seguretat.</string>
+    <string name="backup_unsupported_database">Aquesta versió de Meld no és compatible amb la versió de la base de dades d’aquesta còpia de seguretat.</string>
     <string name="backup_too_large">La còpia de seguretat supera el límit de mida o de nombre d’entrades admès.</string>
     <string name="backup_invalid_data">No s’ha pogut llegir o validar la còpia de seguretat. Pot ser que estigui malmesa o contingui dades no compatibles.</string>
     <string name="search_history_removal_failed">No s’ha pogut esborrar l’historial de cerques del compte. Torna-ho a intentar quan tinguis connexió.</string>
@@ -2518,7 +2517,7 @@
     <string name="settings_mini_player_progress_summary">Mostra el progrés de reproducció al voltant de la imatge del minireproductor</string>
     <string name="settings_normalization_summary">Equilibra el volum entre cançons per evitar grans canvis</string>
     <string name="settings_loudness_target_summary">Estableix la sonoritat objectiu quan la normalització d’àudio està activada</string>
-    <string name="settings_stop_on_close_summary">Atura la reproducció quan es treu Metrolist de les aplicacions recents</string>
+    <string name="settings_stop_on_close_summary">Atura la reproducció quan es treu Meld de les aplicacions recents</string>
     <string name="settings_screen_awake_summary">Tria si el reproductor o la lletra mantenen la pantalla encesa</string>
     <string name="settings_translation_mode_summary">Tradueix les paraules o transcriu-ne la pronunciació al sistema d’escriptura de destinació</string>
     <string name="settings_translation_provider_summary">Tria el servei que tradueix la lletra</string>
@@ -2537,7 +2536,7 @@
     <string name="settings_reset_download_folder_summary">Utilitza la carpeta predeterminada per a les cançons descàrregues</string>
     <string name="settings_diagnostic_logs_summary">Llegeix i copia el registre de diagnòstic de l’aplicació</string>
     <string name="settings_log_directory_summary">Explora els registres desats al gestor de fitxers</string>
-    <string name="settings_check_releases_summary">Cerca a GitHub una versió més recent de Metrolist</string>
+    <string name="settings_check_releases_summary">Cerca a GitHub una versió més recent de Meld</string>
     <string name="settings_share_apk_summary">Comparteix el paquet de l’aplicació instal·lada com a fitxer</string>
     <string name="settings_system_font_summary">Utilitza la font que proporciona el sistema operatiu</string>
     <string name="settings_thumbnail_shape_summary">Tria la forma de les imatges al reproductor ampliat</string>

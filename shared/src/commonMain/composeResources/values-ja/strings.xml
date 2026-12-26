@@ -384,10 +384,10 @@
     <string name="onboarding_welcome_description">初めて聴く前に、プライバシーとシステムの権限を設定しましょう。</string>
     <string name="onboarding_welcome_privacy_description">聴き始める前に、プライバシー設定を行いましょう。</string>
     <string name="onboarding_migration_title">v13 のライブラリが見つかりました</string>
-    <string name="onboarding_migration_description">単体版 Metrolist のデータベースが見つかりました。プレイリスト、履歴、高評価、ライブラリのデータをその場で移行できます。移行に失敗した場合は、元のデータベースを復元できます。</string>
+    <string name="onboarding_migration_description">単体版 Meld のデータベースが見つかりました。プレイリスト、履歴、高評価、ライブラリのデータをその場で移行できます。移行に失敗した場合は、元のデータベースを復元できます。</string>
     <string name="onboarding_migration_complete_title">アカウントを移行しました</string>
-    <string name="onboarding_migration_complete_description">アカウント、プレイリスト、履歴、高評価、ライブラリのデータをこのバージョンの Metrolist で利用できるようになりました。</string>
-    <string name="onboarding_crash_reports_title">Metrolist の改善にご協力ください</string>
+    <string name="onboarding_migration_complete_description">アカウント、プレイリスト、履歴、高評価、ライブラリのデータをこのバージョンの Meld で利用できるようになりました。</string>
+    <string name="onboarding_crash_reports_title">Meld の改善にご協力ください</string>
     <string name="onboarding_crash_reports_description">問題の発見と修正に役立てるため、Sentry 経由で診断情報を任意で共有できます。この設定はいつでも「設定」で変更できます。</string>
     <string name="onboarding_notifications_title">通知を許可</string>
     <string name="onboarding_notifications_description">再生とダウンロードに関する通知を有効にします。</string>
@@ -403,7 +403,7 @@
     <string name="onboarding_finish_title">準備が整いました</string>
     <string name="onboarding_finish_description">設定が完了しました。音楽を聴き始めるか、先にアカウントとデータを引き継いでください。</string>
     <string name="onboarding_restore_backup">バックアップから復元</string>
-    <string name="onboarding_settings_hint">右上のメニューから「設定」を開いて、Metrolist をカスタマイズできます。</string>
+    <string name="onboarding_settings_hint">右上のメニューから「設定」を開いて、Meld をカスタマイズできます。</string>
     <string name="onboarding_no_saved_accounts">連携済みのアカウントが見つかりませんでした。</string>
     <string name="onboarding_account_picture">%1$s のプロフィール画像</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -424,7 +424,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist のバックアップを復元</string>
+    <string name="onboarding_backup_picker_title">Meld のバックアップを復元</string>
     <string name="onboarding_backup_picker_error">バックアップ選択画面を開けませんでした: %1$s</string>
     <string name="onboarding_backup_restore_failed">復元に失敗しました: %1$s</string>
     <!-- Desktop: misc -->
@@ -459,7 +459,7 @@
     <string name="imported_playlist">インポートしたプレイリスト</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">プレイリストのインポート状況</string>
-    <string name="startup_error_title">Metrolist の起動エラー</string>
+    <string name="startup_error_title">Meld の起動エラー</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

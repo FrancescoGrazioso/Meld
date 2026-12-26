@@ -351,7 +351,7 @@ class App :
         val koinStart = SystemClock.elapsedRealtime()
         startKoin {
             androidContext(this@App)
-            modules(coreModule, sharedModule, appModule { legacyInstallation })
+            modules(coreModule, sharedModule, appModule { legacyInstallation }, meldModule)
         }
         Timber.tag(TAG).d("Koin init complete elapsed=%dms", SystemClock.elapsedRealtime() - koinStart)
         get<ClientHealthTracker>()

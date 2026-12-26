@@ -150,7 +150,7 @@
     <string name="save">Сохранить</string>
     <string name="edit_playlist">Редактировать плейлист</string>
     <string name="edit_playlist_cover">Изменить обложку альбома</string>
-    <string name="playlist_cover_local">Только в Metrolist</string>
+    <string name="playlist_cover_local">Только в Meld</string>
     <string name="playlist_cover_local_description">Изменить обложку на этом устройстве, не затрагивая YouTube Music.</string>
     <string name="playlist_cover_youtube">Синхронизировать с YouTube Music</string>
     <string name="edit_playlist_cover_note">Для синхронизации обложки плейлиста с YouTube Music требуется аккаунт Google, подтверждённый по номеру телефона.</string>
@@ -381,7 +381,7 @@
     <string name="open_github_profile">Открыть GitHub</string>
     <string name="sponsor_developer">Спонсировать разработчика</string>
     <string name="support_prompt_title">Нравится приложение?</string>
-    <string name="support_prompt_message">Помогите развитию Metrolist, поддержав его разработчиков. Нажмите на любого из них, чтобы открыть страницу поддержки.</string>
+    <string name="support_prompt_message">Поддержите разработку Meld и разработчиков Metrolist — приложения, на котором основан Meld. Нажмите на любого из них, чтобы открыть страницу поддержки.</string>
     <string name="support_prompt_never_show">Больше не показывать</string>
     <string name="credits_license_name">Лицензия</string>
     <string name="credits_license_desc">Meld распространяется под лицензией GPL-3.0</string>
@@ -472,7 +472,6 @@
     <string name="appearance_theme">Тема</string>
     <string name="appearance_style">Стиль</string>
     <string name="appearance_app_icon">Иконка приложения</string>
-    <string name="appearance_app_icon_credit">Альтернативные иконки от Kayé (@thy_k) и Tenzor (@tenzor_kaelith)</string>
     <string name="material_you_description">Использовать сгенерированную цветовую схему Material</string>
     <string name="song_artwork_colors">Цвета из обложки песни</string>
     <string name="song_artwork_colors_description">Переопределить цвета приложения цветами обложки текущей песни, если доступно</string>
@@ -487,7 +486,6 @@
     <string name="theme_palette_fruit_salad">Фруктовый салат</string>
     <string name="theme_palette_monochrome">Монохромный</string>
     <string name="theme_palette_neutral">Нейтральный</string>
-    <string name="app_icon_original">Оригинал</string>
     <string name="app_icon_aurum_dark">Аурум (тёмная)</string>
     <string name="app_icon_aurum_light">Аурум (светлая)</string>
     <string name="app_icon_haze_dark">Дымка (тёмная)</string>
@@ -499,7 +497,6 @@
     <string name="app_icon_neural_synth">Нейро Синт</string>
     <string name="app_icon_rainbow_aurora">Радужное сияние</string>
     <string name="app_icon_rainbow_spectrum">Радужный спектр</string>
-    <string name="app_icon_static">Шум</string>
     <string name="app_icon_zenith_dark">Зенит (тёмная)</string>
     <string name="app_icon_zenith_light">Зенит (светлая)</string>
     <string name="app_icon_gradient_dark">Градиент (тёмная)</string>
@@ -733,7 +730,7 @@
     <string name="automatic_backup_daily">Ежедневно</string>
     <string name="automatic_backup_weekly">Еженедельно</string>
     <string name="automatic_backup_monthly">Ежемесячно</string>
-    <string name="automatic_backup_location">Резервные копии хранятся на этом устройстве. Мобильные операционные системы могут откладывать их создание. На компьютере резервное копирование выполняется, пока открыт Metrolist.</string>
+    <string name="automatic_backup_location">Резервные копии хранятся на этом устройстве. Мобильные операционные системы могут откладывать их создание. На компьютере резервное копирование выполняется, пока открыт Meld.</string>
     <string name="automatic_backup_restore">Восстановить автоматическую резервную копию</string>
     <string name="automatic_backup_restore_empty">Нет доступных автоматических резервных копий.</string>
     <string name="automatic_backup_restore_desc">Выберите сохранённую автоматическую резервную копию для восстановления.</string>
@@ -835,7 +832,7 @@
     <string name="minimum_song_duration">Мин. длительность песни</string>
     <string name="minimum_song_duration_desc">Скрывает песни короче %1$d секунд</string>
     <string name="skip_soundproof_artists">Пропускать ИИ-музыку с помощью SoundProof</string>
-    <string name="skip_soundproof_artists_desc">Ежедневно загружать список SoundProof с GitHub. Metrolist проверяет имена исполнителей на этом устройстве и может пропускать исполнителей с совпадающими именами. Данные: NuclearBlox (ODbL 1.0) и Soul0verAI от xoundbyte (CC BY 4.0).</string>
+    <string name="skip_soundproof_artists_desc">Ежедневно загружать список SoundProof с GitHub. Meld проверяет имена исполнителей на этом устройстве и может пропускать исполнителей с совпадающими именами. Данные: NuclearBlox (ODbL 1.0) и Soul0verAI от xoundbyte (CC BY 4.0).</string>
     <string name="block_ai_slop_artists">Скрывать ИИ-музыку</string>
     <string name="block_ai_slop_artists_desc">Проверять отображаемые треки через YouTube Music и скрывать те, что помечены как созданные ИИ. Также скрывать исполнителей из списка Override92/AiSList. Список распространяется по лицензии CC BY-NC 4.0, обновляется ежедневно и работает офлайн.</string>
     <!-- Settings: Listen Together -->
@@ -1062,7 +1059,7 @@
     <string name="ai_api_key_optional">Необязательно. Бесплатные модели работают без ключа</string>
     <string name="ai_system_prompt_label">Системный промпт</string>
     <string name="ai_translation_enable">Переводить тексты песен</string>
-    <string name="ai_translation_enable_online_description">Показывать перевод на ваш язык под строками оригинала. Metrolist отправляет текст песни в онлайн-сервис ИИ.</string>
+    <string name="ai_translation_enable_online_description">Показывать перевод на ваш язык под строками оригинала. Meld отправляет текст песни в онлайн-сервис ИИ.</string>
     <string name="ai_translation_mode_literal">Перевод</string>
     <string name="ai_translation_mode_transcribed">Транскрипция</string>
     <string name="device_language">Язык устройства</string>
@@ -1647,7 +1644,7 @@
     <string name="cast_playback_failed">Устройство для трансляции не смогло завершить это действие воспроизведения.</string>
     <string name="cast_stream_port_unavailable">Не удалось открыть локальный порт для потоковой трансляции. Убедитесь, что эта сеть доступна.</string>
     <string name="cast_stream_unreachable">Колонка не запросила аудиопоток. Убедитесь, что брандмауэр разрешает входящие потоковые подключения от колонки и оба устройства находятся в одной сети.</string>
-    <string name="cast_sonos_upnp_disabled">Sonos блокирует Metrolist. В приложении Sonos откройте раздел «Учетная запись» &gt; «Конфиденциальность и безопасность» &gt; «Безопасность подключения» и включите UPnP.</string>
+    <string name="cast_sonos_upnp_disabled">Sonos блокирует Meld. В приложении Sonos откройте раздел «Учетная запись» &gt; «Конфиденциальность и безопасность» &gt; «Безопасность подключения» и включите UPnP.</string>
     <string name="cast_receiver_taken_over">Трансляция завершена, так как на этой колонке началось воспроизведение другого контента.</string>
     <string name="lyrics_romanize_as_main">Романизированный текст как основной</string>
     <string name="lyrics_romanization_syllable_title">Романизация по слогам под словами</string>
@@ -1849,7 +1846,7 @@
     <string name="playback_error">Ошибка воспроизведения</string>
     <string name="spotify_login_title">Вход в Spotify</string>
     <string name="spotify_login_unavailable">Авторизация Spotify недоступна</string>
-    <string name="webview_runtime_unavailable">Не удалось запустить встроенный браузер. Установите или восстановите Microsoft Edge WebView2 Runtime, а затем перезапустите Metrolist.</string>
+    <string name="webview_runtime_unavailable">Не удалось запустить встроенный браузер. Установите или восстановите Microsoft Edge WebView2 Runtime, а затем перезапустите Meld.</string>
     <string name="spotify_session_read_failed">Не удалось прочесть сессию Spotify.</string>
     <string name="spotify_session_sign_in">Войдите в Spotify, чтобы продолжить</string>
     <string name="spotify_login_sign_in">Авторизация Spotify</string>
@@ -2273,10 +2270,10 @@
     <string name="tray_hide_window">Спрятать окно</string>
     <string name="tray_show_window">Показать окно</string>
     <string name="desktop_minimize_to_tray">Сворачивать в трей</string>
-    <string name="desktop_minimize_to_tray_desc">При закрытии окна Metrolist будет сворачиваться в трей вместо завершения работы</string>
+    <string name="desktop_minimize_to_tray_desc">При закрытии окна Meld будет сворачиваться в трей вместо завершения работы</string>
     <string name="desktop_tray_toggle_on_click">Показывать или скрывать при нажатии на значок в трее</string>
-    <string name="desktop_tray_toggle_on_click_desc">Щелчок левой кнопкой мыши по значку в трее откроет или скроет окно Metrolist</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Щелчок правой кнопкой мыши по значку в трее откроет или скроет окно Metrolist</string>
+    <string name="desktop_tray_toggle_on_click_desc">Щелчок левой кнопкой мыши по значку в трее откроет или скроет окно Meld</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Щелчок правой кнопкой мыши по значку в трее откроет или скроет окно Meld</string>
     <string name="desktop_show_taskbar_progress">Показывать прогресс воспроизведения на панели задач</string>
     <string name="desktop_show_taskbar_progress_desc">Отображать прогресс текущего трека на значке панели задач</string>
     <string name="tray_show_miniplayer">Показать мини-плеер</string>
@@ -2285,7 +2282,7 @@
     <string name="tray_quit_metrolist">Выйти из Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Войти в Discord</string>
-    <string name="discord_continue_in_browser">Продолжите вход в Discord в браузере. По завершении вернитесь в Metrolist.</string>
+    <string name="discord_continue_in_browser">Продолжите вход в Discord в браузере. По завершении вернитесь в Meld.</string>
     <string name="discord_open_browser_again">Открыть снова</string>
     <string name="discord_browser_open_failed">Не удалось открыть браузер. Попробуйте открыть его ещё раз.</string>
     <string name="discord_sign_in_unavailable">Вход в Discord недоступен</string>
@@ -2532,7 +2529,7 @@
     <string name="no_device_connected">Нет подключённых устройств</string>
     <string name="no_other_devices_nearby">Поблизости нет других устройств</string>
     <string name="no_device_found">Устройства не найдены</string>
-    <string name="no_compatible_devices">Совместимые устройства Google Cast, FCast, DLNA или Metrolist не найдены.</string>
+    <string name="no_compatible_devices">Совместимые устройства Google Cast, FCast, DLNA или Meld не найдены.</string>
     <string name="playlist_order_original">Порядок плейлиста</string>
     <string name="album_order_original">Порядок альбома</string>
     <string name="show_player_collapse_button">Показывать кнопку сворачивания плеера</string>
@@ -2582,7 +2579,7 @@
     <string name="recognition_match_found">Найдено совпадение</string>
     <string name="recognition_resolving_youtube">Поиск в YouTube Music…</string>
     <string name="recognition_not_on_youtube">Совпадений в YouTube Music не найдено</string>
-    <string name="search_in_app">Искать в Metrolist</string>
+    <string name="search_in_app">Искать в Meld</string>
     <string name="recognition_listening_hint">Поднесите телефон к источнику музыки</string>
     <string name="recognition_listening_internal_hint">Слушаем звук устройства</string>
     <string name="no_recognized_songs_hint">Здесь будут отображаться распознанные вами треки.</string>
@@ -2729,7 +2726,7 @@
     <string name="onboarding_continue_without_migration">Продолжить с пустой библиотекой</string>
     <string name="onboarding_migration_recovery_description">Вы можете повторить попытку или продолжить с пустой библиотекой. Копия исходной базы данных для восстановления останется на этом устройстве. После настройки вы сможете восстановить резервную копию.</string>
     <string name="onboarding_migration_failed">Не удалось подготовить библиотеку. Ваши исходные данные сохранены.</string>
-    <string name="onboarding_library_migrated_description">Ваши плейлисты, история, понравившиеся и данные библиотеки теперь доступны в этой версии Metrolist.</string>
+    <string name="onboarding_library_migrated_description">Ваши плейлисты, история, понравившиеся и данные библиотеки теперь доступны в этой версии Meld.</string>
     <string name="onboarding_notifications_denied">Уведомления отключены. Вы можете включить их позже в настройках приложения в Android или выбрать «Нет», чтобы продолжить.</string>
     <string name="mini_player_video_prerequisite">Сначала включите «Воспроизводить клипы» в настройках воспроизведения</string>
     <string name="download_folder_access_failed">Не удалось сохранить разрешение на доступ к этой папке. Выберите папку с доступом для чтения и записи.</string>
@@ -2755,11 +2752,11 @@
     <string name="updates_notification_settings">Настройки уведомлений Android</string>
     <string name="widget_recognizer_open_result">Открыть распознанный трек</string>
     <string name="statistics_load_failed">Не удалось обновить статистику. Повторите попытку.</string>
-    <string name="desktop_platform_unsupported">Metrolist не поддерживает эту операционную систему. Используйте Windows 10 или новее, macOS или дистрибутив Linux, кроме Omarchy.</string>
-    <string name="desktop_omarchy_unsupported">Metrolist не работает на Omarchy. Используйте другой дистрибутив Linux, Windows 10 и выше или macOS.</string>
+    <string name="desktop_platform_unsupported">Meld не поддерживает эту операционную систему. Используйте Windows 10 или новее, macOS или дистрибутив Linux, кроме Omarchy.</string>
+    <string name="desktop_omarchy_unsupported">Meld не работает на Omarchy. Используйте другой дистрибутив Linux, Windows 10 и выше или macOS.</string>
     <string name="learn_more">Узнать больше</string>
     <string name="shortcut_toggle_expanded">Развернуть или свернуть плеер</string>
-    <string name="desktop_display_unavailable">Metrolist не удалось подключиться к X-дисплею этого сеанса. Запустите приложение из сеанса рабочего стола с заданной переменной DISPLAY.</string>
+    <string name="desktop_display_unavailable">Meld не удалось подключиться к X-дисплею этого сеанса. Запустите приложение из сеанса рабочего стола с заданной переменной DISPLAY.</string>
     <string name="webkit_install_hint">Для встроенного входа нужен WebKitGTK 4.1 (%1$s). Установите его через пакетный менеджер вашей системы.</string>
     <string name="webkit_install_command">Установите командой:\n%1$s</string>
     <string name="webkit_appimage_hint">Сборки AppImage также используют системные библиотеки WebKitGTK для входа.</string>
@@ -2772,7 +2769,7 @@
     <string name="video_stats_latency_value">%1$s мс</string>
     <string name="video_stats_media_stream_value">%1$s / %2$s МБ (%3$s%)</string>
     <string name="video_stats_position_volume_value">%1$s | Громкость: %2$s</string>
-    <string name="download_folder_unavailable">Не удалось использовать эту папку. Выберите папку с правом записи, к которой система или песочница разрешает доступ Metrolist.</string>
+    <string name="download_folder_unavailable">Не удалось использовать эту папку. Выберите папку с правом записи, к которой система или песочница разрешает доступ Meld.</string>
     <string name="window_maximize">Развернуть</string>
     <string name="window_restore">Восстановить размер окна</string>
     <string name="equalizer_stream_unavailable">Эквалайзер и предусилитель недоступны для этого потока. Изменения применятся при воспроизведении поддерживаемого трека.</string>
@@ -2792,7 +2789,7 @@
     <string name="youtube_request_failed_http">YouTube Music не удалось выполнить запрос (HTTP %1$d). Повторите попытку позже.</string>
     <string name="search_load_more_failed">Не удалось загрузить больше результатов.</string>
     <string name="discord_error_activity_rejected">Discord не смог прочитать эту активность. Измените настройки Rich Presence и обновите.</string>
-    <string name="discord_error_gateway_configuration">Discord отклонил настройки подключения. Обновите Metrolist перед повторной попыткой.</string>
+    <string name="discord_error_gateway_configuration">Discord отклонил настройки подключения. Обновите Meld перед повторной попыткой.</string>
     <string name="discord_preview_buttons_adjusted">Discord сокращает длинные подписи кнопок и пропускает кнопки со слишком длинными ссылками. Здесь показаны кнопки, которые будут отправлены.</string>
     <string name="discord_presence_status_warning">При включении функция Rich Presence отправляет в Discord статус «В сети». Она может перекрыть статус «Невидимый» или «Не беспокоить», даже когда воспроизведение остановлено.</string>
     <string name="discord_refresh_queued">Обновление статуса поставлено в очередь.</string>
@@ -2827,8 +2824,8 @@
     <string name="theme_color_rose">Розовый</string>
     <string name="theme_color_red">Красный</string>
     <string name="theme_color_gold">Золотой</string>
-    <string name="backup_unsupported_format">Текущая версия Metrolist не поддерживает формат из этой резервной копии.</string>
-    <string name="backup_unsupported_database">Текущая версия Metrolist не поддерживает версию базы данных из этой резервной копии.</string>
+    <string name="backup_unsupported_format">Текущая версия Meld не поддерживает формат из этой резервной копии.</string>
+    <string name="backup_unsupported_database">Текущая версия Meld не поддерживает версию базы данных из этой резервной копии.</string>
     <string name="backup_too_large">Резервная копия превышает допустимый размер или количество записей.</string>
     <string name="backup_invalid_data">Не удалось прочитать или проверить резервную копию. Возможно, она повреждена или содержит неподдерживаемые данные.</string>
     <string name="search_history_removal_failed">Не удалось очистить историю поиска в аккаунте. Повторите попытку после подключения к сети.</string>
@@ -2914,7 +2911,7 @@
     <string name="keep_paused_on_song_change">Сохранять паузу при смене песни</string>
     <string name="keep_paused_on_song_change_description">При пропуске или выборе другого трека на этом устройстве, воспроизведение останется в режиме паузы</string>
     <string name="play_alongside_other_apps">Воспроизводить одновременно с другими приложениями</string>
-    <string name="play_alongside_other_apps_description">Не останавливать музыку, когда другие приложения воспроизводят звук или используют микрофон. Metrolist не будет запрашивать аудиофокус, кроме как в автомобилях, где он нужен для воспроизведения звука.</string>
+    <string name="play_alongside_other_apps_description">Не останавливать музыку, когда другие приложения воспроизводят звук или используют микрофон. Meld не будет запрашивать аудиофокус, кроме как в автомобилях, где он нужен для воспроизведения звука.</string>
     <string name="error_audio_output_unavailable">Аудиовыход недоступен. Проверьте системные настройки звука и повторите попытку воспроизведения.</string>
     <string name="playlist_removed_from_youtube">Этот плейлист больше недоступен на YouTube Music и был удален из вашей библиотеки. Загруженные песни по-прежнему доступны.</string>
     <string name="mini_player_cookie_artwork">Обложка в форме «печеньки»</string>
@@ -2948,7 +2945,7 @@
     <string name="settings_appearance_overview">Тема, шрифты и оформление плеера</string>
     <string name="settings_android_auto_overview">Плейлисты в автомобиле и список для быстрого добавления</string>
     <string name="settings_about_overview">Участники проекта, ссылки сообщества и лицензии</string>
-    <string name="settings_supported_links_overview">Выберите, какие ссылки YouTube открывать в Metrolist</string>
+    <string name="settings_supported_links_overview">Выберите, какие ссылки YouTube открывать в Meld</string>
     <string name="settings_equalizer_overview">Звуковые пресеты, полосы частот и профили</string>
     <string name="settings_fonts_overview">Выбор и импорт шрифтов</string>
     <string name="settings_artwork_overview">Анимированные обложки, источники изображений и качество видео</string>
@@ -2964,7 +2961,7 @@
     <string name="settings_listen_together_overview">Сервер, запросы на вход и предложения песен</string>
     <string name="settings_device_connect_overview">Устройства поблизости, сопряжение и удалённое воспроизведение</string>
     <string name="settings_release_overview">Сведения о версии и варианты установки</string>
-    <string name="settings_notification_access_summary">Выберите, какие уведомления Android разрешает для Metrolist</string>
+    <string name="settings_notification_access_summary">Выберите, какие уведомления Android разрешает для Meld</string>
     <string name="settings_crash_reports_summary">Читайте сохранённые отчёты о сбоях и делитесь ими</string>
     <string name="settings_content_language_summary">Язык поиска и рекомендаций YouTube Music</string>
     <string name="settings_content_country_summary">Регион для хит-парадов и рекомендаций YouTube Music</string>
@@ -2984,7 +2981,7 @@
     <string name="settings_mini_player_progress_summary">Показывать ход воспроизведения вокруг обложки мини-плеера</string>
     <string name="settings_normalization_summary">Выравнивать громкость песен, чтобы избежать резких перепадов</string>
     <string name="settings_loudness_target_summary">Задайте целевую громкость при включённой нормализации звука</string>
-    <string name="settings_stop_on_close_summary">Останавливать воспроизведение при смахивании Metrolist из недавних приложений. На Android TV воспроизведение также приостанавливается при выходе из приложения.</string>
+    <string name="settings_stop_on_close_summary">Останавливать воспроизведение при смахивании Meld из недавних приложений. На Android TV воспроизведение также приостанавливается при выходе из приложения.</string>
     <string name="settings_screen_awake_summary">Выберите, будет ли плеер или текст песни удерживать экран включённым</string>
     <string name="settings_translation_mode_summary">Переводить слова или записывать их произношение в целевой системе письма</string>
     <string name="settings_translation_provider_summary">Выберите сервис для перевода текстов</string>
@@ -3003,7 +3000,7 @@
     <string name="settings_reset_download_folder_summary">Использовать папку по умолчанию для скачанных песен</string>
     <string name="settings_diagnostic_logs_summary">Читайте и копируйте журнал диагностики приложения</string>
     <string name="settings_log_directory_summary">Просматривайте сохранённые журналы в файловом менеджере</string>
-    <string name="settings_check_releases_summary">Проверьте наличие новой версии Metrolist на GitHub</string>
+    <string name="settings_check_releases_summary">Проверьте наличие новой версии Meld на GitHub</string>
     <string name="settings_share_apk_summary">Поделиться пакетом установленного приложения как файлом</string>
     <string name="settings_system_font_summary">Использовать шрифт операционной системы</string>
     <string name="settings_thumbnail_shape_summary">Выберите форму обложек в развёрнутом плеере</string>
@@ -3027,17 +3024,17 @@
     <string name="ai_translation_failed_invalid">ИИ-перевод не удался: недопустимый ответ от сервера</string>
     <string name="ai_translation_failed_incomplete">ИИ-перевод не удался: неполный ответ от сервера</string>
     <string name="ai_setup_summary">Читайте тексты песен на вашем языке. Бесплатно и без аккаунта.</string>
-    <string name="ai_setup_intro">Metrolist может показывать перевод под каждой строкой песни. ИИ создаёт его во время прослушивания.</string>
+    <string name="ai_setup_intro">Meld может показывать перевод под каждой строкой песни. ИИ создаёт его во время прослушивания.</string>
     <string name="ai_setup_language">Переводить на</string>
-    <string name="ai_setup_free_facts">Это бесплатно, и аккаунт не нужен. Metrolist отправляет текст песни в онлайн-сервис ИИ %1$s, который может его хранить.</string>
-    <string name="ai_setup_openrouter_facts">Вы вошли в OpenRouter. В бесплатном аккаунте доступно около %1$d запросов в день, и на длинную песню может уйти несколько. Metrolist отправляет текст песни в OpenRouter, который передаёт его ИИ-компании, а та может его хранить.</string>
+    <string name="ai_setup_free_facts">Это бесплатно, и аккаунт не нужен. Meld отправляет текст песни в онлайн-сервис ИИ %1$s, который может его хранить.</string>
+    <string name="ai_setup_openrouter_facts">Вы вошли в OpenRouter. В бесплатном аккаунте доступно около %1$d запросов в день, и на длинную песню может уйти несколько. Meld отправляет текст песни в OpenRouter, который передаёт его ИИ-компании, а та может его хранить.</string>
     <string name="ai_setup_turn_on">Включить перевод</string>
     <string name="ai_setup_checking">Проверка работы…</string>
     <string name="ai_setup_use_openrouter">Использовать аккаунт OpenRouter</string>
     <string name="ai_setup_use_free">Использовать бесплатный сервис без аккаунта</string>
-    <string name="ai_setup_openrouter_intro">OpenRouter — это сайт, который даёт приложениям доступ к ИИ. Чтобы подключить его к Metrolist:</string>
+    <string name="ai_setup_openrouter_intro">OpenRouter — это сайт, который даёт приложениям доступ к ИИ. Чтобы подключить его к Meld:</string>
     <string name="ai_setup_openrouter_step_open">1. Откройте OpenRouter в браузере и войдите или создайте бесплатный аккаунт.</string>
-    <string name="ai_setup_openrouter_step_copy">2. Разрешите доступ для Metrolist. После этого OpenRouter покажет код. Скопируйте его.</string>
+    <string name="ai_setup_openrouter_step_copy">2. Разрешите доступ для Meld. После этого OpenRouter покажет код. Скопируйте его.</string>
     <string name="ai_setup_openrouter_step_paste">3. Вернитесь сюда и вставьте код.</string>
     <string name="ai_setup_openrouter_open">Открыть OpenRouter</string>
     <string name="ai_setup_openrouter_open_again">Открыть OpenRouter снова</string>

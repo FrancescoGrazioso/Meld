@@ -122,10 +122,10 @@
     <string name="onboarding_welcome_description">پہلی بار سننے سے پہلے رازداری اور سسٹم کی اجازتیں ترتیب دیں۔</string>
     <string name="onboarding_welcome_privacy_description">پہلی بار سننے سے پہلے اپنی رازداری کی ترجیحات طے کریں۔</string>
     <string name="onboarding_migration_title">آپ کی v13 لائبریری یہاں ہے</string>
-    <string name="onboarding_migration_description">ہمیں Metrolist کا ایک الگ ڈیٹابیس ملا ہے۔ پلے لسٹس، سرگزشت، پسند کردہ گانے اور لائبریری کا ڈیٹا اسی جگہ منتقل کریں۔ منتقلی ناکام ہونے پر آپ اصل ڈیٹابیس بحال کر سکتے ہیں۔</string>
+    <string name="onboarding_migration_description">ہمیں Meld کا ایک الگ ڈیٹابیس ملا ہے۔ پلے لسٹس، سرگزشت، پسند کردہ گانے اور لائبریری کا ڈیٹا اسی جگہ منتقل کریں۔ منتقلی ناکام ہونے پر آپ اصل ڈیٹابیس بحال کر سکتے ہیں۔</string>
     <string name="onboarding_migration_complete_title">آپ کا اکاؤنٹ منتقل ہو گیا</string>
-    <string name="onboarding_migration_complete_description">آپ کا اکاؤنٹ، پلے لسٹس، سرگزشت، پسند کردہ گانے اور لائبریری کا ڈیٹا Metrolist کے اس ورژن میں تیار ہیں۔</string>
-    <string name="onboarding_crash_reports_title">Metrolist کو بہتر بنانے میں مدد کریں</string>
+    <string name="onboarding_migration_complete_description">آپ کا اکاؤنٹ، پلے لسٹس، سرگزشت، پسند کردہ گانے اور لائبریری کا ڈیٹا Meld کے اس ورژن میں تیار ہیں۔</string>
+    <string name="onboarding_crash_reports_title">Meld کو بہتر بنانے میں مدد کریں</string>
     <string name="onboarding_crash_reports_description">مسائل تلاش کرنے اور حل کرنے میں ہماری مدد کے لیے Sentry کے ذریعے اختیاری تشخیصی معلومات شیئر کریں۔ آپ اسے کسی بھی وقت ترتیبات میں تبدیل کر سکتے ہیں۔</string>
     <string name="onboarding_notifications_title">اطلاعات کی اجازت دیں</string>
     <string name="onboarding_notifications_description">پلے بیک اور ڈاؤن لوڈز کے لیے اطلاعات فعال کریں۔</string>
@@ -141,7 +141,7 @@
     <string name="onboarding_finish_title">سب تیار ہے</string>
     <string name="onboarding_finish_description">سیٹ اپ مکمل ہو گیا۔ سننا شروع کریں یا پہلے اپنا اکاؤنٹ اور ڈیٹا لے آئیں۔</string>
     <string name="onboarding_restore_backup">بیک اپ سے بحال کریں</string>
-    <string name="onboarding_settings_hint">Metrolist کو اپنی مرضی کے مطابق بنانے کے لیے اوپر دائیں جانب مینو سے ترتیبات کھولیں۔</string>
+    <string name="onboarding_settings_hint">Meld کو اپنی مرضی کے مطابق بنانے کے لیے اوپر دائیں جانب مینو سے ترتیبات کھولیں۔</string>
     <string name="onboarding_no_saved_accounts">کوئی منسلک اکاؤنٹ نہیں ملا۔</string>
     <string name="onboarding_account_picture">%1$s کی پروفائل تصویر</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -162,7 +162,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist کا بیک اپ بحال کریں</string>
+    <string name="onboarding_backup_picker_title">Meld کا بیک اپ بحال کریں</string>
     <string name="onboarding_backup_picker_error">بیک اپ منتخب کرنے کی ونڈو نہیں کھل سکی: %1$s</string>
     <string name="onboarding_backup_restore_failed">بحالی ناکام ہو گئی: %1$s</string>
     <!-- Desktop: misc -->
@@ -194,7 +194,7 @@
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">پلے لسٹ کی درآمد کی پیش رفت</string>
-    <string name="startup_error_title">Metrolist شروع کرنے میں خرابی</string>
+    <string name="startup_error_title">Meld شروع کرنے میں خرابی</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

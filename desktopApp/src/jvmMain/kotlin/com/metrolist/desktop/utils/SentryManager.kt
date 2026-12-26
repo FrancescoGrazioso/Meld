@@ -111,6 +111,7 @@ internal fun configureDesktopSentry(
     options: SentryOptions,
     release: String,
     environment: String,
+    dsn: String = BuildConfig.SENTRY_DSN,
 ) {
     options.dsn = dsn
     options.sampleRate = 1.0

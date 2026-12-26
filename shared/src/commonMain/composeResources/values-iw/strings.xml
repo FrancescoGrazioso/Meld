@@ -297,10 +297,10 @@
     <string name="onboarding_welcome_description">יש להגדיר פרטיות והרשאות מערכת לפני ההאזנה הראשונה.</string>
     <string name="onboarding_welcome_privacy_description">הגדר את העדפות הפרטיות שלך לפני ההאזנה הראשונה.</string>
     <string name="onboarding_migration_title">הספרייה שלך מגרסה 13 כאן</string>
-    <string name="onboarding_migration_description">מצאנו מסד נתונים עצמאי של Metrolist. אפשר להעביר את הפלייליסטים, ההיסטוריה, הלייקים ונתוני הספרייה במקום. ניתן לשחזר את מסד הנתונים המקורי אם ההעברה תיכשל.</string>
+    <string name="onboarding_migration_description">מצאנו מסד נתונים עצמאי של Meld. אפשר להעביר את הפלייליסטים, ההיסטוריה, הלייקים ונתוני הספרייה במקום. ניתן לשחזר את מסד הנתונים המקורי אם ההעברה תיכשל.</string>
     <string name="onboarding_migration_complete_title">החשבון שלך הועבר</string>
-    <string name="onboarding_migration_complete_description">החשבון, הפלייליסטים, ההיסטוריה, הלייקים ונתוני הספרייה שלך מוכנים לשימוש בגרסה הזו של Metrolist.</string>
-    <string name="onboarding_crash_reports_title">עזרו לשפר את Metrolist</string>
+    <string name="onboarding_migration_complete_description">החשבון, הפלייליסטים, ההיסטוריה, הלייקים ונתוני הספרייה שלך מוכנים לשימוש בגרסה הזו של Meld.</string>
+    <string name="onboarding_crash_reports_title">עזרו לשפר את Meld</string>
     <string name="onboarding_crash_reports_description">אפשר לשתף נתוני אבחון דרך Sentry כדי לעזור לנו למצוא ולתקן בעיות. ניתן לשנות זאת בכל עת בהגדרות.</string>
     <string name="onboarding_notifications_title">אישור התראות</string>
     <string name="onboarding_notifications_description">אפשר להפעיל התראות על השמעה והורדות.</string>
@@ -316,7 +316,7 @@
     <string name="onboarding_finish_title">הכול מוכן</string>
     <string name="onboarding_finish_description">ההגדרה הושלמה. אפשר להתחיל להאזין, או להעביר קודם את החשבון והנתונים שלך.</string>
     <string name="onboarding_restore_backup">שחזור מגיבוי</string>
-    <string name="onboarding_settings_hint">כדי להתאים את Metrolist, יש לפתוח את ההגדרות מהתפריט בפינה הימנית העליונה.</string>
+    <string name="onboarding_settings_hint">כדי להתאים את Meld, יש לפתוח את ההגדרות מהתפריט בפינה הימנית העליונה.</string>
     <string name="onboarding_no_saved_accounts">לא נמצאו חשבונות מקושרים.</string>
     <string name="onboarding_account_picture">תמונת הפרופיל של %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -337,7 +337,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">שחזור גיבוי של Metrolist</string>
+    <string name="onboarding_backup_picker_title">שחזור גיבוי של Meld</string>
     <string name="onboarding_backup_picker_error">לא ניתן לפתוח את בורר הגיבוי: %1$s</string>
     <string name="onboarding_backup_restore_failed">השחזור נכשל: %1$s</string>
     <!-- Desktop: misc -->
@@ -372,7 +372,7 @@
     <string name="imported_playlist">רשימת השמעה מיובאת</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">התקדמות ייבוא פלייליסטים</string>
-    <string name="startup_error_title">שגיאה בהפעלת Metrolist</string>
+    <string name="startup_error_title">שגיאה בהפעלת Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

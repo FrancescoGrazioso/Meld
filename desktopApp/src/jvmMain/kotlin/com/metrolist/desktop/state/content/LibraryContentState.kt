@@ -165,7 +165,7 @@ object LibraryContentState {
         savePlaylistCover(
             database,
             GlobalYouTubeRepository.instance,
-            File(XdgUtils.getXdgDataHome(), "metrolist/playlist_covers"),
+            File(XdgUtils.getXdgDataHome(), "meld/playlist_covers"),
             playlist,
             image,
             uploadToYouTube,

@@ -1527,7 +1527,7 @@
     <string name="automatic_backup_restore_empty">No automatic backups are available.</string>
     <string name="automatic_backup_restore_desc">Choose a saved automatic backup to restore.</string>
     <!-- Translators: Title of the Backup & Restore option that adds a Metrolist backup from another device to the current library. -->
-    <string name="metrolist_merge_title">Merge a Metrolist backup</string>
+    <string name="metrolist_merge_title">Merge a Meld backup</string>
     <!-- Translators: Supporting text beneath the merge option in the Backup & Restore. -->
     <string name="metrolist_merge_desc">Add the likes, playlists, followed artists, saved albums and listening history from another device. Your current library and settings stay.</string>
     <!-- Translators: Title of the Backup & Restore option that imports a backup made by a different YouTube Music app. -->
@@ -2040,7 +2040,7 @@
     <string name="device_connect_pair_code_accessibility">Pairing code: %1$s</string>
     <string name="device_connect_waiting_peer">Waiting for the other device…</string>
     <string name="device_connect_forget">Forget</string>
-    <string name="device_connect_forget_failed">Could not save that the device was forgotten. Reopen Metrolist and check that it is no longer paired.</string>
+    <string name="device_connect_forget_failed">Could not save that the device was forgotten. Reopen Meld and check that it is no longer paired.</string>
     <string name="device_connect_forget_message">This device must be paired again before it can reconnect.</string>
     <string name="device_connect_offline">Offline</string>
     <string name="device_connect_device_type_android_phone">Android phone</string>
@@ -2194,7 +2194,7 @@
     <!-- Translators: Imperative action label for translation enable in the AI lyrics translation settings. -->
     <string name="ai_translation_enable">Translate lyrics</string>
     <!-- Translators: Supporting text beneath the translation enable option in the AI lyrics translation settings. -->
-    <string name="ai_translation_enable_online_description">Show lyrics in your language below the original words. Metrolist sends the words of the song to an online AI service.</string>
+    <string name="ai_translation_enable_online_description">Show lyrics in your language below the original words. Meld sends the words of the song to an online AI service.</string>
     <!-- Translators: Option or section label for translation mode literal in the AI lyrics translation settings. -->
     <string name="ai_translation_mode_literal">Translation</string>
     <!-- Translators: Option or section label for translation mode transcribed in the AI lyrics translation settings. -->
@@ -3491,7 +3491,7 @@
     <string name="cast_stream_port_unavailable">Could not open a local streaming port for casting. Check that this network is available.</string>
     <string name="cast_stream_unreachable">The speaker has not requested the audio stream. Check that your firewall allows incoming streaming connections from the speaker and that both devices are on the same network.</string>
     <!-- Translators: Error when a Sonos speaker refuses control. The path names menus in the Sonos app. -->
-    <string name="cast_sonos_upnp_disabled">Sonos is blocking Metrolist. In the Sonos app, open Account &gt; Privacy &amp; Security &gt; Connection Security and turn on UPnP.</string>
+    <string name="cast_sonos_upnp_disabled">Sonos is blocking Meld. In the Sonos app, open Account &gt; Privacy &amp; Security &gt; Connection Security and turn on UPnP.</string>
     <!-- Translators: Shown when another app or a TV starts playing on the speaker Metrolist was casting to. -->
     <string name="cast_receiver_taken_over">Casting ended because something else started playing on this speaker.</string>
     <!-- Translators: Label for FCast in the Cast device dialog. -->
@@ -3523,7 +3523,7 @@
     <!-- Translators: %1$s is the name of a server such as Music Assistant. -->
     <string name="sendspin_choose_input_title">Connected to %1$s</string>
     <!-- Translators: %1$s is the name of a server such as Music Assistant. Live inputs are devices that send audio to the server. -->
-    <string name="sendspin_choose_input">To hear your music, play Metrolist from the live inputs in %1$s.</string>
+    <string name="sendspin_choose_input">To hear your music, play Meld from the live inputs in %1$s.</string>
     <!-- Translators: Supporting text beneath the google cast option; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for romanize as main in the lyrics. -->
     <!-- Translators: Heading for syllable in the lyrics romanization settings. -->
@@ -3735,7 +3735,7 @@
 
     <!-- Crash Handler -->
     <!-- Translators: Heading for crash in the crash reporting. -->
-    <string name="crash_title" translatable="false">Metrolist crashed</string>
+    <string name="crash_title" translatable="false">Meld crashed</string>
     <!-- Translators: Supporting text beneath the crash option in the crash reporting. -->
     <string name="crash_description" translatable="false">Restart to keep listening. To help us fix this, share the log or its link, not a screenshot.</string>
     <!-- Translators: Imperative action label for share logs in the crash reporting. -->
@@ -6085,19 +6085,19 @@
     <string name="ai_translation_failed_invalid">AI translation failed: invalid response</string>
     <string name="ai_translation_failed_incomplete">AI translation failed: incomplete response</string>
     <string name="ai_setup_summary">Read lyrics in your language. Free, no account needed.</string>
-    <string name="ai_setup_intro">Metrolist can show a translation below each line of a song. AI writes it while you listen.</string>
+    <string name="ai_setup_intro">Meld can show a translation below each line of a song. AI writes it while you listen.</string>
     <string name="ai_setup_language">Translate into</string>
     <!-- Translators: %1$s is the name of the online AI service. -->
-    <string name="ai_setup_free_facts">It is free, and you do not need an account. Metrolist sends the words of the song to %1$s, an online AI service, which may keep them.</string>
+    <string name="ai_setup_free_facts">It is free, and you do not need an account. Meld sends the words of the song to %1$s, an online AI service, which may keep them.</string>
     <!-- Translators: %1$d is the number of free requests per day. -->
-    <string name="ai_setup_openrouter_facts">You are signed in to OpenRouter. A free account can make about %1$d requests a day, and a long song can use more than one. Metrolist sends the words of the song to OpenRouter, which passes them to an AI company that may keep them.</string>
+    <string name="ai_setup_openrouter_facts">You are signed in to OpenRouter. A free account can make about %1$d requests a day, and a long song can use more than one. Meld sends the words of the song to OpenRouter, which passes them to an AI company that may keep them.</string>
     <string name="ai_setup_turn_on">Turn on translation</string>
     <string name="ai_setup_checking">Checking that it works…</string>
     <string name="ai_setup_use_openrouter">Use an OpenRouter account instead</string>
     <string name="ai_setup_use_free">Use the free service without an account</string>
-    <string name="ai_setup_openrouter_intro">OpenRouter is a website that gives apps access to AI. To connect it with Metrolist:</string>
+    <string name="ai_setup_openrouter_intro">OpenRouter is a website that gives apps access to AI. To connect it with Meld:</string>
     <string name="ai_setup_openrouter_step_open">1. Open OpenRouter in your browser and sign in, or create a free account.</string>
-    <string name="ai_setup_openrouter_step_copy">2. Allow access for Metrolist. OpenRouter then shows you a code. Copy it.</string>
+    <string name="ai_setup_openrouter_step_copy">2. Allow access for Meld. OpenRouter then shows you a code. Copy it.</string>
     <string name="ai_setup_openrouter_step_paste">3. Come back here and paste the code.</string>
     <string name="ai_setup_openrouter_open">Open OpenRouter</string>
     <string name="ai_setup_openrouter_open_again">Open OpenRouter again</string>

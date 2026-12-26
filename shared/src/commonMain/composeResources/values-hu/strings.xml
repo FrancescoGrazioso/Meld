@@ -286,10 +286,10 @@
     <string name="onboarding_welcome_description">Állítsd be az adatvédelmet és a rendszerengedélyeket az első zenehallgatás előtt.</string>
     <string name="onboarding_welcome_privacy_description">Az első zenehallgatás előtt állítsd be az adatvédelmi beállításaidat.</string>
     <string name="onboarding_migration_title">Itt van a v13-as könyvtárad</string>
-    <string name="onboarding_migration_description">Találtunk egy önálló Metrolist-adatbázist. Helyben áttelepítheted a lejátszásilistákat, előzményeket, kedveléseket és könyvtáradatokat. Ha az áttelepítés sikertelen, visszaállíthatod az eredeti adatbázist.</string>
+    <string name="onboarding_migration_description">Találtunk egy önálló Meld-adatbázist. Helyben áttelepítheted a lejátszásilistákat, előzményeket, kedveléseket és könyvtáradatokat. Ha az áttelepítés sikertelen, visszaállíthatod az eredeti adatbázist.</string>
     <string name="onboarding_migration_complete_title">A fiókod áttelepítése megtörtént</string>
-    <string name="onboarding_migration_complete_description">A fiókod, lejátszásilistáid, előzményeid, kedveléseid és könyvtáradataid készen állnak a Metrolist ezen verziójában.</string>
-    <string name="onboarding_crash_reports_title">Segíts a Metrolist fejlesztésében</string>
+    <string name="onboarding_migration_complete_description">A fiókod, lejátszásilistáid, előzményeid, kedveléseid és könyvtáradataid készen állnak a Meld ezen verziójában.</string>
+    <string name="onboarding_crash_reports_title">Segíts a Meld fejlesztésében</string>
     <string name="onboarding_crash_reports_description">Önkéntesen megoszthatsz diagnosztikai adatokat a Sentryn keresztül, hogy segíts a problémák felderítésében és javításában. Ezt bármikor módosíthatod a Beállításokban.</string>
     <string name="onboarding_notifications_title">Értesítések engedélyezése</string>
     <string name="onboarding_notifications_description">Engedélyezd a lejátszásról és letöltésekről szóló értesítéseket.</string>
@@ -305,7 +305,7 @@
     <string name="onboarding_finish_title">Minden készen áll</string>
     <string name="onboarding_finish_description">A beállítás kész. Kezdj el zenét hallgatni, vagy előbb hozd át a fiókodat és az adataidat.</string>
     <string name="onboarding_restore_backup">Visszaállítás biztonsági mentésből</string>
-    <string name="onboarding_settings_hint">A Metrolist testreszabásához nyisd meg a Beállításokat a jobb felső menüből.</string>
+    <string name="onboarding_settings_hint">A Meld testreszabásához nyisd meg a Beállításokat a jobb felső menüből.</string>
     <string name="onboarding_no_saved_accounts">Nem találhatók összekapcsolt fiókok.</string>
     <string name="onboarding_account_picture">%1$s profilképe</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -326,7 +326,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist biztonsági mentésének visszaállítása</string>
+    <string name="onboarding_backup_picker_title">Meld biztonsági mentésének visszaállítása</string>
     <string name="onboarding_backup_picker_error">Nem sikerült megnyitni a biztonsági mentés kiválasztóját: %1$s</string>
     <string name="onboarding_backup_restore_failed">A visszaállítás sikertelen: %1$s</string>
     <!-- Desktop: misc -->
@@ -361,7 +361,7 @@
     <string name="imported_playlist">Importált lejátszási lista</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Lejátszásilisták importálásának állapota</string>
-    <string name="startup_error_title">Hiba a Metrolist indításakor</string>
+    <string name="startup_error_title">Hiba a Meld indításakor</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

@@ -1003,7 +1003,7 @@
     <string name="onboarding_finish_title">सबै तयार छ</string>
     <string name="onboarding_finish_description">सेटअप पूरा भयो। सुन्न सुरु गर्नुहोस् वा पहिले आफ्नो खाता र डेटा ल्याउनुहोस्।</string>
     <string name="onboarding_restore_backup">ब्याकअपबाट पुनर्स्थापना गर्नुहोस्</string>
-    <string name="onboarding_settings_hint">Metrolist लाई आफूअनुकूल बनाउन माथिल्लो दायाँपट्टिको मेनुबाट सेटिङ्स खोल्नुहोस्।</string>
+    <string name="onboarding_settings_hint">Meld लाई आफूअनुकूल बनाउन माथिल्लो दायाँपट्टिको मेनुबाट सेटिङ्स खोल्नुहोस्।</string>
     <string name="onboarding_no_saved_accounts">कुनै जोडिएका खाताहरू भेटिएनन्।</string>
     <string name="onboarding_account_picture">%1$s को प्रोफाइल तस्बिर</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -1029,7 +1029,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Metrolist ब्याकअप पुनर्स्थापना गर्नुहोस्</string>
+    <string name="onboarding_backup_picker_title">Meld ब्याकअप पुनर्स्थापना गर्नुहोस्</string>
     <string name="onboarding_backup_picker_error">ब्याकअप छनोट गर्ने विन्डो खोल्न सकिएन: %1$s</string>
     <string name="onboarding_backup_restore_failed">पुनर्स्थापना असफल भयो: %1$s</string>
     <!-- Desktop: misc -->

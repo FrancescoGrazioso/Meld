@@ -142,7 +142,7 @@
     <string name="save">Tallenna</string>
     <string name="edit_playlist">Muokkaa soittolistaa</string>
     <string name="edit_playlist_cover">Muokkaa soittolistan kuvaa</string>
-    <string name="playlist_cover_local">Vain Metrolistissa</string>
+    <string name="playlist_cover_local">Vain Meldissa</string>
     <string name="playlist_cover_local_description">Vaihda kansikuvaa tällä laitteella vaihtamatta sitä Youtube Musicissa.</string>
     <string name="playlist_cover_youtube">Synkronoi Youtube Musicin kanssa</string>
     <string name="edit_playlist_cover_note">Tililläsi täytyy olla puhelinnumero ja sen täytyy olla todennettu Youtube Musicissa vaihtaaksesi soittolistan kuvan</string>
@@ -465,8 +465,6 @@
     <string name="theme_palette_fruit_salad">Fruit salad (Hedelmäsalaatti)</string>
     <string name="theme_palette_monochrome">Monochrome (Harmaasävy)</string>
     <string name="theme_palette_neutral">Neutral (Neutraali)</string>
-    <string name="app_icon_original">Alkuperäinen</string>
-    <string name="app_icon_static">Static</string>
     <string name="app_font_choose">Valitse fonttitiedosto</string>
     <string name="app_font_picker_desc">Valitse TTF- tai OTF-tiedosto. Meld kopioi sen omaan sovellustallennustilaansa.</string>
     <string name="app_font_system">Järjestelmän oletus</string>
@@ -669,7 +667,7 @@
     <string name="automatic_backup_daily">Joka päivä</string>
     <string name="automatic_backup_weekly">Joka viikko</string>
     <string name="automatic_backup_monthly">Joka kuukausi</string>
-    <string name="automatic_backup_location">Varmuuskopiot säilytetään tällä laitteella. Mobiilikäyttöjärjestelmät saattavat lykätä varmuuskopiointia. Tietokoneella varmuuskopioita luodaan vain Metrolistin ollessa auki.</string>
+    <string name="automatic_backup_location">Varmuuskopiot säilytetään tällä laitteella. Mobiilikäyttöjärjestelmät saattavat lykätä varmuuskopiointia. Tietokoneella varmuuskopioita luodaan vain Meldin ollessa auki.</string>
     <string name="automatic_backup_restore">Palauta automaattinen varmuuskopio</string>
     <string name="automatic_backup_restore_empty">Ei automaattisia varmuuskopioita saatavilla.</string>
     <string name="automatic_backup_restore_desc">Valitse palautettava automaattinen varmuuskopio.</string>
@@ -1399,7 +1397,7 @@
     <string name="play_pause">Toista/pysäytä</string>
     <string name="next">Seuraava</string>
     <string name="not_playing">Mikään ei soi</string>
-    <string name="tap_to_play">Klikkaa avataksesi Metrolistin</string>
+    <string name="tap_to_play">Klikkaa avataksesi Meldin</string>
     <string name="widget_description">Musiikkisoitinwidgetti ohjaimilla</string>
     <string name="turntable_widget_description">Pyöreä kansikuvawidgetti ohjaimilla</string>
     <string name="widget_music_player">Soitin</string>
@@ -1508,7 +1506,7 @@
     <string name="onboarding_finish_description">Käyttöönotto valmistui. Ala kuuntelemaan tai tuo ensin tilisi ja tietosi.</string>
     <string name="finish">Lopeta</string>
     <string name="onboarding_restore_backup">Tuo varmuuskopio</string>
-    <string name="onboarding_settings_hint">Muuta Metrolistin asetuksia oikean yläkulman valikosta.</string>
+    <string name="onboarding_settings_hint">Muuta Meldin asetuksia oikean yläkulman valikosta.</string>
     <string name="onboarding_no_saved_accounts">Yhdistettyjä tilejä ei löytynyt.</string>
     <string name="onboarding_account_picture">%1$s-profiilikuva</string>
     <string name="migrated">Tuotu</string>
@@ -2057,7 +2055,7 @@
     <string name="import_error_no_library_matches">Yhdellekään kappaleelle ei löytynyt vastaavuuksia</string>
     <string name="import_error_generic">Tuonti epäonnistui</string>
     <string name="import_source_youtube_music">Youtube Music</string>
-    <string name="startup_error_title">Metrolistin käynnistysvirhe</string>
+    <string name="startup_error_title">Meldin käynnistysvirhe</string>
     <!-- Player control button labels -->
     <string name="video_viewer">Videosoitin</string>
     <string name="subtitles">Tekstitykset</string>
@@ -2149,7 +2147,7 @@
     <string name="no_device_connected">Ei yhdistettyjä laitteita</string>
     <string name="no_other_devices_nearby">Lähistöltä ei löydetty muita laitteita</string>
     <string name="no_device_found">Laitteita ei löytynyt</string>
-    <string name="no_compatible_devices">Google Cast-, FCast-, DLNA- tai Metrolist-yhteensopivia laiteita ei löytynyt.</string>
+    <string name="no_compatible_devices">Google Cast-, FCast-, DLNA- tai Meld-yhteensopivia laiteita ei löytynyt.</string>
     <string name="playlist_order_original">Soittolistan järjestys</string>
     <string name="show_player_cast_button">Suoratoistopainike</string>
     <string name="show_player_video_button">Äänen ja videon valitsin</string>
@@ -2172,7 +2170,7 @@
     <string name="no_match_found">Vastaavuuksia ei löytynyt</string>
     <string name="recognition_error">Tunnistusvirhe</string>
     <string name="try_again">Yritä uudelleen</string>
-    <string name="play_on_app">Toista Metrolistillä</string>
+    <string name="play_on_app">Toista Meldillä</string>
     <string name="re_listen">Nauhoita uudelleen</string>
     <!-- About screen -->
     <string name="stands_with_palestine">Tämä projekti tukee Palestiinaa</string>

@@ -124,10 +124,10 @@
     <string name="onboarding_welcome_description">Indstil privatliv og systemtilladelser, før du lytter første gang.</string>
     <string name="onboarding_welcome_privacy_description">Indstil dine privatlivspræferencer, før du lytter første gang.</string>
     <string name="onboarding_migration_title">Dit v13-bibliotek er her</string>
-    <string name="onboarding_migration_description">Vi fandt en selvstændig Metrolist-database. Overfør afspilningslister, historik, sange, du synes om, og biblioteksdata på stedet. Du kan gendanne den oprindelige database, hvis overførslen mislykkes.</string>
+    <string name="onboarding_migration_description">Vi fandt en selvstændig Meld-database. Overfør afspilningslister, historik, sange, du synes om, og biblioteksdata på stedet. Du kan gendanne den oprindelige database, hvis overførslen mislykkes.</string>
     <string name="onboarding_migration_complete_title">Din konto er overført</string>
-    <string name="onboarding_migration_complete_description">Din konto, dine afspilningslister, din historik, dine sange, du synes om, og dine biblioteksdata er klar i denne version af Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Hjælp med at forbedre Metrolist</string>
+    <string name="onboarding_migration_complete_description">Din konto, dine afspilningslister, din historik, dine sange, du synes om, og dine biblioteksdata er klar i denne version af Meld.</string>
+    <string name="onboarding_crash_reports_title">Hjælp med at forbedre Meld</string>
     <string name="onboarding_crash_reports_description">Del valgfrie diagnosticeringsdata via Sentry for at hjælpe os med at finde og løse problemer. Du kan til enhver tid ændre dette i Indstillinger.</string>
     <string name="onboarding_notifications_title">Tillad notifikationer</string>
     <string name="onboarding_notifications_description">Aktivér notifikationer om afspilning og downloads.</string>
@@ -143,7 +143,7 @@
     <string name="onboarding_finish_title">Alt er klar</string>
     <string name="onboarding_finish_description">Opsætningen er færdig. Begynd at lytte, eller overfør først din konto og dine data.</string>
     <string name="onboarding_restore_backup">Gendan fra sikkerhedskopi</string>
-    <string name="onboarding_settings_hint">Åbn Indstillinger fra menuen øverst til højre for at tilpasse Metrolist.</string>
+    <string name="onboarding_settings_hint">Åbn Indstillinger fra menuen øverst til højre for at tilpasse Meld.</string>
     <string name="onboarding_no_saved_accounts">Der blev ikke fundet nogen tilknyttede konti.</string>
     <string name="onboarding_account_picture">Profilbillede for %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -164,7 +164,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Gendan Metrolist-sikkerhedskopi</string>
+    <string name="onboarding_backup_picker_title">Gendan Meld-sikkerhedskopi</string>
     <string name="onboarding_backup_picker_error">Kunne ikke åbne vælgeren til sikkerhedskopier: %1$s</string>
     <string name="onboarding_backup_restore_failed">Gendannelse mislykkedes: %1$s</string>
     <!-- Desktop: misc -->
@@ -196,7 +196,7 @@
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Status for import af afspilningslister</string>
-    <string name="startup_error_title">Fejl ved start af Metrolist</string>
+    <string name="startup_error_title">Fejl ved start af Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

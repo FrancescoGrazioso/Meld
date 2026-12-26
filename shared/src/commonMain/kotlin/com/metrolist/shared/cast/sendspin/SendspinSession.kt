@@ -35,7 +35,7 @@ import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.seconds
 
 internal const val SENDSPIN_DEFAULT_PATH = "/sendspin"
-internal const val SENDSPIN_APP_NAME = "Metrolist"
+internal const val SENDSPIN_APP_NAME = "Meld"
 
 /** The connection, message loop and failure handling that both directions share. */
 internal abstract class SendspinSession(

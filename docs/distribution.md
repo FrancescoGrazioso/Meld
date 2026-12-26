@@ -66,7 +66,7 @@ The source recipe and its check live in `aur/`; `packaging/aur/meld-music-bin/` 
 
 The sandbox includes PipeWire's client library and plugins for native audio output. It includes `glib-networking` and adds its GIO modules to `GIO_EXTRA_MODULES` for WebKitGTK TLS, preserving any existing module paths.
 
-Nix and Arch name the installed desktop entry after its `StartupWMClass`, which equals the [Linux app ID](desktop.md) the window reports. That is `com.metrolist.desktop`, or `Metrolist` for releases up to 14.2.0, so the recipes work with either.
+Nix and Arch install `meld-music.desktop`, matching the AppImage desktop file, `StartupWMClass=meld-music` and the Linux window's `meld-music` app ID. On Linux the technical name is `meld-music` everywhere a name is shared with other software (package, command, desktop entry, window class): `meld` is GNOME's diff tool. The application is still shown as Meld.
 
 The root flake reads `packaging/release.json`, the fixed-output hashes of one stable release. **The file is not in the repository yet**: no release with Linux and macOS packages exists, and until one does `nix run github:FrancescoGrazioso/Meld` stops with the instruction to generate it rather than install something else. After the first such release, copy the generated `nix/packaging/release.json` to `packaging/release.json` and commit it, and again after each later one.
 

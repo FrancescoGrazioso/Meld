@@ -21,6 +21,7 @@ import com.metrolist.desktop.state.content.PodcastState
 import com.metrolist.desktop.state.content.SearchState
 import com.metrolist.desktop.state.playback.PlayerState
 import com.metrolist.shared.generated.resources.history
+import com.meld.spotify.library.refreshSpotifyInLibrary
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.navigation.Screen
 import kotlinx.coroutines.launch
@@ -38,7 +39,11 @@ object LayoutUtils {
             }
 
             Screen.Library -> {
-                { LibraryContentState.fetchLibraryData(force = true) }
+                {
+                    LibraryContentState.fetchLibraryData(force = true)
+                    // Meld: the Spotify part of the Library is fetched again with it.
+                    refreshSpotifyInLibrary()
+                }
             }
 
             Screen.History,

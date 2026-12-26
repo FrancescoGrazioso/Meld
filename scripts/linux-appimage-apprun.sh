@@ -8,7 +8,7 @@ export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
 
 # Entries the user or another tool created stay alone.
 is_own_entry() {
-    [ -f "$1" ] && grep -qx 'X-Metrolist-AppImage=true' "$1"
+    [ -f "$1" ] && grep -qx 'X-Meld-AppImage=true' "$1"
 }
 
 install_desktop_entry() {
@@ -24,14 +24,15 @@ install_desktop_entry() {
     for source in "$APPDIR"/*.desktop; do break; done
     app_id="$(basename "$source" .desktop)"
     target="$data_home/applications/$app_id.desktop"
-    # AppImages up to 14.2.0 named the entry Metrolist.desktop in both channels, and packages still may.
+    # Upstream's AppImages up to 14.2.0 named the entry Metrolist.desktop in both channels. Meld's entry has always
+    # been meld-music.desktop, so every branch below that asks for com.metrolist.desktop never runs here.
     legacy="$data_home/applications/Metrolist.desktop"
     old_ifs="$IFS"
     IFS=:
     for directory in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
         [ "${directory%/}" != "${data_home%/}" ] || continue
         if [ -f "$directory/applications/$app_id.desktop" ] ||
-            { [ "$app_id" = com.metrolist.desktop ] && [ -f "$directory/applications/meld-music.desktop" ]; }; then
+            { [ "$app_id" = com.metrolist.desktop ] && [ -f "$directory/applications/Metrolist.desktop" ]; }; then
             IFS="$old_ifs"
             # A leftover per-user entry of the same name would hide the installed package or Flatpak.
             if is_own_entry "$target"; then rm -f "$target"; fi
@@ -62,7 +63,7 @@ install_desktop_entry() {
                 *) printf '%s\n' "$line" ;;
             esac
         done < "$source" > "$entry" &&
-            printf '%s\n' 'X-meld-music-AppImage=true' >> "$entry"
+            printf '%s\n' 'X-Meld-AppImage=true' >> "$entry"
     } || ! chmod 644 "$entry" || ! mv -f "$entry" "$target"; then
         rm -f "$entry"
         return 1

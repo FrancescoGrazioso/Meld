@@ -150,7 +150,7 @@
     <string name="save">Zapisz</string>
     <string name="edit_playlist">Edytuj playlistę</string>
     <string name="edit_playlist_cover">Edytuj okładkę playlisty</string>
-    <string name="playlist_cover_local">Tylko w Metrolist</string>
+    <string name="playlist_cover_local">Tylko w Meld</string>
     <string name="playlist_cover_local_description">Zmień okładkę playlisty na tym urządzeniu bez wprowadzania zmian w YouTube Music.</string>
     <string name="playlist_cover_youtube">Synchronizuj z YouTube Music</string>
     <string name="edit_playlist_cover_note">Synchronizacja okładki playlisty z YouTube Music wymaga konta Google zweryfikowanego numerem telefonu.</string>
@@ -487,7 +487,6 @@
     <string name="theme_palette_fruit_salad">Owocowa</string>
     <string name="theme_palette_monochrome">Monochromatyczna</string>
     <string name="theme_palette_neutral">Neutralna</string>
-    <string name="app_icon_original">Oryginalna</string>
     <string name="app_icon_aurum_dark">Aurum Dark</string>
     <string name="app_icon_aurum_light">Aurum Light</string>
     <string name="app_icon_haze_dark">Haze Dark</string>
@@ -499,7 +498,6 @@
     <string name="app_icon_neural_synth">Neural Synth</string>
     <string name="app_icon_rainbow_aurora">Rainbow Aurora</string>
     <string name="app_icon_rainbow_spectrum">Rainbow Spectrum</string>
-    <string name="app_icon_static">Static</string>
     <string name="app_icon_zenith_dark">Zenith Dark</string>
     <string name="app_icon_zenith_light">Zenith Light</string>
     <string name="app_icon_gradient_dark">Gradient Dark</string>
@@ -734,7 +732,7 @@
     <string name="automatic_backup_daily">Codziennie</string>
     <string name="automatic_backup_weekly">Co tydzień</string>
     <string name="automatic_backup_monthly">Co miesiąc</string>
-    <string name="automatic_backup_location">Kopie zapasowe pozostają na tym urządzeniu. Mobilne systemy operacyjne mogą opóźniać ich tworzenie. Na komputerach kopie zapasowe są tworzone, gdy aplikacja Metrolist jest otwarta.</string>
+    <string name="automatic_backup_location">Kopie zapasowe pozostają na tym urządzeniu. Mobilne systemy operacyjne mogą opóźniać ich tworzenie. Na komputerach kopie zapasowe są tworzone, gdy aplikacja Meld jest otwarta.</string>
     <string name="automatic_backup_restore">Przywróć automatyczną kopię zapasową</string>
     <string name="automatic_backup_restore_empty">Brak dostępnych automatycznych kopii zapasowych.</string>
     <string name="automatic_backup_restore_desc">Wybierz zapisaną automatyczną kopię zapasową do przywrócenia.</string>
@@ -836,7 +834,7 @@
     <string name="minimum_song_duration">Minimalna długość utworu</string>
     <string name="minimum_song_duration_desc">Ukrywa utwory krótsze niż %1$d s</string>
     <string name="skip_soundproof_artists">Pomijaj muzykę AI za pomocą SoundProof</string>
-    <string name="skip_soundproof_artists_desc">Codziennie pobiera listę SoundProof z GitHuba. Aplikacja Metrolist sprawdza nazwy wykonawców na tym urządzeniu i może pominąć wykonawców o takiej samej nazwie. Dane: NuclearBlox (ODbL 1.0) oraz Soul0verAI autorstwa xoundbyte (CC BY 4.0).</string>
+    <string name="skip_soundproof_artists_desc">Codziennie pobiera listę SoundProof z GitHuba. Aplikacja Meld sprawdza nazwy wykonawców na tym urządzeniu i może pominąć wykonawców o takiej samej nazwie. Dane: NuclearBlox (ODbL 1.0) oraz Soul0verAI autorstwa xoundbyte (CC BY 4.0).</string>
     <string name="block_ai_slop_artists">Ukryj muzykę wygenerowaną przez AI</string>
     <string name="block_ai_slop_artists_desc">Sprawdza w YouTube Music widoczne utwory i ukrywa te oznaczone jako wygenerowane przez AI. Ukrywa też wykonawców z listy Override92/AiSList. Lista na licencji CC BY-NC 4.0 aktualizuje się codziennie i działa offline.</string>
     <!-- Settings: Listen Together -->
@@ -1063,7 +1061,7 @@
     <string name="ai_api_key_optional">Opcjonalny klucz API, darmowe modele działają bez klucza</string>
     <string name="ai_system_prompt_label">Prompt systemowy</string>
     <string name="ai_translation_enable">Tłumacz teksty utworów</string>
-    <string name="ai_translation_enable_online_description">Wyświetla tekst utworu w Twoim języku pod oryginalnym tekstem. Aplikacja Metrolist wysyła tekst utworu do internetowej usługi AI.</string>
+    <string name="ai_translation_enable_online_description">Wyświetla tekst utworu w Twoim języku pod oryginalnym tekstem. Aplikacja Meld wysyła tekst utworu do internetowej usługi AI.</string>
     <string name="ai_translation_mode_literal">Tłumaczenie</string>
     <string name="ai_translation_mode_transcribed">Transkrypcja</string>
     <string name="device_language">Język urządzenia</string>
@@ -1648,7 +1646,7 @@
     <string name="cast_playback_failed">Urządzenie do przesyłania muzyki nie mogło wykonać tej czynności odtwarzania.</string>
     <string name="cast_stream_port_unavailable">Nie udało się otworzyć lokalnego portu do przesyłania dźwięku. Sprawdź, czy sieć jest dostępna.</string>
     <string name="cast_stream_unreachable">Głośnik nie zażądał strumienia audio. Sprawdź, czy zapora sieciowa zezwala na połączenia przychodzące z głośnika w celu przesyłania dźwięku i czy oba urządzenia są w tej samej sieci.</string>
-    <string name="cast_sonos_upnp_disabled">Sonos blokuje aplikację Metrolist. W aplikacji Sonos otwórz Konto > Prywatność i bezpieczeństwo > Bezpieczeństwo połączenia i włącz UPnP.</string>
+    <string name="cast_sonos_upnp_disabled">Sonos blokuje aplikację Meld. W aplikacji Sonos otwórz Konto > Prywatność i bezpieczeństwo > Bezpieczeństwo połączenia i włącz UPnP.</string>
     <string name="cast_receiver_taken_over">Przesyłanie zostało zakończone, ponieważ na tym głośniku zaczęło odtwarzać się coś innego.</string>
     <string name="lyrics_romanize_as_main">Romanizowane teksty jako główne</string>
     <string name="lyrics_romanization_syllable_title">Romanizacja sylab pod słowami</string>
@@ -1850,7 +1848,7 @@
     <string name="playback_error">Błąd odtwarzania</string>
     <string name="spotify_login_title">Zaloguj się do Spotify</string>
     <string name="spotify_login_unavailable">Logowanie do Spotify niedostępne</string>
-    <string name="webview_runtime_unavailable">Nie udało się uruchomić wbudowanej przeglądarki. Zainstaluj lub napraw środowisko Microsoft Edge WebView2 Runtime, a następnie uruchom ponownie aplikację Metrolist.</string>
+    <string name="webview_runtime_unavailable">Nie udało się uruchomić wbudowanej przeglądarki. Zainstaluj lub napraw środowisko Microsoft Edge WebView2 Runtime, a następnie uruchom ponownie aplikację Meld.</string>
     <string name="spotify_session_read_failed">Nie udało się odczytać sesji Spotify.</string>
     <string name="spotify_session_sign_in">Zaloguj się do Spotify, aby kontynuować</string>
     <string name="spotify_login_sign_in">Logowanie do Spotify</string>
@@ -2274,10 +2272,10 @@
     <string name="tray_hide_window">Ukryj okno</string>
     <string name="tray_show_window">Pokaż okno</string>
     <string name="desktop_minimize_to_tray">Minimalizuj do zasobnika</string>
-    <string name="desktop_minimize_to_tray_desc">Zamknięcie okna zminimalizuje aplikację Metrolist do zasobnika systemowego</string>
+    <string name="desktop_minimize_to_tray_desc">Zamknięcie okna zminimalizuje aplikację Meld do zasobnika systemowego</string>
     <string name="desktop_tray_toggle_on_click">Ukryj lub pokaż po kliknięciu ikony w zasobniku</string>
-    <string name="desktop_tray_toggle_on_click_desc">Kliknięcie lewym przyciskiem myszy ikony w zasobniku otworzy lub zamknie okno aplikacji Metrolist</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Kliknięcie prawym przyciskiem myszy ikony na pasku menu otworzy lub zamknie okno aplikacji Metrolist</string>
+    <string name="desktop_tray_toggle_on_click_desc">Kliknięcie lewym przyciskiem myszy ikony w zasobniku otworzy lub zamknie okno aplikacji Meld</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Kliknięcie prawym przyciskiem myszy ikony na pasku menu otworzy lub zamknie okno aplikacji Meld</string>
     <string name="desktop_show_taskbar_progress">Pokaż postęp odtwarzania na pasku zadań</string>
     <string name="desktop_show_taskbar_progress_desc">Wyświetla postęp bieżącego utworu na ikonie na pasku zadań</string>
     <string name="tray_show_miniplayer">Pokaż miniodtwarzacz</string>
@@ -2286,7 +2284,7 @@
     <string name="tray_quit_metrolist">Wyjdź z Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Zaloguj się na konto Discord</string>
-    <string name="discord_continue_in_browser">Dokończ logowanie do Discorda w przeglądarce. Po zakończeniu wróć do aplikacji Metrolist.</string>
+    <string name="discord_continue_in_browser">Dokończ logowanie do Discorda w przeglądarce. Po zakończeniu wróć do aplikacji Meld.</string>
     <string name="discord_open_browser_again">Otwórz ponownie</string>
     <string name="discord_browser_open_failed">Nie udało się otworzyć przeglądarki. Spróbuj otworzyć ją ponownie.</string>
     <string name="discord_sign_in_unavailable">Logowanie do Discorda niedostępne</string>
@@ -2533,7 +2531,7 @@
     <string name="no_device_connected">Brak połączonych urządzeń</string>
     <string name="no_other_devices_nearby">Brak urządzeń w pobliżu</string>
     <string name="no_device_found">Nie znaleziono urządzeń</string>
-    <string name="no_compatible_devices">Nie znaleziono urządzenia zgodnego z Google Cast, FCast, DLNA ani Metrolist.</string>
+    <string name="no_compatible_devices">Nie znaleziono urządzenia zgodnego z Google Cast, FCast, DLNA ani Meld.</string>
     <string name="playlist_order_original">Kolejność na playliście</string>
     <string name="album_order_original">Kolejność na albumie</string>
     <string name="show_player_collapse_button">Pokazuj przycisk zwijania odtwarzacza</string>
@@ -2583,7 +2581,7 @@
     <string name="recognition_match_found">Rozpoznano utwór</string>
     <string name="recognition_resolving_youtube">Wyszukiwanie w YouTube Music…</string>
     <string name="recognition_not_on_youtube">Nie znaleziono dopasowania w YouTube Music</string>
-    <string name="search_in_app">Szukaj w Metrolist</string>
+    <string name="search_in_app">Szukaj w Meld</string>
     <string name="recognition_listening_hint">Przybliż urządzenie do źródła muzyki</string>
     <string name="recognition_listening_internal_hint">Nasłuchiwanie dźwięku z urządzenia</string>
     <string name="no_recognized_songs_hint">Rozpoznane utwory pojawią się tutaj.</string>
@@ -2643,7 +2641,7 @@
     <string name="import_error_playlist_tracks_unavailable">Nie udało się wczytać utworów playlisty z %1$s. Wyeksportuj playlistę i wklej listę utworów.</string>
     <string name="import_error_album_tracks_unavailable">Nie udało się wczytać utworów albumu z %1$s. Wyeksportuj album i wklej listę utworów.</string>
     <string name="audio_boost">Przedwzmacniacz</string>
-    <string name="equalizer_usage_warning">Zespół Metrolist nie ponosi odpowiedzialności za używanie MetroEQ.</string>
+    <string name="equalizer_usage_warning">Zespół Meld nie ponosi odpowiedzialności za używanie MetroEQ.</string>
     <string name="playlist_cover_updated">Zaktualizowano okładkę playlisty</string>
     <string name="playlist_cover_removed">Usunięto własną okładkę</string>
     <string name="login">Logowanie</string>
@@ -2915,7 +2913,7 @@
     <string name="keep_paused_on_song_change">Zachowaj wstrzymanie przy zmianie utworu</string>
     <string name="keep_paused_on_song_change_description">Pozostaje w stanie wstrzymania po pominięciu lub wybraniu innego utworu na tym urządzeniu</string>
     <string name="play_alongside_other_apps">Odtwarzaj równolegle z innymi aplikacjami</string>
-    <string name="play_alongside_other_apps_description">Utrzymuje odtwarzanie muzyki, gdy inne aplikacje odtwarzają dźwięk lub korzystają z mikrofonu. Aplikacja Metrolist nie będzie żądać priorytetu dźwięku.</string>
+    <string name="play_alongside_other_apps_description">Utrzymuje odtwarzanie muzyki, gdy inne aplikacje odtwarzają dźwięk lub korzystają z mikrofonu. Aplikacja Meld nie będzie żądać priorytetu dźwięku.</string>
     <string name="error_audio_output_unavailable">Wyjście audio jest niedostępne. Sprawdź systemowe ustawienia dźwięku, a następnie spróbuj odtworzyć ponownie.</string>
     <string name="playlist_removed_from_youtube">Ta playlista nie jest już dostępna w YouTube Music i została usunięta z Twojej biblioteki. Pobrane utwory są nadal dostępne.</string>
     <string name="mini_player_cookie_artwork">Okładka w kształcie ciastka</string>
@@ -3028,17 +3026,17 @@
     <string name="ai_translation_failed_invalid">Tłumaczenie przez AI nie powiodło się: nieprawidłowa odpowiedź</string>
     <string name="ai_translation_failed_incomplete">Tłumaczenie przez AI nie powiodło się: niepełna odpowiedź</string>
     <string name="ai_setup_summary">Czytaj teksty utworów w Twoim języku. Bezpłatnie i bez konta.</string>
-    <string name="ai_setup_intro">Aplikacja Metrolist może wyświetlać tłumaczenie pod każdym wersem utworu. AI tworzy je w trakcie słuchania.</string>
+    <string name="ai_setup_intro">Aplikacja Meld może wyświetlać tłumaczenie pod każdym wersem utworu. AI tworzy je w trakcie słuchania.</string>
     <string name="ai_setup_language">Przetłumacz na</string>
-    <string name="ai_setup_free_facts">Usługa jest bezpłatna i nie wymaga konta. Aplikacja Metrolist wysyła tekst utworu do internetowej usługi AI %1$s, która może go zachować.</string>
-    <string name="ai_setup_openrouter_facts">Zalogowano do OpenRouter. Bezpłatne konto pozwala wykonać około %1$d żądań dziennie, a długi utwór może wykorzystać więcej niż jedno. Aplikacja Metrolist wysyła tekst utworu do OpenRouter, który przekazuje go firmie AI mogącej go zachować.</string>
+    <string name="ai_setup_free_facts">Usługa jest bezpłatna i nie wymaga konta. Aplikacja Meld wysyła tekst utworu do internetowej usługi AI %1$s, która może go zachować.</string>
+    <string name="ai_setup_openrouter_facts">Zalogowano do OpenRouter. Bezpłatne konto pozwala wykonać około %1$d żądań dziennie, a długi utwór może wykorzystać więcej niż jedno. Aplikacja Meld wysyła tekst utworu do OpenRouter, który przekazuje go firmie AI mogącej go zachować.</string>
     <string name="ai_setup_turn_on">Włącz tłumaczenie</string>
     <string name="ai_setup_checking">Sprawdzanie, czy wszystko działa…</string>
     <string name="ai_setup_use_openrouter">Użyj konta OpenRouter</string>
     <string name="ai_setup_use_free">Użyj bezpłatnej usługi bez konta</string>
-    <string name="ai_setup_openrouter_intro">OpenRouter to serwis udostępniający aplikacjom dostęp do AI. Aby połączyć go z aplikacją Metrolist:</string>
+    <string name="ai_setup_openrouter_intro">OpenRouter to serwis udostępniający aplikacjom dostęp do AI. Aby połączyć go z aplikacją Meld:</string>
     <string name="ai_setup_openrouter_step_open">1. Otwórz OpenRouter w przeglądarce i zaloguj się lub utwórz bezpłatne konto.</string>
-    <string name="ai_setup_openrouter_step_copy">2. Zezwól aplikacji Metrolist na dostęp. OpenRouter wyświetli kod — skopiuj go.</string>
+    <string name="ai_setup_openrouter_step_copy">2. Zezwól aplikacji Meld na dostęp. OpenRouter wyświetli kod — skopiuj go.</string>
     <string name="ai_setup_openrouter_step_paste">3. Wróć tutaj i wklej kod.</string>
     <string name="ai_setup_openrouter_open">Otwórz OpenRouter</string>
     <string name="ai_setup_openrouter_open_again">Otwórz OpenRouter ponownie</string>
@@ -3067,7 +3065,7 @@
     <string name="discord_time_left">Pozostało: %1$s</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">Meld Wrapped</string>
     <string name="wrapped_short">Wrapped</string>
     <string name="wrapped_cover_heading">Zaczęło się od „Odtwórz”.</string>
     <string name="wrapped_time_heading">Dobrze spędzony czas</string>
@@ -3106,8 +3104,8 @@
     <string name="car_lights_enable">Włącz oświetlenie samochodu</string>
     <string name="car_lights_enable_description">Przesyłaj kolory motywu do oświetlenia samochodu przez Bluetooth</string>
     <string name="car_lights_auto_connect">Łącz automatycznie</string>
-    <string name="car_lights_auto_connect_description">Łącz się z zapisanym oświetleniem w zasięgu, gdy Metrolist jest uruchomiony</string>
-    <string name="car_lights_auto_connect_description_legacy">Łącz się, gdy aplikacja Metrolist jest otwarta lub odtwarza muzykę. Android 10 i 11 ograniczają skanowanie w tle.</string>
+    <string name="car_lights_auto_connect_description">Łącz się z zapisanym oświetleniem w zasięgu, gdy Meld jest uruchomiony</string>
+    <string name="car_lights_auto_connect_description_legacy">Łącz się, gdy aplikacja Meld jest otwarta lub odtwarza muzykę. Android 10 i 11 ograniczają skanowanie w tle.</string>
     <string name="car_lights_zone_all">Kolor światła</string>
     <string name="car_lights_status">Stan</string>
     <string name="car_lights_status_off">Brak połączenia</string>

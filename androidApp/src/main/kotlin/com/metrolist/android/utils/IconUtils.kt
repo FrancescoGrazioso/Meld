@@ -8,24 +8,45 @@ package com.metrolist.android.utils
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
-import androidx.annotation.DrawableRes
+import com.meld.branding.MeldAppIcon
+import com.meld.branding.meldAppIcon
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.settings.AppIcon
 
 private const val MANIFEST_PACKAGE = "com.metrolist.android"
 
-/** Aliases older versions enabled. The build keeps them so an update never removes the only launcher icon. */
-private val RETIRED_ALIAS_NAMES = listOf("MainActivityDefault", "MainActivityDynamic", "MainActivityDynamicBg")
+// Aliases of icons that left the set. The manifest still declares them, disabled, so that an
+// install which had one enabled keeps a launcher entry until the first sync moves it to Default.
+internal val LEGACY_ALIAS_NAMES =
+    listOf(
+        "MainActivityDefault",
+        "MainActivityDynamic",
+        "MainActivityDynamicBg",
+        "MainActivityArcticHaze",
+        "MainActivityLavenderLeap",
+        "MainActivityMetromallow",
+        "MainActivityPrideSpecial",
+        "MainActivityKayeStatic",
+        "MainActivityZenithBlack",
+        "MainActivityZenithWhite",
+        "MainActivityGradient",
+    )
 
-/** The manifest alias that shows this icon. Renaming one drops the launcher entry of everyone who selected it. */
-private val AppIcon.aliasName: String
+// Default keeps upstream's always-enabled alias, so existing home-screen shortcuts survive.
+internal val MeldAppIcon.aliasName: String
     get() =
-        "MainActivity" +
-            when (this) {
-                AppIcon.STATIC -> "KayeStatic"
-                else -> name.split('_').joinToString("") { it.lowercase().replaceFirstChar(Char::uppercaseChar) }
-            }
+        when (this) {
+            MeldAppIcon.DEFAULT -> "MainActivityOriginal"
+            MeldAppIcon.AMBER -> "MainActivityAmber"
+            MeldAppIcon.CRIMSON -> "MainActivityCrimson"
+            MeldAppIcon.MONOCHROME -> "MainActivityMonochrome"
+            MeldAppIcon.RAINBOWS -> "MainActivityRainbows"
+            MeldAppIcon.VIOLET -> "MainActivityViolet"
+            MeldAppIcon.LEGACY -> "MainActivityLegacy"
+            MeldAppIcon.EASTER_EGG -> "MainActivityEasterEgg"
+        }
+
+private val MeldAppIcon.enabledByDefault: Boolean
+    get() = this == MeldAppIcon.DEFAULT
 
 object IconUtils {
     @Synchronized
@@ -37,45 +58,39 @@ object IconUtils {
         icon: MeldAppIcon,
     ) {
         val pm = context.packageManager
-        val changes =
-            buildList {
-                // Enabling comes first, so the launcher never loses its last entry before Android 13.
-                if (!pm.isEnabled(icon.componentName(context), enabledByDefault = icon == AppIcon.ORIGINAL)) {
-                    add(icon.componentName(context) to PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
-                }
-                val others =
-                    (AppIcon.entries - icon).associate { it.componentName(context) to (it == AppIcon.ORIGINAL) } +
-                        RETIRED_ALIAS_NAMES.associate { ComponentName(context, "$MANIFEST_PACKAGE.$it") to false }
-                others.forEach { (component, enabledByDefault) ->
-                    if (pm.isEnabled(component, enabledByDefault)) {
-                        add(component to PackageManager.COMPONENT_ENABLED_STATE_DISABLED)
-                    }
-                }
-            }
-        if (changes.isEmpty()) return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // One atomic change, so the launcher never sees two icons.
-            pm.setComponentEnabledSettings(
-                changes.map { (component, state) ->
-                    PackageManager.ComponentEnabledSetting(component, state, PackageManager.DONT_KILL_APP)
-                },
+        val selectedComponent = icon.componentName(context)
+
+        // Enable before disabling, so the app is never left without a launcher entry.
+        if (!pm.isEnabled(selectedComponent, icon.enabledByDefault)) {
+            pm.setComponentEnabledSetting(
+                selectedComponent,
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP,
             )
-        } else {
-            changes.forEach { (component, state) ->
-                pm.setComponentEnabledSetting(component, state, PackageManager.DONT_KILL_APP)
+        }
+
+        MeldAppIcon.entries.filterNot { it == icon }.forEach { other ->
+            val component = other.componentName(context)
+            if (pm.isEnabled(component, other.enabledByDefault)) {
+                pm.setComponentEnabledSetting(
+                    component,
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
+            }
+        }
+
+        LEGACY_ALIAS_NAMES.forEach { aliasName ->
+            val component = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
+            if (pm.getComponentEnabledSetting(component) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
+                pm.setComponentEnabledSetting(
+                    component,
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
             }
         }
     }
-
-    /** The icon the launcher shows for [icon], including while its alias is disabled. */
-    @DrawableRes
-    fun iconResource(
-        context: Context,
-        icon: MeldAppIcon,
-    ): Int =
-        context.packageManager
-            .getActivityInfo(icon.componentName(context), PackageManager.MATCH_DISABLED_COMPONENTS)
-            .iconResource
 
     private fun MeldAppIcon.componentName(context: Context) = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
 

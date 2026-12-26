@@ -370,7 +370,15 @@
 			baseConfigurationReference = 0418C23F19355BB18E625B53 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = (
+					"AMBER",
+					"CRIMSON",
+					"MONOCHROME",
+					"RAINBOWS",
+					"VIOLET",
+					"LEGACY",
+					"EASTER_EGG",
+				);
 				CODE_SIGN_STYLE = Automatic;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -392,7 +400,15 @@
 			baseConfigurationReference = 0418C23F19355BB18E625B53 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = (
+					"AMBER",
+					"CRIMSON",
+					"MONOCHROME",
+					"RAINBOWS",
+					"VIOLET",
+					"LEGACY",
+					"EASTER_EGG",
+				);
 				CODE_SIGN_STYLE = Automatic;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",

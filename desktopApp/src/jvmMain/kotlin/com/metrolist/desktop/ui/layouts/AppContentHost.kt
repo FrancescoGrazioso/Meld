@@ -258,7 +258,7 @@ fun AppContentHost(
                 }
 
                 else -> {
-                    HomeScreen()
+                    if (!spotifyDestination(destination)) HomeScreen()
                 }
             }
         }

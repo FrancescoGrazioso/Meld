@@ -45,11 +45,11 @@ printf 'Test license\n' > "$test_dir/project/LICENSE"
 printf 'Test icon\n' > "$test_dir/project/desktopApp/src/desktopMain/resources/logo.png"
 cp "$recipe_dir/meld-music.desktop" "$srcdir/"
 package
-[[ -x "$pkgdir/opt/metrolist/bin/Meld" ]]
-[[ "$(readlink "$pkgdir/usr/bin/metrolist")" == /opt/metrolist/bin/Meld ]]
-cmp "$test_dir/project/LICENSE" "$pkgdir/usr/share/licenses/metrolist-git/LICENSE"
-cmp "$srcdir/metrolist.desktop" "$pkgdir/usr/share/applications/com.metrolist.desktop.desktop"
-cmp "$test_dir/project/desktopApp/src/desktopMain/resources/logo.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/metrolist.png"
+[[ -x "$pkgdir/opt/meld-music/bin/Meld" ]]
+[[ "$(readlink "$pkgdir/usr/bin/meld-music")" == /opt/meld-music/bin/Meld ]]
+cmp "$test_dir/project/LICENSE" "$pkgdir/usr/share/licenses/meld-music-git/LICENSE"
+cmp "$srcdir/meld-music.desktop" "$pkgdir/usr/share/applications/meld-music.desktop"
+cmp "$test_dir/project/desktopApp/src/desktopMain/resources/logo.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/meld-music.png"
 
 rm "$test_dir/project/settings.gradle.kts"
 # shellcheck source=aur/PKGBUILD

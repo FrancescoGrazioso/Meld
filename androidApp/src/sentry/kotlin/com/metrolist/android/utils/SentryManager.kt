@@ -63,6 +63,7 @@ object SentryManager {
         scope.launch {
             if (!shouldEnable) {
                 Sentry.close()
+                stopMeldReports()
             } else if (consented && !Sentry.isEnabled()) {
                 initializeSdk()
             }

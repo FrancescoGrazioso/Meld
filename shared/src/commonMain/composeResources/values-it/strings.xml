@@ -146,7 +146,7 @@
     <string name="save">Salva</string>
     <string name="edit_playlist">Modifica playlist</string>
     <string name="edit_playlist_cover">Modifica copertina playlist</string>
-    <string name="playlist_cover_local">Solo su Metrolist</string>
+    <string name="playlist_cover_local">Solo su Meld</string>
     <string name="playlist_cover_local_description">Cambia la copertina su questo dispositivo lasciandola invariata su YouTube Music.</string>
     <string name="playlist_cover_youtube">Sincronizza con YouTube Music</string>
     <string name="edit_playlist_cover_note">La sincronizzazione della copertina di una playlist con YouTube Music richiede un account Google verificato con un numero di telefono.</string>
@@ -371,7 +371,7 @@
     <string name="open_github_profile">Apri profilo GitHub</string>
     <string name="sponsor_developer">Sostieni lo sviluppatore</string>
     <string name="support_prompt_title">Ti piace l'app?</string>
-    <string name="support_prompt_message">Sostieni lo sviluppo di Metrolist supportando gli sviluppatori dietro il progetto. Tocca uno di loro per aprire la loro pagina di supporto.</string>
+    <string name="support_prompt_message">Sostieni lo sviluppo di Meld e gli sviluppatori di Metrolist, l'app su cui Meld è costruito. Tocca uno di loro per aprire la sua pagina di supporto.</string>
     <string name="support_prompt_never_show">Non mostrarmelo più</string>
     <string name="credits_license_name">Licenza</string>
     <string name="credits_license_desc">Meld è concesso in licenza sotto GPL-3.0</string>
@@ -717,7 +717,7 @@
     <string name="automatic_backup_daily">Giornaliero</string>
     <string name="automatic_backup_weekly">Settimanale</string>
     <string name="automatic_backup_monthly">Mensile</string>
-    <string name="automatic_backup_location">I backup restano su questo dispositivo. I sistemi operativi mobili potrebbero posticiparli. I backup su computer vengono eseguiti mentre Metrolist è aperto.</string>
+    <string name="automatic_backup_location">I backup restano su questo dispositivo. I sistemi operativi mobili potrebbero posticiparli. I backup su computer vengono eseguiti mentre Meld è aperto.</string>
     <string name="automatic_backup_restore">Ripristina un backup automatico</string>
     <string name="automatic_backup_restore_empty">Nessun backup automatico disponibile.</string>
     <string name="automatic_backup_restore_desc">Scegli un backup automatico salvato da ripristinare.</string>
@@ -819,7 +819,7 @@
     <string name="minimum_song_duration">Durata minima dei brani</string>
     <string name="minimum_song_duration_desc">Nascondi brani più brevi di %1$d secondi</string>
     <string name="skip_soundproof_artists">Salta musica IA con SoundProof</string>
-    <string name="skip_soundproof_artists_desc">Scarica quotidianamente l'elenco SoundProof da GitHub. Metrolist controlla i nomi degli artisti su questo dispositivo e potrebbe saltare artisti con lo stesso nome. Dati di NuclearBlox (ODbL 1.0) e Soul0verAI di xoundbyte (CC BY 4.0).</string>
+    <string name="skip_soundproof_artists_desc">Scarica quotidianamente l'elenco SoundProof da GitHub. Meld controlla i nomi degli artisti su questo dispositivo e potrebbe saltare artisti con lo stesso nome. Dati di NuclearBlox (ODbL 1.0) e Soul0verAI di xoundbyte (CC BY 4.0).</string>
     <string name="block_ai_slop_artists">Nascondi la musica generata dall'IA</string>
     <string name="block_ai_slop_artists_desc">Controlla i brani visibili su YouTube Music e nascondi quelli etichettati come generati dall'IA. Nascondi anche gli artisti presenti in Override92/AiSList. L'elenco (CC BY-NC 4.0) si aggiorna ogni giorno e funziona offline.</string>
     <!-- Settings: Listen Together -->
@@ -1045,7 +1045,7 @@
     <string name="ai_api_key_optional">Facoltativo, i modelli gratuiti funzionano senza chiave</string>
     <string name="ai_system_prompt_label">Prompt del sistema</string>
     <string name="ai_translation_enable">Traduci testi</string>
-    <string name="ai_translation_enable_online_description">Mostra I testi nella tua lingua sotto le parole originali. Metrolist invia le parole del brano a un servizio IA online.</string>
+    <string name="ai_translation_enable_online_description">Mostra I testi nella tua lingua sotto le parole originali. Meld invia le parole del brano a un servizio IA online.</string>
     <string name="ai_translation_mode_literal">Traduzione</string>
     <string name="ai_translation_mode_transcribed">Trascrizione</string>
     <string name="device_language">Lingua dispositivo</string>
@@ -1608,7 +1608,7 @@
     <string name="cast_playback_failed">Il dispositivo di trasmissione non è riuscito a completare l'azione di riproduzione.</string>
     <string name="cast_stream_port_unavailable">Impossibile aprire una porta locale di streaming per la trasmissione. Verifica che la connessione internet sia disponibile.</string>
     <string name="cast_stream_unreachable">Lo speaker non ha richiesto il flusso audio. Verifica che il firewall consenta le connessioni in ingresso per lo streaming dallo speaker e che entrambi i dispositivi siano sulla stessa rete.</string>
-    <string name="cast_sonos_upnp_disabled">Sonos sta bloccando Metrolist. Nell'app di Sonos, vai su Account &gt; Privacy &amp; Sicurezza &gt; Sicurezza della connessione e attiva UPnP.</string>
+    <string name="cast_sonos_upnp_disabled">Sonos sta bloccando Meld. Nell'app di Sonos, vai su Account &gt; Privacy &amp; Sicurezza &gt; Sicurezza della connessione e attiva UPnP.</string>
     <string name="cast_receiver_taken_over">​La trasmissione è terminata perché è iniziata un'altra riproduzione su questo altoparlante.</string>
     <string name="lyrics_romanize_as_main">Testi romanizzati come principale</string>
     <string name="lyrics_romanization_syllable_title">Sillabe romanizzate sotto le parole</string>
@@ -1809,7 +1809,7 @@
     <string name="playback_error">Errore di riproduzione</string>
     <string name="spotify_login_title">Accedi a Spotify</string>
     <string name="spotify_login_unavailable">Accesso a Spotify non disponibile</string>
-    <string name="webview_runtime_unavailable">Impossibile avviare il browser integrato. Installa o ripara Microsoft Edge WebView2 Runtime, poi riavvia Metrolist.</string>
+    <string name="webview_runtime_unavailable">Impossibile avviare il browser integrato. Installa o ripara Microsoft Edge WebView2 Runtime, poi riavvia Meld.</string>
     <string name="spotify_session_read_failed">Impossibile leggere la sessione di Spotify.</string>
     <string name="spotify_session_sign_in">Accedi a Spotify per continuare</string>
     <string name="spotify_login_sign_in">Accesso a Spotify</string>
@@ -2139,7 +2139,7 @@
     <string name="backup_created">Backup creato</string>
     <string name="backup_failed">Backup non riuscito: %1$s</string>
     <string name="could_not_open_file_picker">Impossibile aprire il selettore di file: %1$s</string>
-    <string name="restore_replaces_data">Questa operazione sostituirà le impostazioni, le credenziali, gli account e i dati della libreria attuali. Metrolist si riavvierà automaticamente.</string>
+    <string name="restore_replaces_data">Questa operazione sostituirà le impostazioni, le credenziali, gli account e i dati della libreria attuali. Meld si riavvierà automaticamente.</string>
     <string name="create_backup_countdown">Crea backup (%1$d)</string>
     <!-- Desktop: Listen Together settings -->
     <string name="listen_together_how_it_works">Come funziona</string>
@@ -2226,10 +2226,10 @@
     <string name="tray_hide_window">Nascondi finestra</string>
     <string name="tray_show_window">Mostra finestra</string>
     <string name="desktop_minimize_to_tray">Riduci a icona nella barra delle applicazioni</string>
-    <string name="desktop_minimize_to_tray_desc">Chiudendo la finestra Metrolist verrà ridotta a icona nella barra delle applicazioni</string>
+    <string name="desktop_minimize_to_tray_desc">Chiudendo la finestra Meld verrà ridotta a icona nella barra delle applicazioni</string>
     <string name="desktop_tray_toggle_on_click">Nascondi o mostra al click sulla barra di sistema</string>
-    <string name="desktop_tray_toggle_on_click_desc">Facendo clic con il pulsante sinistro del mouse sull'icona nella barra delle applicazioni si aprirà o si chiuderà la finestra di Metrolist</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Un clic con il tasto destro sull'icona della barra di sistema aprirà o chiuderà la finestra di Metrolist</string>
+    <string name="desktop_tray_toggle_on_click_desc">Facendo clic con il pulsante sinistro del mouse sull'icona nella barra delle applicazioni si aprirà o si chiuderà la finestra di Meld</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Un clic con il tasto destro sull'icona della barra di sistema aprirà o chiuderà la finestra di Meld</string>
     <string name="desktop_show_taskbar_progress">Mostra l'avanzamento della riproduzione nella barra delle applicazioni</string>
     <string name="desktop_show_taskbar_progress_desc">Mostra l'avanzamento del brano attuale nella barra delle applicazioni</string>
     <string name="tray_show_miniplayer">Mostra mini lettore</string>
@@ -2238,7 +2238,7 @@
     <string name="tray_quit_metrolist">Esci da Meld</string>
     <!-- Desktop: Discord login -->
     <string name="sign_in_discord">Accedi a Discord</string>
-    <string name="discord_continue_in_browser">Continua ad accedere su Discord dal tuo browser. Torna su Metrolist quando hai finito.</string>
+    <string name="discord_continue_in_browser">Continua ad accedere su Discord dal tuo browser. Torna su Meld quando hai finito.</string>
     <string name="discord_open_browser_again">Apri di nuovo</string>
     <string name="discord_browser_open_failed">Impossibile aprire il browser. Prova ad aprirlo di nuovo.</string>
     <string name="discord_sign_in_unavailable">Accesso a Discord non disponibile</string>
@@ -2371,7 +2371,7 @@
     <string name="import_error_no_library_matches">Impossibile abbinare alcun brano alla libreria musicale</string>
     <string name="import_error_generic">Importazione non riuscita</string>
     <string name="import_source_youtube_music">YouTube Music</string>
-    <string name="startup_error_title">Errore di avvio di Metrolist</string>
+    <string name="startup_error_title">Errore di avvio di Meld</string>
     <!-- Player control button labels -->
     <string name="video_viewer">Visualizzatore video</string>
     <string name="subtitles">Sottotitoli</string>
@@ -2485,7 +2485,7 @@
     <string name="no_device_connected">Nessun dispositivo connesso</string>
     <string name="no_other_devices_nearby">Nessun dispositivo nelle vicinanze</string>
     <string name="no_device_found">Nessun dispositivo trovato</string>
-    <string name="no_compatible_devices">Nessun dispositivo compatibile con Google Cast, FCast, DLNA o Metrolist trovato.</string>
+    <string name="no_compatible_devices">Nessun dispositivo compatibile con Google Cast, FCast, DLNA o Meld trovato.</string>
     <string name="playlist_order_original">Ordine playlist</string>
     <string name="album_order_original">Ordine album</string>
     <string name="show_player_collapse_button">Mostra il pulsante per ridurre il lettore</string>
@@ -2535,7 +2535,7 @@
     <string name="recognition_match_found">Corrispondenza trovata</string>
     <string name="recognition_resolving_youtube">Ricerca su YouTube Music…</string>
     <string name="recognition_not_on_youtube">Nessuna corrispondenza trovata su YouTube Music</string>
-    <string name="search_in_app">Cerca in Metrolist</string>
+    <string name="search_in_app">Cerca in Meld</string>
     <string name="recognition_listening_hint">Avvicina il telefono alla musica</string>
     <string name="recognition_listening_internal_hint">Ascolto dell'audio del dispositivo</string>
     <string name="no_recognized_songs_hint">I brani che identifichi verranno mostrati qui.</string>
@@ -2592,7 +2592,7 @@
     <string name="import_error_playlist_tracks_unavailable">Impossibile caricare i brani della playlist da %1$s. Esporta la playlist e incolla l'elenco dei brani.</string>
     <string name="import_error_album_tracks_unavailable">Impossibile caricare i brani dell'album da %1$s. Esporta l'album e incolla l'elenco dei brani.</string>
     <string name="audio_boost">Preamplificazione</string>
-    <string name="equalizer_usage_warning">Il team di Metrolist non si assume alcuna responsabilità per l’uso di MetroEQ.</string>
+    <string name="equalizer_usage_warning">Il team di Meld non si assume alcuna responsabilità per l’uso di MetroEQ.</string>
     <string name="playlist_cover_updated">Copertina playlist aggiornata</string>
     <string name="playlist_cover_removed">Copertina playlist rimossa</string>
     <string name="login">Accedi</string>
@@ -2861,7 +2861,7 @@
     <string name="keep_paused_on_song_change">Mantieni la pausa al cambio brano</string>
     <string name="keep_paused_on_song_change_description">Mantiene la pausa quando salti o selezioni un altro brano dal dispositivo</string>
     <string name="play_alongside_other_apps">Riproduci insieme ad altre app</string>
-    <string name="play_alongside_other_apps_description">Mantieni la musica in riproduzione quando altre app riproducono audio o usano il microfono. Metrolist non richiederà il focus audio.</string>
+    <string name="play_alongside_other_apps_description">Mantieni la musica in riproduzione quando altre app riproducono audio o usano il microfono. Meld non richiederà il focus audio.</string>
     <string name="error_audio_output_unavailable">Output audio non disponibile. Controlla le impostazioni audio di sistema, quindi riprova a riprodurre.</string>
     <string name="playlist_removed_from_youtube">La playlist non è più disponibile su YouTube Music ed è stata rimossa dalla libreria. I brani scaricati sono ancora disponibili.</string>
     <string name="mini_player_cookie_artwork">Copertina a forma di biscotto</string>

@@ -444,10 +444,10 @@
     <string name="onboarding_welcome_description">Seadista privaatsus ja süsteemiõigused enne esimest kuulamist.</string>
     <string name="onboarding_welcome_privacy_description">Määra oma privaatsuseelistused enne esimest kuulamist.</string>
     <string name="onboarding_migration_title">Sinu v13 muusikakogu on siin</string>
-    <string name="onboarding_migration_description">Leidsime eraldiseisva Metrolisti andmebaasi. Kanna esitusloendid, kuulamisajalugu, meeldivaks märgitud lood ja muusikakogu andmed üle kohapeal. Kui ülekandmine ebaõnnestub, saad algse andmebaasi taastada.</string>
+    <string name="onboarding_migration_description">Leidsime eraldiseisva Meldi andmebaasi. Kanna esitusloendid, kuulamisajalugu, meeldivaks märgitud lood ja muusikakogu andmed üle kohapeal. Kui ülekandmine ebaõnnestub, saad algse andmebaasi taastada.</string>
     <string name="onboarding_migration_complete_title">Sinu konto on üle kantud</string>
-    <string name="onboarding_migration_complete_description">Sinu konto, esitusloendid, kuulamisajalugu, meeldivaks märgitud lood ja muusikakogu andmed on selles Metrolisti versioonis valmis.</string>
-    <string name="onboarding_crash_reports_title">Aita Metrolisti paremaks muuta</string>
+    <string name="onboarding_migration_complete_description">Sinu konto, esitusloendid, kuulamisajalugu, meeldivaks märgitud lood ja muusikakogu andmed on selles Meldi versioonis valmis.</string>
+    <string name="onboarding_crash_reports_title">Aita Meldi paremaks muuta</string>
     <string name="onboarding_crash_reports_description">Jaga soovi korral Sentry kaudu diagnostikaandmeid, et aidata meil probleeme leida ja parandada. Saad seda igal ajal seadistustes muuta.</string>
     <string name="onboarding_notifications_title">Luba teavitused</string>
     <string name="onboarding_notifications_description">Lülita sisse taasesituse ja allalaadimiste teavitused.</string>
@@ -463,7 +463,7 @@
     <string name="onboarding_finish_title">Kõik on valmis</string>
     <string name="onboarding_finish_description">Seadistamine on lõpetatud. Alusta kuulamist või too esmalt oma konto ja andmed üle.</string>
     <string name="onboarding_restore_backup">Taasta varukoopiast</string>
-    <string name="onboarding_settings_hint">Metrolisti kohandamiseks ava paremal ülal asuvast menüüst Seadistused.</string>
+    <string name="onboarding_settings_hint">Meldi kohandamiseks ava paremal ülal asuvast menüüst Seadistused.</string>
     <string name="onboarding_no_saved_accounts">Seotud kontosid ei leitud.</string>
     <string name="onboarding_account_picture">Kasutaja %1$s profiilipilt</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -484,7 +484,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Taasta Metrolisti varukoopia</string>
+    <string name="onboarding_backup_picker_title">Taasta Meldi varukoopia</string>
     <string name="onboarding_backup_picker_error">Varukoopia valijat ei saanud avada: %1$s</string>
     <string name="onboarding_backup_restore_failed">Taastamine ebaõnnestus: %1$s</string>
     <!-- Desktop: misc -->
@@ -519,7 +519,7 @@
     <string name="imported_playlist">Imporditud esitusloend</string>
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Esitusloendi importimise edenemine</string>
-    <string name="startup_error_title">Metrolisti käivitamise viga</string>
+    <string name="startup_error_title">Meldi käivitamise viga</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->

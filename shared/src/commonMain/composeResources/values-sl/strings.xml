@@ -401,10 +401,10 @@
     <string name="onboarding_welcome_description">Pred prvim poslušanjem nastavite zasebnost in sistemska dovoljenja.</string>
     <string name="onboarding_welcome_privacy_description">Pred prvim poslušanjem nastavite možnosti zasebnosti.</string>
     <string name="onboarding_migration_title">Vaša knjižnica iz različice v13 je tukaj</string>
-    <string name="onboarding_migration_description">Našli smo samostojno podatkovno zbirko Metrolist. Na mestu preselite sezname predvajanja, zgodovino poslušanja, všečke in podatke knjižnice. Če selitev ne uspe, lahko obnovite izvirno podatkovno zbirko.</string>
+    <string name="onboarding_migration_description">Našli smo samostojno podatkovno zbirko Meld. Na mestu preselite sezname predvajanja, zgodovino poslušanja, všečke in podatke knjižnice. Če selitev ne uspe, lahko obnovite izvirno podatkovno zbirko.</string>
     <string name="onboarding_migration_complete_title">Vaš račun je bil preseljen</string>
-    <string name="onboarding_migration_complete_description">Vaš račun, seznami predvajanja, zgodovina poslušanja, všečki in podatki knjižnice so pripravljeni v tej različici aplikacije Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Pomagajte izboljšati Metrolist</string>
+    <string name="onboarding_migration_complete_description">Vaš račun, seznami predvajanja, zgodovina poslušanja, všečki in podatki knjižnice so pripravljeni v tej različici aplikacije Meld.</string>
+    <string name="onboarding_crash_reports_title">Pomagajte izboljšati Meld</string>
     <string name="onboarding_crash_reports_description">Po želji delite diagnostične podatke prek storitve Sentry, da nam pomagate najti in odpraviti težave. To lahko kadar koli spremenite v Nastavitvah.</string>
     <string name="onboarding_notifications_title">Dovoli obvestila</string>
     <string name="onboarding_notifications_description">Omogočite obvestila za predvajanje in prenose.</string>
@@ -420,7 +420,7 @@
     <string name="onboarding_finish_title">Vse je pripravljeno</string>
     <string name="onboarding_finish_description">Nastavitev je končana. Začnite poslušati ali najprej prenesite svoj račun in podatke.</string>
     <string name="onboarding_restore_backup">Obnovi iz varnostne kopije</string>
-    <string name="onboarding_settings_hint">Za prilagoditev aplikacije Metrolist odprite Nastavitve v meniju zgoraj desno.</string>
+    <string name="onboarding_settings_hint">Za prilagoditev aplikacije Meld odprite Nastavitve v meniju zgoraj desno.</string>
     <string name="onboarding_no_saved_accounts">Najden ni bil noben povezan račun.</string>
     <string name="onboarding_account_picture">Profilna slika uporabnika %1$s</string>
     <!-- Discord Rich Presence (Gateway) -->
@@ -441,7 +441,7 @@
     <!-- Desktop: library -->
     <!-- Desktop: Listen Together -->
     <!-- Desktop: onboarding -->
-    <string name="onboarding_backup_picker_title">Obnovi varnostno kopijo Metrolist</string>
+    <string name="onboarding_backup_picker_title">Obnovi varnostno kopijo Meld</string>
     <string name="onboarding_backup_picker_error">Izbirnika varnostne kopije ni bilo mogoče odpreti: %1$s</string>
     <string name="onboarding_backup_restore_failed">Obnovitev ni uspela: %1$s</string>
     <!-- Desktop: misc -->
@@ -474,7 +474,7 @@
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
     <string name="import_notification_progress_channel_name">Napredek uvoza seznama predvajanja</string>
-    <string name="startup_error_title">Napaka pri zagonu aplikacije Metrolist</string>
+    <string name="startup_error_title">Napaka pri zagonu aplikacije Meld</string>
     <!-- Player control button labels -->
     <!-- Video stats for nerds labels -->
     <!-- Album / item type fallbacks -->
