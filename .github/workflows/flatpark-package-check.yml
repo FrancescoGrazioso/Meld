@@ -117,7 +117,7 @@ jobs:
       - name: Install Flatpak and a virtual display
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11 xdotool tesseract-ocr
+          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11 xdotool tesseract-ocr pipewire pipewire-bin pipewire-pulse wireplumber
           # Flatpak's sandbox needs unprivileged user namespaces, which this runner image restricts.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 
@@ -140,6 +140,18 @@ jobs:
           Xvfb :99 -screen 0 1440x1000x24 -nolisten tcp &
           sleep 3
           export DISPLAY=:99
+          # A sound server with one output that goes nowhere, so that playing can be seen to reach it.
+          export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/runtime-$(id -u)}"
+          mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
+          pipewire > evidence/pipewire.log 2>&1 &
+          sleep 2
+          wireplumber > evidence/wireplumber.log 2>&1 &
+          pipewire-pulse > evidence/pipewire-pulse.log 2>&1 &
+          sleep 3
+          pw-cli create-node adapter "{ factory.name=support.null-audio-sink node.name=ci-speakers node.description=CI-speakers media.class=Audio/Sink object.linger=true audio.position=[FL FR] }" > evidence/sink.txt 2>&1 || true
+          sleep 1
+          pw-cli ls Node > evidence/nodes-before.txt 2>&1 || true
+          ls -la "$XDG_RUNTIME_DIR" > evidence/runtime-dir.txt 2>&1 || true
           # Xvfb has no GPU: Mesa's and Skiko's software renderers.
           flatpak run --env=LIBGL_ALWAYS_SOFTWARE=1 --env=SKIKO_RENDER_API=SOFTWARE "$APP_ID" > evidence/app.log 2>&1 &
           for seconds in 25 55 85; do
@@ -147,24 +159,42 @@ jobs:
             import -display :99 -window root "evidence/after-${seconds}s.png" || true
             flatpak ps --columns=application,pid > "evidence/running-after-${seconds}s.txt" || true
           done
-          # Past the first-run setup, to see the app itself. The button that moves on is the one at the right; a
-          # page that asks a yes-or-no question is answered no, so nothing is switched on that was not there.
+          # Past the first-run setup, to see the app itself. The button that moves on is the one at the right; the
+          # one question, on crash reports, is answered no, so nothing is switched on that was not there.
           for step in 1 2 3 4 5 6 7 8; do
             import -display :99 -window root "evidence/setup-step-${step}.png" || true
             words="$(tesseract "evidence/setup-step-${step}.png" - 2>/dev/null | tr "\n" " ")"
             echo "setup step ${step}: ${words}" >> evidence/setup-steps.txt
             case "$words" in
-              # The app itself: the setup is over.
-              *"Library"*) break ;;
-              # The one question of the setup, on crash reports: answered no. The small buttons are not always read.
               *"Help improve Meld"*) xdotool mousemove 960 760 click 1 ;;
-              # Any other page: the button at the right moves on.
-              *) xdotool mousemove 1035 760 click 1 ;;
+              *"Welcome to Meld"*|*"Language and region"*|*"Playback"*"TVs and speakers"*|*"all set"*) xdotool mousemove 1035 760 click 1 ;;
+              # Anything else is the app itself: the setup is over.
+              *) break ;;
             esac
             sleep 6
           done
-          sleep 20
-          import -display :99 -window root "evidence/after-setup.png" || true
+          sleep 15
+          import -display :99 -window root "evidence/home.png" || true
+
+          # Playing, the thing the app is for: one of Home's playlists, then its play button, found by reading the screen.
+          click_word() {
+            local shot="evidence/find-$1.png" pos
+            import -display :99 -window root "$shot" || return 1
+            pos="$(tesseract "$shot" - tsv 2>/dev/null | awk -F"\t" -v w="$1" '$12 == w { printf "%d %d", $7 + $9 / 2, $8 + $10 / 2; exit }')"
+            [ -n "$pos" ] || return 1
+            echo "clicked \"$1\" at $pos" >> evidence/playback.txt
+            xdotool mousemove $pos click 1
+          }
+          xdotool mousemove 569 423 click 1
+          sleep 10
+          import -display :99 -window root "evidence/playlist.png" || true
+          tesseract evidence/playlist.png - 2>/dev/null | tr "\n" " " > evidence/playlist-words.txt || true
+          click_word Shuffle || click_word Play || echo "no Play or Shuffle found by reading the screen" >> evidence/playback.txt
+          sleep 30
+          import -display :99 -window root "evidence/playing.png" || true
+          tesseract evidence/playing.png - 2>/dev/null | tr "\n" " " > evidence/playing-words.txt || true
+          pw-cli ls Node > evidence/nodes-playing.txt 2>&1 || true
+          pw-dump > evidence/pw-dump-playing.json 2>&1 || true
           flatpak ps --columns=application,pid > evidence/running-after-setup.txt || true
           flatpak kill "$APP_ID" || true
           EOF
