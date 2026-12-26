@@ -81,6 +81,9 @@ jobs:
 
       - name: Build into a local repository
         working-directory: fp
+        env:
+          # FlatPark is checked out without its history; only the listing dates of its site need it.
+          FLATPARK_ALLOW_SHALLOW: '1'
         run: |
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           ./scripts/publish.sh "$APP_ID"
