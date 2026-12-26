@@ -120,6 +120,11 @@
         <item quantity="other">%1$d brani</item>
     </plurals>
     <string name="meld_spotify_related_artists">Ai fan piace anche</string>
+    <string name="meld_spotify_singles">Singoli ed EP</string>
+    <string name="meld_spotify_compilations">Raccolte</string>
+    <string name="meld_spotify_appears_on">Compare in</string>
+    <string name="meld_spotify_featured_on">In evidenza in</string>
+    <string name="meld_spotify_monthly_listeners">%1$s ascoltatori mensili</string>
     <string name="meld_spotify_arrange_loading">Caricamento di tutti i brani per cercare e ordinare l'intero elenco…</string>
     <string name="meld_spotify_downloaded">Scaricato</string>
     <string name="meld_spotify_not_on_youtube">Non su YouTube Music</string>

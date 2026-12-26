@@ -132,6 +132,11 @@
         <item quantity="other">%1$d أغنية</item>
     </plurals>
     <string name="meld_spotify_related_artists">المعجبون يحبون أيضًا</string>
+    <string name="meld_spotify_singles">أغانٍ منفردة و EP</string>
+    <string name="meld_spotify_compilations">مجموعات</string>
+    <string name="meld_spotify_appears_on">يظهر في</string>
+    <string name="meld_spotify_featured_on">ضمن قوائم التشغيل</string>
+    <string name="meld_spotify_monthly_listeners">%1$s مستمع شهريًا</string>
     <string name="meld_spotify_arrange_loading">جارٍ تحميل كل الأغاني للبحث والترتيب في القائمة كلها…</string>
     <string name="meld_spotify_downloaded">تم تنزيلها</string>
     <string name="meld_spotify_not_on_youtube">غير موجودة على YouTube Music</string>

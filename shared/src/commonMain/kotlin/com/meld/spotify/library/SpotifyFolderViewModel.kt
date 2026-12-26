@@ -5,6 +5,7 @@ import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.SpotifyLibraryItem
+import com.meld.spotify.SpotifyPlaylist
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -177,6 +178,17 @@ internal fun SpotifyAlbum.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
         detail = artists.joinToString { it.name }.ifEmpty { null },
         imageUrl = images.url(imageSize),
         albumType = type,
+    )
+
+/** A playlist that is not from the user's library: one an artist made, or one the artist is on. */
+internal fun SpotifyPlaylist.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
+    SpotifyLibraryEntry(
+        kind = SpotifyLibraryEntryKind.PLAYLIST,
+        id = id,
+        name = name,
+        detail = ownerName,
+        count = trackCount,
+        imageUrl = images.url(imageSize),
     )
 
 internal fun SpotifyArtist.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =

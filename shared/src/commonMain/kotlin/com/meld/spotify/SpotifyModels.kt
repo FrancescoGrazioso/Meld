@@ -112,6 +112,17 @@ data class SpotifyArtistOverview(
     val topTracks: List<SpotifyTrack>,
     val relatedArtists: List<SpotifyArtist>,
     val albums: List<SpotifyAlbum> = emptyList(),
+    val singles: List<SpotifyAlbum> = emptyList(),
+    val compilations: List<SpotifyAlbum> = emptyList(),
+    /** Albums of other artists this one is on. */
+    val appearsOn: List<SpotifyAlbum> = emptyList(),
+    /** The playlists the artist made and shows on the profile. */
+    val playlists: List<SpotifyPlaylist> = emptyList(),
+    /** Playlists the artist is on: Spotify's "Featuring" ones first, then the ones listeners found the artist on. */
+    val featuredOn: List<SpotifyPlaylist> = emptyList(),
+    /** The artist's own text about themselves, as plain text. */
+    val biography: String? = null,
+    val monthlyListeners: Long? = null,
 )
 
 data class SpotifySearchResult(

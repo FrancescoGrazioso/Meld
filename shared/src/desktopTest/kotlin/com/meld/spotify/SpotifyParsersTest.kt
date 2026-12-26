@@ -247,6 +247,77 @@ class SpotifyParsersTest {
         assertEquals(2, releases.nextOffset)
     }
 
+    // The shape is the one Spotify answered with on 26 December 2026, as the MeldSpotifyShape log showed it.
+    @Test
+    fun anArtistsPageHasEveryShelfSpotifyShows() {
+        val json =
+            """
+            {"data":{"artistUnion":{"__typename":"Artist","id":"a1","uri":"spotify:artist:a1",
+              "profile":{"name":"Artist A",
+                "biography":{"text":"Formed in <a href=\"spotify:artist:a9\">Agoura Hills</a> &amp; still touring.<br>Second line.","type":"AUTOBIOGRAPHY"},
+                "playlistsV2":{"totalCount":1,"items":[{"data":{"__typename":"Playlist","uri":"spotify:playlist:p1","name":"Artist A picks","description":"","images":{"items":[{"sources":[{"url":"https://i.scdn.co/image/p1"}]}]},"ownerV2":{"data":{"__typename":"User","name":"Artist A"}}}}]}},
+              "discography":{
+                "topTracks":{"items":[]},
+                "albums":{"totalCount":1,"items":[{"releases":{"items":[{"id":"al1","uri":"spotify:album:al1","name":"Album One","type":"ALBUM","date":{"year":2020},"coverArt":{"sources":[{"url":"https://i.scdn.co/image/al1","width":300,"height":300}]}}]}}]},
+                "singles":{"totalCount":3,"items":[
+                  {"releases":{"items":[{"id":"s1","uri":"spotify:album:s1","name":"Single One","type":"SINGLE","date":{"year":2024}}]}},
+                  {"releases":{"items":[{"id":"e1","uri":"spotify:album:e1","name":"Short Play","type":"EP","date":{"year":2023}}]}},
+                  {"releases":{"items":[{"id":"al1","uri":"spotify:album:al1","name":"Album One","type":"ALBUM","date":{"year":2020}}]}}]},
+                "compilations":{"totalCount":1,"items":[{"releases":{"items":[{"id":"c1","uri":"spotify:album:c1","name":"Best Of","type":"COMPILATION","date":{"year":2019}}]}}]},
+                "popularReleasesAlbums":{"totalCount":1,"items":[{"id":"s1","uri":"spotify:album:s1","name":"Single One","type":"SINGLE"}]}},
+              "relatedContent":{
+                "appearsOn":{"totalCount":1,"items":[{"releases":{"totalCount":1,"items":[{"id":"x1","uri":"spotify:album:x1","name":"Soundtrack","type":"COMPILATION","date":{"year":2007},"artists":{"items":[{"uri":"spotify:artist:a0","profile":{"name":"Various Artists"}}]}}]}}]},
+                "featuringV2":{"totalCount":2,"items":[
+                  {"data":{"__typename":"Playlist","id":"p2","uri":"spotify:playlist:p2","name":"This Is Artist A","description":"The essential tracks, <a href=\"spotify:genre:rock\">all in one playlist</a>.","images":{"totalCount":1,"items":[{"sources":[{"url":"https://i.scdn.co/image/p2"}]}]},"ownerV2":{"data":{"__typename":"User","name":"Spotify"}}}},
+                  {"data":{"__typename":"NotFound"}}]},
+                "discoveredOnV2":{"totalCount":3,"items":[
+                  {"data":{"__typename":"GenericError"}},
+                  {"data":{"__typename":"Playlist","id":"p3","uri":"spotify:playlist:p3","name":"Rock Classics","description":"","images":{"totalCount":0,"items":[]},"ownerV2":{"data":{"__typename":"User","name":"Spotify"}}}},
+                  {"data":{"__typename":"Playlist","id":"p2","uri":"spotify:playlist:p2","name":"This Is Artist A","ownerV2":{"data":{"__typename":"User","name":"Spotify"}}}}]},
+                "relatedArtists":{"totalCount":0,"items":[]}},
+              "stats":{"followers":31000000,"monthlyListeners":54321098,"worldRank":0}}}}
+            """.trimIndent()
+        val overview = assertNotNull(parseArtistOverview(data(json), "spotify:artist:a1"))
+        assertEquals(listOf("al1"), overview.albums.map { it.id })
+        // The album Spotify listed again among the singles stays an album, once.
+        assertEquals(listOf("s1" to "single", "e1" to "ep"), overview.singles.map { it.id to it.type })
+        assertEquals(listOf("c1"), overview.compilations.map { it.id })
+        assertEquals(listOf("x1" to listOf("Various Artists")), overview.appearsOn.map { album -> album.id to album.artists.map { it.name } })
+        assertEquals(listOf("p1" to "Artist A"), overview.playlists.map { it.id to it.ownerName })
+        // The playlists Spotify made about the artist first, then the ones listeners found them on; the entries
+        // Spotify could not fill ("NotFound", "GenericError") and the one named twice are left out.
+        assertEquals(listOf("p2", "p3"), overview.featuredOn.map { it.id })
+        assertEquals("The essential tracks, all in one playlist.", overview.featuredOn.first().description)
+        assertEquals("Formed in Agoura Hills & still touring.\nSecond line.", overview.biography)
+        assertEquals(54321098L, overview.monthlyListeners)
+    }
+
+    @Test
+    fun anArtistWithNothingButTracksHasEmptyShelves() {
+        val json =
+            """
+            {"data":{"artistUnion":{"profile":{"name":"Artist A","biography":{"text":"  ","type":"BLURB"},"playlistsV2":{"totalCount":0,"items":[]}},
+              "discography":{"topTracks":{"items":[]},"albums":{"items":[]},"singles":{"items":[]},"compilations":{"items":[]}},
+              "relatedContent":{"appearsOn":{"items":[]},"discoveredOnV2":{"items":[{"data":{"__typename":"GenericError"}}]},"featuringV2":{"items":[]},"relatedArtists":{"items":[]}},
+              "stats":{"followers":0,"monthlyListeners":0}}}}
+            """.trimIndent()
+        val overview = assertNotNull(parseArtistOverview(data(json), "spotify:artist:a1"))
+        assertEquals(emptyList(), overview.singles + overview.compilations + overview.appearsOn)
+        assertEquals(emptyList(), overview.playlists + overview.featuredOn)
+        assertNull(overview.biography)
+        assertNull(overview.monthlyListeners)
+    }
+
+    @Test
+    fun theShapeOfAnAnswerNamesItsFieldsAndKeepsNothingItSays() {
+        val answer = Json.parseToJsonElement("""{"artistUnion":{"__typename":"Artist","profile":{"name":"Secret Name","verified":true},"items":[{"uri":"spotify:x:1","type":"ALBUM"},{"uri":"spotify:x:2"}],"none":[],"gone":null}}""")
+        assertEquals("{artistUnion:{__typename=Artist,profile:{name:s,verified:n},items:[2×{uri:s,type=ALBUM}],none:[],gone:null}}", answer.shape())
+        assertEquals("{artistUnion:{…}}", answer.shape(depth = 1))
+        val lines = ArrayList<String>()
+        logInPieces("op", "x".repeat(6500), lines::add)
+        assertEquals(listOf("op 1/3: " + "x".repeat(3000), "op 2/3: " + "x".repeat(3000), "op 3/3: " + "x".repeat(500)), lines)
+    }
+
     @Test
     fun webApiTracksCarryIsrcAndExplicit() {
         val body =

@@ -1,5 +1,6 @@
 package com.meld.spotify
 
+import com.metrolist.shared.BuildConfig
 import org.jetbrains.compose.resources.getString
 import kotlinx.serialization.json.Json
 import com.metrolist.shared.generated.resources.meld_mix_unplayed_likes
@@ -126,6 +127,8 @@ fun meldModule(
                 saveHashes = { settings.meldSpotifyHashes = it },
                 onLogout = onLogout,
                 logger = { YtLogger.d("MeldSpotify", it) },
+                // Debug builds only: what Spotify's answers are made of, for whoever has to write or mend a parser.
+                shapeLogger = if (BuildConfig.DEBUG) ({ YtLogger.d("MeldSpotifyShape", it) }) else null,
                 loadPaused = { settings.meldSpotifyPaused },
                 savePaused = { settings.meldSpotifyPaused = it },
             )

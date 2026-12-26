@@ -116,6 +116,11 @@
         <item quantity="other">%1$d गाने</item>
     </plurals>
     <string name="meld_spotify_related_artists">फ़ैन्स को ये भी पसंद हैं</string>
+    <string name="meld_spotify_singles">सिंगल और EP</string>
+    <string name="meld_spotify_compilations">संकलन</string>
+    <string name="meld_spotify_appears_on">इनमें भी शामिल</string>
+    <string name="meld_spotify_featured_on">इन प्लेलिस्ट में शामिल</string>
+    <string name="meld_spotify_monthly_listeners">%1$s मासिक श्रोता</string>
     <string name="meld_spotify_arrange_loading">पूरी सूची में खोजने और क्रम लगाने के लिए सभी गाने लोड हो रहे हैं…</string>
     <string name="meld_spotify_downloaded">डाउनलोड किया गया</string>
     <string name="meld_spotify_not_on_youtube">YouTube Music पर नहीं है</string>

@@ -33,6 +33,7 @@ class SpotifySessionOwner(
     saveHashes: (String) -> Unit = {},
     private val onLogout: () -> Unit = {},
     private val logger: (String) -> Unit = {},
+    shapeLogger: ((String) -> Unit)? = null,
     /** Whether the listener has switched Spotify off in Meld while staying signed in, kept with the settings. */
     private val loadPaused: () -> Boolean = { false },
     private val savePaused: (Boolean) -> Unit = {},
@@ -57,7 +58,7 @@ class SpotifySessionOwner(
         }
 
     /** Use [call] instead when the caller cannot handle an expired session itself. */
-    val api = SpotifyApi(http, loadSession, saveSession, loadHashes, saveHashes, logger = logger)
+    val api = SpotifyApi(http, loadSession, saveSession, loadHashes, saveHashes, logger = logger, shapeLogger = shapeLogger)
 
     override val state: StateFlow<SpotifyConnectionState> = shown.asStateFlow()
 

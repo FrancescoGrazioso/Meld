@@ -2,6 +2,7 @@
 
 package com.meld.spotify.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -45,7 +47,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.meld.local.SpotifyPlaylistLocalSongs
 import com.meld.spotify.SpotifyError
@@ -54,9 +58,11 @@ import com.meld.spotify.SpotifyNotices
 import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.SpotifyTrackItem
 import com.meld.spotify.library.SpotifyCollectionType
+import com.meld.spotify.library.SpotifyLibraryEntry
 import com.meld.spotify.library.SpotifyPlaylistPicker
 import com.meld.spotify.library.SpotifyToPlaylist
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.generated.resources.about
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.meld.spotify.library.SpotifyDownloadUi
 import com.meld.spotify.library.SpotifyTrackOrder
@@ -87,10 +93,15 @@ import com.metrolist.shared.generated.resources.artist
 import com.metrolist.shared.generated.resources.duration
 import com.metrolist.shared.generated.resources.meld_local_in_playlist
 import com.metrolist.shared.generated.resources.meld_local_in_playlist_description
+import com.metrolist.shared.generated.resources.meld_spotify_appears_on
 import com.metrolist.shared.generated.resources.meld_spotify_arrange_loading
 import com.metrolist.shared.generated.resources.meld_spotify_add_to_playlist
+import com.metrolist.shared.generated.resources.meld_spotify_compilations
+import com.metrolist.shared.generated.resources.meld_spotify_featured_on
 import com.metrolist.shared.generated.resources.meld_spotify_keep_downloaded
+import com.metrolist.shared.generated.resources.meld_spotify_monthly_listeners
 import com.metrolist.shared.generated.resources.meld_spotify_related_artists
+import com.metrolist.shared.generated.resources.meld_spotify_singles
 import com.metrolist.shared.generated.resources.meld_spotify_sort
 import com.metrolist.shared.generated.resources.menu_copy_link
 import com.metrolist.shared.generated.resources.more_options
@@ -99,6 +110,7 @@ import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.playlist_direction_ascending
 import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.generated.resources.playlist_order_original
+import com.metrolist.shared.generated.resources.playlists
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.unpin_from_speed_dial
 import com.metrolist.shared.generated.resources.sort_by_create_date
@@ -150,6 +162,7 @@ import com.metrolist.shared.ui.utils.artistArtworkShape
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.mp.KoinPlatform
@@ -672,34 +685,53 @@ internal fun SpotifyTracksContent(
                             }
                         }
                     }
-                    val albums = info?.albums.orEmpty()
-                    if (albums.isNotEmpty()) {
-                        item(key = "albums") { SectionTitle(stringResource(Res.string.albums), itemModifier) }
-                        items(albums, key = { "album:${it.id}" }, contentType = { "album" }) { album ->
-                            val entry = album.toLibraryEntry()
-                            SpotifyLibraryRow(
-                                title = entry.name,
-                                subtitle = entry.subtitle(),
-                                imageUrl = entry.imageUrl,
-                                icon = MetrolistIcons.Outlined.Album,
-                                onClick = { onOpen(entry.screen()) },
-                                modifier = itemModifier,
-                            )
-                        }
-                    }
-                    val related = info?.relatedArtists.orEmpty()
-                    if (related.isNotEmpty()) {
-                        item(key = "related") { SectionTitle(stringResource(Res.string.meld_spotify_related_artists), itemModifier) }
-                        items(related, key = { "artist:${it.id}" }, contentType = { "artist" }) { artist ->
-                            val entry = artist.toEntry()
-                            SpotifyLibraryRow(
-                                title = entry.name,
-                                subtitle = entry.subtitle(),
-                                imageUrl = entry.imageUrl,
-                                icon = MetrolistIcons.Outlined.Person,
-                                onClick = { onOpen(entry.screen()) },
-                                modifier = itemModifier,
-                            )
+                    // An artist's page, in the order Spotify shows it: the artist's own releases, the playlists, the
+                    // albums of others, similar artists, and last what the artist says about themselves.
+                    info?.let { page ->
+                        entrySection("albums", Res.string.albums, page.albums.map { it.toLibraryEntry() }, MetrolistIcons.Outlined.Album, itemModifier, onOpen)
+                        entrySection("singles", Res.string.meld_spotify_singles, page.singles.map { it.toLibraryEntry() }, MetrolistIcons.Outlined.Album, itemModifier, onOpen)
+                        entrySection(
+                            "compilations",
+                            Res.string.meld_spotify_compilations,
+                            page.compilations.map { it.toLibraryEntry() },
+                            MetrolistIcons.Outlined.Album,
+                            itemModifier,
+                            onOpen,
+                        )
+                        entrySection(
+                            "playlists",
+                            Res.string.playlists,
+                            page.playlists.map { it.toEntry() },
+                            MetrolistIcons.AutoMirrored.Outlined.QueueMusic,
+                            itemModifier,
+                            onOpen,
+                        )
+                        entrySection(
+                            "featured",
+                            Res.string.meld_spotify_featured_on,
+                            page.featuredOn.map { it.toEntry() },
+                            MetrolistIcons.AutoMirrored.Outlined.QueueMusic,
+                            itemModifier,
+                            onOpen,
+                        )
+                        // Albums of other artists: the row names them, where an own release names its year.
+                        entrySection("appears", Res.string.meld_spotify_appears_on, page.appearsOn.map { it.toEntry() }, MetrolistIcons.Outlined.Album, itemModifier, onOpen)
+                        entrySection(
+                            "related",
+                            Res.string.meld_spotify_related_artists,
+                            page.relatedArtists.map { it.toEntry() },
+                            MetrolistIcons.Outlined.Person,
+                            itemModifier,
+                            onOpen,
+                        )
+                        val about = page.about?.takeIf { it.isNotBlank() }
+                        if (about != null || page.monthlyListeners != null) {
+                            item(key = "about") {
+                                Column(itemModifier) {
+                                    SectionTitle(stringResource(Res.string.about), Modifier)
+                                    ArtistAbout(about, page.monthlyListeners)
+                                }
+                            }
                         }
                     }
                     item(key = "end") { Spacer(Modifier.height(32.dp)) }
@@ -883,6 +915,69 @@ internal fun List<SpotifyTrackItem>.rowKeys(): List<Any> {
     val seen = HashSet<String>()
     return mapIndexed { index, item -> item.uid?.takeIf(seen::add) ?: index }
 }
+
+/** One shelf of an artist's page: its title and its rows. An empty shelf is not shown at all. */
+private fun LazyListScope.entrySection(
+    key: String,
+    title: StringResource,
+    entries: List<SpotifyLibraryEntry>,
+    icon: ImageVector,
+    modifier: Modifier,
+    onOpen: (Screen) -> Unit,
+) {
+    if (entries.isEmpty()) return
+    item(key = key) { SectionTitle(stringResource(title), modifier) }
+    items(entries, key = { "$key:${it.id}" }, contentType = { key }) { entry ->
+        SpotifyLibraryRow(
+            title = entry.name,
+            subtitle = entry.subtitle(),
+            imageUrl = entry.imageUrl,
+            icon = icon,
+            onClick = { onOpen(entry.screen()) },
+            modifier = modifier,
+        )
+    }
+}
+
+/**
+ * What the artist says about themselves, and how many people listen to them. A biography can run to pages, so
+ * it opens with its first lines and a tap shows the rest.
+ */
+@Composable
+private fun ArtistAbout(
+    text: String?,
+    monthlyListeners: Long?,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.padding(horizontal = CollectionHeaderHorizontalPadding).padding(bottom = 12.dp)) {
+        monthlyListeners?.let { listeners ->
+            Text(
+                text = stringResource(Res.string.meld_spotify_monthly_listeners, listeners.grouped()),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        text?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = if (open) Int.MAX_VALUE else ABOUT_CLOSED_LINES,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 8.dp).clickable { open = !open },
+            )
+        }
+    }
+}
+
+/** 12345678 as "12 345 678": the digits in threes, with the thin space no language reads as a decimal mark. */
+internal fun Long.grouped(): String =
+    toString()
+        .reversed()
+        .chunked(3)
+        .joinToString("\u202F")
+        .reversed()
+
+private const val ABOUT_CLOSED_LINES = 4
 
 @Composable
 private fun SectionTitle(

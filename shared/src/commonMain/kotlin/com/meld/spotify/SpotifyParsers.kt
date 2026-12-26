@@ -301,6 +301,13 @@ internal fun parseArtistOverview(
     val root = data.obj("artistUnion") ?: return null
     val artist = parseArtist(root, artistUri) ?: return null
     val discography = root.obj("discography")
+    val related = root.obj("relatedContent")
+    val profile = root.obj("profile")
+    val albums = discography?.obj("albums").releases()
+    val singles = discography?.obj("singles").releases()
+    val compilations = discography?.obj("compilations").releases()
+    // A release is in one group only. Should Spotify ever repeat one, it stays where it was first.
+    val own = HashSet<String>()
     return SpotifyArtistOverview(
         artist = artist,
         topTracks =
@@ -310,22 +317,44 @@ internal fun parseArtistOverview(
                 .orEmpty()
                 .mapNotNull { entry -> entry.obj("track")?.let { parseTrack(it) } },
         relatedArtists =
-            root
-                .obj("relatedContent")
+            related
                 ?.obj("relatedArtists")
                 ?.objs("items")
                 .orEmpty()
                 .mapNotNull { parseArtist(it) },
-        albums =
-            discography
-                ?.obj("albums")
-                ?.objs("items")
-                .orEmpty()
-                .flatMap { group -> group.obj("releases")?.objs("items").orEmpty() }
-                .mapNotNull { parseAlbum(it) }
-                .distinctBy(SpotifyAlbum::uri),
+        albums = albums.filter { own.add(it.uri) },
+        singles = singles.filter { own.add(it.uri) },
+        compilations = compilations.filter { own.add(it.uri) },
+        appearsOn = related?.obj("appearsOn").releases().filter { own.add(it.uri) },
+        playlists = profile?.obj("playlistsV2").playlists(),
+        featuredOn = (related?.obj("featuringV2").playlists() + related?.obj("discoveredOnV2").playlists()).distinctBy(SpotifyPlaylist::uri),
+        biography =
+            profile
+                ?.obj("biography")
+                ?.str("text")
+                ?.spotifyPlainText()
+                ?.takeIf(String::isNotBlank),
+        monthlyListeners = root.obj("stats")?.long("monthlyListeners")?.takeIf { it > 0 },
     )
 }
+
+/** The releases of one group of an artist's discography. Each entry wraps its release in a list of its own. */
+private fun JsonObject?.releases(): List<SpotifyAlbum> =
+    this
+        ?.objs("items")
+        .orEmpty()
+        .flatMap { group -> group.obj("releases")?.objs("items").orEmpty() }
+        .mapNotNull { parseAlbum(it) }
+        .distinctBy(SpotifyAlbum::uri)
+
+/** The playlists of one shelf of an artist's page. One Spotify no longer has comes as a "NotFound" entry and is left out. */
+private fun JsonObject?.playlists(): List<SpotifyPlaylist> =
+    this
+        ?.objs("items")
+        .orEmpty()
+        .mapNotNull { item -> (item.obj("data") ?: item).let { parsePlaylist(it) } }
+        .filter { it.name.isNotBlank() }
+        .distinctBy(SpotifyPlaylist::uri)
 
 private fun JsonObject.wrapped(
     wrapperType: String,

@@ -32,6 +32,14 @@ data class SpotifyCollectionInfo(
     val trackCount: Int? = null,
     val albums: List<SpotifyAlbum> = emptyList(),
     val relatedArtists: List<SpotifyArtist> = emptyList(),
+    // An artist's page, beyond its albums: the rest of what Spotify shows there.
+    val singles: List<SpotifyAlbum> = emptyList(),
+    val compilations: List<SpotifyAlbum> = emptyList(),
+    val appearsOn: List<SpotifyAlbum> = emptyList(),
+    val playlists: List<SpotifyPlaylist> = emptyList(),
+    val featuredOn: List<SpotifyPlaylist> = emptyList(),
+    val about: String? = null,
+    val monthlyListeners: Long? = null,
     val description: String? = null,
     val ownerId: String? = null,
     val canEditItems: Boolean? = null,
@@ -180,6 +188,13 @@ class SpotifyLibraryStore(
                         imageUrl = overview.artist.images.url(HEADER_IMAGE_SIZE),
                         albums = overview.albums,
                         relatedArtists = overview.relatedArtists,
+                        singles = overview.singles,
+                        compilations = overview.compilations,
+                        appearsOn = overview.appearsOn,
+                        playlists = overview.playlists,
+                        featuredOn = overview.featuredOn,
+                        about = overview.biography,
+                        monthlyListeners = overview.monthlyListeners,
                     )
                 overview.topTracks.asPage()
             }

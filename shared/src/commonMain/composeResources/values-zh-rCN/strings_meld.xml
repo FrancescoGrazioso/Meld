@@ -112,6 +112,11 @@
         <item quantity="other">%1$d 首歌曲</item>
     </plurals>
     <string name="meld_spotify_related_artists">粉丝也喜欢</string>
+    <string name="meld_spotify_singles">单曲和 EP</string>
+    <string name="meld_spotify_compilations">合辑</string>
+    <string name="meld_spotify_appears_on">参与作品</string>
+    <string name="meld_spotify_featured_on">收录于</string>
+    <string name="meld_spotify_monthly_listeners">%1$s 位月听众</string>
     <string name="meld_spotify_arrange_loading">正在加载全部歌曲，以便在整个列表中搜索和排序…</string>
     <string name="meld_spotify_downloaded">已下载</string>
     <string name="meld_spotify_not_on_youtube">不在 YouTube Music 上</string>

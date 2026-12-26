@@ -50,6 +50,8 @@ class SpotifyApi(
     hashesUrl: String? = SpotifyHashRegistry.DEFAULT_URL,
     private val clock: () -> Long = { Clock.System.now().toEpochMilliseconds() },
     private val logger: (String) -> Unit = {},
+    /** Where the shape of an answer is written while a parser is being written or mended; nothing by default. */
+    private val shapeLogger: ((String) -> Unit)? = null,
 ) : AutoCloseable {
     private class Tokens(
         val access: String,
@@ -192,7 +194,10 @@ class SpotifyApi(
                 put("uri", uri)
                 put("locale", "")
             }
-        return query("queryArtistOverview", variables) { parseArtistOverview(it, uri) }
+        return query("queryArtistOverview", variables) { data ->
+            shapeLogger?.let { log -> logInPieces("queryArtistOverview", data.shape(), log) }
+            parseArtistOverview(data, uri)
+        }
     }
 
     suspend fun search(
