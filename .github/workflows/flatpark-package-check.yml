@@ -189,12 +189,20 @@ jobs:
           sleep 10
           import -display :99 -window root "evidence/playlist.png" || true
           tesseract evidence/playlist.png - 2>/dev/null | tr "\n" " " > evidence/playlist-words.txt || true
-          click_word Shuffle || click_word Play || echo "no Play or Shuffle found by reading the screen" >> evidence/playback.txt
-          sleep 30
+          # The first song of the list: its row starts just under the "Playlist order" button.
+          xdotool mousemove 900 364 click 1
+          echo "clicked the first song of the playlist" >> evidence/playback.txt
+          sleep 12
+          import -display :99 -window root "evidence/playing-after-12s.png" || true
+          pw-cli ls Node > evidence/nodes-after-12s.txt 2>&1 || true
+          sleep 25
           import -display :99 -window root "evidence/playing.png" || true
           tesseract evidence/playing.png - 2>/dev/null | tr "\n" " " > evidence/playing-words.txt || true
           pw-cli ls Node > evidence/nodes-playing.txt 2>&1 || true
           pw-dump > evidence/pw-dump-playing.json 2>&1 || true
+          sleep 20
+          import -display :99 -window root "evidence/playing-later.png" || true
+          tesseract evidence/playing-later.png - 2>/dev/null | tr "\n" " " > evidence/playing-later-words.txt || true
           flatpak ps --columns=application,pid > evidence/running-after-setup.txt || true
           flatpak kill "$APP_ID" || true
           EOF
