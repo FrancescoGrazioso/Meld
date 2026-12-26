@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+# Start the app through the AppDir's own AppRun, as upstream's Flatpak
+# packaging does. AppRun and the launcher script behind it only set
+# environment variables (rendering, cursor theme, where logs and caches go)
+# and then exec the program. AppRun locates the tree through APPDIR, which the
+# AppImage runtime would normally set; with APPIMAGE unset it also skips
+# writing its own desktop entry into the user's home.
+APPDIR=/app/extra/meld
+export APPDIR
+
+exec "$APPDIR/AppRun" "$@"

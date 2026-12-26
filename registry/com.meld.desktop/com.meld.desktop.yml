@@ -1,0 +1,113 @@
+id: com.meld.desktop
+# The app id is upstream's own: the repository's flatpak/ directory builds
+# com.meld.desktop, so this package and any upstream Flatpak are the same
+# application. This Meld is a music player; it is unrelated to GNOME's Meld
+# diff tool (org.gnome.meld), which is why the command is meld-music, the name
+# upstream uses for its Linux launcher, desktop entry and window class.
+#
+# GNOME runtime: the bundled Compose WebView (wry) links WebKitGTK 4.1 and
+# GTK 3 for the sign-in windows, and the tray library links libsystemd. The
+# Java runtime, Skiko and FFmpeg ship inside the AppImage.
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: meld-music
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  # Compose Desktop app on a bundled Java runtime. The permissions are the
+  # ones upstream's own Flatpak manifest grants, unchanged.
+  - --share=ipc
+  # Upstream's launcher starts on Wayland when the session has it and falls
+  # back to X11 (XWayland) once if that start fails, so both sockets are
+  # granted, as upstream does.
+  - --socket=wayland
+  - --socket=x11
+  # GPU-accelerated Compose rendering and FFmpeg's VA-API decoding.
+  - --device=dri
+  # Playback. Meld sends PCM straight to the host's PipeWire daemon through
+  # libpipewire (the GNOME runtime ships the library); without the socket it
+  # falls back to Java Sound over PulseAudio for the session and shows one
+  # notice. Output is the app's core feature, so the socket is
+  # granted, with the cost noted in flatpark.yml: it also opens every camera
+  # and other apps' streams.
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  # Spotify (library, home feed, search), YouTube Music (audio), lyrics and
+  # artwork services.
+  - --share=network
+  # The signed-in accounts' credentials are kept in the desktop keyring
+  # through the Secret Service (secret-tool / dbus-send from the runtime).
+  - --talk-name=org.freedesktop.secrets
+  # Media controls: upstream registers org.mpris.MediaPlayer2.meld, which is
+  # outside the org.mpris.MediaPlayer2.<app-id>.* names Flatpak allows by
+  # default.
+  - --own-name=org.mpris.MediaPlayer2.meld
+  # Playback progress on the taskbar icon: the Unity LauncherEntry API that
+  # KDE's and other docks implement.
+  - --talk-name=com.canonical.Unity
+  - --talk-name=com.canonical.Unity.LauncherEntry
+  # Tray icon (StatusNotifierItem). The bundled tray library owns
+  # org.kde.StatusNotifierItem-<pid>-<n> and registers one icon; upstream's
+  # manifest grants -2-1, the name the app has as process 2 in the sandbox.
+  # Without it the name is refused and no icon shows.
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.kde.StatusNotifierItem-2-1
+  # The same folders upstream's own Flatpak manifest grants: saved and
+  # exported files land in Downloads and Music.
+  - --filesystem=xdg-download:rw
+  - --filesystem=xdg-music:rw
+modules:
+  - name: meld
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 meld-music-wrapper /app/bin/meld-music
+      - install -Dm644 com.meld.desktop.desktop /app/share/applications/com.meld.desktop.desktop
+      - install -Dm644 com.meld.desktop.metainfo.xml /app/share/metainfo/com.meld.desktop.metainfo.xml
+      - install -Dm644 com.meld.desktop.png /app/share/icons/hicolor/512x512/apps/com.meld.desktop.png
+    sources:
+      # The AppImage is unpacked offline with appimage-offset + unsquashfs
+      # from flatpark/prebuilt; fixed pins, outside the managed block so the
+      # updater leaves them alone.
+      - type: extra-data
+        filename: appimage-tools.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/flatpark/prebuilt/releases/download/appimage-tools-v3/appimage-tools-appimage-tools-v3-fd-26.08-x86_64.tar.xz
+        sha256: 2ad7847e871c2f7f24506ecf202ea971ab684aaa457e2f6a594f6bfac96f1297
+        size: 57508
+      - type: extra-data
+        filename: appimage-tools.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/flatpark/prebuilt/releases/download/appimage-tools-v3/appimage-tools-appimage-tools-v3-fd-26.08-aarch64.tar.xz
+        sha256: 96fbb5d8b79c53954bad1e2760efd34ab9267b9e6783b7c60930214e44cf7e18
+        size: 51796
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: meld.AppImage
+        only-arches:
+          - x86_64
+        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.0.3/meld-desktop-linux-x64-1.0.3.AppImage
+        sha256: 3df1410e322960add6b525928c396f64e3a9865b2b8a9494dc1052e62c84d97c
+        size: 157325816
+      - type: extra-data
+        filename: meld.AppImage
+        only-arches:
+          - aarch64
+        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.0.3/meld-desktop-linux-arm64-1.0.3.AppImage
+        sha256: d38458a4f01cb1ae4d935691c1bfac15f6ad824e3ba671a7d4f0c8599c180dc7
+        size: 156568072
+      # END MANAGED EXTRA-DATA
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: meld-music-wrapper
+      - type: file
+        path: com.meld.desktop.desktop
+      - type: file
+        path: com.meld.desktop.metainfo.xml
+      - type: file
+        path: com.meld.desktop.png

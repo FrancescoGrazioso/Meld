@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Meld
+GenericName=Music Player
+Comment=Music player that brings Spotify and YouTube Music together
+Exec=meld-music %u
+Icon=com.meld.desktop
+Terminal=false
+StartupNotify=true
+StartupWMClass=meld-music
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=music;player;spotify;youtube;streaming;lyrics;
+MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;

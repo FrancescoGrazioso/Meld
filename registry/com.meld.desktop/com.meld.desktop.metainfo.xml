@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.meld.desktop</id>
+  <name>Meld</name>
+  <summary>Music player that brings Spotify and YouTube Music together</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.francescograzioso">
+    <name>Francesco Grazioso</name>
+  </developer>
+  <url type="homepage">https://github.com/FrancescoGrazioso/Meld</url>
+  <url type="bugtracker">https://github.com/FrancescoGrazioso/Meld/issues</url>
+  <url type="vcs-browser">https://github.com/FrancescoGrazioso/Meld</url>
+  <description>
+    <p>Meld is a music player that brings your Spotify account and YouTube Music together: your Spotify library, home feed and search are in the app, and the audio is played from YouTube Music.</p>
+    <ul>
+      <li>Your Spotify playlists, folders, liked songs, saved albums and followed artists, with Spotify's own home feed and search. A free Spotify account is enough.</li>
+      <li>Every Spotify track is matched to a YouTube Music song and played from there.</li>
+      <li>YouTube Music on its own too: browse, search and play, with or without signing in.</li>
+      <li>Synced lyrics, an equalizer and background playback.</li>
+      <li>Media controls (MPRIS) and a tray icon.</li>
+    </ul>
+    <p>Meld is built on Metrolist, a YouTube Music client made with Kotlin and Compose Multiplatform, and follows it release by release. It is a music player, unrelated to the Meld diff and merge tool.</p>
+    <p>This package installs the official Meld AppImage from the project's GitHub releases, unmodified, when the app is installed. It is published by Meld's developer.</p>
+    <p>Permissions: this package grants display (Wayland and X11), GPU, audio (PulseAudio, and direct PipeWire access for the native audio output, which also lets the app see cameras and other apps' video streams), network access, the desktop keyring, and your Downloads and Music folders. Settings, the sign-in sessions and caches stay inside the sandbox under <code>~/.var/app/com.meld.desktop</code>.</p>
+    <p>Optional:</p>
+    <ul>
+      <li>Interface too small or too large on a HiDPI screen (Meld detects the scale with desktop tools such as <code>hyprctl</code> or <code>gsettings</code>, which can't see your desktop's settings from inside the sandbox): set the scale yourself, for example <code>flatpak override --user --env=METROLIST_FORCE_SCALE=2 com.meld.desktop</code>. Undo it with <code>flatpak override --user --unset-env=METROLIST_FORCE_SCALE com.meld.desktop</code>.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.meld.desktop.desktop</launchable>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <keywords>
+    <keyword>music</keyword>
+    <keyword>player</keyword>
+    <keyword>spotify</keyword>
+    <keyword>youtube</keyword>
+    <keyword>streaming</keyword>
+    <keyword>lyrics</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </recommends>
+  <provides>
+    <binary>meld-music</binary>
+  </provides>
+  <releases>
+    <release version="1.0.3" date="2026-12-20">
+      <url type="details">https://github.com/FrancescoGrazioso/Meld/releases/tag/v1.0.3</url>
+    </release>
+  </releases>
+</component>

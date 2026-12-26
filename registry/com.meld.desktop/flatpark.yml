@@ -1,0 +1,47 @@
+id: com.meld.desktop
+name: Meld
+summary: Music player that brings Spotify and YouTube Music together
+website: https://github.com/FrancescoGrazioso/Meld
+source_url: https://github.com/FrancescoGrazioso/Meld
+build:
+  manifest: com.meld.desktop.yml
+  branch: stable
+  mode: extra-data
+  arches: [x86_64, aarch64]
+catalog:
+  category: AudioVideo
+  subcategories: [music]
+  upstream_approved: true
+  tags:
+    - Music
+    - Player
+    - Streaming
+    - Spotify
+    - YouTube Music
+    - Lyrics
+    - Compose
+update:
+  command: ./resolve-update.sh
+policy:
+  proprietary: false
+  dangerous_permissions:
+    - permission: --filesystem=xdg-run/pipewire-0
+      reason: >-
+        Meld plays audio as a native PipeWire client, connecting to PipeWire's
+        own socket; without it, it falls back to a degraded output. The socket
+        also reaches every camera and every other app's audio and video
+        streams, screen shares included, without a portal asking.
+    - permission: --talk-name=org.freedesktop.secrets
+      reason: >-
+        Meld keeps the credentials of your signed-in Spotify and YouTube Music
+        accounts in the system keyring (GNOME Keyring and other Secret Service
+        keyrings).
+upstream:
+  # Upstream's own Flatpak manifest builds from source; this package pins the
+  # official AppImage as extra-data, so module names differ on purpose. The
+  # diff keeps the permissions in step.
+  manifest: flatpak/com.meld.desktop.yaml
+  accept_missing_modules:
+    # Upstream compiles the app with a JDK module; the official AppImage
+    # pinned here is already built and carries its own Java runtime.
+    - openjdk

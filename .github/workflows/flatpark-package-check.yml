@@ -1,0 +1,165 @@
+# Proves on Linux what cannot be proved on the machine the package was written on: FlatPark's own
+# checks, the build, the unpacking of the released AppImage, an install and a start of the app.
+name: FlatPark package check
+
+on:
+  push:
+    branches: [flatpark/package-check]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flatpark-package-check
+  cancel-in-progress: true
+
+env:
+  APP_ID: com.meld.desktop
+
+jobs:
+  build:
+    name: Checks and build (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    # FlatPark's own build image, as its pull request checks use it.
+    container:
+      image: ghcr.io/flatpark/ci:build
+      options: --privileged
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: meld
+          persist-credentials: false
+
+      - name: Check out FlatPark
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: flatpark/flatpark
+          path: fp
+          persist-credentials: false
+
+      - name: Put the package into FlatPark's registry
+        run: |
+          cp -r "meld/registry/$APP_ID" fp/registry/
+          # Written on Windows, where the executable bit does not survive.
+          chmod +x "fp/registry/$APP_ID/apply_extra.sh" "fp/registry/$APP_ID/meld-music-wrapper" "fp/registry/$APP_ID/resolve-update.sh"
+          git config --global --add safe.directory "$PWD/fp"
+          git -C fp log -1 --format='FlatPark at %h, %cd'
+
+      - name: Descriptor checks
+        working-directory: fp
+        run: |
+          node scripts/read-descriptor.mjs "registry/$APP_ID/flatpark.yml"
+          node scripts/audit-descriptor.mjs "registry/$APP_ID/flatpark.yml"
+
+      - name: Approval row
+        working-directory: fp
+        run: |
+          # The real row cites the pull request, whose number exists only once it is open.
+          awk '{ print } /^\|-----\|/ && !done { print "| Meld | `com.meld.desktop` | Approved by construction — submitted and maintained by its own developer (pull request to follow) | 2026-12-26 |"; done = 1 }' \
+            docs/reference/upstream-approvals.md > approvals.tmp
+          mv approvals.tmp docs/reference/upstream-approvals.md
+          ./scripts/registry/check-approvals.sh
+
+      - name: Update resolver
+        working-directory: fp/registry/com.meld.desktop
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./resolve-update.sh
+
+      - name: Build into a local repository
+        working-directory: fp
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          ./scripts/publish.sh "$APP_ID"
+
+      - name: Unpack the released AppImage the way a system-wide install does
+        working-directory: fp
+        run: ./scripts/check-apply-extra.sh "$APP_ID"
+
+      - name: Pack the local repository
+        run: tar -C fp/out -cf "flatpak-repo-${{ matrix.arch }}.tar" repo flatpark.pub.asc
+
+      - name: Upload the local repository
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: flatpak-repo-${{ matrix.arch }}
+          path: flatpak-repo-${{ matrix.arch }}.tar
+          if-no-files-found: error
+          retention-days: 4
+
+  start:
+    name: Install and start (x86_64)
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Download the local repository
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: flatpak-repo-x86_64
+
+      - name: Install Flatpak and a virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11
+          # Flatpak's sandbox needs unprivileged user namespaces, which this runner image restricts.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Install the package as a user would
+        run: |
+          tar -xf flatpak-repo-x86_64.tar
+          flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak --user remote-add --if-not-exists --gpg-import=flatpark.pub.asc flatpark-local "file://$PWD/repo"
+          flatpak --user install -y --noninteractive flatpark-local "$APP_ID"
+          flatpak --user info "$APP_ID"
+          echo "Unpacked AppImage:"
+          ls "$HOME/.local/share/flatpak/app/$APP_ID/current/active/files/extra/meld"
+          ls "$HOME/.local/share/flatpak/app/$APP_ID/current/active/files/extra/meld/bin"
+
+      - name: Start the app
+        run: |
+          mkdir -p evidence
+          cat > start.sh <<'EOF'
+          set -u
+          Xvfb :99 -screen 0 1440x1000x24 -nolisten tcp &
+          sleep 3
+          export DISPLAY=:99
+          # Xvfb has no GPU: Mesa's and Skiko's software renderers.
+          flatpak run --env=LIBGL_ALWAYS_SOFTWARE=1 --env=SKIKO_RENDER_API=SOFTWARE "$APP_ID" > evidence/app.log 2>&1 &
+          for seconds in 25 55 85; do
+            sleep 30
+            import -display :99 -window root "evidence/after-${seconds}s.png" || true
+            flatpak ps --columns=application,pid > "evidence/running-after-${seconds}s.txt" || true
+          done
+          flatpak kill "$APP_ID" || true
+          EOF
+          dbus-run-session -- bash start.sh
+          cp -r "$HOME/.var/app/$APP_ID/.local/state/meld/logs" evidence/logs 2>/dev/null || true
+          echo "--- what the app printed"; tail -40 evidence/app.log || true
+          echo "--- running after 85 s"; cat evidence/running-after-85s.txt
+          colours="$(identify -format '%k' evidence/after-85s.png)"
+          echo "--- colours in the last screenshot: $colours"
+          grep -q "$APP_ID" evidence/running-after-85s.txt || { echo "::error::Meld was not running 85 s after it was started"; exit 1; }
+          [ "$colours" -gt 50 ] || { echo "::error::the screen stayed blank: no window was drawn"; exit 1; }
+
+      - name: Upload what the start showed
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: start-evidence
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 7
