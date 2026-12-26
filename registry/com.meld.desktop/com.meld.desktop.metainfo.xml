@@ -50,6 +50,12 @@
   <provides>
     <binary>meld-music</binary>
   </provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Home, before any account is connected</caption>
+      <image>https://raw.githubusercontent.com/FrancescoGrazioso/Meld/3af76f01751fdc5a84cd85935acccee4d5823551/flatpak/screenshots/home.png</image>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="1.0.3" date="2026-12-20">
       <url type="details">https://github.com/FrancescoGrazioso/Meld/releases/tag/v1.0.3</url>
