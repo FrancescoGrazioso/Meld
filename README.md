@@ -240,16 +240,9 @@ The app is maintained by one developer in his spare time. Please keep questions 
 
 Meld is a fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist), originally created by [Mo Agamy](https://github.com/mostafaalagamy).
 
-### Upstream Projects
-
-- **InnerTune** — [Zion Huang](https://github.com/z-huang) · [Malopieds](https://github.com/Malopieds)
-- **OuterTune** — [Davide Garberi](https://github.com/DD3Boh) · [Michael Zh](https://github.com/mikooomich)
-
 ### Libraries and Integrations
 
-- [**Kizzy**](https://github.com/dead8309/Kizzy) — Discord Rich Presence implementation
 - [**Better Lyrics**](https://better-lyrics.boidu.dev) — Time-synced lyrics with word-by-word highlighting
-- [**SimpMusic Lyrics**](https://github.com/maxrave-dev/SimpMusic) — Lyrics data through the SimpMusic Lyrics API
 - [**metroserver**](https://github.com/MetrolistGroup/metroserver) — Listen Together implementation
 - [**MusicRecognizer**](https://github.com/aleksey-saenko/MusicRecognizer) — Music recognition and Shazam API integration
 
