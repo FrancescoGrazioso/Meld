@@ -117,7 +117,7 @@ jobs:
       - name: Install Flatpak and a virtual display
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11
+          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11 xdotool
           # Flatpak's sandbox needs unprivileged user namespaces, which this runner image restricts.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 
@@ -147,6 +147,16 @@ jobs:
             import -display :99 -window root "evidence/after-${seconds}s.png" || true
             flatpak ps --columns=application,pid > "evidence/running-after-${seconds}s.txt" || true
           done
+          # Past the first-run setup with its defaults, to see the app itself: the button that moves on stays
+          # where "Begin setup" is.
+          for step in 1 2 3 4 5 6 7; do
+            xdotool mousemove 997 760 click 1 || true
+            sleep 6
+            import -display :99 -window root "evidence/setup-step-${step}.png" || true
+          done
+          sleep 20
+          import -display :99 -window root "evidence/after-setup.png" || true
+          flatpak ps --columns=application,pid > evidence/running-after-setup.txt || true
           flatpak kill "$APP_ID" || true
           EOF
           dbus-run-session -- bash start.sh
