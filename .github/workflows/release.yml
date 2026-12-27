@@ -217,6 +217,8 @@ jobs:
           set -euo pipefail
           notes=()
           if bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md" 2>/dev/null; then
+            # Every release ends with where to support the project and where to find it.
+            cat .github/release-footer.md >> "$RUNNER_TEMP/release-notes.md"
             notes=(--notes-file "$RUNNER_TEMP/release-notes.md")
           fi
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then

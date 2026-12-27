@@ -33,6 +33,8 @@ The IPA is signed ad hoc with the entitlements of the app and of its widget, so 
 
 ## Release notes
 
+Every release's notes end with the lines in `.github/release-footer.md`: where to support the project and where its Discord server is. The workflow adds them to notes taken from the changelog; notes written by hand in the draft get them pasted in. The app shows the notes after an update, so the two links reach everyone who updates.
+
 When `docs/changelog.md` has a `---vX.Y.Z` entry for the version, `.github/scripts/parse_changelog.sh` extracts it for the draft. Otherwise GitHub generates the notes from the commits, and they are edited in the draft before publishing. `docs/changelog.md` is upstream's changelog and carries Metrolist's versions; Meld's notes live in its releases.
 
 `fastlane/metadata/android/` is upstream's store metadata, kept for the day Meld is submitted to a store that reads it. Its per-version notes follow Metrolist's `versionCode`, not Meld's.
