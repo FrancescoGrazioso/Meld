@@ -503,7 +503,7 @@ fun LibraryContent(
                 if (reorderEnabled) orderLibraryItems(prepared, reorderOrder) else prepared
             }
 
-        val cells = extras.cells(searchedItems, effectiveSortType, sortDirection, searchQuery)
+        val cells = extras.cells(searchedItems, effectiveSortType, sortDirection, searchQuery, playbackValues.orEmpty())
         val localFilesRow = localFilesLibraryRow(selectedFilter, searchQuery, hidden = extras.spotifyOnly)
         val haptics = rememberMetrolistHaptics()
 

@@ -484,6 +484,8 @@ class SpotifyApi(
                 put("includeFoldersWhenFlattening", !flatten)
             }
         return query("libraryV3", variables) { data ->
+            // The first page of each list is enough to see what an entry is made of.
+            if (offset == 0) shapeLogger?.let { log -> logInPieces("libraryV3[$filter]", data.shape(), log) }
             parse(data, offset, limit)?.also { page ->
                 val raw =
                     data

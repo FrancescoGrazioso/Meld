@@ -39,6 +39,10 @@ data class SpotifyLibraryEntry(
     val imageUrl: String? = null,
     /** What Spotify calls an album: "album", "single", "ep" or "compilation". */
     val albumType: String? = null,
+    /** For an entry of the user's library: when it was added, in milliseconds since 1970. What "date added" sorts by. */
+    val addedAt: Long? = null,
+    /** When it was last played, on Spotify or in Meld, whichever is later. What "recently played" sorts by. */
+    val playedAt: Long? = null,
 ) {
     val key: String get() = "$kind:$id"
 
@@ -155,7 +159,14 @@ internal const val CARD_IMAGE_SIZE = 640
 internal fun SpotifyLibraryItem.toEntry(imageSize: Int = ROW_IMAGE_SIZE): SpotifyLibraryEntry =
     when (this) {
         is SpotifyLibraryItem.Folder -> {
-            SpotifyLibraryEntry(SpotifyLibraryEntryKind.FOLDER, folder.uri, folder.name, count = folder.childCount)
+            SpotifyLibraryEntry(
+                kind = SpotifyLibraryEntryKind.FOLDER,
+                id = folder.uri,
+                name = folder.name,
+                count = folder.childCount,
+                addedAt = folder.library?.addedAt,
+                playedAt = folder.library?.playedAt,
+            )
         }
 
         is SpotifyLibraryItem.Playlist -> {
@@ -166,6 +177,8 @@ internal fun SpotifyLibraryItem.toEntry(imageSize: Int = ROW_IMAGE_SIZE): Spotif
                 detail = playlist.ownerName,
                 count = playlist.trackCount,
                 imageUrl = playlist.images.url(imageSize),
+                addedAt = playlist.library?.addedAt,
+                playedAt = playlist.library?.playedAt,
             )
         }
     }
@@ -178,6 +191,8 @@ internal fun SpotifyAlbum.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
         detail = artists.joinToString { it.name }.ifEmpty { null },
         imageUrl = images.url(imageSize),
         albumType = type,
+        addedAt = library?.addedAt,
+        playedAt = library?.playedAt,
     )
 
 /** A playlist that is not from the user's library: one an artist made, or one the artist is on. */
@@ -192,7 +207,14 @@ internal fun SpotifyPlaylist.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
     )
 
 internal fun SpotifyArtist.toEntry(imageSize: Int = ROW_IMAGE_SIZE) =
-    SpotifyLibraryEntry(SpotifyLibraryEntryKind.ARTIST, id, name, imageUrl = images.url(imageSize))
+    SpotifyLibraryEntry(
+        kind = SpotifyLibraryEntryKind.ARTIST,
+        id = id,
+        name = name,
+        imageUrl = images.url(imageSize),
+        addedAt = library?.addedAt,
+        playedAt = library?.playedAt,
+    )
 
 /** Shared with the artist page, whose albums are rows of the same kind. */
 internal fun SpotifyAlbum.toLibraryEntry(): SpotifyLibraryEntry = toEntry().copy(detail = releaseDate?.take(4))

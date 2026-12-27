@@ -455,6 +455,9 @@ class Settings(
     // The Spotify list the queue is being fed from, as the queue's tag and the list's name on two lines: gone on with at the next start.
     var meldSpotifyQueueSource by preference("")
 
+    // When each Spotify list was last played in Meld, a list and its time on each line: what "recently played" sorts by.
+    var meldSpotifyLastPlays by preference("")
+
     // The order the user gave each Spotify track list, as "key=SORT" lines; a list in Spotify's own order is not kept.
     var meldSpotifySorts by preference("")
 

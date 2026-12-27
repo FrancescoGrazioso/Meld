@@ -35,6 +35,7 @@ import com.meld.spotify.library.userOrderOf
 import com.meld.spotify.library.SessionSpotifyPlaylists
 import com.meld.spotify.library.SpotifyInHome
 import com.meld.spotify.library.SpotifyInLibrary
+import com.meld.spotify.library.SpotifyLastPlays
 import com.meld.spotify.library.SpotifyInSearch
 import com.meld.spotify.library.SpotifyLibrary
 import com.meld.spotify.library.SpotifyLibraryStore
@@ -178,7 +179,14 @@ fun meldModule(
             SpotifyLibraryStore(get(), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default), mixes = { id -> get<SpotifyFromListening>().mix(id) })
         }
         single { SpotifyInAuto(get(), getOrNull(), get<SpotifySessionOwner>()) { userOrderOf(Settings.shared.meldSpotifyAutoOrder) } }
-        single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get()) }
+        single {
+            SpotifyLastPlays(
+                read = { Settings.shared.meldSpotifyLastPlays },
+                write = { Settings.shared.meldSpotifyLastPlays = it },
+                now = { Clock.System.now().toEpochMilliseconds() },
+            )
+        }
+        single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get(), get<SpotifyLastPlays>().plays) }
         single {
             val owner = get<SpotifySessionOwner>()
             val database = getOrNull<MusicDatabase>()
@@ -354,6 +362,7 @@ fun meldModule(
                 scope,
                 memory = memory,
                 keepsHistory = { !Settings.shared.useLegacyShuffle },
+                onPlayed = get<SpotifyLastPlays>()::played,
             )
         } bind SpotifyPlayback::class
         // A queue of a Spotify list the app was closed on is gone on with. Only then: otherwise nothing here

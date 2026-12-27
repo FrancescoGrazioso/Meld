@@ -120,6 +120,8 @@ class SpotifyQueuePlayback(
      * already played stay where they are, in front, and only what is still to play is put in order.
      */
     private val keepsHistory: () -> Boolean = { false },
+    /** Told the name of a source once its first track is playing. */
+    private val onPlayed: (source: String) -> Unit = {},
 ) : SpotifyPlayback {
     private val _summary = MutableStateFlow(SpotifyPlaybackSummary())
     val summary: StateFlow<SpotifyPlaybackSummary> = _summary.asStateFlow()
@@ -389,6 +391,7 @@ class SpotifyQueuePlayback(
                     started = true
                     // Kept from here: a queue that never started is not one to go on with.
                     memory?.write(source?.let { "$tag\n$it" }.orEmpty())
+                    source?.let(onPlayed)
                 } else {
                     if (!queue.has(tag)) return forget(tag)
                     val known = queue.tagged(tag)

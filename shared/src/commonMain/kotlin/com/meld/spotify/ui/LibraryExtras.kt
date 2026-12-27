@@ -79,16 +79,20 @@ class LibraryExtras internal constructor(
     private val entries: (query: String) -> List<SpotifyLibraryEntry> = { emptyList() },
     private val onOpen: (Screen) -> Unit = {},
 ) {
-    /** [items] as the library sorted them, with the Spotify rows that match [query] placed among them. */
+    /**
+     * [items] as the library sorted them, with the Spotify rows that match [query] placed among them.
+     * [playbackValues] are what the library sorted its items by, where the sort is by what was played.
+     */
     @Composable
     fun cells(
         items: List<YTItem>,
         sort: LibrarySortType,
         direction: SortDirection,
         query: String,
+        playbackValues: Map<String, Long> = emptyMap(),
     ): LibraryCells =
-        remember(this, items, sort, direction, query) {
-            libraryCells(items, entries(query), sort == LibrarySortType.NAME, direction == SortDirection.DESCENDING, status != null)
+        remember(this, items, sort, direction, query, playbackValues) {
+            libraryCells(items, entries(query), sort, direction == SortDirection.DESCENDING, playbackValues, status != null)
         }
 
     @Composable

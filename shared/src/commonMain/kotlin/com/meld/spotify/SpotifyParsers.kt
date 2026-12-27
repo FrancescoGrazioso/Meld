@@ -8,6 +8,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.longOrNull
+import kotlin.time.Instant
 
 internal fun JsonObject.obj(key: String): JsonObject? = this[key] as? JsonObject
 
@@ -227,6 +228,14 @@ private fun <T> parseLibrary(
     }
 }
 
+/** When an entry of the library was added and last played, as Spotify dates them (`{"isoString": …}`); null when it says neither. */
+private fun JsonObject.libraryDates(): SpotifyLibraryDates? {
+    fun date(name: String) = obj(name)?.str("isoString")?.let { iso -> runCatching { Instant.parse(iso).toEpochMilliseconds() }.getOrNull() }
+    val added = date("addedAt")
+    val played = date("playedAt")
+    return if (added == null && played == null) null else SpotifyLibraryDates(added, played)
+}
+
 // Typenames are matched by substring because Spotify has shipped several wrapper names for the same thing.
 private fun parseLibraryPlaylist(
     wrapper: JsonObject,
@@ -244,7 +253,9 @@ internal fun parseLibraryNode(
         when {
             typename.contains("Playlist", ignoreCase = true) -> {
                 // `curates` is only sent with the playlists a given track may be added to: the playlist has that track.
-                parseLibraryPlaylist(wrapper, itemData)?.copy(containsItem = entry.bool("curates"))?.let(SpotifyLibraryItem::Playlist)
+                parseLibraryPlaylist(wrapper, itemData)
+                    ?.copy(containsItem = entry.bool("curates"), library = entry.libraryDates())
+                    ?.let(SpotifyLibraryItem::Playlist)
             }
 
             typename.contains("Folder", ignoreCase = true) -> {
@@ -254,7 +265,7 @@ internal fun parseLibraryNode(
                 // The library sends the folders and the playlists inside separately; older answers sent one total.
                 val counted = listOfNotNull(itemData?.int("folderCount"), itemData?.int("playlistCount")).takeIf { it.isNotEmpty() }?.sum()
                 val children = counted ?: itemData?.int("totalLength") ?: itemData?.int("numberOfItems") ?: wrapper.int("totalLength") ?: 0
-                SpotifyLibraryItem.Folder(SpotifyFolder(uri, name, children))
+                SpotifyLibraryItem.Folder(SpotifyFolder(uri, name, children, entry.libraryDates()))
             }
 
             else -> {
@@ -268,8 +279,11 @@ internal fun parseLibraryArtists(
     offset: Int,
     limit: Int,
 ): SpotifyPage<SpotifyArtist>? =
-    parseLibrary(data, offset, limit) { typename, wrapper, itemData, _ ->
-        itemData?.takeIf { typename.contains("Artist", ignoreCase = true) }?.let { parseArtist(it, wrapper.str("_uri") ?: it.str("uri")) }
+    parseLibrary(data, offset, limit) { typename, wrapper, itemData, entry ->
+        itemData
+            ?.takeIf { typename.contains("Artist", ignoreCase = true) }
+            ?.let { parseArtist(it, wrapper.str("_uri") ?: it.str("uri")) }
+            ?.copy(library = entry.libraryDates())
     }
 
 internal fun parseLibraryAlbums(
@@ -277,8 +291,11 @@ internal fun parseLibraryAlbums(
     offset: Int,
     limit: Int,
 ): SpotifyPage<SpotifyAlbum>? =
-    parseLibrary(data, offset, limit) { typename, wrapper, itemData, _ ->
-        itemData?.takeIf { typename.contains("Album", ignoreCase = true) }?.let { parseAlbum(it, wrapper.str("_uri") ?: it.str("uri")) }
+    parseLibrary(data, offset, limit) { typename, wrapper, itemData, entry ->
+        itemData
+            ?.takeIf { typename.contains("Album", ignoreCase = true) }
+            ?.let { parseAlbum(it, wrapper.str("_uri") ?: it.str("uri")) }
+            ?.copy(library = entry.libraryDates())
     }
 
 /** One page of an album: the album itself (without tracks) and that page of its tracks. */

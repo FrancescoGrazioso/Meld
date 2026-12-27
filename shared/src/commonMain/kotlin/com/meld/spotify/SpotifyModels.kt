@@ -32,6 +32,14 @@ data class SpotifyArtist(
     val uri: String,
     val name: String,
     val images: List<SpotifyImage> = emptyList(),
+    /** In the user's library only: when it was added to it and when it was last played on Spotify. */
+    val library: SpotifyLibraryDates? = null,
+)
+
+/** What Spotify says of an entry of the user's library, in milliseconds since 1970; null where it does not say. */
+data class SpotifyLibraryDates(
+    val addedAt: Long?,
+    val playedAt: Long?,
 )
 
 data class SpotifyAlbum(
@@ -44,6 +52,8 @@ data class SpotifyAlbum(
     val releaseDate: String? = null,
     val totalTracks: Int? = null,
     val tracks: List<SpotifyTrack> = emptyList(),
+    /** In the user's library only, see [SpotifyArtist.library]. */
+    val library: SpotifyLibraryDates? = null,
 )
 
 data class SpotifyTrack(
@@ -84,6 +94,8 @@ data class SpotifyPlaylist(
     val canEditDetails: Boolean? = null,
     /** In the list of playlists a track may be added to: whether this one has it already. Null anywhere else. */
     val containsItem: Boolean? = null,
+    /** In the user's library only, see [SpotifyArtist.library]. */
+    val library: SpotifyLibraryDates? = null,
 )
 
 data class SpotifyPlaylistPage(
@@ -95,6 +107,7 @@ data class SpotifyFolder(
     val uri: String,
     val name: String,
     val childCount: Int,
+    val library: SpotifyLibraryDates? = null,
 )
 
 sealed interface SpotifyLibraryItem {

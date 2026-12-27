@@ -1,15 +1,18 @@
 package com.meld.spotify.library
 
-import com.meld.spotify.SpotifyAlbum
-import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.SpotifyError
-import com.meld.spotify.SpotifyLibraryItem
+import com.metrolist.shared.model.AlbumItem
+import com.metrolist.shared.model.ArtistItem
+import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.YTItem
+import com.metrolist.shared.model.parseDisplayCount
 import com.metrolist.shared.ui.screens.LibraryFilter
+import com.metrolist.shared.ui.screens.LibrarySortType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -79,6 +82,8 @@ class SpotifyInLibrary(
     scope: CoroutineScope,
     private val store: SpotifyLibraryStore,
     connection: SpotifyConnection,
+    /** When each list was last played in Meld, by its queue name ([queueSourceOf]): Spotify only knows of what it played. */
+    lastPlays: StateFlow<Map<String, Long>> = MutableStateFlow(emptyMap()),
 ) {
     // Re-read with the store's generation so a new sign-in swaps in the new account's lists.
     val state: StateFlow<SpotifyInLibraryState> =
@@ -89,12 +94,18 @@ class SpotifyInLibrary(
                     store.playlists(null).state,
                     store.albums().state,
                     store.artists().state,
-                ) { session, playlists, albums, artists ->
+                    lastPlays,
+                ) { session, playlists, albums, artists, plays ->
+                    // What was played last, wherever it was played.
+                    fun SpotifyLibraryEntry.played(): SpotifyLibraryEntry {
+                        val here = queueSource()?.let(plays::get) ?: return this
+                        return if (here > (playedAt ?: 0)) copy(playedAt = here) else this
+                    }
                     SpotifyInLibraryState(
                         session,
-                        playlists.entries(SpotifyLibraryItem::toEntry),
-                        albums.entries(SpotifyAlbum::toEntry),
-                        artists.entries(SpotifyArtist::toEntry),
+                        playlists.entries { it.toEntry().played() },
+                        albums.entries { it.toEntry().played() },
+                        artists.entries { it.toEntry().played() },
                     )
                 }
             }.stateIn(scope, SharingStarted.Eagerly, SpotifyInLibraryState(connection.state.value))
@@ -115,6 +126,15 @@ class SpotifyInLibrary(
 
     private fun pagers() = listOf(store.playlists(null), store.albums(), store.artists())
 }
+
+/** The name the queue has for the list behind a library row, null for a row that is not one list of tracks. */
+private fun SpotifyLibraryEntry.queueSource(): String? =
+    when (kind) {
+        SpotifyLibraryEntryKind.PLAYLIST -> queueSourceOf(SpotifyCollectionType.PLAYLIST, id)
+        SpotifyLibraryEntryKind.ALBUM -> queueSourceOf(SpotifyCollectionType.ALBUM, id)
+        SpotifyLibraryEntryKind.ARTIST -> queueSourceOf(SpotifyCollectionType.ARTIST, id)
+        else -> null
+    }
 
 /** For a host whose library refresh is not part of its library screen (the desktop toolbar). */
 fun refreshSpotifyInLibrary() {
@@ -140,37 +160,116 @@ class LibraryCells internal constructor(
 }
 
 /**
- * Places [entries] among [items], which the library has already sorted. Sorted by name, both are
- * merged on the lowercased title, the key the library itself uses. No other sort key exists on a
- * Spotify row (Spotify does not say when an item was added, played or updated), so there the
- * Spotify rows keep Spotify's order and come first, whatever the direction. The liked songs always lead.
+ * Places [entries] among [items], which the library has already sorted by [sort]. Where a Spotify row has what
+ * the sort compares (its name, when it was added, when it was last played, how many songs it has, an album's
+ * artist) the two are merged on it, and a row without it comes where the library puts its own items without:
+ * after the others, whatever the direction. [playbackValues] are the library's own values for its items, where
+ * the sort is by what was played.
+ *
+ * Spotify says nothing of the rest (when a playlist was last changed, how long it was listened to), and the
+ * library's own order by hand is of its own items. There the Spotify rows come first in Spotify's order, which
+ * is by what was last used: under "last updated" that is the nearest there is, so there the direction turns it
+ * round. The liked songs always lead.
  */
 fun libraryCells(
     items: List<YTItem>,
     entries: List<SpotifyLibraryEntry>,
-    byName: Boolean,
+    sort: LibrarySortType,
     descending: Boolean,
+    playbackValues: Map<String, Long> = emptyMap(),
     hasStatus: Boolean = false,
 ): LibraryCells {
     val cells = ArrayList<Any>(entries.size + items.size)
-    if (!byName) {
-        cells.addAll(entries)
-        cells.addAll(items.indices)
-        return LibraryCells(cells, hasStatus)
-    }
     val (liked, rest) = entries.partition { it.kind == SpotifyLibraryEntryKind.LIKED }
-    val sorted = if (descending) rest.sortedByDescending { it.name.lowercase() } else rest.sortedBy { it.name.lowercase() }
     cells.addAll(liked)
-    var next = 0
-    items.forEachIndexed { index, item ->
-        val title = item.title.lowercase()
-        while (next < sorted.size) {
-            val order = sorted[next].name.lowercase().compareTo(title)
-            if (if (descending) order <= 0 else order >= 0) break
-            cells += sorted[next++]
-        }
-        cells += index
+    val key = librarySortKey(sort, playbackValues)
+    if (key == null) {
+        cells.addAll(if (sort == LibrarySortType.LAST_UPDATED && !descending) rest.asReversed() else rest)
+        cells.addAll(items.indices)
+    } else {
+        key.merge(cells, items, rest, descending)
     }
-    while (next < sorted.size) cells += sorted[next++]
     return LibraryCells(cells, hasStatus)
 }
+
+/** What a sort compares: on a Spotify row and on one of the app's items, null where there is nothing to compare. */
+private class LibrarySortKey<T : Comparable<T>>(
+    private val ofEntry: (SpotifyLibraryEntry) -> T?,
+    private val ofItem: (YTItem) -> T?,
+) {
+    /** Adds [items], already in order, and [entries] to [cells] as one list in that order. */
+    fun merge(
+        cells: MutableList<Any>,
+        items: List<YTItem>,
+        entries: List<SpotifyLibraryEntry>,
+        descending: Boolean,
+    ) {
+        val valued = entries.mapNotNull { entry -> ofEntry(entry)?.let { entry to it } }
+        // Both sorts are stable: rows that compare equal keep Spotify's order.
+        val sorted = if (descending) valued.sortedByDescending { it.second } else valued.sortedBy { it.second }
+        var without: List<SpotifyLibraryEntry>? = entries.filter { ofEntry(it) == null }
+        var next = 0
+        items.forEachIndexed { index, item ->
+            val value = ofItem(item)
+            if (value == null) {
+                // The library lists its items without a value last: every row that has one comes before them,
+                // and the rows without one lead them.
+                while (next < sorted.size) cells += sorted[next++].first
+                without?.let(cells::addAll)
+                without = null
+            } else {
+                while (next < sorted.size) {
+                    val order = sorted[next].second.compareTo(value)
+                    if (if (descending) order <= 0 else order >= 0) break
+                    cells += sorted[next++].first
+                }
+            }
+            cells += index
+        }
+        while (next < sorted.size) cells += sorted[next++].first
+        without?.let(cells::addAll)
+    }
+}
+
+private fun librarySortKey(
+    sort: LibrarySortType,
+    playbackValues: Map<String, Long>,
+): LibrarySortKey<*>? =
+    when (sort) {
+        // The lowercased title is the key the library itself sorts by.
+        LibrarySortType.NAME -> {
+            LibrarySortKey({ it.name.lowercase() }, { it.title.lowercase() })
+        }
+
+        LibrarySortType.RECENTLY_ADDED -> {
+            LibrarySortKey({ it.addedAt }, YTItem::libraryAddedAt)
+        }
+
+        LibrarySortType.RECENTLY_PLAYED -> {
+            LibrarySortKey({ it.playedAt }, { playbackValues[if (it is PlaylistItem) it.id.removePrefix("VL") else it.id] })
+        }
+
+        // A folder counts playlists, not songs.
+        LibrarySortType.SONG_COUNT -> {
+            LibrarySortKey({ entry -> entry.count.takeIf { entry.kind != SpotifyLibraryEntryKind.FOLDER } }) { item ->
+                when (item) {
+                    is ArtistItem -> item.songCount
+                    is AlbumItem -> item.songCount
+                    is PlaylistItem -> parseDisplayCount(item.songCount)
+                    else -> null
+                }
+            }
+        }
+
+        // An album row's second line is its artists, the first of them first.
+        LibrarySortType.ARTIST -> {
+            LibrarySortKey(
+                { entry -> entry.detail?.lowercase().takeIf { entry.kind == SpotifyLibraryEntryKind.ALBUM } },
+                { (it as? AlbumItem)?.artists?.firstOrNull()?.name?.lowercase() },
+            )
+        }
+
+        else -> {
+            null
+        }
+    }

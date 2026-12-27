@@ -178,6 +178,28 @@ class SpotifyParsersTest {
         assertEquals(listOf("p2", "Shared", "friend", "Friend"), listOf(playlist.id, playlist.name, playlist.ownerId, playlist.ownerName))
     }
 
+    /** What the library sorts by: an entry of the library says when it was added and when it was last played. */
+    @Test
+    fun libraryEntriesSayWhenTheyWereAddedAndPlayed() {
+        val json =
+            """
+            {"data":{"me":{"libraryV3":{"totalCount":4,"items":[
+              {"addedAt":{"isoString":"2026-12-01T10:00:00Z"},"playedAt":{"isoString":"2026-12-20T08:30:00Z"},"item":{"__typename":"PlaylistResponseWrapper","_uri":"spotify:playlist:p1","data":{"__typename":"Playlist","name":"Dated"}}},
+              {"addedAt":{"isoString":"2026-11-01T00:00:00Z"},"playedAt":null,"item":{"__typename":"FolderResponseWrapper","_uri":"spotify:user:u1:folder:f1","data":{"__typename":"Folder","name":"Rock"}}},
+              {"addedAt":{"isoString":"not a date"},"item":{"__typename":"PlaylistResponseWrapper","_uri":"spotify:playlist:p2","data":{"__typename":"Playlist","name":"Undated"}}},
+              {"addedAt":{"isoString":"2026-10-01T00:00:00Z"},"item":{"__typename":"ArtistResponseWrapper","_uri":"spotify:artist:a1","data":{"__typename":"Artist","profile":{"name":"Artist A"}}}},
+              {"addedAt":{"isoString":"2026-09-01T00:00:00Z"},"item":{"__typename":"AlbumResponseWrapper","_uri":"spotify:album:al1","data":{"__typename":"Album","name":"Album One"}}}
+            ]}}}}
+            """.trimIndent()
+        val node = assertNotNull(parseLibraryNode(data(json), 0, 50)).items
+        val dated = assertIs<SpotifyLibraryItem.Playlist>(node[0]).playlist
+        assertEquals(SpotifyLibraryDates(addedAt = 1796119200000, playedAt = 1797755400000), dated.library)
+        assertEquals(SpotifyLibraryDates(addedAt = 1793491200000, playedAt = null), assertIs<SpotifyLibraryItem.Folder>(node[1]).folder.library)
+        assertNull(assertIs<SpotifyLibraryItem.Playlist>(node[2]).playlist.library)
+        assertEquals(1790812800000, assertNotNull(parseLibraryArtists(data(json), 0, 50)).items.single().library?.addedAt)
+        assertEquals(1788220800000, assertNotNull(parseLibraryAlbums(data(json), 0, 50)).items.single().library?.addedAt)
+    }
+
     @Test
     fun libraryArtistsAndAlbums() {
         val json =

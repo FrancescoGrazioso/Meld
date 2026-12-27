@@ -28,6 +28,7 @@ import com.meld.spotify.playback.tracks as spotifyTracks
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.screens.LibraryFilter
+import com.metrolist.shared.ui.screens.LibrarySortType
 import com.russhwolf.settings.MapSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -580,7 +581,7 @@ class SpotifyInLibraryTest {
                 entries.map { it.name },
             )
             // The host passes none of its own items under the Spotify filter.
-            val cells = libraryCells(emptyList(), entries, byName = false, descending = false)
+            val cells = libraryCells(emptyList(), entries, LibrarySortType.PLAYTIME, descending = false)
             assertEquals(entries, List(cells.size) { cells.entry(it) })
             assertTrue((0 until cells.size).all { cells.index(it) == -1 && cells.key(it) != null })
         }
@@ -603,18 +604,18 @@ class SpotifyInLibraryTest {
             val entries = inLibrary().state.value.entries(LibraryFilter.PLAYLISTS, false, "", liked)
             assertEquals(
                 listOf(liked, "alpha", "beta", "bravo", "Charlie", "Delta", "Dune", "Echo", "Folder"),
-                libraryCells(own, entries, byName = true, descending = false).names(),
+                libraryCells(own, entries, LibrarySortType.NAME, descending = false).names(),
             )
             assertEquals(
                 listOf(liked, "Folder", "Echo", "Dune", "Delta", "Charlie", "bravo", "beta", "alpha"),
-                libraryCells(own.reversed(), entries, byName = true, descending = true).let { cells ->
+                libraryCells(own.reversed(), entries, LibrarySortType.NAME, descending = true).let { cells ->
                     List(cells.size) { cells.entry(it)?.name ?: own.reversed()[cells.index(it)].title }
                 },
             )
             // Any other sort: Spotify's order first, then the app's own items as it sorted them.
             assertEquals(
                 listOf(liked, "Delta", "alpha", "Charlie", "bravo", "Echo", "Folder", "beta", "Dune"),
-                libraryCells(own, entries, byName = false, descending = true).names(),
+                libraryCells(own, entries, LibrarySortType.PLAYTIME, descending = true).names(),
             )
         }
 
@@ -662,7 +663,7 @@ class SpotifyInLibraryTest {
             assertIs<SpotifyError.Offline>(failed.error(LibraryFilter.PLAYLISTS))
             assertNull(failed.error(LibraryFilter.ALBUMS))
             assertEquals(listOf(liked, "Delta", "alpha", "Album", "Artist"), failed.names(null))
-            val cells = libraryCells(own, failed.entries(null, false, "", liked), byName = false, descending = false, hasStatus = true)
+            val cells = libraryCells(own, failed.entries(null, false, "", liked), LibrarySortType.PLAYTIME, descending = false, hasStatus = true)
             assertEquals(listOf(0, 1), (0 until cells.size).map(cells::index).filter { it >= 0 })
             assertEquals(false, cells.isEmpty)
 
