@@ -41,7 +41,7 @@ iOS is the youngest of the five. Your Spotify library, home feed, search, playba
 ## Features
 
 ### Your Spotify library
-- **Playlists and folders, liked songs, saved albums, followed artists** in the Library, next to what you have on YouTube Music, with a filter to see Spotify alone and a switch to keep it out of the Library's own list
+- **Playlists and folders, liked songs, saved albums, followed artists** in the Library, next to what you have on YouTube Music, with a filter to see Spotify alone and a switch to keep it out of the Library's own list. The Library's sorts order them too: by date added, by what you played last, by name, by number of songs
 - **Edit your playlists** — add, remove and reorder songs, rename a playlist, change its description, create and delete playlists, follow and unfollow those of others. Changes go to your Spotify account
 - **Add to a Spotify playlist** from any song of the app, or a whole list at once; the playlists that already have the song are marked
 - **Albums and artists** — save an album, follow an artist. An artist's page has what Spotify's has: popular tracks, albums, singles and EPs, the artist's playlists and the ones they are on, the albums they appear on, similar artists and the artist's own words
@@ -56,7 +56,7 @@ iOS is the youngest of the five. Your Spotify library, home feed, search, playba
 
 ### Playback
 - **Matching** — each Spotify track is matched to a YouTube Music song by title, artists, album and length, and the match is remembered
-- **The queue fills as you listen** — a playlist of a thousand songs starts at once; shuffle draws from the whole list, and a queue you closed the app on goes on from where it was
+- **The queue fills as you listen** — a playlist of a thousand songs starts at once; shuffle draws from the whole list and, switched off, gives the list back in its own order; a queue you closed the app on goes on from where it was
 - **Choose the YouTube version** — when a track is matched to the wrong video, pick another result or paste a YouTube link; the choice is kept, and it is included in backups
 - **Radio** from any Spotify track
 - **Downloads** — download a list, or keep it downloaded so that new songs are fetched by themselves
