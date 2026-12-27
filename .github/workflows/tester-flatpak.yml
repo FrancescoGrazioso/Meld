@@ -1,0 +1,149 @@
+# A Flatpak of a tester build, for the testers on Linux: one file to install, with the AppImage of that
+# build inside. The package FlatPark would publish downloads the AppImage from a release instead, and a
+# tester build has none. Everything else (permissions, launcher, the script that unpacks) is that package.
+name: Tester Flatpak
+
+on:
+  push:
+    branches: [flatpark/tester-bundle]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: tester-flatpak
+  cancel-in-progress: true
+
+env:
+  APP_ID: com.meld.desktop
+
+jobs:
+  bundle:
+    name: Bundle (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            appimage: x64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            appimage: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    container:
+      image: ghcr.io/flatpark/ci:build
+      options: --privileged
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: meld
+          persist-credentials: false
+
+      - name: Which tester build
+        run: |
+          grep -E '^(RUN_ID|VERSION)=[0-9.]+$' meld/tester/build.env >> "$GITHUB_ENV"
+          cat meld/tester/build.env
+
+      - name: Download that build's AppImage
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: meld-desktop-linux-${{ matrix.appimage }}
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ github.token }}
+          path: appimage
+
+      - name: Build the bundle
+        run: |
+          set -euo pipefail
+          ls -la appimage
+          image="$(find appimage -name '*.AppImage' | head -n1)"
+          [ -n "$image" ] || { echo "::error::no AppImage in the artifact"; exit 1; }
+          pkg="meld/registry/$APP_ID"
+          cp "$image" "$pkg/meld.AppImage"
+          # Written on Windows, where the executable bit does not survive.
+          chmod +x "$pkg/apply_extra.sh" "$pkg/meld-music-wrapper"
+          # The package's manifest down to its modules, then the modules of a tester build.
+          sed '/^modules:/,$d' "$pkg/$APP_ID.yml" > "$pkg/tester.yml"
+          cat meld/tester/modules.yml >> "$pkg/tester.yml"
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak-builder --user --install-deps-from=flathub --force-clean --disable-rofiles-fuse \
+            --repo="$PWD/repo" --default-branch=tester "$PWD/build-dir" "$pkg/tester.yml"
+          ls "$PWD/build-dir/files/extra/meld" "$PWD/build-dir/files/extra/meld/bin"
+          flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+            "$PWD/repo" "meld-$VERSION-${{ matrix.arch }}.flatpak" "$APP_ID" tester
+          ls -la ./*.flatpak
+
+      - name: Upload the bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: meld-flatpak-${{ matrix.arch }}
+          path: meld-*.flatpak
+          if-no-files-found: error
+          retention-days: 14
+
+  start:
+    name: Install and start (x86_64)
+    needs: bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Download the bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: meld-flatpak-x86_64
+
+      - name: Install Flatpak and a virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak xvfb xauth imagemagick dbus-x11 tesseract-ocr
+          # Flatpak's sandbox needs unprivileged user namespaces, which this runner image restricts.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Install the bundle as a tester would
+        run: |
+          flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak --user install -y --noninteractive ./meld-*-x86_64.flatpak
+          flatpak --user info "$APP_ID"
+          ls "$HOME/.local/share/flatpak/app/$APP_ID/current/active/files/extra/meld/bin"
+
+      - name: Start the app
+        run: |
+          mkdir -p evidence
+          cat > start.sh <<'SCRIPT'
+          set -u
+          Xvfb :99 -screen 0 1440x1000x24 -nolisten tcp &
+          sleep 3
+          export DISPLAY=:99
+          # Xvfb has no GPU: Mesa's and Skiko's software renderers.
+          flatpak run --env=LIBGL_ALWAYS_SOFTWARE=1 --env=SKIKO_RENDER_API=SOFTWARE "$APP_ID" > evidence/app.log 2>&1 &
+          for seconds in 30 60 90; do
+            sleep 30
+            import -display :99 -window root "evidence/after-${seconds}s.png" || true
+            flatpak ps --columns=application,pid > "evidence/running-after-${seconds}s.txt" || true
+          done
+          tesseract evidence/after-90s.png - 2>/dev/null | tr "\n" " " > evidence/words.txt || true
+          flatpak kill "$APP_ID" || true
+          SCRIPT
+          dbus-run-session -- bash start.sh
+          echo "--- what the app printed"; tail -30 evidence/app.log || true
+          echo "--- what the screen says"; cat evidence/words.txt || true
+          colours="$(identify -format '%k' evidence/after-90s.png)"
+          echo "--- colours in the last screenshot: $colours"
+          grep -q "$APP_ID" evidence/running-after-90s.txt || { echo "::error::Meld was not running 90 s after it was started"; exit 1; }
+          [ "$colours" -gt 50 ] || { echo "::error::the screen stayed blank: no window was drawn"; exit 1; }
+
+      - name: Upload what the start showed
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: start-evidence
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 14

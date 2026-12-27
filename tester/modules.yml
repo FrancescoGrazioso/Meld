@@ -1,0 +1,41 @@
+modules:
+  - name: meld
+    buildsystem: simple
+    build-options:
+      # The AppDir is upstream's build as it is: nothing in it is stripped.
+      strip: false
+    build-commands:
+      - install -Dm755 meld-music-wrapper /app/bin/meld-music
+      - install -Dm644 com.meld.desktop.desktop /app/share/applications/com.meld.desktop.desktop
+      - install -Dm644 com.meld.desktop.metainfo.xml /app/share/metainfo/com.meld.desktop.metainfo.xml
+      - install -Dm644 com.meld.desktop.png /app/share/icons/hicolor/512x512/apps/com.meld.desktop.png
+      # The released package unpacks the AppImage on the user's machine, after downloading it from the
+      # release. A tester build has no release: the same script unpacks it here, into the same place.
+      - mkdir -p /app/extra
+      - cp meld.AppImage appimage-tools.tar.xz /app/extra/
+      - EXTRA_ROOT=/app/extra sh ./apply_extra.sh
+    sources:
+      - type: file
+        path: meld.AppImage
+      - type: file
+        dest-filename: appimage-tools.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/flatpark/prebuilt/releases/download/appimage-tools-v3/appimage-tools-appimage-tools-v3-fd-26.08-x86_64.tar.xz
+        sha256: 2ad7847e871c2f7f24506ecf202ea971ab684aaa457e2f6a594f6bfac96f1297
+      - type: file
+        dest-filename: appimage-tools.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/flatpark/prebuilt/releases/download/appimage-tools-v3/appimage-tools-appimage-tools-v3-fd-26.08-aarch64.tar.xz
+        sha256: 96fbb5d8b79c53954bad1e2760efd34ab9267b9e6783b7c60930214e44cf7e18
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: meld-music-wrapper
+      - type: file
+        path: com.meld.desktop.desktop
+      - type: file
+        path: com.meld.desktop.metainfo.xml
+      - type: file
+        path: com.meld.desktop.png
