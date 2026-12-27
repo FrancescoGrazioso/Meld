@@ -347,7 +347,14 @@ fun meldModule(
                         store.queueSourceContent(source) { localSongs.songs(it).first() }
                     },
                 )
-            SpotifyQueuePlayback(get(), queueTarget(scope), scope, memory = memory)
+            // The player's own setting says which of its two shuffles it uses, and so what "shuffle off" leaves in front.
+            SpotifyQueuePlayback(
+                get(),
+                queueTarget(scope),
+                scope,
+                memory = memory,
+                keepsHistory = { !Settings.shared.useLegacyShuffle },
+            )
         } bind SpotifyPlayback::class
         // A queue of a Spotify list the app was closed on is gone on with. Only then: otherwise nothing here
         // touches the player before a Spotify track list is opened.

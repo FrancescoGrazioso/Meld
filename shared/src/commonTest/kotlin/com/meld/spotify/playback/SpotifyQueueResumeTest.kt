@@ -130,6 +130,11 @@ class SpotifyQueueResumeTest {
             runCurrent()
             assertEquals("yt12", player.ids.first())
             assertEquals(yt(0..39).sorted(), player.ids.sorted())
+            // Still shuffled, the queue is not in the list's order: the list is kept in mind until it is.
+            assertTrue(kept.endsWith("\nPLAYLIST:p"), "kept: '$kept'")
+            player.toggleShuffle()
+            runCurrent()
+            assertEquals(yt(0..39), player.ids)
             assertEquals("", kept)
         }
 
