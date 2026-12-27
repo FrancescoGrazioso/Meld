@@ -56,7 +56,8 @@ iOS is the youngest of the five. Your Spotify library, home feed, search, playba
 
 ### Playback
 - **Matching** — each Spotify track is matched to a YouTube Music song by title, artists, album and length, and the match is remembered
-- **The queue fills as you listen** — a playlist of a thousand songs starts at once; shuffle draws from the whole list and, switched off, gives the list back in its own order; a queue you closed the app on goes on from where it was
+- **The queue fills as you listen** — a playlist of a thousand songs starts at once; shuffle draws from the whole list and, switched off, gives the list back in its own order; a queue you closed the app on goes on from where it was
+- **Songs Spotify took down still play** — a track that is "not available on Spotify" plays from YouTube Music like any other, and you can choose its version
 - **Choose the YouTube version** — when a track is matched to the wrong video, pick another result or paste a YouTube link; the choice is kept, and it is included in backups
 - **Radio** from any Spotify track
 - **Downloads** — download a list, or keep it downloaded so that new songs are fetched by themselves

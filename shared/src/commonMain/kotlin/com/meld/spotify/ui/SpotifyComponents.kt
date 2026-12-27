@@ -336,13 +336,16 @@ internal fun SpotifyTrackRow(
                                     stringResource(Res.string.meld_spotify_item_unavailable_description)
                                 }
 
-                                playable == null -> {
-                                    stringResource(Res.string.meld_spotify_track_unavailable)
-                                }
-
                                 // Looked up and not there: playing it would skip it.
                                 notOnYouTube -> {
                                     listOf(stringResource(Res.string.meld_spotify_not_on_youtube), track.artists.joinToString { it.name })
+                                        .filter(String::isNotEmpty)
+                                        .joinToString(" • ")
+                                }
+
+                                // Spotify no longer plays it. Meld does, from YouTube Music, and says where it stands.
+                                track.playable == false -> {
+                                    listOf(stringResource(Res.string.meld_spotify_track_unavailable), track.artists.joinToString { it.name })
                                         .filter(String::isNotEmpty)
                                         .joinToString(" • ")
                                 }

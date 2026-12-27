@@ -227,7 +227,6 @@ class SpotifyFromListening(
             }
         val tracks =
             (group.flatMap { it.topTracks.take(TRACKS_OF_A_PLAYED_ARTIST) } + theirs)
-                .filter { it.playable != false }
                 .distinctBy { it.id }
                 .shuffled(Random(today() + leadId.hashCode()))
         val lead = group.first().artist

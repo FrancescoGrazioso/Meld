@@ -87,8 +87,12 @@ private data class Deletion(
     val failure: SpotifyError? = null,
 )
 
-/** Episodes, local files and removed tracks have no [SpotifyTrackItem.track]; Spotify marks the rest it cannot play. */
-val SpotifyTrackItem.playableTrack: SpotifyTrack? get() = track?.takeIf { it.playable != false }
+/**
+ * The track Meld can play for an entry: every Spotify track, also one Spotify itself no longer plays
+ * ([SpotifyTrack.playable] false: taken off Spotify, or not for the user's country), because what plays is the
+ * song YouTube Music has for it. Episodes, local files and removed entries have no [SpotifyTrackItem.track].
+ */
+val SpotifyTrackItem.playableTrack: SpotifyTrack? get() = track
 
 /**
  * A playlist, the liked songs, an album or an artist's top tracks. Without a [playback] the list

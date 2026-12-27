@@ -113,10 +113,9 @@ class SpotifyInSearch(
         tracks: List<SpotifyTrack>,
         index: Int,
     ) {
-        if (tracks.getOrNull(index)?.playable == false) return
-        val playable = tracks.filter { it.playable != false }
-        if (playable.isEmpty()) return
-        playback?.play(playable, tracks.take(index).count { it.playable != false }, mutableState.value.query)
+        // Also the tracks Spotify does not play: the song comes from YouTube Music.
+        if (index !in tracks.indices) return
+        playback?.play(tracks, index, mutableState.value.query)
     }
 
     fun playNext(track: SpotifyTrack) {

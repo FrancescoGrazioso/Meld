@@ -464,19 +464,24 @@ class SpotifyLibraryTest {
             val fixture = Fixture(this, library)
             val screen = fixture.tracksScreen()
 
+            // An entry that is no track cannot be played.
             screen.play(itemIndex = 1)
-            screen.play(itemIndex = 2)
             assertEquals(-1, fixture.playback.startIndex)
 
-            screen.play(itemIndex = 3, title = "Mix")
-            assertEquals(listOf("t0", "t3"), fixture.playback.tracks.ids)
+            // A track Spotify no longer plays can: the song comes from YouTube Music.
+            screen.play(itemIndex = 2)
+            assertEquals(listOf("t0", "t2", "t3"), fixture.playback.tracks.ids)
             assertEquals(1, fixture.playback.startIndex)
+
+            screen.play(itemIndex = 3, title = "Mix")
+            assertEquals(listOf("t0", "t2", "t3"), fixture.playback.tracks.ids)
+            assertEquals(2, fixture.playback.startIndex)
 
             val more = fixture.playback.more!!
             library.failAt = 8
             assertFailsWith<SpotifyError> { more() }
             library.failAt = null
-            // The page of unplayable entries is skipped rather than taken for the end.
+            // The page of entries that are no tracks is skipped rather than taken for the end.
             assertEquals(listOf("t8", "t9"), more()?.ids)
             assertNull(more())
             assertEquals(10, screen.state.value.tracks.items.size)
@@ -748,8 +753,12 @@ class SpotifyInLibraryTest {
     @Test
     fun theCarGetsTheLikedSongsAndThePlaylistsAsFoldersOfTracks() =
         runTest {
-            // 300 tracks in pages of 50, one of them not playable: the car shows a hundred, and three pages hold them.
-            val library = FakeLibrary(pageSize = 50).apply { tracks = (1..300).map { entry(track(it, playable = if (it == 2) false else null)) } }
+            // 300 entries in pages of 50, one of them no track: the car shows a hundred tracks, and three pages hold them.
+            // A track Spotify no longer plays is one of them: the car plays it from YouTube Music like the others.
+            val library =
+                FakeLibrary(pageSize = 50).apply {
+                    tracks = (1..300).map { if (it == 2) entry(null) else entry(track(it, playable = if (it == 4) false else null)) }
+                }
             val fixture = Fixture(this, library)
             val auto = SpotifyInAuto(fixture.store, fixture.playback, fixture.connection)
             assertTrue(auto.available)

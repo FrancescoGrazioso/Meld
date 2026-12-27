@@ -666,9 +666,10 @@ class SpotifyInSearchTest {
             search.search("daft")
             val listed = listOf(song("a"), song("gone", playable = false), song("b"), song("c"))
             search.play(listed, 2)
+            // A track Spotify no longer plays is played like the others: the song comes from YouTube Music.
             search.play(listed, 1)
             search.playNext(listed[0])
             search.addToQueue(listed[3])
-            assertEquals(listOf("play:a,b,c@1:daft", "next:a", "queue:c"), player.calls)
+            assertEquals(listOf("play:a,gone,b,c@2:daft", "play:a,gone,b,c@1:daft", "next:a", "queue:c"), player.calls)
         }
 }
