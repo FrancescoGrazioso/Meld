@@ -69,13 +69,16 @@ jobs:
           cp "$image" "$pkg/meld.AppImage"
           # Written on Windows, where the executable bit does not survive.
           chmod +x "$pkg/apply_extra.sh" "$pkg/meld-music-wrapper"
+          # The version the software centres show is the tester build's.
+          sed -i "0,/<release version=\"[^\"]*\"/s//<release version=\"$VERSION\"/" "$pkg/$APP_ID.metainfo.xml"
+          grep -m1 '<release ' "$pkg/$APP_ID.metainfo.xml"
           # The package's manifest down to its modules, then the modules of a tester build.
           sed '/^modules:/,$d' "$pkg/$APP_ID.yml" > "$pkg/tester.yml"
           cat meld/tester/modules.yml >> "$pkg/tester.yml"
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak-builder --user --install-deps-from=flathub --force-clean --disable-rofiles-fuse \
             --repo="$PWD/repo" --default-branch=tester "$PWD/build-dir" "$pkg/tester.yml"
-          ls "$PWD/build-dir/files/extra/meld" "$PWD/build-dir/files/extra/meld/bin"
+          ls "$PWD/build-dir/files/opt/meld" "$PWD/build-dir/files/opt/meld/bin"
           flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
             "$PWD/repo" "meld-$VERSION-${{ matrix.arch }}.flatpak" "$APP_ID" tester
           ls -la ./*.flatpak
@@ -111,7 +114,7 @@ jobs:
           flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak --user install -y --noninteractive ./meld-*-x86_64.flatpak
           flatpak --user info "$APP_ID"
-          ls "$HOME/.local/share/flatpak/app/$APP_ID/current/active/files/extra/meld/bin"
+          ls "$HOME/.local/share/flatpak/app/$APP_ID/current/active/files/opt/meld/bin"
 
       - name: Start the app
         run: |

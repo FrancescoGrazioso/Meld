@@ -5,15 +5,18 @@ modules:
       # The AppDir is upstream's build as it is: nothing in it is stripped.
       strip: false
     build-commands:
+      # /app/extra is where a released package's download is unpacked on the user's machine, and Flatpak leaves
+      # it out of what a build exports: the AppDir of a tester build goes under /app/opt instead.
+      - sed -i 's|/app/extra/meld|/app/opt/meld|' meld-music-wrapper
       - install -Dm755 meld-music-wrapper /app/bin/meld-music
       - install -Dm644 com.meld.desktop.desktop /app/share/applications/com.meld.desktop.desktop
       - install -Dm644 com.meld.desktop.metainfo.xml /app/share/metainfo/com.meld.desktop.metainfo.xml
       - install -Dm644 com.meld.desktop.png /app/share/icons/hicolor/512x512/apps/com.meld.desktop.png
       # The released package unpacks the AppImage on the user's machine, after downloading it from the
       # release. A tester build has no release: the same script unpacks it here, into the same place.
-      - mkdir -p /app/extra
-      - cp meld.AppImage appimage-tools.tar.xz /app/extra/
-      - EXTRA_ROOT=/app/extra sh ./apply_extra.sh
+      - mkdir -p /app/opt
+      - cp meld.AppImage appimage-tools.tar.xz /app/opt/
+      - EXTRA_ROOT=/app/opt sh ./apply_extra.sh
     sources:
       - type: file
         path: meld.AppImage
