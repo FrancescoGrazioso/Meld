@@ -3,6 +3,8 @@ package com.metrolist.shared.db
 import androidx.compose.runtime.snapshotFlow
 import androidx.room3.RoomRawQuery
 import androidx.room3.useWriterConnection
+import com.meld.history.PeerListeningHistory
+import com.meld.history.RankedPlaylistSong
 import com.metrolist.shared.api.isAlbumBrowseId
 import com.metrolist.shared.api.lastfm.LastFmListen
 import com.metrolist.shared.db.entities.HistoryStatExclusion
@@ -94,7 +96,9 @@ data class HistoryAlbumStatistic(
     val artistNames: List<String> = emptyList(),
 )
 
-private const val HISTORY_LOCAL_DAY = "strftime('%Y-%m-%d', e.timestamp / 1000, 'unixepoch', 'localtime')"
+private const val HISTORY_LOCAL_DAY =
+    "CASE WHEN e.utcOffsetMinutes IS NOT NULL THEN strftime('%Y-%m-%d', e.timestamp / 1000 + e.utcOffsetMinutes * 60, 'unixepoch') " +
+        "ELSE strftime('%Y-%m-%d', e.timestamp / 1000, 'unixepoch', 'localtime') END"
 
 private fun historyStatsQuery(
     select: String,
@@ -137,13 +141,13 @@ private fun historyStatsQuery(
             // Android's system SQLite on API 24 does not support window functions.
             "WITH eligible AS (SELECT e.*, $HISTORY_LOCAL_DAY AS localDay FROM event e $tables WHERE $where), " +
                 "local_counts AS (SELECT songId, localDay, COUNT(*) AS playCount FROM eligible " +
-                "WHERE source != 'YOUTUBE' GROUP BY songId, localDay), " +
+                "WHERE source NOT IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE') GROUP BY songId, localDay), " +
                 "merged AS (SELECT e.* FROM eligible e LEFT JOIN local_counts l ON l.songId = e.songId AND l.localDay = e.localDay " +
-                "WHERE e.source != 'YOUTUBE' OR l.playCount IS NULL OR " +
-                "(SELECT COUNT(*) FROM eligible r WHERE r.songId = e.songId AND r.localDay = e.localDay AND r.source = 'YOUTUBE' AND " +
+                "WHERE e.source NOT IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE') OR l.playCount IS NULL OR " +
+                "(SELECT COUNT(*) FROM eligible r WHERE r.songId = e.songId AND r.localDay = e.localDay AND r.source IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE') AND " +
                 "(r.timestamp > e.timestamp OR (r.timestamp = e.timestamp AND " +
                 "(r.remoteOrder > e.remoteOrder OR (r.remoteOrder = e.remoteOrder AND r.id >= e.id))))) > l.playCount) " +
-                "$select FROM merged e $tables $suffix"
+                "$select FROM merged e $tables WHERE 1 = 1 $suffix"
         } else {
             "$select FROM event e $tables WHERE $where $suffix"
         }
@@ -175,6 +179,7 @@ private data class HistoryOrderCacheKey(
     val sortMode: HistorySortMode,
     val direction: SortDirection,
     val generation: Long,
+    val allOccurrences: Boolean,
 )
 
 private val historyOrderCacheLock = SynchronizedObject()
@@ -400,7 +405,7 @@ private fun albumStatistics(
 }
 
 // YouTube's date groups and legacy imports without measured playback do not establish an hour or a day.
-private const val PRECISE_TIME_FILTER = "AND e.remoteDateLabel IS NULL AND (e.source != 'YOUTUBE' OR e.playTimeKnown = 1)"
+private const val PRECISE_TIME_FILTER = "AND e.remoteDateLabel IS NULL AND (e.source NOT IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE') OR e.playTimeKnown = 1)"
 
 /**
  * Formats when a play happened in the zone it was recorded in. Plays without a recorded offset use the current zone.
@@ -826,7 +831,7 @@ internal fun MusicDatabase.albumLastPlayTimes(): Flow<Map<String, Long>> =
 
 internal fun MusicDatabase.visiblePlayCounts(): Flow<Map<String, Long>> =
     visibleSongStats(
-        select = "SELECT e.songId, MAX(SUM(e.source != 'YOUTUBE'), SUM(e.source = 'YOUTUBE')) AS dailyCount",
+        select = "SELECT e.songId, MAX(SUM(e.source NOT IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE')), SUM(e.source IN ('YOUTUBE', 'DEVICE_CONNECT_YOUTUBE'))) AS dailyCount",
         groupBy = "e.songId, $HISTORY_LOCAL_DAY",
     ) { daily ->
         val query =
@@ -972,25 +977,48 @@ suspend fun MusicDatabase.historySong(eventId: Long): SongItem? =
         ?.song
         ?.toSongItem()
 
+suspend fun MusicDatabase.topPlaylistStatistics(
+    limit: Int = 100,
+    sinceMs: Long = 0L,
+    untilMs: Long = Long.MAX_VALUE,
+): List<HistoryStatGroup> =
+    historySongStatistics(sinceMs, untilMs, catalogArtistIds = true)
+        .sortedWith(compareByDescending<HistoryStatGroup> { it.playCount }.thenBy { it.songId })
+        .take(limit)
+
+suspend fun MusicDatabase.readTopPlaylistEntries(
+    limit: Int = 100,
+    sinceMs: Long = 0L,
+    untilMs: Long = Long.MAX_VALUE,
+): List<RankedPlaylistSong> =
+    run {
+        val stats = topPlaylistStatistics(limit, sinceMs, untilMs)
+        val songs = statisticsSongs(stats).associateBy { it.id }
+        stats.mapNotNull { stat ->
+            songs[stat.songId]?.let { RankedPlaylistSong(it, stat.playCount, stat.lastPlayedAt) }
+        }
+    }
+
+fun MusicDatabase.topPlaylistEntries(
+    limit: Int = 100,
+    sinceMs: Long = 0L,
+): Flow<List<RankedPlaylistSong>> =
+    combine(
+        historyChanges(),
+        PeerListeningHistory.changes,
+        snapshotFlow {
+            Triple(Settings.shared.deviceConnectEnabled, Settings.shared.deviceConnectHistorySyncEnabled, Settings.shared.deviceConnectPairedDevices)
+        },
+        GlobalYouTubeRepository.instance.sessionFlow,
+    ) { _, _, _, _ -> readTopPlaylistEntries(limit, sinceMs) }
+        .distinctUntilChanged()
+        .flowOn(Dispatchers.Default)
+
 fun MusicDatabase.mostPlayedHistorySongs(
     limit: Int = 100,
-    sinceMs: Long = Long.MIN_VALUE,
+    sinceMs: Long = 0L,
 ): Flow<List<SongItem>> =
-    historyChanges()
-        .map {
-            withHistoryStatExclusions {
-                val songs =
-                    statGroups(sinceMs, Long.MAX_VALUE, true)
-                        .sortedByDescending { it.lastEventId }
-                        .groupBy { it.songId }
-                        .values
-                        .map { plays ->
-                            plays.first().copy(playCount = plays.sumOf { it.playCount }, playTimeMs = plays.sumOf { it.playTimeMs })
-                        }.sortedByDescending { it.playTimeMs }
-                        .take(limit)
-                statisticsSongs(songs)
-            }
-        }.flowOn(Dispatchers.Default)
+    topPlaylistEntries(limit, sinceMs).map { entries -> entries.map { it.song } }
 
 private fun visibleHistoryAccountKey(): String =
     GlobalYouTubeRepository.instance.let { repository ->
@@ -1018,6 +1046,7 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
     direction: SortDirection = SortDirection.DESCENDING,
     offset: Int = 0,
     preserveUnicodeOrder: Boolean = false,
+    allOccurrences: Boolean = false,
 ): List<StoredHistoryRow> {
     require(limit >= 0 && offset >= 0)
     if (limit == 0) return emptyList()
@@ -1030,7 +1059,8 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
                         "AND e.timestamp <= ${it.playedAt} AND (e.timestamp < ${it.playedAt} OR e.remoteOrder < ${it.remoteOrder} OR (e.remoteOrder = ${it.remoteOrder} AND e.id < ${it.id}))"
                     }.orEmpty()
             val accountKey = visibleHistoryAccountKey()
-            val distinctSongs = latestHistorySongFilter(sinceMs, untilMs)
+            val distinctSongs = if (allOccurrences) "AND (e.source != 'YOUTUBE' OR e.remoteAccountKey = ?)" else latestHistorySongFilter(sinceMs, untilMs)
+            val accountArgs = if (allOccurrences) listOf(accountKey) else listOf(accountKey, accountKey)
             val context = currentCoroutineContext()
             val pageIds =
                 if (query.isNotBlank() ||
@@ -1049,6 +1079,7 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
                             sortMode = sortMode,
                             direction = direction,
                             generation = generation,
+                            allOccurrences = allOccurrences,
                         )
                     val allIds =
                         synchronized(historyOrderCacheLock) {
@@ -1063,7 +1094,8 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
                                     untilMs ?: Long.MAX_VALUE,
                                     catalogArtistIds,
                                     "$cursor $distinctSongs ORDER BY e.timestamp DESC, e.remoteOrder DESC, e.id DESC",
-                                    suffixArgs = listOf(accountKey, accountKey),
+                                    suffixArgs = accountArgs,
+                                    mergeSourcesByDay = allOccurrences,
                                 ),
                             ).filterAndSortHistory(
                                 query,
@@ -1106,7 +1138,8 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
                         untilMs ?: Long.MAX_VALUE,
                         catalogArtistIds,
                         "$cursor $distinctSongs $search ORDER BY $order LIMIT $limit OFFSET ${if (pageIds == null) offset else 0}",
-                        suffixArgs = listOf(accountKey, accountKey),
+                        suffixArgs = accountArgs,
+                        mergeSourcesByDay = allOccurrences,
                     ),
                 ).map { it.toStoredHistoryRow() }
                 .let { rows ->
@@ -1148,7 +1181,10 @@ suspend fun MusicDatabase.visibleHistoryPage(
     catalogArtistIds: Boolean = false,
     preserveUnicodeOrder: Boolean = false,
 ): List<StoredHistoryRow> =
-    visibleHistoryRows(limit, null, null, null, catalogArtistIds, query, sortMode, direction, offset, preserveUnicodeOrder)
+    visibleHistoryRows(
+        limit, null, null, null, catalogArtistIds, query, sortMode, direction, offset, preserveUnicodeOrder,
+        allOccurrences = Settings.shared.deviceConnectEnabled && Settings.shared.deviceConnectHistorySyncEnabled,
+    )
 
 suspend fun MusicDatabase.visibleHistoryIds(
     query: String,
@@ -1159,6 +1195,9 @@ suspend fun MusicDatabase.visibleHistoryIds(
         withHistoryStatExclusions {
             val accountKey = visibleHistoryAccountKey()
             val context = currentCoroutineContext()
+            val allOccurrences = Settings.shared.deviceConnectEnabled && Settings.shared.deviceConnectHistorySyncEnabled
+            val filter = if (allOccurrences) "AND (e.source != 'YOUTUBE' OR e.remoteAccountKey = ?)" else latestHistorySongFilter(null, null)
+            val accountArgs = if (allOccurrences) listOf(accountKey) else listOf(accountKey, accountKey)
             if (query.isNotBlank()) {
                 return@withHistoryStatExclusions dao()
                     .historyOrderRows(
@@ -1169,8 +1208,9 @@ suspend fun MusicDatabase.visibleHistoryIds(
                             Long.MIN_VALUE,
                             Long.MAX_VALUE,
                             catalogArtistIds,
-                            latestHistorySongFilter(null, null),
-                            suffixArgs = listOf(accountKey, accountKey),
+                            filter,
+                            suffixArgs = accountArgs,
+                            mergeSourcesByDay = allOccurrences,
                         ),
                     ).filterAndSortHistory(
                         query,
@@ -1190,8 +1230,9 @@ suspend fun MusicDatabase.visibleHistoryIds(
                         Long.MIN_VALUE,
                         Long.MAX_VALUE,
                         catalogArtistIds,
-                        latestHistorySongFilter(null, null),
-                        suffixArgs = listOf(accountKey, accountKey),
+                        filter,
+                        suffixArgs = accountArgs,
+                        mergeSourcesByDay = allOccurrences,
                     ),
                 ).toSet()
         }

@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.meld.history.pairedHistoryUpdates
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.playback.LocalPlayerConnection
@@ -47,7 +48,11 @@ fun HistoryScreen(
     onNavigateBack: () -> Unit,
     viewModel: HistoryViewModel = koinViewModel(),
 ) {
+    val pairedRevision by pairedHistoryUpdates.collectAsState()
     LaunchedEffect(
+        pairedRevision,
+        Settings.shared.deviceConnectEnabled,
+        Settings.shared.deviceConnectHistorySyncEnabled,
         Settings.shared.innerTubeCookie,
         Settings.shared.dataSyncId,
         Settings.shared.innerTubeAuthUser,

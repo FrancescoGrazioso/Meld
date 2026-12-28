@@ -14,6 +14,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.meld.history.pairedHistoryUpdates
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.ui.LocalImmersiveContent
@@ -56,6 +57,7 @@ import com.metrolist.shared.ui.statistics.StatisticsDateRange
 import com.metrolist.shared.ui.statistics.StatisticsPeriodMode
 import com.metrolist.shared.ui.statistics.statisticsMediaItem
 import com.metrolist.shared.ui.wrapped.WrappedScreen
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -100,6 +102,7 @@ fun StatsScreen(
         return
     }
     val uiState by viewModel.uiState.collectAsState()
+    LaunchedEffect(viewModel) { pairedHistoryUpdates.drop(1).collect { viewModel.refreshStats() } }
     val playItem = rememberStatisticsPlaybackAction()
     val itemJob = remember { mutableStateOf<Job?>(null) }
     val openItemMenu = rememberStatisticsItemMenu(uiState, viewModel, itemJob)
@@ -153,6 +156,7 @@ fun StatsDetailScreen(
     viewModel: StatsViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    LaunchedEffect(viewModel) { pairedHistoryUpdates.drop(1).collect { viewModel.refreshStats() } }
     val selectedPeriod = remember(period) { StatsPeriod.entries.firstOrNull { it.name == period } ?: StatsPeriod.WEEK }
     val selectedDetail = remember(detail) { StatisticsDetail.entries.firstOrNull { it.name == detail } ?: StatisticsDetail.TRACKS }
     val playItem = rememberStatisticsPlaybackAction()

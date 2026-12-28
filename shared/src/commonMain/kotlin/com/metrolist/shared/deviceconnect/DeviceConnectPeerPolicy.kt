@@ -1,5 +1,7 @@
 package com.metrolist.shared.deviceconnect
 
+import com.meld.deviceconnect.decodeConnectionCode
+
 internal fun DeviceConnectManager.PeerState.isLiveConnectionState(): Boolean =
     this == DeviceConnectManager.PeerState.CONNECTING ||
         this == DeviceConnectManager.PeerState.HANDSHAKING ||
@@ -135,6 +137,7 @@ internal data class DeviceConnectEndpoint(
 
 internal fun parseDeviceConnectEndpoint(value: String): DeviceConnectEndpoint? {
     val input = value.trim()
+    if (':' !in input) return decodeConnectionCode(input)
     val host: String
     val portText: String
     if (input.startsWith("[")) {

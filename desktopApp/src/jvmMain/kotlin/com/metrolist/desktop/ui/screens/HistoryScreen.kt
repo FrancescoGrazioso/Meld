@@ -3,6 +3,7 @@ package com.metrolist.desktop.ui.screens
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.desktop.state.history.HistoryScreenState
 import com.metrolist.desktop.state.playback.PlayerState
 import com.metrolist.desktop.ui.components.SongContextMenu
+import com.meld.history.pairedHistoryUpdates
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.delete_failed
@@ -47,7 +49,11 @@ fun HistoryScreen() {
         delay(300.milliseconds)
         state.debouncedQuery = state.query
     }
+    val pairedRevision by pairedHistoryUpdates.collectAsState()
     LaunchedEffect(
+        pairedRevision,
+        Settings.shared.deviceConnectEnabled,
+        Settings.shared.deviceConnectHistorySyncEnabled,
         state.refreshKey,
         state.debouncedQuery,
         state.sortMode,

@@ -63,6 +63,7 @@ import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.refreshHistoryPlaylist
 import com.metrolist.shared.db.refreshUploadedSongs
+import com.metrolist.shared.db.syncYouTubeHistory
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.cancel
@@ -584,6 +585,14 @@ internal fun MobileSongCollectionScreen(
                             }
 
                             "top100" -> {
+                                launch {
+                                    try {
+                                        database.syncYouTubeHistory()
+                                    } catch (cancelled: CancellationException) {
+                                        throw cancelled
+                                    } catch (_: Exception) {
+                                    }
+                                }
                                 database
                                     .mostPlayedHistorySongs(
                                         sinceMs = topPeriod.fromTimestamp(Clock.System.now().toEpochMilliseconds()),

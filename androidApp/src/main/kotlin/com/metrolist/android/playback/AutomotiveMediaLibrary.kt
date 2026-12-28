@@ -23,6 +23,7 @@ import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.db.entities.Playlist
 import com.metrolist.shared.db.entities.PlaylistEntity
 import com.metrolist.shared.db.entities.toSongItem
+import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.refreshHistoryPlaylist
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.AlbumTiny
@@ -1911,11 +1912,7 @@ internal class AutomotiveMediaLibrary(
             }
 
             AutomotiveAutoPlaylist.TOP -> {
-                database
-                    .dao()
-                    .mostPlayedSongs(0L, limit = 100)
-                    .first()
-                    .map { it.toSongItem() }
+                database.mostPlayedHistorySongs().first()
             }
 
             AutomotiveAutoPlaylist.CACHED -> {

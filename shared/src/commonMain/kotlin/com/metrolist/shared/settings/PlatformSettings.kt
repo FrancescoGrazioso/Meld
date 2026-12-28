@@ -5,6 +5,7 @@
 
 package com.metrolist.shared.settings
 
+import com.metrolist.shared.constants.DeviceConnectHistorySnapshotsKey
 import com.metrolist.shared.constants.DownloadQueueJsonKey
 import com.russhwolf.settings.Settings as MultiplatformSettings
 
@@ -22,6 +23,7 @@ internal val largeSettingKeys =
         "persistentPlaybackPosition",
         "playbackClientHealthJson",
         "likedSongsJson",
+        DeviceConnectHistorySnapshotsKey,
         DownloadQueueJsonKey,
     )
 

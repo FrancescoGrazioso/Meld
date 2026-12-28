@@ -7,6 +7,7 @@ package com.metrolist.desktop.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -16,6 +17,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.meld.history.pairedHistoryUpdates
 import com.metrolist.desktop.history.HistoryRepository
 import com.metrolist.desktop.state.app.AppState
 import com.metrolist.desktop.state.content.ArtistState
@@ -111,7 +113,8 @@ fun StatsScreen() {
         return
     }
 
-    LaunchedEffect(period, mode, dateRange, refreshKey) {
+    val pairedRevision by pairedHistoryUpdates.collectAsState()
+    LaunchedEffect(period, mode, dateRange, refreshKey, pairedRevision) {
         isLoading = true
         loadFailed = false
         artistLookupGeneration++

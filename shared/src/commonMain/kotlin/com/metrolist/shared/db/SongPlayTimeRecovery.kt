@@ -10,7 +10,7 @@ private const val PLAY_TIME_REPAIR_VERSION = 1L
 internal const val REPAIR_SONG_PLAY_TIMES_SQL = """
     WITH measured AS (
         SELECT songId, SUM(playTime) AS total FROM event
-        WHERE playTimeKnown = 1 AND playTime > 0 GROUP BY songId
+        WHERE playTimeKnown = 1 AND playTime > 0 AND source NOT IN ('DEVICE_CONNECT', 'DEVICE_CONNECT_YOUTUBE') GROUP BY songId
     )
     UPDATE song SET totalPlayTime = (SELECT total FROM measured WHERE songId = song.id)
     WHERE totalPlayTime < (SELECT total FROM measured WHERE songId = song.id)

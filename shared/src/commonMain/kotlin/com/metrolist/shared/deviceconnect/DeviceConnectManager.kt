@@ -12,6 +12,9 @@
 package com.metrolist.shared.deviceconnect
 
 import androidx.compose.runtime.snapshotFlow
+import com.meld.history.PeerListeningHistory
+import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.historyChanges
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
@@ -44,6 +47,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.isActive
@@ -53,6 +58,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import org.koin.mp.KoinPlatform
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
@@ -150,6 +156,7 @@ class DeviceConnectManager
             val pairingRequests: List<PairingRequest> = emptyList(),
             val pairedDevices: List<PairedDevice> = emptyList(),
             val log: List<LogEntry> = emptyList(),
+            val localAddresses: List<String> = emptyList(),
         )
 
         private val scope = CoroutineScope(SupervisorJob() + dispatcher)
@@ -180,6 +187,7 @@ class DeviceConnectManager
         private val stateMutex = Mutex()
         private val lifecycleMutex = Mutex()
         private var heartbeatJob: Job? = null
+        private var historyProjectionJob: Job? = null
         private var localAddresses = emptySet<String>()
 
         // Guarded by [stateMutex].
@@ -250,6 +258,7 @@ class DeviceConnectManager
         private val playbackPeers = mutableSetOf<String>()
 
         suspend fun enable(context: Any?) {
+            ensureHistoryProjection()
             settings.deviceConnectEnabled = true
             enableRuntime(context)
         }
@@ -258,6 +267,7 @@ class DeviceConnectManager
             context: Any?,
             canUseLocalNetwork: Boolean = true,
         ) {
+            ensureHistoryProjection()
             if (!settings.deviceConnectEnabled) return
             if (!canUseLocalNetwork) {
                 stateMutex.withLock {
@@ -267,6 +277,31 @@ class DeviceConnectManager
                 return
             }
             enableRuntime(context)
+        }
+
+        private suspend fun ensureHistoryProjection() {
+            val database = runCatching { KoinPlatform.getKoin().getOrNull<MusicDatabase>() }.getOrNull() ?: return
+            stateMutex.withLock {
+                if (historyProjectionJob?.isActive == true) return@withLock
+                historyProjectionJob = scope.launch {
+                    combine(
+                        database.historyChanges(),
+                        PeerListeningHistory.changes,
+                        snapshotFlow {
+                            listOf(settings.deviceConnectEnabled, settings.deviceConnectHistorySyncEnabled,
+                                settings.deviceConnectPairedDevices, settings.deviceConnectDeviceId, identityProvider().fingerprint)
+                        },
+                    ) { _, _, _ -> Unit }.collect {
+                        try {
+                            PeerListeningHistory.reconcile(database, settings, identityProvider())
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (error: Exception) {
+                            logWarn("Could not reconcile paired listening history: ${error::class.simpleName}")
+                        }
+                    }
+                }
+            }
         }
 
         fun updateServerPort(port: Int) {
@@ -339,6 +374,7 @@ class DeviceConnectManager
                                 serverRunning = true,
                                 serverPort = actualPort,
                                 localAddress = localAddresses.sorted().firstOrNull().orEmpty(),
+                                localAddresses = localAddresses.sorted(),
                                 requiresPermission = false,
                                 pairedDevices = pairedDevices,
                             )
@@ -385,6 +421,7 @@ class DeviceConnectManager
                             directConnectionFailed = false,
                             serverPort = 0,
                             localAddress = "",
+                            localAddresses = emptyList(),
                             requiresPermission = false,
                             pairingRequests = emptyList(),
                         )
@@ -417,6 +454,7 @@ class DeviceConnectManager
                         serverRunning = false,
                         serverPort = 0,
                         localAddress = "",
+                        localAddresses = emptyList(),
                         peers = emptyList(),
                         pairingRequests = emptyList(),
                     )
@@ -443,7 +481,7 @@ class DeviceConnectManager
         fun connectDirect(address: String) {
             val endpoint =
                 parseDeviceConnectEndpoint(address) ?: run {
-                    logWarn("Direct connection rejected: \"$address\" is not a LAN or VPN IPv4:port or [IPv6]:port endpoint.")
+                    logWarn("Direct connection rejected: \"$address\" is not a valid connection code or LAN/VPN endpoint.")
                     return
                 }
             scope.launch {
@@ -558,6 +596,8 @@ class DeviceConnectManager
                 if (settings.deviceConnectDefaultDeviceId == deviceId) settings.deviceConnectDefaultDeviceId = ""
                 stateMutex.withLock { autoConnectRetry.reset(deviceId) }
                 refreshPairedDevices()
+                runCatching { PeerListeningHistory.forget(settings, deviceId, identity) }
+                    .onFailure { logWarn("Could not remove cached listening history for forgotten device.") }
                 logInfo("Forgot local Device Connect grant for $deviceId.")
             }
 
@@ -1192,7 +1232,11 @@ class DeviceConnectManager
                 stateMutex.withLock {
                     discoveryRetry.reset(nowMs())
                     autoConnectRetry.clear()
-                    _state.value = _state.value.copy(localAddress = addresses.sorted().firstOrNull().orEmpty())
+                    _state.value =
+                        _state.value.copy(
+                            localAddress = addresses.sorted().firstOrNull().orEmpty(),
+                            localAddresses = addresses.sorted(),
+                        )
                 }
                 logInfo("Local network changed; restarting service discovery.")
                 stopDiscovery()
@@ -1266,6 +1310,9 @@ class DeviceConnectManager
             private val done = CompletableDeferred<Unit>()
 
             private val sendMutex = Mutex()
+            private val historyAssembler = DeviceConnectPlaybackAssembler()
+            private val peerHistoryEnabled = MutableStateFlow(false)
+            private var historySyncJob: Job? = null
             private val playbackOutbox = DeviceConnectPlaybackOutbox(scope, ::encodeAndSendPlayback, { close() })
 
             suspend fun queuePlayback(message: DcSyncMessage): Boolean =
@@ -1424,7 +1471,8 @@ class DeviceConnectManager
                     }
                 lastInSeq = wire.seq
                 lastReceivedAt = nowMs()
-                if (wire.type != DcMessageTypes.PLAYBACK && wire.type != DcMessageTypes.PING && wire.type != DcMessageTypes.PONG) {
+                if (wire.type != DcMessageTypes.PLAYBACK && wire.type != DcMessageTypes.HISTORY &&
+                    wire.type != DcMessageTypes.PING && wire.type != DcMessageTypes.PONG) {
                     logDebug("$logTag ← $safeType (enc, seq=${wire.seq})")
                 }
                 val payload =
@@ -1487,7 +1535,11 @@ class DeviceConnectManager
                     }
 
                     is PlaybackChunkPayload -> {
-                        onPlaybackChunk(payload)
+                        if (wire.type == DcMessageTypes.HISTORY) {
+                            onHistoryChunk(payload)
+                        } else {
+                            onPlaybackChunk(payload)
+                        }
                     }
 
                     is PingPayload -> {
@@ -2225,6 +2277,62 @@ class DeviceConnectManager
                         remote.onPeerDisconnected(device.id, intentional = true)
                     }
                 }
+                val historyEnabled = payload.historySyncVersion == 1 && payload.historySyncEnabled
+                if (!historyEnabled) historyAssembler.clear()
+                peerHistoryEnabled.value = historyEnabled
+                if (payload.historySyncVersion == 1) startHistorySync()
+            }
+
+            private fun startHistorySync() {
+                if (historySyncJob != null) return
+                historySyncJob = scope.launch {
+                    launch {
+                        snapshotFlow { PeerListeningHistory.enabled(settings) }
+                            .distinctUntilChanged()
+                            .collect { sendDeviceInfo() }
+                    }
+                    combine(peerHistoryEnabled, snapshotFlow { PeerListeningHistory.enabled(settings) }) { peer, local ->
+                        peer && local
+                    }.distinctUntilChanged().collectLatest { enabled ->
+                        if (!enabled) return@collectLatest
+                        val database = KoinPlatform.getKoin().get<MusicDatabase>()
+                        var sentRevision = Long.MIN_VALUE
+                        database.historyChanges().collect {
+                            try {
+                                val (revision, bytes) = PeerListeningHistory.outgoing(database, settings, checkNotNull(localInfo).deviceId)
+                                if (revision != sentRevision) {
+                                    for (chunk in chunkDeviceConnectPlayback(bytes)) {
+                                        if (!PeerListeningHistory.enabled(settings) || !peerHistoryEnabled.value ||
+                                            !sendPostAuthEncrypted(DcMessageTypes.HISTORY, chunk)
+                                        ) return@collect
+                                    }
+                                    sentRevision = revision
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                logWarn("$logTag listening history sync failed: ${error::class.simpleName}")
+                            }
+                        }
+                    }
+                }
+            }
+
+            private suspend fun onHistoryChunk(payload: PlaybackChunkPayload) {
+                if (!PeerListeningHistory.enabled(settings) || !peerHistoryEnabled.value) {
+                    historyAssembler.clear()
+                    return
+                }
+                try {
+                    if (payload.index == 0) historyAssembler.clear()
+                    val bytes = historyAssembler.accept(payload, nowMs()) ?: return
+                    PeerListeningHistory.accept(settings, device.id, identity, bytes)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    historyAssembler.clear()
+                    protocolViolation("invalid listening history snapshot")
+                }
             }
 
             private suspend fun onPlaybackChunk(payload: PlaybackChunkPayload) {
@@ -2309,6 +2417,8 @@ class DeviceConnectManager
                         playbackVersion = advertisedPlaybackVersion,
                         supportsPlaybackClock = supportsPlaybackClock,
                         supportsPlaybackPitch = supportsPlaybackPitch,
+                        historySyncVersion = 1,
+                        historySyncEnabled = PeerListeningHistory.enabled(settings),
                     ),
                 )
             }
@@ -2353,7 +2463,8 @@ class DeviceConnectManager
                 val text = DcJson.encodeToString(wire)
                 check(text.encodeToByteArray().size <= DEVICE_CONNECT_MAX_FRAME_BYTES) { "oversized outbound frame" }
                 channel.send(text)
-                if (type != DcMessageTypes.PLAYBACK && type != DcMessageTypes.PING && type != DcMessageTypes.PONG) {
+                if (type != DcMessageTypes.PLAYBACK && type != DcMessageTypes.HISTORY &&
+                    type != DcMessageTypes.PING && type != DcMessageTypes.PONG) {
                     logDebug("$logTag → $type (enc, seq=$sentSeq)")
                 }
             }
@@ -2380,6 +2491,7 @@ class DeviceConnectManager
                         isCurrentDeviceConnectIdentity(identity, identityProvider())
                 closing = true
                 playbackOutbox.close()
+                historySyncJob?.cancel()
                 if (!notifyPeer) collectJob?.cancel()
                 handshakeTimeoutJob?.cancel()
                 pairingTimeoutJob?.cancel()
@@ -2403,6 +2515,8 @@ class DeviceConnectManager
             private suspend fun onClosed() {
                 closing = true
                 playbackOutbox.close()
+                historySyncJob?.cancel()
+                historyAssembler.clear()
                 playbackTimeoutJob?.cancel()
                 playbackReceiveMutex.withLock { playbackAssembler.clear() }
                 pairingMutex.withLock { rollbackUnconfirmedPair() }

@@ -134,6 +134,7 @@ fun StoredPlaylistContent(
     onArtistClick: ((String) -> Unit)? = null,
     extraInfo: (@Composable (Int, SongItem) -> Unit)? = null,
     headerAction: (@Composable () -> Unit)? = null,
+    customOrderControls: (@Composable () -> Unit)? = null,
     collectionMetadata: Map<String, CollectionMeta>? = null,
     downloadFilterDatabase: MusicDatabase? = null,
     playCounts: Map<String, Int> = emptyMap(),
@@ -446,7 +447,7 @@ fun StoredPlaylistContent(
                 null
             },
         orderControls =
-            when {
+            customOrderControls ?: when {
                 selectionEnabled -> {
                     {
                         Column {

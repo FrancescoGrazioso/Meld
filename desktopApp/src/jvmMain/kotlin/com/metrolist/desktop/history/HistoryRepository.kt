@@ -9,7 +9,6 @@ import com.metrolist.shared.db.StoredHistoryRow
 import com.metrolist.shared.db.deleteHistoryEntries
 import com.metrolist.shared.db.historyArtistStatistics
 import com.metrolist.shared.db.historyHasRemoteTokens
-import com.metrolist.shared.db.historySongStatistics
 import com.metrolist.shared.db.historyStatisticsSnapshot
 import com.metrolist.shared.db.importHistorySources
 import com.metrolist.shared.db.localUtcOffsetMinutes
@@ -18,6 +17,7 @@ import com.metrolist.shared.db.recentVisibleHistory
 import com.metrolist.shared.db.recordHistoryPlay
 import com.metrolist.shared.db.statisticsSongs
 import com.metrolist.shared.db.syncYouTubeHistory
+import com.metrolist.shared.db.readTopPlaylistEntries
 import com.metrolist.shared.db.updateHistoryEntry
 import com.metrolist.shared.db.visibleHistoryIds
 import com.metrolist.shared.db.visibleHistoryPage
@@ -281,8 +281,9 @@ object HistoryRepository {
     ): List<HistoryStat> =
         run {
             initialize()
-            database.historySongStatistics(sinceMs, untilMs).take(limit).map {
-                HistoryStat(it.songId, it.title, it.artists, it.album, it.thumbnailUrl, it.playCount, it.lastPlayedAt)
+            database.readTopPlaylistEntries(limit, sinceMs, untilMs).map { entry ->
+                val song = entry.song
+                HistoryStat(song.id, song.title, song.artists.joinToString(", ") { it.name }, song.album?.name, song.thumbnail, entry.playCount, entry.lastPlayedAt)
             }
         }
 

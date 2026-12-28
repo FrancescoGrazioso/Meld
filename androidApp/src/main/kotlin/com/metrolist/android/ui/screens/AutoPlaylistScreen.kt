@@ -103,8 +103,10 @@ import com.metrolist.shared.db.entities.CachedAudioEntity
 import com.metrolist.shared.db.entities.KIND_CACHE
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.db.entities.toSongItem
+import com.metrolist.shared.db.mostPlayedHistorySongs
 import com.metrolist.shared.db.refreshUploadedSongs
 import com.metrolist.shared.db.synchronizeUploadedSongs
+import com.metrolist.shared.db.syncYouTubeHistory
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.cached_playlist
@@ -673,12 +675,21 @@ fun AutoPlaylistScreen(
             }
 
             "top100" -> {
-                songs =
-                    database
-                        .dao()
-                        .mostPlayedSongs(topPeriod.fromTimestamp(Clock.System.now().toEpochMilliseconds()), limit = 100)
-                        .first()
-                        .map { it.toSongItem() }
+                launch {
+                    try {
+                        database.syncYouTubeHistory()
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                    }
+                }
+                database
+                    .mostPlayedHistorySongs(sinceMs = topPeriod.fromTimestamp(Clock.System.now().toEpochMilliseconds()))
+                    .collect { ranked ->
+                        songs = ranked
+                        isLoading = false
+                    }
+                return@LaunchedEffect
             }
 
             "uploaded" -> {

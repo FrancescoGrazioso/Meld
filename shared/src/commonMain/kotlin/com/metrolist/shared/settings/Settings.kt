@@ -91,6 +91,10 @@ import com.metrolist.shared.constants.DesktopWindowPlacementKey
 import com.metrolist.shared.constants.DesktopWindowPositionKey
 import com.metrolist.shared.constants.DeviceConnectDefaultDeviceIdKey
 import com.metrolist.shared.constants.DeviceConnectExperimentalEnabledKey
+import com.metrolist.shared.constants.DeviceConnectHistoryHashKey
+import com.metrolist.shared.constants.DeviceConnectHistoryRevisionKey
+import com.metrolist.shared.constants.DeviceConnectHistorySnapshotsKey
+import com.metrolist.shared.constants.DeviceConnectHistorySyncEnabledKey
 import com.metrolist.shared.constants.DeviceConnectServerPortKey
 import com.metrolist.shared.constants.DevtoolsBenchmarkClientsKey
 import com.metrolist.shared.constants.DevtoolsPlaybackClientKey
@@ -867,6 +871,10 @@ class Settings(
     var listenTogetherBlockedUsers by preference("")
 
     var deviceConnectEnabled by preference(false)
+    var deviceConnectHistorySyncEnabled by preference(DeviceConnectHistorySyncEnabledKey, false)
+    var deviceConnectHistorySnapshots by preference(DeviceConnectHistorySnapshotsKey, "")
+    var deviceConnectHistoryRevision by preference(DeviceConnectHistoryRevisionKey, 0L)
+    var deviceConnectHistoryHash by preference(DeviceConnectHistoryHashKey, "")
     var deviceConnectDeviceId by preference("")
     var deviceConnectDeviceName by preference("")
     var deviceConnectPairedDevices by preference("")
@@ -1612,6 +1620,10 @@ class Settings(
                     IosCustomFontNameKey,
                     IosCustomFontRevisionKey,
                     "deviceConnectEnabled",
+                    DeviceConnectHistorySyncEnabledKey,
+                    DeviceConnectHistorySnapshotsKey,
+                    DeviceConnectHistoryRevisionKey,
+                    DeviceConnectHistoryHashKey,
                     DeviceConnectExperimentalEnabledKey,
                     RemoteApiEnabledKey,
                     RemoteApiMcpEnabledKey,

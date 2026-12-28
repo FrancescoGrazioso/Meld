@@ -107,7 +107,7 @@ internal fun isDeviceConnectPairingMessage(type: String): Boolean =
 internal fun isDeviceConnectMessageAllowedBeforeIdentity(
     type: String,
     peerIdentityVerified: Boolean,
-): Boolean = !isDeviceConnectPairingMessage(type) || peerIdentityVerified
+): Boolean = (!isDeviceConnectPairingMessage(type) && type != DcMessageTypes.HISTORY) || peerIdentityVerified
 
 internal fun isCurrentDeviceConnectIdentity(
     expected: AccountIdentitySnapshot,
