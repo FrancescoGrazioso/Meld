@@ -31,6 +31,19 @@ GitHub's own macOS runners are smaller than the ones upstream builds on, and two
 
 The IPA is signed ad hoc with the entitlements of the app and of its widget, so that a sideloading tool, which re-signs with the entitlements the binaries declare, keeps the app group the two share; testers sign it with their own tool.
 
+### The IPA from Codemagic
+
+The iOS code needs Xcode 27, GitHub has it on one image only (`xcode-27`), and on some days no runner is assigned to it for hours. [`codemagic.yaml`](../codemagic.yaml) builds the same IPA on [Codemagic](https://codemagic.io), with the same steps and the same `unoptimized-framework` setting, and attaches it to the draft of its version. It is a second way, not a replacement: the iOS job of the two workflows stays, and whichever IPA arrives is the one in the draft.
+
+- **Starting it.** In Codemagic, **Start new build**, a branch and the workflow **iOS IPA**. When the branch's `appVersion` is tagged, the build checks out the tag, so the IPA is the release's source. When it is not, it builds the branch and the IPA stays in the build's artifacts on Codemagic, which is how a tester IPA is taken from there. A `vMAJOR.MINOR.PATCH` tag starts it by itself only when the repository has a Codemagic webhook.
+- **What it does to the release.** It attaches `Meld.ipa` to the draft and adds its line to `SHA256SUMS`. When the draft does not exist yet it creates it, as `release.yml` would. It leaves a published release alone. A rerun of `release.yml` whose own iOS job gave no IPA keeps the one in the draft.
+- **A tag that is moved.** The draft keeps the IPA of the old commit until a new build replaces it: delete `Meld.ipa` from the draft when a tag is moved.
+- **Setup.** A personal Codemagic account with this repository added, and a variable group `meld_release` with `LASTFM_API_KEY`, `LASTFM_SECRET` and `SENTRY_DSN`, the values of the repository's secrets, and `GITHUB_TOKEN`, a fine-grained token for this repository alone with read and write access to its contents. All four marked secret.
+- **Limits.** A personal account has 250 free minutes a month on the Mac this workflow asks for, and none on a team account. A build is cut at 60 minutes.
+- **Webhook.** Codemagic reads `codemagic.yaml` from the branch that is built, a pull request's included, and its documentation does not say whether a pull request from a fork reaches the secrets. A webhook for this repository must therefore send pushes and tag creations only, not pull requests.
+
+No build has run there yet. Unmeasured until one has: how long it takes, whether Codemagic's clone copes with the private `notes` submodule, and whether the caches fit the 3 GB a personal account has.
+
 ## Release notes
 
 Every release's notes end with the lines in `.github/release-footer.md`: where to support the project and where its Discord server is. The workflow adds them to notes taken from the changelog; notes written by hand in the draft get them pasted in. The app shows the notes after an update, so the two links reach everyone who updates.

@@ -188,6 +188,7 @@ jobs:
       - name: Name and checksum release assets
         shell: bash
         env:
+          GH_TOKEN: ${{ github.token }}
           LINUX_RESULT: ${{ needs.linux.result }}
           MACOS_RESULT: ${{ needs.macos.result }}
           IOS_RESULT: ${{ needs.ios.result }}
@@ -199,6 +200,10 @@ jobs:
           done
           # Meld 0.8 and earlier with Google Cast only update from this name; the app has one variant now.
           cp Meld.apk Meld-with-Google-Cast.apk
+          # An IPA that Codemagic attached to the draft (codemagic.yaml) stays when the iOS job here gave none.
+          if [[ ! -s Meld.ipa ]] && gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern Meld.ipa --dir . 2>/dev/null; then
+            IOS_RESULT="$IOS_RESULT, Meld.ipa kept from the draft"
+          fi
           sha256sum -- * > SHA256SUMS
           {
             echo "## Release assets"

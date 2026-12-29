@@ -1,0 +1,150 @@
+# Meld: the iOS IPA built on Codemagic, as a second way next to GitHub's own iOS job.
+#
+# GitHub has one image with Xcode 27 (the `xcode-27` label), and on some days it assigns no runner to it for hours.
+# This workflow builds the same IPA the release builds (reusable-ios-build.yml with `unoptimized-framework`)
+# and attaches it to the draft release of its version. It never publishes a release.
+#
+# Setup, limits and what is still unmeasured are in docs/releasing.md, "The IPA from Codemagic".
+
+workflows:
+  ios-ipa:
+    name: iOS IPA
+    # The Mac of the free plan. Its minutes are few: the build is capped well below Codemagic's own maximum.
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      # The iOS code needs the iOS 27.1 SDK. GitHub's image is Xcode 27 too.
+      xcode: 27.2
+      groups:
+        # LASTFM_API_KEY, LASTFM_SECRET, SENTRY_DSN and GITHUB_TOKEN, kept in Codemagic and marked secret.
+        - meld_release
+      vars:
+        MELD_REPOSITORY: FrancescoGrazioso/Meld
+        # The same memory settings as GitHub's job: the machine has about as much memory.
+        GRADLE_OPTS: >-
+          -Dorg.gradle.jvmargs="-XX:MaxRAMPercentage=60.0 -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC -Dkotlin.daemon.jvm.options=-XX:MaxRAMPercentage=60.0"
+    cache:
+      cache_paths:
+        - ~/.konan
+        - ~/.gradle/caches/modules-2
+    triggering:
+      # A tag starts the build only when the repository has a Codemagic webhook. Without one it is started by hand.
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*.*.*'
+          include: true
+    scripts:
+      - name: Choose the source to build
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          # A tag build has its tag. A build started by hand on a branch builds the tag of the branch's version when
+          # that version is tagged, so that the IPA is the release's own source and not what came after it.
+          tag="${CM_TAG:-}"
+          if [[ -z "$tag" ]]; then
+            candidate="v$(sed -n 's/^appVersion=//p' gradle.properties)"
+            if git ls-remote --exit-code --tags origin "refs/tags/$candidate" >/dev/null 2>&1; then
+              git fetch --depth 1 origin "refs/tags/$candidate:refs/tags/$candidate"
+              git checkout --detach "$candidate"
+              tag="$candidate"
+              echo "Version $candidate is tagged: building the tag."
+            else
+              echo "Version $candidate is not tagged: building the branch. The IPA stays in this build's artifacts."
+            fi
+          fi
+          if [[ -n "$tag" ]]; then
+            declared="$(sed -n 's/^appVersion=//p' gradle.properties)"
+            [[ "${tag#v}" == "$declared" ]] || {
+              echo "Tag $tag does not match the appVersion $declared of gradle.properties" >&2
+              exit 1
+            }
+          fi
+          echo "MELD_RELEASE_TAG=$tag" >> "$CM_ENV"
+
+      - name: Check the build's keys
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          # Without them the app builds, but with no Last.fm and no crash reports: better no IPA than that one.
+          for name in LASTFM_API_KEY LASTFM_SECRET SENTRY_DSN; do
+            [[ -n "${!name:-}" ]] || { echo "$name is not set in the meld_release group" >&2; exit 1; }
+          done
+
+      # Not every submodule: notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        script: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
+
+      # The JDK of .github/actions/setup-jdk: the image has no JDK 25.
+      - name: Install the pinned JDK 25
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          url="https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+          sha256="248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+          [[ "$(uname -m)" == "arm64" ]] || { echo "The pinned JDK is for Apple Silicon" >&2; exit 1; }
+          archive="${TMPDIR:-/tmp}/jdk-25.tar.gz"
+          curl -fsSL --retry 3 --retry-all-errors -o "$archive" "$url"
+          echo "$sha256  $archive" | shasum -a 256 -c -
+          mkdir -p "$HOME/meld-jdk"
+          tar -xzf "$archive" -C "$HOME/meld-jdk" --strip-components 1
+          "$HOME/meld-jdk/Contents/Home/bin/java" -version
+
+      # Gradle properties in the checkout, so that the Gradle run Xcode starts reads them as this one does.
+      - name: Set the Gradle properties of the build
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          printf '\nmeld.ios.unoptimizedRelease=true\norg.gradle.workers.max=2\n' >> gradle.properties
+
+      - name: Compile iOS release framework
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          export JAVA_HOME="$HOME/meld-jdk/Contents/Home"
+          export CONFIGURATION=Release
+          ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache
+
+      - name: Build iOS IPA
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          export JAVA_HOME="$HOME/meld-jdk/Contents/Home"
+          ./scripts/build_ios.sh --ipa
+          shasum -a 256 dist/Meld.ipa
+
+      - name: Attach the IPA to the draft release
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          tag="${MELD_RELEASE_TAG:-}"
+          if [[ -z "$tag" ]]; then
+            echo "This version has no tag: nothing to attach to. The IPA is in this build's artifacts."
+            exit 0
+          fi
+          [[ -n "${GITHUB_TOKEN:-}" ]] || {
+            echo "GITHUB_TOKEN is not set in the meld_release group. The IPA is in this build's artifacts." >&2
+            exit 1
+          }
+          # The release workflow drafts the release when its last job ends, which can be after this build.
+          if ! gh release view "$tag" --repo "$MELD_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$MELD_REPOSITORY" --title "${tag#v}" --verify-tag --draft --generate-notes
+          fi
+          is_draft="$(gh release view "$tag" --repo "$MELD_REPOSITORY" --json isDraft --jq '.isDraft')"
+          if [[ "$is_draft" != "true" ]]; then
+            # The rule of release.yml: a published release is not changed from a pipeline.
+            echo "Release $tag is already published and is left as it is. The IPA is in this build's artifacts."
+            exit 0
+          fi
+          gh release upload "$tag" dist/Meld.ipa --clobber --repo "$MELD_REPOSITORY"
+          # SHA256SUMS covers every attached file. When the draft has none yet, release.yml writes it with the IPA in.
+          sums="$(mktemp -d)"
+          if gh release download "$tag" --repo "$MELD_REPOSITORY" --pattern SHA256SUMS --dir "$sums" 2>/dev/null; then
+            { grep -v '  Meld\.ipa$' "$sums/SHA256SUMS" || true; (cd dist && shasum -a 256 Meld.ipa); } |
+              LC_ALL=C sort -k 2 > "$sums/new"
+            mv "$sums/new" "$sums/SHA256SUMS"
+            gh release upload "$tag" "$sums/SHA256SUMS" --clobber --repo "$MELD_REPOSITORY"
+          fi
+          echo "Meld.ipa attached to the draft of $tag."
+    artifacts:
+      - dist/Meld.ipa
