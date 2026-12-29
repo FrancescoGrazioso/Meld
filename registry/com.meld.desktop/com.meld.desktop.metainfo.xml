@@ -57,6 +57,10 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.1.0" date="2026-12-29">
+      <url type="details">https://github.com/FrancescoGrazioso/Meld/releases/tag/v1.1.0</url>
+      <description></description>
+    </release>
     <release version="1.0.3" date="2026-12-20">
       <url type="details">https://github.com/FrancescoGrazioso/Meld/releases/tag/v1.0.3</url>
     </release>

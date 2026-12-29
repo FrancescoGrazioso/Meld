@@ -90,16 +90,16 @@ modules:
         filename: meld.AppImage
         only-arches:
           - x86_64
-        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.0.3/meld-desktop-linux-x64-1.0.3.AppImage
-        sha256: 3df1410e322960add6b525928c396f64e3a9865b2b8a9494dc1052e62c84d97c
-        size: 157325816
+        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.1.0/meld-desktop-linux-x64-1.1.0.AppImage
+        sha256: 68f91a3b4d72ba26678e3b277269c6f3cd0f8da08b52b2461f33c12a53460af2
+        size: 161491448
       - type: extra-data
         filename: meld.AppImage
         only-arches:
           - aarch64
-        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.0.3/meld-desktop-linux-arm64-1.0.3.AppImage
-        sha256: d38458a4f01cb1ae4d935691c1bfac15f6ad824e3ba671a7d4f0c8599c180dc7
-        size: 156568072
+        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.1.0/meld-desktop-linux-arm64-1.1.0.AppImage
+        sha256: 798a8079647aec81c7b6be1e8d6796580fe014c6a1dd3d8c6f0bb5a682632c3f
+        size: 160733704
       # END MANAGED EXTRA-DATA
       - type: file
         path: apply_extra.sh
