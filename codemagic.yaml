@@ -20,6 +20,9 @@ workflows:
         - meld_release
       vars:
         MELD_REPOSITORY: FrancescoGrazioso/Meld
+        # 1.1.0: the tag does not compile for iOS (IosAppIconSyncEffect was missing), the fix is on the branch.
+        # It stops mattering by itself once 1.1.0 is published or appVersion moves on.
+        MELD_ATTACH_BRANCH_BUILD_TO: v1.1.0
         # The same memory settings as GitHub's job: the machine has about as much memory.
         GRADLE_OPTS: >-
           -Dorg.gradle.jvmargs="-XX:MaxRAMPercentage=60.0 -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC -Dkotlin.daemon.jvm.options=-XX:MaxRAMPercentage=60.0"
@@ -35,30 +38,26 @@ workflows:
         - pattern: 'v*.*.*'
           include: true
     scripts:
-      - name: Choose the source to build
+      - name: Choose the release to attach to
         script: |
           #!/usr/bin/env bash
           set -euo pipefail
-          # A tag build has its tag. A build started by hand on a branch builds the tag of the branch's version when
-          # that version is tagged, so that the IPA is the release's own source and not what came after it.
+          # A tag build is the release's own source, and its IPA goes to the draft of that tag.
+          # A branch build stays in this build's artifacts, unless MELD_ATTACH_BRANCH_BUILD_TO names the tag of the
+          # branch's version: for a release whose tag cannot build the IPA and whose fix is on the branch.
+          declared="$(sed -n 's/^appVersion=//p' gradle.properties)"
           tag="${CM_TAG:-}"
-          if [[ -z "$tag" ]]; then
-            candidate="v$(sed -n 's/^appVersion=//p' gradle.properties)"
-            if git ls-remote --exit-code --tags origin "refs/tags/$candidate" >/dev/null 2>&1; then
-              git fetch --depth 1 origin "refs/tags/$candidate:refs/tags/$candidate"
-              git checkout --detach "$candidate"
-              tag="$candidate"
-              echo "Version $candidate is tagged: building the tag."
-            else
-              echo "Version $candidate is not tagged: building the branch. The IPA stays in this build's artifacts."
-            fi
-          fi
           if [[ -n "$tag" ]]; then
-            declared="$(sed -n 's/^appVersion=//p' gradle.properties)"
             [[ "${tag#v}" == "$declared" ]] || {
               echo "Tag $tag does not match the appVersion $declared of gradle.properties" >&2
               exit 1
             }
+            echo "Tag build: the IPA goes to the draft of $tag."
+          elif [[ -n "${MELD_ATTACH_BRANCH_BUILD_TO:-}" && "$MELD_ATTACH_BRANCH_BUILD_TO" == "v$declared" ]]; then
+            tag="$MELD_ATTACH_BRANCH_BUILD_TO"
+            echo "Branch build of $(git rev-parse --short HEAD): the IPA goes to the draft of $tag, as asked."
+          else
+            echo "Branch build of version $declared: the IPA stays in this build's artifacts."
           fi
           echo "MELD_RELEASE_TAG=$tag" >> "$CM_ENV"
 
@@ -119,7 +118,7 @@ workflows:
           set -euo pipefail
           tag="${MELD_RELEASE_TAG:-}"
           if [[ -z "$tag" ]]; then
-            echo "This version has no tag: nothing to attach to. The IPA is in this build's artifacts."
+            echo "Nothing to attach to. The IPA is in this build's artifacts."
             exit 0
           fi
           [[ -n "${GITHUB_TOKEN:-}" ]] || {
