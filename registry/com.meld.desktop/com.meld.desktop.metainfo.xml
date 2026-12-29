@@ -9,7 +9,7 @@
     <name>Francesco Grazioso</name>
   </developer>
   <url type="homepage">https://github.com/FrancescoGrazioso/Meld</url>
-  <url type="bugtracker">https://github.com/FrancescoGrazioso/Meld/issues</url>
+  <url type="bugtracker">https://github.com/flatpark/flatpark/issues/new?template=1-bug.yml&amp;title=%5BBug%5D+com.meld.desktop%3A+&amp;app=com.meld.desktop</url>
   <url type="vcs-browser">https://github.com/FrancescoGrazioso/Meld</url>
   <description>
     <p>Meld is a music player that brings your Spotify account and YouTube Music together: your Spotify library, home feed and search are in the app, and the audio is played from YouTube Music.</p>

@@ -3,6 +3,9 @@ name: Meld
 summary: Music player that brings Spotify and YouTube Music together
 website: https://github.com/FrancescoGrazioso/Meld
 source_url: https://github.com/FrancescoGrazioso/Meld
+developer:
+  type: person
+  github: FrancescoGrazioso
 build:
   manifest: com.meld.desktop.yml
   branch: stable
@@ -12,6 +15,7 @@ catalog:
   category: AudioVideo
   subcategories: [music]
   upstream_approved: true
+  upstream_issues: https://github.com/FrancescoGrazioso/Meld/issues
   tags:
     - Music
     - Player
