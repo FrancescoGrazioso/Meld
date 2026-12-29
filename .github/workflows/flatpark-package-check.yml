@@ -73,11 +73,33 @@ jobs:
           mv approvals.tmp docs/reference/upstream-approvals.md
           ./scripts/registry/check-approvals.sh
 
-      - name: Update resolver
-        working-directory: fp/registry/com.meld.desktop
+      # What FlatPark's updater does: the resolver's answer rewrites the pins and the metainfo's releases.
+      # Exit 10 means the package already pins the latest release.
+      - name: Resolve the latest release and pin it with FlatPark's own tool
+        working-directory: fp
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: ./resolve-update.sh
+        run: |
+          set -o pipefail
+          rc=0
+          ( cd "registry/$APP_ID" && ./resolve-update.sh ) |
+            node scripts/update/update-pins.mjs "registry/$APP_ID/$APP_ID.yml" "registry/$APP_ID/$APP_ID.metainfo.xml" || rc=$?
+          case "$rc" in
+            0) echo "Pins rewritten for the latest release." ;;
+            10) echo "The package already pins the latest release." ;;
+            *) exit "$rc" ;;
+          esac
+          git diff --stat -- "registry/$APP_ID" || true
+          grep -n 'releases/download' "registry/$APP_ID/$APP_ID.yml"
+
+      - name: Upload the package as built
+        if: matrix.arch == 'x86_64'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: package-as-built
+          path: fp/registry/com.meld.desktop
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Build into a local repository
         working-directory: fp
