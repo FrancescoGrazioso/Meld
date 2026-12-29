@@ -1,0 +1,55 @@
+# GitHub's macOS runners are often short: a job waits a quarter of an hour, no runner takes it, and GitHub cancels
+# it ("The job was not acquired by Runner of type hosted even after multiple attempts"), which fails the whole
+# build. Nothing is wrong with the build, so the jobs that never started are sent again, here and not by hand,
+# for as long as that is the only thing that went wrong. A job that started and failed is a real failure and
+# stops this: it is for a person to look at.
+name: Retry jobs no runner took
+
+on:
+  workflow_run:
+    workflows: ["Tester build", "Release"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry:
+    name: Send the jobs again
+    # A run a person cancelled ends as cancelled and is left alone.
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Send again the jobs that never started
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          # After this many attempts the shortage is not a passing one.
+          MAX_ATTEMPTS: '40'
+        run: |
+          set -euo pipefail
+          jobs="$(gh api --paginate "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | "\(.steps | length)\t\(.conclusion)\t\(.name)"')"
+          echo "Jobs that did not succeed in attempt $ATTEMPT:"
+          echo "${jobs:-  none}"
+          never_started="$(printf '%s\n' "$jobs" | awk -F'\t' '$1 == "0" && $2 == "cancelled"' | grep -c . || true)"
+          started="$(printf '%s\n' "$jobs" | awk -F'\t' 'NF && !($1 == "0" && $2 == "cancelled")' | grep -c . || true)"
+          if [ "$started" != 0 ]; then
+            echo "::notice::$started job(s) started and failed: that is a real failure, nothing is sent again."
+            exit 0
+          fi
+          if [ "$never_started" = 0 ]; then
+            echo "::notice::No job was left without a runner: nothing to send again."
+            exit 0
+          fi
+          if [ "$ATTEMPT" -ge "$MAX_ATTEMPTS" ]; then
+            echo "::warning::$never_started job(s) still without a runner after $ATTEMPT attempts: giving up."
+            exit 0
+          fi
+          # A few minutes, so that the next request does not meet the same shortage.
+          sleep 300
+          gh run rerun "$RUN_ID" --repo "$REPO" --failed
+          echo "::notice::$never_started job(s) no runner took were sent again (attempt $((ATTEMPT + 1)))."
