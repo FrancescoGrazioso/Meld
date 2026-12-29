@@ -42,7 +42,7 @@ The iOS code needs Xcode 27, GitHub has it on one image only (`xcode-27`), and o
 - **Limits.** A personal account has 250 free minutes a month on the Mac this workflow asks for, and none on a team account. A build is cut at 60 minutes.
 - **Webhook.** Codemagic reads `codemagic.yaml` from the branch that is built, a pull request's included, and its documentation does not say whether a pull request from a fork reaches the secrets. A webhook for this repository must therefore send pushes and tag creations only, not pull requests.
 
-Codemagic's own clone tries every submodule and fails on the private `notes` one, but the build goes on and the workflow checks out the two it needs. A build can wait for a free Mac, about twenty minutes the first time; waiting uses no minutes. Unmeasured until a build has finished: how long a whole build takes and whether the caches fit the 3 GB a personal account has.
+Codemagic's own clone tries every submodule and fails on the private `notes` one, shown as a failed step, but the build goes on and the workflow checks out the two it needs. A build waits for a free Mac, fifteen to twenty minutes each time on 29 December; waiting uses no minutes. The first whole build took 39 minutes, 32 of them in the Kotlin framework, a step that took 13 in the build before it: with 250 minutes a month that is about six builds, so a branch build is for checking that iOS still builds after a rebase and for a release, not for every change.
 
 ## Release notes
 
