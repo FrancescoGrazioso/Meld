@@ -5725,9 +5725,7 @@
     <string name="updates_notification_settings">Android notification settings</string>
     <string name="widget_recognizer_open_result">Open identified song</string>
     <string name="statistics_load_failed">Could not refresh statistics. Try again.</string>
-    <string name="desktop_platform_unsupported">This operating system is not supported by Meld. Use Windows 10 or later, macOS, or a Linux distribution other than Omarchy.</string>
-    <string name="desktop_omarchy_unsupported">Meld does not run on Omarchy. Use another Linux distribution, Windows 10 or later, or macOS.</string>
-    <string name="learn_more">Learn more</string>
+    <string name="desktop_platform_unsupported">This operating system is not supported by Meld. Use Windows 10 or later, macOS, or a Linux distribution.</string>
     <string name="shortcut_toggle_expanded">Toggle expanded player</string>
     <string name="desktop_display_unavailable">Meld could not connect to this session’s X display. Launch it from your desktop session with DISPLAY set.</string>
     <string name="desktop_wayland_unavailable">Meld could not open its window on Wayland, and X11 is not available as a fallback. Update your graphics drivers, or sign in to an X11 session.</string>
