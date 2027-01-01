@@ -6,14 +6,12 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.window.FrameWindowScope
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.utils.OsUtil
 import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.resources.painterResource
 import java.awt.Image
 import java.awt.RenderingHints
 import java.awt.Taskbar
 import java.awt.image.BufferedImage
-import androidx.compose.ui.res.painterResource as classpathPainterResource
 
 private val WINDOW_ICON_SIZES = listOf(16, 20, 24, 32, 40, 48, 64, 128, 256)
 
@@ -46,13 +44,3 @@ fun FrameWindowScope.MeldWindowIcon() {
         }
     }
 }
-
-/** The chosen app icon in the tray; the macOS menu bar takes the plain mark instead. */
-@Composable
-fun meldTrayIcon(darkMenuBar: Boolean): Painter =
-    if (OsUtil.isMac) {
-        @Suppress("DEPRECATION")
-        classpathPainterResource(if (darkMenuBar) "logo.svg" else "logo_dark.png")
-    } else {
-        painterResource(Settings.shared.meldAppIcon.artwork)
-    }
